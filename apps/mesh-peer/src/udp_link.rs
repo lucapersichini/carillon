@@ -1502,6 +1502,8 @@ mod tests {
                 seed: 11 + seed,
             };
             let (mut a, mut b) = greeted_pair(faults);
+            let flushed = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+            let flushed_b = flushed.clone();
             let other = std::thread::spawn(move || {
                 let mut got = Vec::new();
                 for k in 0..40_u8 {
@@ -1509,7 +1511,7 @@ mod tests {
                     assert_eq!(got, [k, 1]);
                 }
                 b.flush().unwrap();
-                b.linger(Duration::from_millis(300)).unwrap();
+                finish_together(&mut b, &flushed_b);
             });
             let mut got = Vec::new();
             for k in 0..40_u8 {
@@ -1518,7 +1520,7 @@ mod tests {
             }
             sealed.push(a.seal(DATA, 0, b"the same words").unwrap());
             a.flush().unwrap();
-            a.linger(Duration::from_millis(300)).unwrap();
+            finish_together(&mut a, &flushed);
             other.join().unwrap();
         }
         for i in 0..sealed.len() {
@@ -1782,12 +1784,26 @@ mod tests {
         seed: 1,
     };
 
+    /// The end of a run over a lossy wire. An end that leaves as soon as its own `flush` has returned can take with it the only end able to acknowledge the other's last message again (that
+    /// acknowledgement may have been lost): the other then retransmits into the void until `give_up` and the test fails by chance (3 runs in 56 of the greeting test on a laptop, and once in CI).
+    /// So after its `flush` each end goes on answering until both have flushed, and for 20 seconds at most.
+    fn finish_together(link: &mut UdpLink<Port>, flushed: &std::sync::atomic::AtomicUsize) {
+        use std::sync::atomic::Ordering::SeqCst;
+        flushed.fetch_add(1, SeqCst);
+        let started = Instant::now();
+        while flushed.load(SeqCst) < 2 && started.elapsed() < Duration::from_secs(20) {
+            link.linger(Duration::from_millis(20)).unwrap();
+        }
+    }
+
     /// The messages of a lock-step exchange of `steps` steps: step `k` sends `64 + k % 900` bytes of a pattern from each side; the receiver checks every byte.
     fn exchange(faults: Faults, steps: usize) -> (LinkStats, LinkStats) {
         let (mut a, mut b) = pair(faults);
         let payload = |side: u8, k: usize| -> Vec<u8> {
             (0..64 + k % 900).map(|i| (i + k) as u8 ^ side).collect()
         };
+        let flushed = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+        let flushed_b = flushed.clone();
         let tb = std::thread::spawn(move || {
             let mut got = Vec::new();
             for k in 0..steps {
@@ -1795,7 +1811,7 @@ mod tests {
                 assert_eq!(got, payload(1, k), "B, step {k}");
             }
             b.flush().unwrap();
-            b.linger(Duration::from_millis(60)).unwrap();
+            finish_together(&mut b, &flushed_b);
             b.stats()
         });
         let mut got = Vec::new();
@@ -1804,7 +1820,7 @@ mod tests {
             assert_eq!(got, payload(2, k), "A, step {k}");
         }
         a.flush().unwrap();
-        a.linger(Duration::from_millis(60)).unwrap();
+        finish_together(&mut a, &flushed);
         (a.stats(), tb.join().unwrap())
     }
 
@@ -1909,6 +1925,7 @@ mod tests {
                 link.set_window(64).unwrap();
                 link.set_ack_every(16);
             }
+            let flushed = std::sync::atomic::AtomicUsize::new(0);
             let run = |link: &mut UdpLink<Port>, mine: u8, theirs: u8| {
                 let mut got = Vec::new();
                 for step in 0..3_u8 {
@@ -1921,7 +1938,7 @@ mod tests {
                     }
                 }
                 link.flush().unwrap();
-                link.linger(Duration::from_millis(100)).unwrap();
+                finish_together(link, &flushed);
             };
             std::thread::scope(|scope| {
                 scope.spawn(|| run(&mut b, 2, 1));
