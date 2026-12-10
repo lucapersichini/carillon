@@ -19,7 +19,7 @@ Today it runs **Qwen3.6-35B-A3B**; more models are planned ([Models](#models)).
 
 ## Try it
 
-You need the pinned Rust toolchain ([`rust-toolchain.toml`](rust-toolchain.toml)). From PowerShell or any shell:
+You need the pinned Rust toolchain ([`rust-toolchain.toml`](rust-toolchain.toml)). On Windows or Linux, from PowerShell, bash or any shell:
 
 ```sh
 cargo build --workspace --locked
@@ -43,6 +43,17 @@ The last command runs a synthetic mixture-of-experts layer on the CPU; it does n
 | **Qwen3.6-35B-A3B** | Runs on the ring today; every result below is about it. [ADR 0103](docs/adr/0103-qwen3-6-35b-a3b-on-the-ring.md) |
 | **Qwen4-35B-A3B** | Planned next. Not started. |
 | Nemotron 3 Nano | Run earlier on a ring of 16 machines ([PERF-215](docs/benchmarks/performance-index.md)); not the current target. |
+
+## Systems
+
+| System | State |
+|---|---|
+| **Linux, x86-64** | Where the real model ran: every cloud ring (2 to 16 machines) used static Linux builds of the node. The chat interface and the coding agent ran there too, headless (no terminal screen), in the end-to-end test ([PERF-403](docs/benchmarks/performance-index.md)). Not done: a one-step installer, the supervisor on real PCs. One Rust test fails on Linux and has not been investigated ([Development and CI](docs/development.md#known-test-caveats)). |
+| **Windows 11, x86-64** | Where it is developed: the Rust tests, the supervisor, the one-step installer, the coding agent with its ring screen, and rings of stand-in nodes on one PC. The real model has **not** been run on Windows. |
+| macOS, ARM CPUs | Not tried. The speed work was measured on x86-64 (AVX2/FMA, with a portable fallback). |
+
+Commands in this repository are written for PowerShell where a Windows step is needed and for plain `sh` elsewhere; the Rust build and the
+node program are the same code on both systems.
 
 ## Results at a glance
 
