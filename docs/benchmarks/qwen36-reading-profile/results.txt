@@ -1,0 +1,28 @@
+PERF-299 (2026-12-02): where the time of READING a prompt goes. All on one laptop (Windows, 12 logical cores), NOT a ring: the numbers are time summed in threads that share the cores, so only the SHARES of the parts mean anything.
+
+1) qwen36-mix-profile (16 shares of the stand-in checkpoint, real widths, 8 layers, as threads of one process over channels, integer kernel and 8-bit cache as the node program, 2 threads a node, 2,048 tokens in passes of 1,024), no draft head.
+   A node's average ms, three repetitions:
+   rep 0: linear inputs 4441, rates 83, rows loop 2257 (heads 2174), out 1646; full qkv 2236, attention rows 2500, o 575; node 0 whole passes: mixer 13886, experts 11409, exchange 13134, total 39761
+   rep 1: linear inputs 4593, rates 93, rows loop 2488 (heads 2404), out 1752; full qkv 2308, attention rows 2464, o 606; node 0 whole passes: mixer 15197, experts 11793, exchange 13333, total 41773
+   rep 2: linear inputs 4723, rates 102, rows loop 2584 (heads 2508), out 1781; full qkv 2286, attention rows 2586, o 574; node 0 whole passes: mixer 15071, experts 12073, exchange 14336, total 43049
+   Shares of the mixer (rep 1): linear input matrices 30 percent, the sequential state update 16, linear output 11.5, full attention's q/k/v 15, attention over the positions 17, its output matrix 4.
+
+2) The same with the draft head reading every row (draft window 0), two repetitions (the head's parts in the same unit):
+   rep 0: ... HEAD embed 835 join 26343 mixer 3341 sum1 2390 experts 1870 sum2 1086
+   rep 1: ... HEAD embed 777 join 22430 mixer 2541 sum1 1816 experts 1461 sum2 857
+   The head's 'join' (its input matrix, 4,096 to 2,048, BF16, computed whole by every node) is about 75 percent of the head's time.
+
+3) int-pass-bench (crates/mesh-engine/examples/int-pass-bench.rs), the integer product alone, 1,024 input rows, this laptop's P core (AVX-VNNI), best of 7:
+   linear qkv+z 768 x 2048, 6 bits: 1 thread 33.1 us a row (48 G mult-add/s), 2 threads 27.0 (58)
+   linear out 2048 x 256, 6 bits: 12.0 us a row (44), 11.4 (46)
+   full attention q 512 x 2048, 6 bits: 17.5 (60), 10.8 (97)
+   expert slice gate_up 128 x 2048, 4 bits: 5.2 (50), 1.8 (144)
+   Rounding the 1,024 inputs to 8 bits: 3.3 ms for a 2,048-wide matrix, once for EACH matrix that reads the same row.
+
+4) qwen36-node-profile (ONE node's share, node 0 of 16 of the stand-in, alone on the machine, its exchange answering zeros; needs the timers patch), 2 threads, passes of 1,024:
+   4,096 tokens, three repetitions: whole read 3.90, 3.90 s; mixer 2.07 s = linear inputs 383 + rates 18 + rows loop 443 (heads 434) + out 265 + full qkv 222 + attention rows 564 + o 83 ms; experts 1.19 s; the exchange machinery (no network) 0.47 s.
+   Shares of the whole read: mixer 53 percent (linear input matrices 10, state update 11, linear output 7, full q/k/v 5.5, attention over the positions 14, its output matrix 2), experts 31, exchange machinery 12.
+
+5) TRIED AND NOT KEPT
+   a) Tiles of inputs in the integer product (product_tiles.py.txt: the inputs in tiles of 8 KB to 1 MB of rounded rows that stay in the L2 cache while every block of weights meets them): int-pass-bench, old and new alternately three times: linear qkv+z 1 thread best 26.4, 24.3, 23.6 -> 19.1, 20.5, 22.7 ms (about 16 percent), 2 threads 14.1, 14.2, 14.6 -> 13.3, 12.8, 15.4 (4 percent); the other shapes within the noise. A single run before, against a slower phase of the laptop, had suggested 30 to 50 percent: the laptop's speed swung by 1.4 times between sessions. The product is not limited by the cache; reverted.
+   b) The rows of a pass over the 8-bit cache through attend_rows (attention_rows_batched.py.txt: every row's keys and values first, then the rows together through each block of positions, the bits of one row at a time): the attention rows' time, old/new alternating: 4,096 tokens 1118, 888 -> 718, 674 ms; 12,288 tokens 2591, 3115 -> 2568, 2595 ms; the whole read 5276 -> 5184 and 17545, 18313 -> 19354, 17945 ms: no clear gain on the whole read; not kept.

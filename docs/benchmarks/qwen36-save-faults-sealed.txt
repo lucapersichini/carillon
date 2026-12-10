@@ -1,0 +1,6 @@
+mixed: save at 199: {'ok': True, 'positions': 199, 'saved': 'x'}
+mixed: save at 299, node 1 cannot write: {'error': 'another node could not write its file: what the name held is as it was'}
+mixed: load: {'loaded': 'x', 'ok': True, 'positions': 199}
+mixed: written on from 199: 16/16 tokens the same as a run that never saved
+other: node 1's file from an earlier save; load: {'error': "the nodes' files are not of one saving, or another node could not read its own: nothing was loaded"}
+exit=0

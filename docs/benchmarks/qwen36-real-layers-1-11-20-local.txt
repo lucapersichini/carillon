@@ -1,0 +1,36 @@
+Roadmap R6, side result of 2026-12-06 (local, before the owner's order to do the whole comparison in the cloud): three real layers of Qwen3.6-35B-A3B (1: gated delta-net, 11: full attention, 20: gated delta-net) of the checkpoint read by byte ranges (1,818,145,535 network bytes in all, public repository) and written into a small checkpoint folder; the cargo test crates/mesh-model/tests/qwen36_real_layers.rs against transformers' own code (harness docs/benchmarks/qwen36-real-layers-reference.py --layers 1,11,20). In the printout the three layers are numbered 0, 1, 2 (layer 0 = real layer 1, layer 1 = real layer 11, layer 2 = real layer 20); test names say 'two' from the first version. The test's bounds are those of the two-layer check (1e-4 per layer, 1e-3 on the stream, 2e-3 on the logits). A second local batch of layers was stopped on the owner's order after its first read; nothing of it is reported. The full comparison of all 40 layers is PERF-360.
+
+running 3 tests
+test every_real_layer_gives_on_the_references_input_what_the_references_code_gives ... each real layer on the reference's own input:
+  embeddings                                   gap 0.00e0  largest value      1.00  relative 0.00e0
+  layer 0 (Linear) mixer                       gap 2.74e-6  largest value      2.15  relative 1.27e-6
+  layer 0 after                                gap 1.00e-5  largest value      4.56  relative 2.20e-6
+  layer 0 experts' weights                     gap 9.83e-7  largest value      1.00  relative 9.83e-7
+  layer 1 (Full) mixer                         gap 9.54e-7  largest value      2.54  relative 3.76e-7
+  layer 1 after                                gap 5.25e-6  largest value      5.68  relative 9.23e-7
+  layer 1 experts' weights                     gap 5.36e-7  largest value      1.00  relative 5.36e-7
+  layer 2 (Linear) mixer                       gap 2.03e-6  largest value      3.00  relative 6.76e-7
+  layer 2 after                                gap 1.67e-6  largest value      4.72  relative 3.53e-7
+  layer 2 experts' weights                     gap 3.28e-7  largest value      1.00  relative 3.28e-7
+  final norm                                   gap 7.63e-6  largest value     13.74  relative 5.55e-7
+  logits                                       gap 8.58e-6  largest value     12.40  relative 6.92e-7
+ok
+test reading_the_real_layers_in_pieces_gives_the_bits_of_the_whole_read ... against the reference's cached read of positions 12..16: gap 3.68e-5 (largest logit 10.37), relative 3.55e-6
+ok
+test the_two_real_layers_together_stay_with_the_reference ... each real layer on our own stream:
+  embeddings                                   gap 0.00e0  largest value      1.00  relative 0.00e0
+  layer 0 (Linear) mixer                       gap 2.74e-6  largest value      2.15  relative 1.27e-6
+  layer 0 after                                gap 1.00e-5  largest value      4.56  relative 2.20e-6
+  layer 0 experts' weights                     gap 9.83e-7  largest value      1.00  relative 9.83e-7
+  layer 1 (Full) mixer                         gap 5.25e-6  largest value      2.54  relative 2.07e-6
+  layer 1 after                                gap 1.24e-5  largest value      5.68  relative 2.18e-6
+  layer 1 experts' weights                     gap 1.91e-6  largest value      1.00  relative 1.91e-6
+  layer 2 (Linear) mixer                       gap 8.79e-6  largest value      3.00  relative 2.93e-6
+  layer 2 after                                gap 1.29e-5  largest value      4.72  relative 2.73e-6
+  layer 2 experts' weights                     gap 6.48e-7  largest value      1.00  relative 6.48e-7
+  final norm                                   gap 5.77e-5  largest value     13.74  relative 4.20e-6
+  logits                                       gap 4.79e-5  largest value     12.40  relative 3.87e-6
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 50.30s
+

@@ -1,0 +1,4 @@
+﻿25257 positions outside the loops, 4 answers
+thinking, general tasks (also generation_config.json; the card adds a presence penalty of 1.5): temperature 1.0, top-p 0.95, top-k 20: a right draft taken 88.5 to 89.7 times in 100; the draw is the top token for sure at 66.5 % of positions
+thinking, precise coding tasks (ring_chat.py --sample model with thinking): temperature 0.6, top-p 0.95, top-k 20: a right draft taken 92.8 to 93.5 times in 100; the draw is the top token for sure at 76.1 % of positions
+no thinking (ring_chat.py --sample model without; the card adds a presence penalty of 1.5): temperature 0.7, top-p 0.8, top-k 20: a right draft taken 91.7 to 94.2 times in 100; the draw is the top token for sure at 83.5 % of positions

@@ -1,0 +1,41 @@
+{
+  "schema": "mesh-source-buffer-auth-failure-v1",
+  "source_commit": "a914671eee986795273ac61b5c4b12fc1bb38f6c",
+  "phase_history": [
+    {
+      "phase": "temporary-role",
+      "at_utc": "2026-10-30T08:11:36.317990+00:00"
+    },
+    {
+      "phase": "preflight",
+      "at_utc": "2026-10-30T08:11:36.823069+00:00"
+    },
+    {
+      "phase": "launching",
+      "at_utc": "2026-10-30T08:11:47.164052+00:00"
+    },
+    {
+      "phase": "remote-command-readiness",
+      "at_utc": "2026-10-30T08:15:02.134284+00:00"
+    },
+    {
+      "phase": "failed",
+      "at_utc": "2026-10-30T08:16:41.238348+00:00"
+    },
+    {
+      "phase": "cleanup-needs-attention",
+      "at_utc": "2026-10-30T08:16:43.592427+00:00"
+    }
+  ],
+  "supervisor_exit_code": 1,
+  "model_staged": false,
+  "model_executed": false,
+  "generations": 0,
+  "cleanup_verified": false,
+  "reason": "cloud session expired after stack creation and before model staging; cleanup API calls also rejected expired authentication",
+  "recovery": "cleanup-only script prepared; requires renewed cloud login",
+  "global_limit_eur": 50,
+  "prospective_cumulative_eur": "15.53",
+  "envelope_is_invoice": false,
+  "wait_seconds": "unmeasured"
+}

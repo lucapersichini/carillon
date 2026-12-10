@@ -1,0 +1,1057 @@
+{
+  "schema": "mesh-source-buffer-preparation-v1",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+  "windows_workspace_tests": 360,
+  "windows_no_default_library_tests": 58,
+  "driver_tests": 16,
+  "windows_checks": [
+    {
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 3.009482299996307
+    },
+    {
+      "command": [
+        "cargo",
+        "build",
+        "--workspace",
+        "--features",
+        "mesh-model/faer-cpu,mesh-peer/faer-cpu",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "seconds": 27.32113169999502
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--features",
+        "mesh-model/faer-cpu,mesh-peer/faer-cpu",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "seconds": 300.0220491999935
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "mesh-model",
+        "--lib",
+        "--no-default-features",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "seconds": 9.486734599995543
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "mesh-peer",
+        "--example",
+        "cloud-generate",
+        "--features",
+        "faer-cpu",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "seconds": 8.731472500003292
+    }
+  ],
+  "linux_checks": [
+    {
+      "command_kind": "cargo",
+      "exit_code": 0,
+      "seconds": 28.38275244000033
+    },
+    {
+      "command_kind": "cargo",
+      "exit_code": 0,
+      "seconds": 19.902984719000415
+    },
+    {
+      "command_kind": "cargo",
+      "exit_code": 0,
+      "seconds": 18.513513693000277
+    },
+    {
+      "command_kind": "cargo",
+      "exit_code": 0,
+      "seconds": 50.310924356000214
+    },
+    {
+      "command_kind": "authored-benchmark",
+      "exit_code": 0,
+      "seconds": 3.5752305749992956
+    },
+    {
+      "command_kind": "authored-benchmark",
+      "exit_code": 0,
+      "seconds": 21.839597385999696
+    },
+    {
+      "command_kind": "cargo",
+      "exit_code": 0,
+      "seconds": 63.612232349000806
+    }
+  ],
+  "offline_kit_tests": 91,
+  "offline_kit_seconds": 3.408,
+  "clippy_passed": true,
+  "clippy_compiler_reported_seconds": 33.08,
+  "local_benchmarks": [
+    {
+      "name": "windows-sha",
+      "data": {
+        "arch": "x86_64",
+        "authored_only": true,
+        "os": "windows",
+        "samples": [
+          {
+            "backend": "sha2-0.10.9",
+            "bytes": 4096,
+            "iterations": 4096,
+            "matched": true,
+            "round": 0,
+            "wall_ns": 23732300
+          },
+          {
+            "backend": "ring-0.17.14",
+            "bytes": 4096,
+            "iterations": 4096,
+            "matched": true,
+            "round": 0,
+            "wall_ns": 20435500
+          },
+          {
+            "backend": "ring-0.17.14",
+            "bytes": 4096,
+            "iterations": 4096,
+            "matched": true,
+            "round": 1,
+            "wall_ns": 21018700
+          },
+          {
+            "backend": "sha2-0.10.9",
+            "bytes": 4096,
+            "iterations": 4096,
+            "matched": true,
+            "round": 1,
+            "wall_ns": 17032600
+          },
+          {
+            "backend": "sha2-0.10.9",
+            "bytes": 4096,
+            "iterations": 4096,
+            "matched": true,
+            "round": 2,
+            "wall_ns": 18911400
+          },
+          {
+            "backend": "ring-0.17.14",
+            "bytes": 4096,
+            "iterations": 4096,
+            "matched": true,
+            "round": 2,
+            "wall_ns": 17916400
+          },
+          {
+            "backend": "sha2-0.10.9",
+            "bytes": 1048576,
+            "iterations": 128,
+            "matched": true,
+            "round": 0,
+            "wall_ns": 119966800
+          },
+          {
+            "backend": "ring-0.17.14",
+            "bytes": 1048576,
+            "iterations": 128,
+            "matched": true,
+            "round": 0,
+            "wall_ns": 125424400
+          },
+          {
+            "backend": "ring-0.17.14",
+            "bytes": 1048576,
+            "iterations": 128,
+            "matched": true,
+            "round": 1,
+            "wall_ns": 122432400
+          },
+          {
+            "backend": "sha2-0.10.9",
+            "bytes": 1048576,
+            "iterations": 128,
+            "matched": true,
+            "round": 1,
+            "wall_ns": 133819700
+          },
+          {
+            "backend": "sha2-0.10.9",
+            "bytes": 1048576,
+            "iterations": 128,
+            "matched": true,
+            "round": 2,
+            "wall_ns": 120080500
+          },
+          {
+            "backend": "ring-0.17.14",
+            "bytes": 1048576,
+            "iterations": 128,
+            "matched": true,
+            "round": 2,
+            "wall_ns": 126369100
+          },
+          {
+            "backend": "sha2-0.10.9",
+            "bytes": 12582912,
+            "iterations": 10,
+            "matched": true,
+            "round": 0,
+            "wall_ns": 122604800
+          },
+          {
+            "backend": "ring-0.17.14",
+            "bytes": 12582912,
+            "iterations": 10,
+            "matched": true,
+            "round": 0,
+            "wall_ns": 131262200
+          },
+          {
+            "backend": "ring-0.17.14",
+            "bytes": 12582912,
+            "iterations": 10,
+            "matched": true,
+            "round": 1,
+            "wall_ns": 129851800
+          },
+          {
+            "backend": "sha2-0.10.9",
+            "bytes": 12582912,
+            "iterations": 10,
+            "matched": true,
+            "round": 1,
+            "wall_ns": 130843000
+          },
+          {
+            "backend": "sha2-0.10.9",
+            "bytes": 12582912,
+            "iterations": 10,
+            "matched": true,
+            "round": 2,
+            "wall_ns": 124256400
+          },
+          {
+            "backend": "ring-0.17.14",
+            "bytes": 12582912,
+            "iterations": 10,
+            "matched": true,
+            "round": 2,
+            "wall_ns": 135746100
+          }
+        ],
+        "schema": "mesh-weight-integrity-bench-v1",
+        "scope": "SHA256 only; no file I/O or model inference; buffers repeatedly reused",
+        "sha_ni": true,
+        "threads": 1
+      }
+    },
+    {
+      "name": "linux-sha",
+      "data": {
+        "arch": "x86_64",
+        "authored_only": true,
+        "os": "linux",
+        "samples": [
+          {
+            "backend": "sha2-0.10.9",
+            "bytes": 4096,
+            "iterations": 4096,
+            "matched": true,
+            "round": 0,
+            "wall_ns": 45912785
+          },
+          {
+            "backend": "ring-0.17.14",
+            "bytes": 4096,
+            "iterations": 4096,
+            "matched": true,
+            "round": 0,
+            "wall_ns": 33937388
+          },
+          {
+            "backend": "ring-0.17.14",
+            "bytes": 4096,
+            "iterations": 4096,
+            "matched": true,
+            "round": 1,
+            "wall_ns": 34153204
+          },
+          {
+            "backend": "sha2-0.10.9",
+            "bytes": 4096,
+            "iterations": 4096,
+            "matched": true,
+            "round": 1,
+            "wall_ns": 54718498
+          },
+          {
+            "backend": "sha2-0.10.9",
+            "bytes": 4096,
+            "iterations": 4096,
+            "matched": true,
+            "round": 2,
+            "wall_ns": 75993555
+          },
+          {
+            "backend": "ring-0.17.14",
+            "bytes": 4096,
+            "iterations": 4096,
+            "matched": true,
+            "round": 2,
+            "wall_ns": 64694406
+          },
+          {
+            "backend": "sha2-0.10.9",
+            "bytes": 1048576,
+            "iterations": 128,
+            "matched": true,
+            "round": 0,
+            "wall_ns": 432281047
+          },
+          {
+            "backend": "ring-0.17.14",
+            "bytes": 1048576,
+            "iterations": 128,
+            "matched": true,
+            "round": 0,
+            "wall_ns": 267659624
+          },
+          {
+            "backend": "ring-0.17.14",
+            "bytes": 1048576,
+            "iterations": 128,
+            "matched": true,
+            "round": 1,
+            "wall_ns": 206326868
+          },
+          {
+            "backend": "sha2-0.10.9",
+            "bytes": 1048576,
+            "iterations": 128,
+            "matched": true,
+            "round": 1,
+            "wall_ns": 309395519
+          },
+          {
+            "backend": "sha2-0.10.9",
+            "bytes": 1048576,
+            "iterations": 128,
+            "matched": true,
+            "round": 2,
+            "wall_ns": 336536123
+          },
+          {
+            "backend": "ring-0.17.14",
+            "bytes": 1048576,
+            "iterations": 128,
+            "matched": true,
+            "round": 2,
+            "wall_ns": 251231428
+          },
+          {
+            "backend": "sha2-0.10.9",
+            "bytes": 12582912,
+            "iterations": 10,
+            "matched": true,
+            "round": 0,
+            "wall_ns": 214394137
+          },
+          {
+            "backend": "ring-0.17.14",
+            "bytes": 12582912,
+            "iterations": 10,
+            "matched": true,
+            "round": 0,
+            "wall_ns": 202446522
+          },
+          {
+            "backend": "ring-0.17.14",
+            "bytes": 12582912,
+            "iterations": 10,
+            "matched": true,
+            "round": 1,
+            "wall_ns": 187049610
+          },
+          {
+            "backend": "sha2-0.10.9",
+            "bytes": 12582912,
+            "iterations": 10,
+            "matched": true,
+            "round": 1,
+            "wall_ns": 214345840
+          },
+          {
+            "backend": "sha2-0.10.9",
+            "bytes": 12582912,
+            "iterations": 10,
+            "matched": true,
+            "round": 2,
+            "wall_ns": 241878731
+          },
+          {
+            "backend": "ring-0.17.14",
+            "bytes": 12582912,
+            "iterations": 10,
+            "matched": true,
+            "round": 2,
+            "wall_ns": 204904675
+          }
+        ],
+        "schema": "mesh-weight-integrity-bench-v1",
+        "scope": "SHA256 only; no file I/O or model inference; buffers repeatedly reused",
+        "sha_ni": true,
+        "threads": 1
+      }
+    },
+    {
+      "name": "windows-source",
+      "data": {
+        "arch": "x86_64",
+        "authored_only": true,
+        "kernel": "avx2-fma",
+        "os": "windows",
+        "samples": [
+          {
+            "cache_budget": 196608,
+            "calls": 10,
+            "compute_ns": 337600,
+            "decode_ns": 2768300,
+            "h": 128,
+            "matched": true,
+            "n": 256,
+            "read_ns": 10744800,
+            "resident_bytes": 196608,
+            "reuse": false,
+            "round": 0,
+            "sha256_ns": 2011800,
+            "source_capacity": 0,
+            "wall_ns": 17301000
+          },
+          {
+            "cache_budget": 196608,
+            "calls": 10,
+            "compute_ns": 318200,
+            "decode_ns": 3138500,
+            "h": 128,
+            "matched": true,
+            "n": 256,
+            "read_ns": 9175400,
+            "resident_bytes": 196608,
+            "reuse": true,
+            "round": 0,
+            "sha256_ns": 1934500,
+            "source_capacity": 196832,
+            "wall_ns": 15627300
+          },
+          {
+            "cache_budget": 196608,
+            "calls": 10,
+            "compute_ns": 328500,
+            "decode_ns": 3430100,
+            "h": 128,
+            "matched": true,
+            "n": 256,
+            "read_ns": 9283600,
+            "resident_bytes": 196608,
+            "reuse": true,
+            "round": 1,
+            "sha256_ns": 2061000,
+            "source_capacity": 196832,
+            "wall_ns": 16426400
+          },
+          {
+            "cache_budget": 196608,
+            "calls": 10,
+            "compute_ns": 336000,
+            "decode_ns": 2753100,
+            "h": 128,
+            "matched": true,
+            "n": 256,
+            "read_ns": 10092100,
+            "resident_bytes": 196608,
+            "reuse": false,
+            "round": 1,
+            "sha256_ns": 2000300,
+            "source_capacity": 0,
+            "wall_ns": 16532300
+          },
+          {
+            "cache_budget": 196608,
+            "calls": 10,
+            "compute_ns": 322800,
+            "decode_ns": 2677300,
+            "h": 128,
+            "matched": true,
+            "n": 256,
+            "read_ns": 11461700,
+            "resident_bytes": 196608,
+            "reuse": false,
+            "round": 2,
+            "sha256_ns": 2175200,
+            "source_capacity": 0,
+            "wall_ns": 18100100
+          },
+          {
+            "cache_budget": 196608,
+            "calls": 10,
+            "compute_ns": 283400,
+            "decode_ns": 2922000,
+            "h": 128,
+            "matched": true,
+            "n": 256,
+            "read_ns": 8089100,
+            "resident_bytes": 196608,
+            "reuse": true,
+            "round": 2,
+            "sha256_ns": 1959700,
+            "source_capacity": 196832,
+            "wall_ns": 14294900
+          },
+          {
+            "cache_budget": 12582912,
+            "calls": 10,
+            "compute_ns": 14048400,
+            "decode_ns": 103843700,
+            "h": 1024,
+            "matched": true,
+            "n": 2048,
+            "read_ns": 93299600,
+            "resident_bytes": 12582912,
+            "reuse": false,
+            "round": 0,
+            "sha256_ns": 133419400,
+            "source_capacity": 0,
+            "wall_ns": 363982800
+          },
+          {
+            "cache_budget": 12582912,
+            "calls": 10,
+            "compute_ns": 15688000,
+            "decode_ns": 117080100,
+            "h": 1024,
+            "matched": true,
+            "n": 2048,
+            "read_ns": 73880200,
+            "resident_bytes": 12582912,
+            "reuse": true,
+            "round": 0,
+            "sha256_ns": 142923200,
+            "source_capacity": 12583152,
+            "wall_ns": 361853200
+          },
+          {
+            "cache_budget": 12582912,
+            "calls": 10,
+            "compute_ns": 11737900,
+            "decode_ns": 109800600,
+            "h": 1024,
+            "matched": true,
+            "n": 2048,
+            "read_ns": 65465500,
+            "resident_bytes": 12582912,
+            "reuse": true,
+            "round": 1,
+            "sha256_ns": 133867600,
+            "source_capacity": 12583152,
+            "wall_ns": 330974700
+          },
+          {
+            "cache_budget": 12582912,
+            "calls": 10,
+            "compute_ns": 13539800,
+            "decode_ns": 104352200,
+            "h": 1024,
+            "matched": true,
+            "n": 2048,
+            "read_ns": 99564200,
+            "resident_bytes": 12582912,
+            "reuse": false,
+            "round": 1,
+            "sha256_ns": 138711900,
+            "source_capacity": 0,
+            "wall_ns": 375034500
+          },
+          {
+            "cache_budget": 12582912,
+            "calls": 10,
+            "compute_ns": 13186600,
+            "decode_ns": 102852200,
+            "h": 1024,
+            "matched": true,
+            "n": 2048,
+            "read_ns": 97393200,
+            "resident_bytes": 12582912,
+            "reuse": false,
+            "round": 2,
+            "sha256_ns": 132261400,
+            "source_capacity": 0,
+            "wall_ns": 364558700
+          },
+          {
+            "cache_budget": 12582912,
+            "calls": 10,
+            "compute_ns": 15123900,
+            "decode_ns": 106719100,
+            "h": 1024,
+            "matched": true,
+            "n": 2048,
+            "read_ns": 73884900,
+            "resident_bytes": 12582912,
+            "reuse": true,
+            "round": 2,
+            "sha256_ns": 135114600,
+            "source_capacity": 12583152,
+            "wall_ns": 342531100
+          }
+        ],
+        "schema": "mesh-source-buffer-bench-v1",
+        "scope": "10 forced misses per sample; warmed application scratch and OS cache; includes profiling/output checks; not real-model inference"
+      }
+    },
+    {
+      "name": "linux-windows-mount-source",
+      "data": {
+        "arch": "x86_64",
+        "authored_only": true,
+        "kernel": "avx2-fma",
+        "os": "linux",
+        "samples": [
+          {
+            "cache_budget": 196608,
+            "calls": 10,
+            "compute_ns": 810187,
+            "decode_ns": 4859659,
+            "h": 128,
+            "matched": true,
+            "n": 256,
+            "read_ns": 145016577,
+            "resident_bytes": 196608,
+            "reuse": false,
+            "round": 0,
+            "sha256_ns": 2820367,
+            "source_capacity": 0,
+            "wall_ns": 155948437
+          },
+          {
+            "cache_budget": 196608,
+            "calls": 10,
+            "compute_ns": 576863,
+            "decode_ns": 4409004,
+            "h": 128,
+            "matched": true,
+            "n": 256,
+            "read_ns": 141270459,
+            "resident_bytes": 196608,
+            "reuse": true,
+            "round": 0,
+            "sha256_ns": 2745568,
+            "source_capacity": 196832,
+            "wall_ns": 151588360
+          },
+          {
+            "cache_budget": 196608,
+            "calls": 10,
+            "compute_ns": 649783,
+            "decode_ns": 5260339,
+            "h": 128,
+            "matched": true,
+            "n": 256,
+            "read_ns": 129315347,
+            "resident_bytes": 196608,
+            "reuse": true,
+            "round": 1,
+            "sha256_ns": 2847492,
+            "source_capacity": 196832,
+            "wall_ns": 139825607
+          },
+          {
+            "cache_budget": 196608,
+            "calls": 10,
+            "compute_ns": 810273,
+            "decode_ns": 4511858,
+            "h": 128,
+            "matched": true,
+            "n": 256,
+            "read_ns": 142381051,
+            "resident_bytes": 196608,
+            "reuse": false,
+            "round": 1,
+            "sha256_ns": 2774892,
+            "source_capacity": 0,
+            "wall_ns": 153036476
+          },
+          {
+            "cache_budget": 196608,
+            "calls": 10,
+            "compute_ns": 1009493,
+            "decode_ns": 4097947,
+            "h": 128,
+            "matched": true,
+            "n": 256,
+            "read_ns": 139667450,
+            "resident_bytes": 196608,
+            "reuse": false,
+            "round": 2,
+            "sha256_ns": 2691038,
+            "source_capacity": 0,
+            "wall_ns": 149714556
+          },
+          {
+            "cache_budget": 196608,
+            "calls": 10,
+            "compute_ns": 661932,
+            "decode_ns": 4491570,
+            "h": 128,
+            "matched": true,
+            "n": 256,
+            "read_ns": 144517065,
+            "resident_bytes": 196608,
+            "reuse": true,
+            "round": 2,
+            "sha256_ns": 2838713,
+            "source_capacity": 196832,
+            "wall_ns": 154489197
+          },
+          {
+            "cache_budget": 12582912,
+            "calls": 10,
+            "compute_ns": 29269681,
+            "decode_ns": 266136873,
+            "h": 1024,
+            "matched": true,
+            "n": 2048,
+            "read_ns": 2511310954,
+            "resident_bytes": 12582912,
+            "reuse": false,
+            "round": 0,
+            "sha256_ns": 190348442,
+            "source_capacity": 0,
+            "wall_ns": 3033186472
+          },
+          {
+            "cache_budget": 12582912,
+            "calls": 10,
+            "compute_ns": 24283414,
+            "decode_ns": 287136799,
+            "h": 1024,
+            "matched": true,
+            "n": 2048,
+            "read_ns": 2250955525,
+            "resident_bytes": 12582912,
+            "reuse": true,
+            "round": 0,
+            "sha256_ns": 186136931,
+            "source_capacity": 12583152,
+            "wall_ns": 2766644206
+          },
+          {
+            "cache_budget": 12582912,
+            "calls": 10,
+            "compute_ns": 27966516,
+            "decode_ns": 286185014,
+            "h": 1024,
+            "matched": true,
+            "n": 2048,
+            "read_ns": 2280074324,
+            "resident_bytes": 12582912,
+            "reuse": true,
+            "round": 1,
+            "sha256_ns": 193090253,
+            "source_capacity": 12583152,
+            "wall_ns": 2805455389
+          },
+          {
+            "cache_budget": 12582912,
+            "calls": 10,
+            "compute_ns": 29967690,
+            "decode_ns": 233970982,
+            "h": 1024,
+            "matched": true,
+            "n": 2048,
+            "read_ns": 2335493008,
+            "resident_bytes": 12582912,
+            "reuse": false,
+            "round": 1,
+            "sha256_ns": 179707430,
+            "source_capacity": 0,
+            "wall_ns": 2814693225
+          },
+          {
+            "cache_budget": 12582912,
+            "calls": 10,
+            "compute_ns": 32541749,
+            "decode_ns": 234288905,
+            "h": 1024,
+            "matched": true,
+            "n": 2048,
+            "read_ns": 2486886997,
+            "resident_bytes": 12582912,
+            "reuse": false,
+            "round": 2,
+            "sha256_ns": 192883932,
+            "source_capacity": 0,
+            "wall_ns": 2987462668
+          },
+          {
+            "cache_budget": 12582912,
+            "calls": 10,
+            "compute_ns": 24832014,
+            "decode_ns": 253204736,
+            "h": 1024,
+            "matched": true,
+            "n": 2048,
+            "read_ns": 2264685068,
+            "resident_bytes": 12582912,
+            "reuse": true,
+            "round": 2,
+            "sha256_ns": 181031768,
+            "source_capacity": 12583152,
+            "wall_ns": 2738705766
+          }
+        ],
+        "schema": "mesh-source-buffer-bench-v1",
+        "scope": "10 forced misses per sample; warmed application scratch and OS cache; includes profiling/output checks; not real-model inference"
+      }
+    },
+    {
+      "name": "linux-native-source",
+      "data": {
+        "arch": "x86_64",
+        "authored_only": true,
+        "kernel": "avx2-fma",
+        "os": "linux",
+        "samples": [
+          {
+            "cache_budget": 196608,
+            "calls": 10,
+            "compute_ns": 1003735,
+            "decode_ns": 8296543,
+            "h": 128,
+            "matched": true,
+            "n": 256,
+            "read_ns": 4746338,
+            "resident_bytes": 196608,
+            "reuse": false,
+            "round": 0,
+            "sha256_ns": 2855074,
+            "source_capacity": 0,
+            "wall_ns": 20045417
+          },
+          {
+            "cache_budget": 196608,
+            "calls": 10,
+            "compute_ns": 999802,
+            "decode_ns": 8074904,
+            "h": 128,
+            "matched": true,
+            "n": 256,
+            "read_ns": 1484128,
+            "resident_bytes": 196608,
+            "reuse": true,
+            "round": 0,
+            "sha256_ns": 3399748,
+            "source_capacity": 196832,
+            "wall_ns": 15800031
+          },
+          {
+            "cache_budget": 196608,
+            "calls": 10,
+            "compute_ns": 1035826,
+            "decode_ns": 9274308,
+            "h": 128,
+            "matched": true,
+            "n": 256,
+            "read_ns": 1815948,
+            "resident_bytes": 196608,
+            "reuse": true,
+            "round": 1,
+            "sha256_ns": 3325154,
+            "source_capacity": 196832,
+            "wall_ns": 18630347
+          },
+          {
+            "cache_budget": 196608,
+            "calls": 10,
+            "compute_ns": 1141217,
+            "decode_ns": 9346277,
+            "h": 128,
+            "matched": true,
+            "n": 256,
+            "read_ns": 4346495,
+            "resident_bytes": 196608,
+            "reuse": false,
+            "round": 1,
+            "sha256_ns": 2927939,
+            "source_capacity": 0,
+            "wall_ns": 19990493
+          },
+          {
+            "cache_budget": 196608,
+            "calls": 10,
+            "compute_ns": 1149261,
+            "decode_ns": 6601501,
+            "h": 128,
+            "matched": true,
+            "n": 256,
+            "read_ns": 4037580,
+            "resident_bytes": 196608,
+            "reuse": false,
+            "round": 2,
+            "sha256_ns": 2739234,
+            "source_capacity": 0,
+            "wall_ns": 17500291
+          },
+          {
+            "cache_budget": 196608,
+            "calls": 10,
+            "compute_ns": 883452,
+            "decode_ns": 6141459,
+            "h": 128,
+            "matched": true,
+            "n": 256,
+            "read_ns": 1245417,
+            "resident_bytes": 196608,
+            "reuse": true,
+            "round": 2,
+            "sha256_ns": 3226003,
+            "source_capacity": 196832,
+            "wall_ns": 13047887
+          },
+          {
+            "cache_budget": 12582912,
+            "calls": 10,
+            "compute_ns": 29177958,
+            "decode_ns": 274931737,
+            "h": 1024,
+            "matched": true,
+            "n": 2048,
+            "read_ns": 193031716,
+            "resident_bytes": 12582912,
+            "reuse": false,
+            "round": 0,
+            "sha256_ns": 182427667,
+            "source_capacity": 0,
+            "wall_ns": 708837157
+          },
+          {
+            "cache_budget": 12582912,
+            "calls": 10,
+            "compute_ns": 31971833,
+            "decode_ns": 275929893,
+            "h": 1024,
+            "matched": true,
+            "n": 2048,
+            "read_ns": 63460522,
+            "resident_bytes": 12582912,
+            "reuse": true,
+            "round": 0,
+            "sha256_ns": 185350336,
+            "source_capacity": 12583152,
+            "wall_ns": 572952897
+          },
+          {
+            "cache_budget": 12582912,
+            "calls": 10,
+            "compute_ns": 34267676,
+            "decode_ns": 336790783,
+            "h": 1024,
+            "matched": true,
+            "n": 2048,
+            "read_ns": 70893857,
+            "resident_bytes": 12582912,
+            "reuse": true,
+            "round": 1,
+            "sha256_ns": 194781511,
+            "source_capacity": 12583152,
+            "wall_ns": 655271247
+          },
+          {
+            "cache_budget": 12582912,
+            "calls": 10,
+            "compute_ns": 42096073,
+            "decode_ns": 400217858,
+            "h": 1024,
+            "matched": true,
+            "n": 2048,
+            "read_ns": 257702707,
+            "resident_bytes": 12582912,
+            "reuse": false,
+            "round": 1,
+            "sha256_ns": 215297157,
+            "source_capacity": 0,
+            "wall_ns": 957599257
+          },
+          {
+            "cache_budget": 12582912,
+            "calls": 10,
+            "compute_ns": 31647554,
+            "decode_ns": 326049329,
+            "h": 1024,
+            "matched": true,
+            "n": 2048,
+            "read_ns": 210527865,
+            "resident_bytes": 12582912,
+            "reuse": false,
+            "round": 2,
+            "sha256_ns": 210582317,
+            "source_capacity": 0,
+            "wall_ns": 814378107
+          },
+          {
+            "cache_budget": 12582912,
+            "calls": 10,
+            "compute_ns": 36323356,
+            "decode_ns": 357508219,
+            "h": 1024,
+            "matched": true,
+            "n": 2048,
+            "read_ns": 73615296,
+            "resident_bytes": 12582912,
+            "reuse": true,
+            "round": 2,
+            "sha256_ns": 226943437,
+            "source_capacity": 12583152,
+            "wall_ns": 715717788
+          }
+        ],
+        "schema": "mesh-source-buffer-bench-v1",
+        "scope": "10 forced misses per sample; warmed application scratch and OS cache; includes profiling/output checks; not real-model inference"
+      }
+    }
+  ],
+  "limitations": [
+    "authored weights only, not real OLMoE",
+    "warmed filesystem; local CPUs not pinned; background builds may overlap",
+    "WSL Windows-mounted data must be distinguished from native Linux filesystem",
+    "ring rejected as production change; platform-dependent hash-only results",
+    "real-checkpoint performance of source reuse not yet measured"
+  ]
+}

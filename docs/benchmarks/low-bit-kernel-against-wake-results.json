@@ -1,0 +1,544 @@
+{
+ "schema": "mesh-lowbit-wakes-results-v1",
+ "date": "2026-11-04",
+ "adr": "0097",
+ "kit_revision": "fe2bfbd",
+ "topology": "four non-interruptible 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD EPYC 9R14), original BF16 OLMoE, every expert on two owners, ADR 0095 defaults, glibc set, setting 4/5 plain fit; twelve owner blocks (exact; one-row+2wakes, one-row+1wake, one-row+1wake-yield, rows2+2wakes, rows2+1wake-yield; then the reverse order) with 1, 2 and 4 users on nodes 0 to U-1 (8 generations of 32 tokens); nothing scored",
+ "launch": {
+  "minutes_launch_to_cleanup": 70.3,
+  "compute_disks_endpoints_upper_bound_usd": 1.54,
+  "idle_stack_minutes_after_login_expiry": 16.8,
+  "idle_upper_bound_usd": 0.36
+ },
+ "credit_gate": {
+  "remaining_usd": 81.2,
+  "unposted_usd": 36.29,
+  "envelope_usd": 5.67
+ },
+ "cleanup": {
+  "supervisor_record": "verified-deleted",
+  "separate_read": "no instance, volume or stack (DELETE_COMPLETE); temporary role absent"
+ },
+ "adopted": {
+  "default_plan": "one-row+2wakes stays (no plan reaches 1.02)",
+  "one_wake_and_two_row_kernels": "closed for the owner under load; laboratory switches"
+ },
+ "result": {
+  "rounds": 48,
+  "user_runs": 96,
+  "prediction": {
+   "o_over_e": {
+    "1": 1.28,
+    "2": 1.32,
+    "4": 1.4
+   },
+   "w_over_o": {
+    "1": 0.95,
+    "2": 0.6,
+    "4": 0.55
+   },
+   "y_over_o": {
+    "1": 1.02,
+    "2": 0.95,
+    "4": 0.93
+   },
+   "k_over_o": {
+    "1": 1.02,
+    "2": 1.03,
+    "4": 1.03
+   },
+   "z_over_y": 1.02,
+   "cpu": "W at least 1.10 times O (75%); Y no more than W (70%); K at most 0.97 times O (55%)",
+   "plans_same_bits": "95%",
+   "exact_logits_equal_earlier": "95%",
+   "kernel_not_the_cause": "85%"
+  },
+  "tokens_per_second": {
+   "E": {
+    "1": 36.39,
+    "2": 23.83,
+    "4": 15.0
+   },
+   "O": {
+    "1": 46.32,
+    "2": 32.11,
+    "4": 21.28
+   },
+   "W": {
+    "1": 33.02,
+    "2": 15.19,
+    "4": 12.24
+   },
+   "Y": {
+    "1": 46.55,
+    "2": 32.26,
+    "4": 20.92
+   },
+   "K": {
+    "1": 46.48,
+    "2": 32.4,
+    "4": 21.43
+   },
+   "Z": {
+    "1": 46.8,
+    "2": 32.47,
+    "4": 21.17
+   }
+  },
+  "per_block_tokens_per_second": {
+   "exact-1": {
+    "1": 36.35,
+    "2": 23.78,
+    "4": 14.98
+   },
+   "one-row-1": {
+    "1": 46.26,
+    "2": 32.07,
+    "4": 21.28
+   },
+   "wake-1": {
+    "1": 34.23,
+    "2": 15.36,
+    "4": 12.12
+   },
+   "yield-1": {
+    "1": 46.48,
+    "2": 32.22,
+    "4": 20.97
+   },
+   "rows2-1": {
+    "1": 46.52,
+    "2": 32.41,
+    "4": 21.37
+   },
+   "rows2-yield-1": {
+    "1": 46.84,
+    "2": 32.56,
+    "4": 21.17
+   },
+   "rows2-yield-2": {
+    "1": 46.77,
+    "2": 32.38,
+    "4": 21.17
+   },
+   "rows2-2": {
+    "1": 46.45,
+    "2": 32.4,
+    "4": 21.48
+   },
+   "yield-2": {
+    "1": 46.63,
+    "2": 32.3,
+    "4": 20.87
+   },
+   "wake-2": {
+    "1": 31.81,
+    "2": 15.01,
+    "4": 12.37
+   },
+   "one-row-2": {
+    "1": 46.38,
+    "2": 32.15,
+    "4": 21.29
+   },
+   "exact-2": {
+    "1": 36.43,
+    "2": 23.87,
+    "4": 15.03
+   }
+  },
+  "share_of_one_user": {
+   "E": {
+    "1": 1.0,
+    "2": 0.655,
+    "4": 0.412
+   },
+   "O": {
+    "1": 1.0,
+    "2": 0.693,
+    "4": 0.46
+   },
+   "W": {
+    "1": 1.0,
+    "2": 0.46,
+    "4": 0.371
+   },
+   "Y": {
+    "1": 1.0,
+    "2": 0.693,
+    "4": 0.449
+   },
+   "K": {
+    "1": 1.0,
+    "2": 0.697,
+    "4": 0.461
+   },
+   "Z": {
+    "1": 1.0,
+    "2": 0.694,
+    "4": 0.452
+   }
+  },
+  "o_over_e": {
+   "1": 1.273,
+   "2": 1.348,
+   "4": 1.419
+  },
+  "w_over_o": {
+   "1": 0.713,
+   "2": 0.473,
+   "4": 0.575
+  },
+  "y_over_o": {
+   "1": 1.005,
+   "2": 1.005,
+   "4": 0.983
+  },
+  "k_over_o": {
+   "1": 1.004,
+   "2": 1.009,
+   "4": 1.007
+  },
+  "z_over_o": {
+   "1": 1.011,
+   "2": 1.011,
+   "4": 0.995
+  },
+  "z_over_y": {
+   "1": 1.005,
+   "2": 1.007,
+   "4": 1.012
+  },
+  "y_over_w": {
+   "1": 1.41,
+   "2": 2.124,
+   "4": 1.709
+  },
+  "drift_between_the_two_sweeps": {
+   "E": {
+    "1": 1.002,
+    "2": 1.004,
+    "4": 1.003
+   },
+   "O": {
+    "1": 1.003,
+    "2": 1.003,
+    "4": 1.001
+   },
+   "W": {
+    "1": 0.929,
+    "2": 0.977,
+    "4": 1.021
+   },
+   "Y": {
+    "1": 1.003,
+    "2": 1.003,
+    "4": 0.995
+   },
+   "K": {
+    "1": 0.999,
+    "2": 1.0,
+    "4": 1.005
+   },
+   "Z": {
+    "1": 0.999,
+    "2": 0.994,
+    "4": 1.0
+   }
+  },
+  "one_user_rounds": {
+   "E": {
+    "rounds": [
+     36.41,
+     36.28,
+     36.44,
+     36.43
+    ],
+    "relative_stdev": 0.002
+   },
+   "O": {
+    "rounds": [
+     46.41,
+     46.1,
+     46.42,
+     46.34
+    ],
+    "relative_stdev": 0.0033
+   },
+   "W": {
+    "rounds": [
+     34.16,
+     34.3,
+     31.8,
+     31.82
+    ],
+    "relative_stdev": 0.0424
+   },
+   "Y": {
+    "rounds": [
+     46.38,
+     46.58,
+     46.73,
+     46.53
+    ],
+    "relative_stdev": 0.0031
+   },
+   "K": {
+    "rounds": [
+     46.46,
+     46.57,
+     46.55,
+     46.35
+    ],
+    "relative_stdev": 0.0023
+   },
+   "Z": {
+    "rounds": [
+     46.84,
+     46.83,
+     46.88,
+     46.66
+    ],
+    "relative_stdev": 0.0022
+   }
+  },
+  "logits": {
+   "exact_runs_equal_to_the_earlier_hashes": {
+    "equal": 16,
+    "of": 16
+   },
+   "every_copy_plan_same_bits": true
+  },
+  "owners": {
+   "exact-1": {
+    "plan": [],
+    "bytes": null
+   },
+   "one-row-1": {
+    "plan": [
+     "one-row+2wakes"
+    ],
+    "bytes": 2030043136
+   },
+   "wake-1": {
+    "plan": [
+     "one-row+1wake"
+    ],
+    "bytes": 2030043136
+   },
+   "yield-1": {
+    "plan": [
+     "one-row+1wake-yield"
+    ],
+    "bytes": 2030043136
+   },
+   "rows2-1": {
+    "plan": [
+     "rows2+2wakes"
+    ],
+    "bytes": 2030043136
+   },
+   "rows2-yield-1": {
+    "plan": [
+     "rows2+1wake-yield"
+    ],
+    "bytes": 2030043136
+   },
+   "rows2-yield-2": {
+    "plan": [
+     "rows2+1wake-yield"
+    ],
+    "bytes": 2030043136
+   },
+   "rows2-2": {
+    "plan": [
+     "rows2+2wakes"
+    ],
+    "bytes": 2030043136
+   },
+   "yield-2": {
+    "plan": [
+     "one-row+1wake-yield"
+    ],
+    "bytes": 2030043136
+   },
+   "wake-2": {
+    "plan": [
+     "one-row+1wake"
+    ],
+    "bytes": 2030043136
+   },
+   "one-row-2": {
+    "plan": [
+     "one-row+2wakes"
+    ],
+    "bytes": 2030043136
+   },
+   "exact-2": {
+    "plan": [],
+    "bytes": null
+   }
+  },
+  "owner_cpu_ms_per_token": {
+   "exact-1": {
+    "ms_per_token_mean": 41.933,
+    "tokens": 2048,
+    "by_owner_ms": [
+     78446,
+     85653,
+     87068,
+     92348
+    ]
+   },
+   "one-row-1": {
+    "ms_per_token_mean": 26.977,
+    "tokens": 2048,
+    "by_owner_ms": [
+     49437,
+     56040,
+     56250,
+     59270
+    ]
+   },
+   "wake-1": {
+    "ms_per_token_mean": 39.077,
+    "tokens": 2048,
+    "by_owner_ms": [
+     89985,
+     79205,
+     74391,
+     76536
+    ]
+   },
+   "yield-1": {
+    "ms_per_token_mean": 27.952,
+    "tokens": 2048,
+    "by_owner_ms": [
+     51749,
+     58017,
+     58167,
+     61052
+    ]
+   },
+   "rows2-1": {
+    "ms_per_token_mean": 26.713,
+    "tokens": 2048,
+    "by_owner_ms": [
+     48808,
+     55447,
+     55792,
+     58784
+    ]
+   },
+   "rows2-yield-1": {
+    "ms_per_token_mean": 27.536,
+    "tokens": 2048,
+    "by_owner_ms": [
+     50709,
+     57143,
+     57089,
+     60637
+    ]
+   },
+   "rows2-yield-2": {
+    "ms_per_token_mean": 27.652,
+    "tokens": 2048,
+    "by_owner_ms": [
+     50778,
+     57473,
+     57222,
+     61053
+    ]
+   },
+   "rows2-2": {
+    "ms_per_token_mean": 26.703,
+    "tokens": 2048,
+    "by_owner_ms": [
+     48875,
+     55073,
+     55834,
+     58968
+    ]
+   },
+   "yield-2": {
+    "ms_per_token_mean": 28.069,
+    "tokens": 2048,
+    "by_owner_ms": [
+     52046,
+     58049,
+     58296,
+     61554
+    ]
+   },
+   "wake-2": {
+    "ms_per_token_mean": 39.44,
+    "tokens": 2048,
+    "by_owner_ms": [
+     92763,
+     79878,
+     74333,
+     76119
+    ]
+   },
+   "one-row-2": {
+    "ms_per_token_mean": 26.956,
+    "tokens": 2048,
+    "by_owner_ms": [
+     49528,
+     55935,
+     56284,
+     59073
+    ]
+   },
+   "exact-2": {
+    "ms_per_token_mean": 41.856,
+    "tokens": 2048,
+    "by_owner_ms": [
+     78017,
+     85347,
+     87289,
+     92229
+    ]
+   }
+  },
+  "owner_cpu_over_one_row_first_sweep": {
+   "wake-1": 1.449,
+   "yield-1": 1.036,
+   "rows2-1": 0.99,
+   "rows2-yield-1": 1.021,
+   "exact-1": 1.554
+  },
+  "qualify": {
+   "W": {
+    "average": 0.587,
+    "minimum": 0.473,
+    "qualifies": false
+   },
+   "Y": {
+    "average": 0.998,
+    "minimum": 0.983,
+    "qualifies": false
+   },
+   "K": {
+    "average": 1.007,
+    "minimum": 1.004,
+    "qualifies": false
+   },
+   "Z": {
+    "average": 1.006,
+    "minimum": 0.995,
+    "qualifies": false
+   }
+  },
+  "problems": [],
+  "verdict": {
+   "the_wake_is_the_cause": true,
+   "four_nodes_do_not_show_the_effect": false,
+   "new_default": null,
+   "yield_holds_up": true,
+   "yield_pays": false,
+   "yield_closed": false,
+   "text": "no problem in the owners or users; O over E {1: 1.273, 2: 1.348, 4: 1.419}; W over O {1: 0.713, 2: 0.473, 4: 0.575}; Y over O {1: 1.005, 2: 1.005, 4: 0.983}; K over O {1: 1.004, 2: 1.009, 4: 1.007}; Z over O {1: 1.011, 2: 1.011, 4: 0.995}; new default None"
+  }
+ }
+}

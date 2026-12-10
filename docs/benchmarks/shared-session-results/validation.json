@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "check": "fmt",
+      "seconds": 2.6301355,
+      "exit_code": 0
+    },
+    {
+      "check": "build",
+      "seconds": 6.5478257,
+      "exit_code": 0
+    },
+    {
+      "check": "tests",
+      "seconds": 72.3696262,
+      "exit_code": 0
+    },
+    {
+      "check": "clippy",
+      "seconds": 6.6298955,
+      "exit_code": 0
+    },
+    {
+      "check": "model-tests",
+      "seconds": 15.580904,
+      "exit_code": 0
+    },
+    {
+      "check": "peer-tests",
+      "seconds": 36.3861906,
+      "exit_code": 0
+    },
+    {
+      "check": "feature-clippy",
+      "seconds": 15.3550325,
+      "exit_code": 0
+    }
+  ],
+  "passed_test_counts": {
+    "tests": 279,
+    "model-tests": 37,
+    "peer-tests": 98
+  },
+  "counts_overlap": true,
+  "new_pool_unit_tests": 4
+}

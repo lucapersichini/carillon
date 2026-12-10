@@ -1,0 +1,55 @@
+PERF-189 - the exchange step on the performance cores and on the efficiency cores of an i7-1355U (2 P cores with 2 threads each = logical CPUs 0-3, 8 E cores = CPUs 4-11), Windows 11, release, 2026-11-20, machine at 8 percent, the owner's WSL project idle.
+Command: tests::link_vs_raw_lines (apps/mesh-peer/examples/sync-bench.rs, LINK_NODES limits the sizes) with the whole process pinned by ProcessorAffinity and High priority; two rounds; each file has two runs of every size.
+Line: link_vs_raw_n{n}_t1_butterfly link_p50 link_mean raw_first raw_mean, microseconds a round of one 10,752-byte row. link = the reliable authenticated UDP link (non-blocking polled sockets, PERF-188); raw = the plain UDP exchange with blocking reads.
+Masks: all12 = 0xFFF (not pinned), cpus0_2_twoPcores = 0x005 (one thread on each P core), cpus0to3_Pthreads = 0x00F, cpus4_6_twoEcores = 0x050, cpus4to11_Ecores = 0xFF0. Sizes above the CPUs of a mask were not run (a polling node needs a CPU).
+
+== all12 round 1
+link_vs_raw_n2_t1_butterfly 17.9 18.6 18.2 18.1
+link_vs_raw_n2_t1_butterfly 18.1 18.8 18.2 18.1
+link_vs_raw_n4_t1_butterfly 80.9 83.9 75.2 74.9
+link_vs_raw_n4_t1_butterfly 78.2 82.3 76.1 75.9
+link_vs_raw_n8_t1_butterfly 144.6 151.8 155.1 154.5
+link_vs_raw_n8_t1_butterfly 149.2 160.8 156.0 156.3
+== cpus0_2_twoPcores round 1
+link_vs_raw_n2_t1_butterfly 344.2 333.8 27.3 27.3
+link_vs_raw_n2_t1_butterfly 349.8 332.3 27.3 27.3
+== cpus0to3_Pthreads round 1
+link_vs_raw_n2_t1_butterfly 18.4 19.2 16.5 16.5
+link_vs_raw_n2_t1_butterfly 18.8 19.4 16.5 16.5
+link_vs_raw_n4_t1_butterfly 710.9 393.1 78.2 76.3
+link_vs_raw_n4_t1_butterfly 424.7 382.9 72.0 71.0
+== cpus4_6_twoEcores round 1
+link_vs_raw_n2_t1_butterfly 33.2 68.4 56.4 56.4
+link_vs_raw_n2_t1_butterfly 34.2 35.9 56.1 56.1
+== cpus4to11_Ecores round 1
+link_vs_raw_n2_t1_butterfly 33.0 34.8 39.7 39.6
+link_vs_raw_n2_t1_butterfly 34.9 37.9 56.3 56.3
+link_vs_raw_n4_t1_butterfly 75.6 108.4 106.6 108.6
+link_vs_raw_n4_t1_butterfly 77.8 90.4 94.2 94.1
+link_vs_raw_n8_t1_butterfly 327.1 369.8 163.0 163.2
+link_vs_raw_n8_t1_butterfly 409.3 410.9 175.6 175.5
+== all12 round 2
+link_vs_raw_n2_t1_butterfly 41.4 39.0 17.9 17.9
+link_vs_raw_n2_t1_butterfly 21.5 22.6 18.7 18.7
+link_vs_raw_n4_t1_butterfly 92.3 95.6 100.5 100.4
+link_vs_raw_n4_t1_butterfly 94.6 99.2 86.1 86.6
+link_vs_raw_n8_t1_butterfly 170.7 176.1 170.2 170.1
+link_vs_raw_n8_t1_butterfly 157.6 162.9 150.5 150.9
+== cpus0_2_twoPcores round 2
+link_vs_raw_n2_t1_butterfly 18.4 167.4 17.8 17.8
+link_vs_raw_n2_t1_butterfly 20.5 21.0 18.1 18.1
+== cpus0to3_Pthreads round 2
+link_vs_raw_n2_t1_butterfly 20.3 21.2 19.7 19.7
+link_vs_raw_n2_t1_butterfly 21.4 22.3 18.7 18.7
+link_vs_raw_n4_t1_butterfly 69.2 360.7 76.1 76.7
+link_vs_raw_n4_t1_butterfly 718.9 397.3 81.0 80.5
+== cpus4_6_twoEcores round 2
+link_vs_raw_n2_t1_butterfly 33.7 79.8 56.4 56.4
+link_vs_raw_n2_t1_butterfly 33.5 35.5 43.5 43.5
+== cpus4to11_Ecores round 2
+link_vs_raw_n2_t1_butterfly 35.4 36.9 56.3 56.3
+link_vs_raw_n2_t1_butterfly 34.5 36.1 39.8 39.8
+link_vs_raw_n4_t1_butterfly 87.3 90.9 141.7 142.8
+link_vs_raw_n4_t1_butterfly 88.2 90.8 121.4 121.6
+link_vs_raw_n8_t1_butterfly 179.0 190.8 229.0 229.6
+link_vs_raw_n8_t1_butterfly 211.4 231.5 227.1 227.8

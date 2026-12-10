@@ -1,0 +1,375 @@
+{
+ "scenarios_sha256": "260f820c6570de9c3577a599dcccd6e98b8d0395630793f49431d407a267d6b4",
+ "tokens": 8192,
+ "think": true,
+ "mixed": true,
+ "variants": [
+  "default"
+ ],
+ "stop": [
+  248046,
+  248044
+ ],
+ "entries": [
+  {
+   "scenario": "default.t01-run-length",
+   "task": "t01-run-length",
+   "tier": 1,
+   "variant": "default",
+   "prompt_tokens": 192,
+   "think": true,
+   "task_sha256": "4f0b273c27de2cfeb2d7566332f7485e0dcce0c06c623ef5e9e90b853c210714"
+  },
+  {
+   "scenario": "default.t11-weighted-lru",
+   "task": "t11-weighted-lru",
+   "tier": 2,
+   "variant": "default",
+   "prompt_tokens": 446,
+   "think": true,
+   "task_sha256": "55dc909965d1caa426c77a93ad5c758b447888d1775ba8c13520d01985e65407"
+  },
+  {
+   "scenario": "default.t21-expr-eval",
+   "task": "t21-expr-eval",
+   "tier": 3,
+   "variant": "default",
+   "prompt_tokens": 526,
+   "think": true,
+   "task_sha256": "59796d081ab135562be47934dcae4824e2817ad807299e0cd5418611a74c89c5"
+  },
+  {
+   "scenario": "default.t31-inventory-reserve",
+   "task": "t31-inventory-reserve",
+   "tier": 4,
+   "variant": "default",
+   "prompt_tokens": 675,
+   "think": true,
+   "task_sha256": "10c13ea9e8c8bc96a5ca9605a4e55fccabbf59ef59cfca0302928c1579d89d95"
+  },
+  {
+   "scenario": "default.t02-add-months",
+   "task": "t02-add-months",
+   "tier": 1,
+   "variant": "default",
+   "prompt_tokens": 526,
+   "think": true,
+   "task_sha256": "9a5bc95222be47da5c3e86e2326b71a7822aa0dc970614d59968861b35204080"
+  },
+  {
+   "scenario": "default.t12-interval-set",
+   "task": "t12-interval-set",
+   "tier": 2,
+   "variant": "default",
+   "prompt_tokens": 464,
+   "think": true,
+   "task_sha256": "b0263cc272a3423edb7ac2f49f222a13c4172dbb2ec969380d66d5990baf73ca"
+  },
+  {
+   "scenario": "default.t22-semver-range",
+   "task": "t22-semver-range",
+   "tier": 3,
+   "variant": "default",
+   "prompt_tokens": 843,
+   "think": true,
+   "task_sha256": "382c57a2bb48e94b331985474fcde6e6732a3844b4f0f25f913bb8892ad51c64"
+  },
+  {
+   "scenario": "default.t32-word-wrap",
+   "task": "t32-word-wrap",
+   "tier": 4,
+   "variant": "default",
+   "prompt_tokens": 578,
+   "think": true,
+   "task_sha256": "79a2bb6a8672838d89dd929a2540c0dd897fe3a68e8038db7969e7086dfef150"
+  },
+  {
+   "scenario": "default.t03-int-ranges",
+   "task": "t03-int-ranges",
+   "tier": 1,
+   "variant": "default",
+   "prompt_tokens": 425,
+   "think": true,
+   "task_sha256": "7205a61a5f01088887fa8e1d0712568b4ff8d7d7eb3f2a55d3aa55b849f784b5"
+  },
+  {
+   "scenario": "default.t13-stable-pq",
+   "task": "t13-stable-pq",
+   "tier": 2,
+   "variant": "default",
+   "prompt_tokens": 481,
+   "think": true,
+   "task_sha256": "6e39377fbddcec746f6a238fe1ef7b492e65200c4e36f707e20be762e4f8f8fe"
+  },
+  {
+   "scenario": "default.t23-token-bucket",
+   "task": "t23-token-bucket",
+   "tier": 3,
+   "variant": "default",
+   "prompt_tokens": 500,
+   "think": true,
+   "task_sha256": "64c1911ae5add64f1661269144254eecb8346cd9fe87725213122c732ff24501"
+  },
+  {
+   "scenario": "default.t33-free-slots",
+   "task": "t33-free-slots",
+   "tier": 4,
+   "variant": "default",
+   "prompt_tokens": 660,
+   "think": true,
+   "task_sha256": "9d1024d6b738a9fa031bb84ebf1e0b64a44ab6391f9cd1929797eddc6d8e356b"
+  },
+  {
+   "scenario": "default.t04-flip-one-bit",
+   "task": "t04-flip-one-bit",
+   "tier": 1,
+   "variant": "default",
+   "prompt_tokens": 321,
+   "think": true,
+   "task_sha256": "a9b6153d96647352f853da909abcb7750892f0e6c4a2e343faf14aaa7ab26c59"
+  },
+  {
+   "scenario": "default.t14-build-order",
+   "task": "t14-build-order",
+   "tier": 2,
+   "variant": "default",
+   "prompt_tokens": 331,
+   "think": true,
+   "task_sha256": "b03bc589a6d067fef02d1a89b956d70bdf80c40ee2366da84535797fd8a3f52b"
+  },
+  {
+   "scenario": "default.t24-undo-buffer",
+   "task": "t24-undo-buffer",
+   "tier": 3,
+   "variant": "default",
+   "prompt_tokens": 554,
+   "think": true,
+   "task_sha256": "903b116693c9036e9fc1088e15453b3db7bd036619a33d43f1eab0f7db3d7c97"
+  },
+  {
+   "scenario": "default.t34-config-parse",
+   "task": "t34-config-parse",
+   "tier": 4,
+   "variant": "default",
+   "prompt_tokens": 612,
+   "think": true,
+   "task_sha256": "788e0519a931c312c92871a2c3045ce204e8a9dbf48362e0e7911bdd738b835a"
+  },
+  {
+   "scenario": "default.t05-flatten-dict",
+   "task": "t05-flatten-dict",
+   "tier": 1,
+   "variant": "default",
+   "prompt_tokens": 434,
+   "think": true,
+   "task_sha256": "1c9ced6cd0c41f6d0a5010af3081f45c75a581ab36ba1779d9f9b76bf0e62b54"
+  },
+  {
+   "scenario": "default.t15-turn-cost-grid",
+   "task": "t15-turn-cost-grid",
+   "tier": 2,
+   "variant": "default",
+   "prompt_tokens": 390,
+   "think": true,
+   "task_sha256": "cc246834b6701c5c4f80fcb90d960a98262d32257a7314b633efc5621db7ca03"
+  },
+  {
+   "scenario": "default.t25-cron-match",
+   "task": "t25-cron-match",
+   "tier": 3,
+   "variant": "default",
+   "prompt_tokens": 555,
+   "think": true,
+   "task_sha256": "9201cd2a955226e47076babd91d79d9df54996428abe5eddfbdb9cab4f78bf8d"
+  },
+  {
+   "scenario": "default.t35-lru-cache",
+   "task": "t35-lru-cache",
+   "tier": 4,
+   "variant": "default",
+   "prompt_tokens": 584,
+   "think": true,
+   "task_sha256": "9b7e01830cbbcbd976f1986ba61e134aaa9d67229eec2cca9f879ae056ca467c"
+  },
+  {
+   "scenario": "default.t06-ttl-store",
+   "task": "t06-ttl-store",
+   "tier": 1,
+   "variant": "default",
+   "prompt_tokens": 365,
+   "think": true,
+   "task_sha256": "a382a19397eddb826f9583fa8445f91ca14523f211460e8df3623805bec0c52d"
+  },
+  {
+   "scenario": "default.t16-mini-template",
+   "task": "t16-mini-template",
+   "tier": 2,
+   "variant": "default",
+   "prompt_tokens": 460,
+   "think": true,
+   "task_sha256": "f3d4a6e247be99637011742ff95889a674fdbd62a0d0268aeeee0d8f1dd8a8ef"
+  },
+  {
+   "scenario": "default.t26-ledger",
+   "task": "t26-ledger",
+   "tier": 3,
+   "variant": "default",
+   "prompt_tokens": 565,
+   "think": true,
+   "task_sha256": "33724c106ff20e0b5d58956bddaed50855ae6a8825f3cebad0d7cd87ef27cc56"
+  },
+  {
+   "scenario": "default.t36-split-cents",
+   "task": "t36-split-cents",
+   "tier": 4,
+   "variant": "default",
+   "prompt_tokens": 726,
+   "think": true,
+   "task_sha256": "98768aceac40dbb556bdb2dd510989057a3851ff8079613903393a158ecdeae1"
+  },
+  {
+   "scenario": "default.t07-windows",
+   "task": "t07-windows",
+   "tier": 1,
+   "variant": "default",
+   "prompt_tokens": 373,
+   "think": true,
+   "task_sha256": "e5845078dfcfefc698f8ce699bb98308a8bdb75ae399a209862c5b8d54a67bc9"
+  },
+  {
+   "scenario": "default.t17-csv-escapes",
+   "task": "t17-csv-escapes",
+   "tier": 2,
+   "variant": "default",
+   "prompt_tokens": 442,
+   "think": true,
+   "task_sha256": "916d4a289f714a4d601008a2e95fbb3ad50da757d5d4a795d3281c25482f2a42"
+  },
+  {
+   "scenario": "default.t27-task-schedule",
+   "task": "t27-task-schedule",
+   "tier": 3,
+   "variant": "default",
+   "prompt_tokens": 484,
+   "think": true,
+   "task_sha256": "3e9e210a79ebf124ae5bac80b8fa5c0c834800386ac73f8e465f99a5a266e9ad"
+  },
+  {
+   "scenario": "default.t37-timetable-search",
+   "task": "t37-timetable-search",
+   "tier": 4,
+   "variant": "default",
+   "prompt_tokens": 561,
+   "think": true,
+   "task_sha256": "9da17c751525600e2b67fe841cf4caf3b129b1249fdb2ccd1ae7b239e5e63e56"
+  },
+  {
+   "scenario": "default.t08-balanced-ternary",
+   "task": "t08-balanced-ternary",
+   "tier": 1,
+   "variant": "default",
+   "prompt_tokens": 265,
+   "think": true,
+   "task_sha256": "57e86193805c52a1e234220621e75923fd6fd15b306cfabbe897fc1fd3ff16a1"
+  },
+  {
+   "scenario": "default.t18-rational-repeating",
+   "task": "t18-rational-repeating",
+   "tier": 2,
+   "variant": "default",
+   "prompt_tokens": 516,
+   "think": true,
+   "task_sha256": "cef073cf831c13d94b60c1231019ce78175ef513083470225ddd40ea15d1a36d"
+  },
+  {
+   "scenario": "default.t28-json-pointer",
+   "task": "t28-json-pointer",
+   "tier": 3,
+   "variant": "default",
+   "prompt_tokens": 573,
+   "think": true,
+   "task_sha256": "d628dc33c30f91066f6d8453bedba578f778b86110966e37d822469023829ce8"
+  },
+  {
+   "scenario": "default.t38-discount-rules",
+   "task": "t38-discount-rules",
+   "tier": 4,
+   "variant": "default",
+   "prompt_tokens": 638,
+   "think": true,
+   "task_sha256": "aa4859f9e356bac4015f5d0e21673c20c3e9da41836133a7a80975c53a1583cb"
+  },
+  {
+   "scenario": "default.t09-durations",
+   "task": "t09-durations",
+   "tier": 1,
+   "variant": "default",
+   "prompt_tokens": 465,
+   "think": true,
+   "task_sha256": "20c8f7ff611b7028ce2329db784a451607d36e8b578e22c919ca693ad198c304"
+  },
+  {
+   "scenario": "default.t19-negative-base",
+   "task": "t19-negative-base",
+   "tier": 2,
+   "variant": "default",
+   "prompt_tokens": 457,
+   "think": true,
+   "task_sha256": "9223b07c17772d93cf0d9a1001658c5d76b06971750265e23af32c17566e230d"
+  },
+  {
+   "scenario": "default.t29-line-diff",
+   "task": "t29-line-diff",
+   "tier": 3,
+   "variant": "default",
+   "prompt_tokens": 578,
+   "think": true,
+   "task_sha256": "febf20418962bffe0f26f6d230058d136cba4af08c4295a157ea1910d930005f"
+  },
+  {
+   "scenario": "default.t39-session-expiry",
+   "task": "t39-session-expiry",
+   "tier": 4,
+   "variant": "default",
+   "prompt_tokens": 624,
+   "think": true,
+   "task_sha256": "92295af8ecaa5ce782fa7f432d9fea74e6569dadcd644ce0499c09ed8b2dbf64"
+  },
+  {
+   "scenario": "default.t10-bracket-error",
+   "task": "t10-bracket-error",
+   "tier": 1,
+   "variant": "default",
+   "prompt_tokens": 310,
+   "think": true,
+   "task_sha256": "bfaf1965915e7bc56dd990e36160fe26c7d901c0bd8055a16d883836d1551d1d"
+  },
+  {
+   "scenario": "default.t20-word-wrap",
+   "task": "t20-word-wrap",
+   "tier": 2,
+   "variant": "default",
+   "prompt_tokens": 384,
+   "think": true,
+   "task_sha256": "7139a2ce2c3f44c6568c5dffa3a0f0bc531c2eed3f0ae5d250421b7a268f764e"
+  },
+  {
+   "scenario": "default.t30-path-glob",
+   "task": "t30-path-glob",
+   "tier": 3,
+   "variant": "default",
+   "prompt_tokens": 535,
+   "think": true,
+   "task_sha256": "9993b67870580288f5ae10f6f482d9f7683d07ab5e2dfcf041cf90bd77f059d3"
+  },
+  {
+   "scenario": "default.t40-polygon-area",
+   "task": "t40-polygon-area",
+   "tier": 4,
+   "variant": "default",
+   "prompt_tokens": 608,
+   "think": true,
+   "task_sha256": "c5c78e9aaaa0071796f40327a13c04bcbe5bf77b3a1faa34385a7713cbec3b29"
+  }
+ ]
+}

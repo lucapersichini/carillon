@@ -1,0 +1,45 @@
+What rounding the exchanged partial sums to 16 bits costs a model, in nats a token (2026-11-19, PERF-184).
+Why: the stack of ADR 0101 needs a 2-byte wire format for the partial sums that the PCs exchange after every layer (70 tokens a second for one user needs it); it rounds the sums, so it is the owner's call, and the gate is the loss it costs (the rule of the 2026-11-08 review: at most +0.003 nats).
+How: docs/benchmarks/exchange-precision.py (run with python -I exchange-precision.py MODEL_DIR 2048 TEXTFILE ...). Qwen/Qwen3-0.6B (revision c1899de289a04d12100db370d81485cdf75e47ca, weights BF16 upcast exactly to float32, activations in float32 as the engine's are; 28 layers), the attention o_proj and the MLP down_proj of every layer split over 16 shards by input feature (56 exchange points a pass, against the Nemotron's 52), partial sums of the shards rounded the way each variant says: plain (the model's own float32), 	ree32 (split, float32, added in the order of a butterfly: the reordering alone), star_bf16 / star_fp16 (a hub: every partial rounded once, added in float32, the sum rounded once to be broadcast), ly_bf16 / ly_fp16 (a butterfly: the running sum rounded before each of its 4 swaps; both PCs of a swap add the same two rounded values, so every PC holds the same bits), 
+ative_bf16 (the Hugging Face model run in BF16 end to end, for scale). Two texts of the first 2,048 tokens each: the prose of ADR 0099 and 0100, and the code of hybrid_emulator.rs and sync-bench.rs. Teacher forcing, one pass; nats a token against the next token; KL(plain || variant) per token; top-1 = how often the variant's best next token is plain's. Software: torch 2.15.0+cpu, transformers 5.23.0, Python 3.13, an isolated venv; CPU, one run per text (the arithmetic is deterministic up to the threads' summation order).
+MEASURED (nats a token, difference from plain; KL; top-1 same):
+- prose (plain 3.6447): tree32 +0.0000, KL 0, 100.0 percent; star_bf16 -0.0002, 2.8e-5, 99.6; fly_bf16 +0.0001, 5.9e-5, 99.3; star_fp16 +0.00002, 4e-7, 99.9; fly_fp16 -0.000002, 1e-6, 99.9; native_bf16 +0.00005, 4.9e-4, 98.5.
+- code (plain 2.2963): tree32 -0.0000; star_bf16 +0.0004, 3.2e-5, 99.9; fly_bf16 -0.0001, 6.2e-5, 99.7; star_fp16 +0.00000, 5e-7, 99.9; fly_fp16 -0.00000, ~1e-6, 100.0; native_bf16 +0.0008, 4.9e-4, 99.1.
+READING: on this small dense model the 2-byte exchange costs at most 0.0004 nats (BF16) and about 0.00005 (FP16), 7 to 60 times under the +0.003 rule; its KL to the float32 run (3 to 6e-5 for BF16, 1e-6 or less for FP16) is about 8 to 16 times (BF16) and 500 times or more (FP16) smaller than the KL of the reference model's own BF16 run (4.9e-4); the butterfly (4 roundings) is as good as the star (2 roundings) within a factor 2 of the KL; the reordering of the sums alone (tree32) changes nothing visible; no FP16 value overflowed.
+NOT MEASURED, and why it matters: the real Nemotron (a hybrid with Mamba-2 and MoE exchange points; its residual stream is known for large outlier activations, which FP16 may overflow and BF16 survives: FP16 would need a scale per vector); more texts, longer contexts, a decode of many tokens (errors could compound), a model in which the exchange sums are not those of a dense MLP. A small dense model is a proxy for the order of magnitude, not a verdict on the Nemotron.
+======== RAW: prose ========
+{"files": ["0099-is-the-chain-through-one-node-the-right-shape-for-a-cpu-ring.md", "0100-seventy-tokens-a-second-for-one-user-heads-over-the-owners-several-tokens-a-pass-cpu-kernels.md"], "tokens": 2048}
+{"plain": {"nats": 3.6447116868578635, "kl": 0.0, "top1_same": 1.0, "overflow": 0, "seconds": 23.6}}
+{"tree32": {"nats": 3.6447118806675927, "kl": -1.0575905520712985e-10, "top1_same": 1.0, "overflow": 0, "seconds": 36.8}}
+{"star_bf16": {"nats": 3.6445526287039725, "kl": 2.834727440773713e-05, "top1_same": 0.9956033219345384, "overflow": 0, "seconds": 27.9}}
+{"fly_bf16": {"nats": 3.6448078612088577, "kl": 5.933208664962007e-05, "top1_same": 0.9931607230092818, "overflow": 0, "seconds": 43.0}}
+{"star_fp16": {"nats": 3.6447287868393534, "kl": 4.345755812561419e-07, "top1_same": 0.9990229604298974, "overflow": 0, "seconds": 36.2}}
+{"fly_fp16": {"nats": 3.6447093760495544, "kl": 1.013376822278384e-06, "top1_same": 0.9985344406448461, "overflow": 0, "seconds": 67.7}}
+{"native_bf16": {"nats": 3.6447612723316514, "kl": 0.0004931086584248657, "top1_same": 0.9848558866634098, "overflow": 0, "seconds": 101.8}}
+variant      nats/token     vs plain KL(plain||v) top-1 same  overflow
+plain            3.6447      +0.0000      0.00000     100.0%         0
+tree32           3.6447      +0.0000     -0.00000     100.0%         0
+star_bf16        3.6446      -0.0002      0.00003      99.6%         0
+fly_bf16         3.6448      +0.0001      0.00006      99.3%         0
+star_fp16        3.6447      +0.0000      0.00000      99.9%         0
+fly_fp16         3.6447      -0.0000      0.00000      99.9%         0
+native_bf16      3.6448      +0.0000      0.00049      98.5%         0
+
+======== RAW: code ========
+{"files": ["hybrid_emulator.rs", "sync-bench.rs"], "tokens": 2048}
+{"plain": {"nats": 2.2962618158337658, "kl": 0.0, "top1_same": 1.0, "overflow": 0, "seconds": 26.7}}
+{"tree32": {"nats": 2.2962617412915622, "kl": -9.397234598789298e-10, "top1_same": 1.0, "overflow": 0, "seconds": 41.3}}
+{"star_bf16": {"nats": 2.2966511497628006, "kl": 3.1577340182977944e-05, "top1_same": 0.9990229604298974, "overflow": 0, "seconds": 33.9}}
+{"fly_bf16": {"nats": 2.296144464042749, "kl": 6.212860811729227e-05, "top1_same": 0.9965803615046409, "overflow": 0, "seconds": 50.7}}
+{"star_fp16": {"nats": 2.2962664598130456, "kl": 4.939321681272928e-07, "top1_same": 0.9990229604298974, "overflow": 0, "seconds": 43.0}}
+{"fly_fp16": {"nats": 2.2962366951111766, "kl": 9.984073801144491e-07, "top1_same": 0.9995114802149487, "overflow": 0, "seconds": 73.8}}
+{"native_bf16": {"nats": 2.297110665176459, "kl": 0.00048698001538012515, "top1_same": 0.9907181240840254, "overflow": 0, "seconds": 112.2}}
+variant      nats/token     vs plain KL(plain||v) top-1 same  overflow
+plain            2.2963      +0.0000      0.00000     100.0%         0
+tree32           2.2963      -0.0000     -0.00000     100.0%         0
+star_bf16        2.2967      +0.0004      0.00003      99.9%         0
+fly_bf16         2.2961      -0.0001      0.00006      99.7%         0
+star_fp16        2.2963      +0.0000      0.00000      99.9%         0
+fly_fp16         2.2962      -0.0000      0.00000     100.0%         0
+native_bf16      2.2971      +0.0008      0.00049      99.1%         0
+

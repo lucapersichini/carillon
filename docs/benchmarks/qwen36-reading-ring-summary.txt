@@ -1,0 +1,38 @@
+16 results
+node 0: 2945 MiB resident, share read in 27 s
+warm-up                   73.1 tok/s (p50 52.1 ms)  prompt    33 at   124 tok/s  per pass: mixer 13.7 experts 10.9 exchange 9.7 head 1.4  resent 8888  agree
+    head True, tokens a round 3.44, rounds by drafts 1: 2 rounds 32.7 ms 4 tokens, 2: 1 rounds 42.5 ms 3 tokens, 3: 6 rounds 53.1 ms 24 tokens, cores 2.31 writing / 1.5 reading
+a-chat-auto               58.8 tok/s (p50 59.2 ms)  prompt    33 at    82 tok/s  per pass: mixer 17.0 experts 16.7 exchange 9.4 head 1.5  resent 149129  agree
+    head True, tokens a round 3.34, rounds by drafts 1: 5 rounds 41.3 ms 9 tokens, 2: 3 rounds 51.0 ms 8 tokens, 3: 30 rounds 59.7 ms 110 tokens, cores 2.3 writing / 1.32 reading
+a-chat-auto-b             59.8 tok/s (p50 58.3 ms)  prompt    33 at    80 tok/s  per pass: mixer 16.4 experts 11.8 exchange 14.0 head 1.5  resent 175987  agree
+    head True, tokens a round 3.34, rounds by drafts 1: 5 rounds 40.3 ms 9 tokens, 2: 3 rounds 49.7 ms 8 tokens, 3: 30 rounds 59.0 ms 110 tokens, cores 2.26 writing / 1.31 reading
+a-code-auto               55.0 tok/s (p50 60.7 ms)  prompt   300 at   142 tok/s  per pass: mixer 14.9 experts 12.3 exchange 14.4 head 1.4  resent 395592  agree
+    head True, tokens a round 3.00, rounds by drafts 0: 16 rounds 25.5 ms 16 tokens, 1: 10 rounds 42.8 ms 18 tokens, 2: 9 rounds 54.4 ms 25 tokens, 3: 50 rounds 62.3 ms 196 tokens, cores 2.19 writing / 2.0 reading
+a-prose-auto              55.6 tok/s (p50 52.3 ms)  prompt   600 at   149 tok/s  per pass: mixer 13.0 experts 10.0 exchange 13.7 head 1.2  resent 586860  agree
+    head True, tokens a round 2.77, rounds by drafts 0: 24 rounds 28.9 ms 24 tokens, 1: 9 rounds 41.0 ms 17 tokens, 2: 17 rounds 51.2 ms 49 tokens, 3: 42 rounds 58.7 ms 165 tokens, cores 2.15 writing / 1.99 reading
+r4k-on-a                  21.7 tok/s (p50 33.3 ms)  prompt  4000 at   149 tok/s  per pass: mixer 11.7 experts 6.2 exchange 17.5 head 1.1  resent 602126  agree
+    head True, tokens a round 1.75, rounds by drafts 0: 23 rounds 30.9 ms 23 tokens, 1: 3 rounds 48.8 ms 6 tokens, 2: 3 rounds 58.7 ms 9 tokens, 3: 7 rounds 69.4 ms 25 tokens, cores 1.61 writing / 2.04 reading
+r4k-nojoin-a              16.9 tok/s (p50 58.9 ms)  prompt  4000 at   148 tok/s  per pass: mixer 16.7 experts 8.6 exchange 16.4 head 1.2  resent 611465  agree
+    head True, tokens a round 2.42, rounds by drafts 0: 9 rounds 32.1 ms 9 tokens, 1: 3 rounds 47.1 ms 6 tokens, 2: 3 rounds 57.8 ms 8 tokens, 3: 11 rounds 66.8 ms 40 tokens, cores 1.95 writing / 2.04 reading
+r4k-norows-a              22.1 tok/s (p50 32.2 ms)  prompt  4000 at   149 tok/s  per pass: mixer 11.2 experts 6.5 exchange 15.9 head 1.1  resent 597010  agree
+    head True, tokens a round 1.66, rounds by drafts 0: 25 rounds 27.5 ms 25 tokens, 1: 4 rounds 46.5 ms 8 tokens, 2: 2 rounds 62.5 ms 6 tokens, 3: 7 rounds 72.0 ms 24 tokens, cores 1.63 writing / 2.01 reading
+r4k-neither-a             16.1 tok/s (p50 32.1 ms)  prompt  4000 at   148 tok/s  per pass: mixer 11.4 experts 5.8 exchange 15.9 head 1.1  resent 607266  agree
+    head True, tokens a round 1.75, rounds by drafts 0: 23 rounds 28.0 ms 23 tokens, 1: 3 rounds 46.6 ms 6 tokens, 2: 3 rounds 57.1 ms 9 tokens, 3: 7 rounds 67.1 ms 25 tokens, cores 1.87 writing / 2.0 reading
+r4k-nohead-a              33.7 tok/s (p50 27.9 ms)  prompt  4000 at   146 tok/s  per pass: mixer 6.2 experts 3.0 exchange 18.3 head 1.0  resent 541655  agree
+    head False, tokens a round 1.00, rounds by drafts 0: 7 rounds 27.9 ms 7 tokens, cores 1.83 writing / 2.04 reading
+r4k-nohead-b              35.4 tok/s (p50 27.6 ms)  prompt  4000 at   146 tok/s  per pass: mixer 6.7 experts 3.1 exchange 16.3 head 1.0  resent 525190  agree
+    head False, tokens a round 1.00, rounds by drafts 0: 7 rounds 27.6 ms 7 tokens, cores 1.87 writing / 2.04 reading
+r4k-neither-b             15.9 tok/s (p50 31.4 ms)  prompt  4000 at   146 tok/s  per pass: mixer 12.2 experts 6.4 exchange 14.1 head 1.1  resent 627869  agree
+    head True, tokens a round 1.66, rounds by drafts 0: 25 rounds 27.8 ms 25 tokens, 1: 4 rounds 46.0 ms 8 tokens, 2: 2 rounds 62.0 ms 6 tokens, 3: 7 rounds 69.8 ms 24 tokens, cores 1.87 writing / 2.03 reading
+r4k-norows-b              22.8 tok/s (p50 32.0 ms)  prompt  4000 at   147 tok/s  per pass: mixer 11.9 experts 6.3 exchange 15.1 head 1.1  resent 626655  agree
+    head True, tokens a round 1.75, rounds by drafts 0: 23 rounds 27.9 ms 23 tokens, 1: 3 rounds 47.1 ms 6 tokens, 2: 3 rounds 57.0 ms 9 tokens, 3: 7 rounds 68.0 ms 25 tokens, cores 1.62 writing / 2.03 reading
+r4k-nojoin-b              16.2 tok/s (p50 32.1 ms)  prompt  4000 at   146 tok/s  per pass: mixer 12.1 experts 5.9 exchange 15.5 head 1.1  resent 632867  agree
+    head True, tokens a round 1.75, rounds by drafts 0: 23 rounds 28.4 ms 23 tokens, 1: 3 rounds 46.0 ms 6 tokens, 2: 3 rounds 57.4 ms 9 tokens, 3: 7 rounds 68.6 ms 25 tokens, cores 1.9 writing / 2.02 reading
+r4k-on-b                  22.8 tok/s (p50 32.7 ms)  prompt  4000 at   146 tok/s  per pass: mixer 12.9 experts 6.6 exchange 14.7 head 1.1  resent 659611  agree
+    head True, tokens a round 1.80, rounds by drafts 0: 21 rounds 28.2 ms 21 tokens, 1: 4 rounds 46.2 ms 8 tokens, 2: 3 rounds 57.6 ms 9 tokens, 3: 7 rounds 69.7 ms 25 tokens, cores 1.64 writing / 2.02 reading
+l16k-on                   14.7 tok/s (p50 104.6 ms)  prompt 16000 at   130 tok/s  per pass: mixer 39.3 experts 16.6 exchange 26.6 head 1.5  resent 1959608  agree
+    head True, tokens a round 3.94, rounds by drafts 2: 1 rounds 75.3 ms 3 tokens, 3: 15 rounds 104.6 ms 60 tokens, cores 1.59 writing / 2.04 reading
+l16k-neither               9.9 tok/s (p50 96.3 ms)  prompt 16000 at   130 tok/s  per pass: mixer 38.4 experts 13.9 exchange 24.4 head 1.5  resent 1954048  agree
+    head True, tokens a round 3.94, rounds by drafts 2: 1 rounds 79.4 ms 3 tokens, 3: 15 rounds 96.3 ms 60 tokens, cores 1.9 writing / 2.05 reading
+l16k-nohead               29.7 tok/s (p50 33.4 ms)  prompt 16000 at   129 tok/s  per pass: mixer 9.6 experts 3.0 exchange 18.8 head 1.0  resent 1975577  agree
+    head False, tokens a round 1.00, rounds by drafts 0: 7 rounds 33.4 ms 7 tokens, cores 1.91 writing / 2.04 reading

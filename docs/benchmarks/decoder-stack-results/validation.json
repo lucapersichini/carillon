@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "workspace_tests": 271,
+  "real_model_tests": 98,
+  "suites_overlap": true,
+  "new_stack_unit_tests": 7,
+  "checks": [
+    {
+      "check": "format",
+      "exit_code": 0,
+      "seconds": 1.2985377
+    },
+    {
+      "check": "build",
+      "exit_code": 0,
+      "seconds": 9.8629007
+    },
+    {
+      "check": "test",
+      "exit_code": 0,
+      "seconds": 67.8208205
+    },
+    {
+      "check": "clippy",
+      "exit_code": 0,
+      "seconds": 5.5056529
+    },
+    {
+      "check": "real-model-test",
+      "exit_code": 0,
+      "seconds": 23.5191752
+    },
+    {
+      "check": "real-model-clippy",
+      "exit_code": 0,
+      "seconds": 5.2234935
+    }
+  ],
+  "release_build": {
+    "check": "release-example-build",
+    "exit_code": 0,
+    "seconds": 6.9277892
+  },
+  "checked_values_success_modes": 18432,
+  "checked_values_explicit_retry": 6144,
+  "expert_invocations_success_modes": 144,
+  "expert_invocations_fault": 25,
+  "expert_invocations_explicit_retry": 48,
+  "independent_reference": "saved PyTorch causal first-layer prefix plus explicit distinct layer-1 attention/router/SwiGLU/residual",
+  "oracle_sha256": "c2f637c1a8802fda3c9f69f6f3f430c906bac66d3bea08c635668589b16720a7",
+  "vm_started": false,
+  "cloud_resources": false,
+  "network_runtime_changed": false
+}

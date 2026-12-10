@@ -1,0 +1,136 @@
+
+== whole file rewritten: 25 texts, 53001 tokens written; a 3-token lookup says the next token for 90% of them
+  -- head equally right everywhere (0.88)
+     draft head alone (3 drafts)                                           67.2 tok/s  x1.00
+     copy when 6 tokens match (7 copied)                                   97.2 tok/s  x1.45
+     copy when 4 match, 3 to 15 as it pays                                 96.5 tok/s  x1.44
+     the head's first draft agrees with the copy, then 3 to 15 copied      94.9 tok/s  x1.41
+     oracle: copy exactly as far as it is right                           104.4 tok/s  x1.55
+     draft head alone (3 drafts)                                           67.2 tok/s  x1.00 [head catch-up 2.2 ms a row]
+     copy when 6 tokens match (7 copied)                                   85.2 tok/s  x1.27 [head catch-up 2.2 ms a row]
+     copy when 4 match, 3 to 15 as it pays                                 84.5 tok/s  x1.26 [head catch-up 2.2 ms a row]
+     the head's first draft agrees with the copy, then 3 to 15 copied      83.7 tok/s  x1.24 [head catch-up 2.2 ms a row]
+     oracle: copy exactly as far as it is right                            90.7 tok/s  x1.35 [head catch-up 2.2 ms a row]
+     draft head alone (3 drafts)                                           67.2 tok/s  x1.00 [long rounds 25% cheaper]
+     copy when 6 tokens match (7 copied)                                  120.2 tok/s  x1.79 [long rounds 25% cheaper]
+     copy when 4 match, 3 to 15 as it pays                                118.3 tok/s  x1.76 [long rounds 25% cheaper]
+     the head's first draft agrees with the copy, then 3 to 15 copied     113.2 tok/s  x1.68 [long rounds 25% cheaper]
+     oracle: copy exactly as far as it is right                           128.7 tok/s  x1.91 [long rounds 25% cheaper]
+  -- head 0.97 where the text is a copy, less elsewhere (0.88 on average)
+     draft head alone (3 drafts)                                           70.7 tok/s  x1.00
+     copy when 6 tokens match (7 copied)                                   91.0 tok/s  x1.29
+     copy when 4 match, 3 to 15 as it pays                                 90.7 tok/s  x1.28
+     the head's first draft agrees with the copy, then 3 to 15 copied      90.6 tok/s  x1.28
+     oracle: copy exactly as far as it is right                            97.8 tok/s  x1.38
+     draft head alone (3 drafts)                                           70.7 tok/s  x1.00 [head catch-up 2.2 ms a row]
+     copy when 6 tokens match (7 copied)                                   80.4 tok/s  x1.14 [head catch-up 2.2 ms a row]
+     copy when 4 match, 3 to 15 as it pays                                 80.0 tok/s  x1.13 [head catch-up 2.2 ms a row]
+     the head's first draft agrees with the copy, then 3 to 15 copied      80.0 tok/s  x1.13 [head catch-up 2.2 ms a row]
+     oracle: copy exactly as far as it is right                            85.6 tok/s  x1.21 [head catch-up 2.2 ms a row]
+     draft head alone (3 drafts)                                           70.7 tok/s  x1.00 [long rounds 25% cheaper]
+     copy when 6 tokens match (7 copied)                                  111.0 tok/s  x1.57 [long rounds 25% cheaper]
+     copy when 4 match, 3 to 15 as it pays                                109.6 tok/s  x1.55 [long rounds 25% cheaper]
+     the head's first draft agrees with the copy, then 3 to 15 copied     108.5 tok/s  x1.54 [long rounds 25% cheaper]
+     oracle: copy exactly as far as it is right                           118.9 tok/s  x1.68 [long rounds 25% cheaper]
+
+== edit tool call: 100 texts, 51321 tokens written; a 3-token lookup says the next token for 73% of them
+  -- head equally right everywhere (0.88)
+     draft head alone (3 drafts)                                           67.2 tok/s  x1.00
+     copy when 6 tokens match (7 copied)                                   83.0 tok/s  x1.24
+     copy when 4 match, 3 to 15 as it pays                                 82.0 tok/s  x1.22
+     the head's first draft agrees with the copy, then 3 to 15 copied      83.4 tok/s  x1.24
+     oracle: copy exactly as far as it is right                            93.5 tok/s  x1.39
+     draft head alone (3 drafts)                                           67.2 tok/s  x1.00 [head catch-up 2.2 ms a row]
+     copy when 6 tokens match (7 copied)                                   76.2 tok/s  x1.13 [head catch-up 2.2 ms a row]
+     copy when 4 match, 3 to 15 as it pays                                 74.8 tok/s  x1.11 [head catch-up 2.2 ms a row]
+     the head's first draft agrees with the copy, then 3 to 15 copied      76.2 tok/s  x1.13 [head catch-up 2.2 ms a row]
+     oracle: copy exactly as far as it is right                            84.4 tok/s  x1.26 [head catch-up 2.2 ms a row]
+     draft head alone (3 drafts)                                           67.2 tok/s  x1.00 [long rounds 25% cheaper]
+     copy when 6 tokens match (7 copied)                                   95.7 tok/s  x1.43 [long rounds 25% cheaper]
+     copy when 4 match, 3 to 15 as it pays                                 93.4 tok/s  x1.39 [long rounds 25% cheaper]
+     the head's first draft agrees with the copy, then 3 to 15 copied      93.9 tok/s  x1.40 [long rounds 25% cheaper]
+     oracle: copy exactly as far as it is right                           108.0 tok/s  x1.61 [long rounds 25% cheaper]
+  -- head 0.97 where the text is a copy, less elsewhere (0.88 on average)
+     draft head alone (3 drafts)                                           66.2 tok/s  x1.00
+     copy when 6 tokens match (7 copied)                                   75.0 tok/s  x1.13
+     copy when 4 match, 3 to 15 as it pays                                 74.1 tok/s  x1.12
+     the head's first draft agrees with the copy, then 3 to 15 copied      75.4 tok/s  x1.14
+     oracle: copy exactly as far as it is right                            83.7 tok/s  x1.26
+     draft head alone (3 drafts)                                           66.2 tok/s  x1.00 [head catch-up 2.2 ms a row]
+     copy when 6 tokens match (7 copied)                                   69.4 tok/s  x1.05 [head catch-up 2.2 ms a row]
+     copy when 4 match, 3 to 15 as it pays                                 68.2 tok/s  x1.03 [head catch-up 2.2 ms a row]
+     the head's first draft agrees with the copy, then 3 to 15 copied      69.2 tok/s  x1.05 [head catch-up 2.2 ms a row]
+     oracle: copy exactly as far as it is right                            76.2 tok/s  x1.15 [head catch-up 2.2 ms a row]
+     draft head alone (3 drafts)                                           66.2 tok/s  x1.00 [long rounds 25% cheaper]
+     copy when 6 tokens match (7 copied)                                   85.3 tok/s  x1.29 [long rounds 25% cheaper]
+     copy when 4 match, 3 to 15 as it pays                                 83.2 tok/s  x1.26 [long rounds 25% cheaper]
+     the head's first draft agrees with the copy, then 3 to 15 copied      84.5 tok/s  x1.28 [long rounds 25% cheaper]
+     oracle: copy exactly as far as it is right                            95.2 tok/s  x1.44 [long rounds 25% cheaper]
+
+== new file: 20 texts, 22000 tokens written; a 3-token lookup says the next token for 13% of them
+  -- head equally right everywhere (0.88)
+     draft head alone (3 drafts)                                           67.0 tok/s  x1.00
+     copy when 6 tokens match (7 copied)                                   65.9 tok/s  x0.98
+     copy when 4 match, 3 to 15 as it pays                                 65.4 tok/s  x0.98
+     the head's first draft agrees with the copy, then 3 to 15 copied      66.7 tok/s  x0.99
+     oracle: copy exactly as far as it is right                            69.9 tok/s  x1.04
+     draft head alone (3 drafts)                                           67.0 tok/s  x1.00 [head catch-up 2.2 ms a row]
+     copy when 6 tokens match (7 copied)                                   65.5 tok/s  x0.98 [head catch-up 2.2 ms a row]
+     copy when 4 match, 3 to 15 as it pays                                 64.7 tok/s  x0.96 [head catch-up 2.2 ms a row]
+     the head's first draft agrees with the copy, then 3 to 15 copied      65.6 tok/s  x0.98 [head catch-up 2.2 ms a row]
+     oracle: copy exactly as far as it is right                            69.1 tok/s  x1.03 [head catch-up 2.2 ms a row]
+     draft head alone (3 drafts)                                           67.0 tok/s  x1.00 [long rounds 25% cheaper]
+     copy when 6 tokens match (7 copied)                                   66.9 tok/s  x1.00 [long rounds 25% cheaper]
+     copy when 4 match, 3 to 15 as it pays                                 66.0 tok/s  x0.98 [long rounds 25% cheaper]
+     the head's first draft agrees with the copy, then 3 to 15 copied      67.2 tok/s  x1.00 [long rounds 25% cheaper]
+     oracle: copy exactly as far as it is right                            70.8 tok/s  x1.06 [long rounds 25% cheaper]
+  -- head 0.97 where the text is a copy, less elsewhere (0.88 on average)
+     draft head alone (3 drafts)                                           67.1 tok/s  x1.00
+     copy when 6 tokens match (7 copied)                                   65.6 tok/s  x0.98
+     copy when 4 match, 3 to 15 as it pays                                 64.9 tok/s  x0.97
+     the head's first draft agrees with the copy, then 3 to 15 copied      65.9 tok/s  x0.98
+     oracle: copy exactly as far as it is right                            69.4 tok/s  x1.03
+     draft head alone (3 drafts)                                           67.1 tok/s  x1.00 [head catch-up 2.2 ms a row]
+     copy when 6 tokens match (7 copied)                                   65.3 tok/s  x0.97 [head catch-up 2.2 ms a row]
+     copy when 4 match, 3 to 15 as it pays                                 64.3 tok/s  x0.96 [head catch-up 2.2 ms a row]
+     the head's first draft agrees with the copy, then 3 to 15 copied      64.8 tok/s  x0.97 [head catch-up 2.2 ms a row]
+     oracle: copy exactly as far as it is right                            68.5 tok/s  x1.02 [head catch-up 2.2 ms a row]
+     draft head alone (3 drafts)                                           67.1 tok/s  x1.00 [long rounds 25% cheaper]
+     copy when 6 tokens match (7 copied)                                   66.7 tok/s  x0.99 [long rounds 25% cheaper]
+     copy when 4 match, 3 to 15 as it pays                                 65.5 tok/s  x0.98 [long rounds 25% cheaper]
+     the head's first draft agrees with the copy, then 3 to 15 copied      66.4 tok/s  x0.99 [long rounds 25% cheaper]
+     oracle: copy exactly as far as it is right                            70.3 tok/s  x1.05 [long rounds 25% cheaper]
+
+== commit message: 40 texts, 5985 tokens written; a 3-token lookup says the next token for 4% of them
+  -- head equally right everywhere (0.88)
+     draft head alone (3 drafts)                                           66.9 tok/s  x1.00
+     copy when 6 tokens match (7 copied)                                   66.2 tok/s  x0.99
+     copy when 4 match, 3 to 15 as it pays                                 66.1 tok/s  x0.99
+     the head's first draft agrees with the copy, then 3 to 15 copied      66.8 tok/s  x1.00
+     oracle: copy exactly as far as it is right                            67.6 tok/s  x1.01
+     draft head alone (3 drafts)                                           66.9 tok/s  x1.00 [head catch-up 2.2 ms a row]
+     copy when 6 tokens match (7 copied)                                   66.1 tok/s  x0.99 [head catch-up 2.2 ms a row]
+     copy when 4 match, 3 to 15 as it pays                                 65.9 tok/s  x0.99 [head catch-up 2.2 ms a row]
+     the head's first draft agrees with the copy, then 3 to 15 copied      66.5 tok/s  x0.99 [head catch-up 2.2 ms a row]
+     oracle: copy exactly as far as it is right                            67.4 tok/s  x1.01 [head catch-up 2.2 ms a row]
+     draft head alone (3 drafts)                                           66.9 tok/s  x1.00 [long rounds 25% cheaper]
+     copy when 6 tokens match (7 copied)                                   66.5 tok/s  x0.99 [long rounds 25% cheaper]
+     copy when 4 match, 3 to 15 as it pays                                 66.2 tok/s  x0.99 [long rounds 25% cheaper]
+     the head's first draft agrees with the copy, then 3 to 15 copied      67.0 tok/s  x1.00 [long rounds 25% cheaper]
+     oracle: copy exactly as far as it is right                            67.8 tok/s  x1.01 [long rounds 25% cheaper]
+  -- head 0.97 where the text is a copy, less elsewhere (0.88 on average)
+     draft head alone (3 drafts)                                           66.8 tok/s  x1.00
+     copy when 6 tokens match (7 copied)                                   66.3 tok/s  x0.99
+     copy when 4 match, 3 to 15 as it pays                                 66.0 tok/s  x0.99
+     the head's first draft agrees with the copy, then 3 to 15 copied      66.5 tok/s  x1.00
+     oracle: copy exactly as far as it is right                            67.6 tok/s  x1.01
+     draft head alone (3 drafts)                                           66.8 tok/s  x1.00 [head catch-up 2.2 ms a row]
+     copy when 6 tokens match (7 copied)                                   66.2 tok/s  x0.99 [head catch-up 2.2 ms a row]
+     copy when 4 match, 3 to 15 as it pays                                 65.8 tok/s  x0.99 [head catch-up 2.2 ms a row]
+     the head's first draft agrees with the copy, then 3 to 15 copied      66.1 tok/s  x0.99 [head catch-up 2.2 ms a row]
+     oracle: copy exactly as far as it is right                            67.3 tok/s  x1.01 [head catch-up 2.2 ms a row]
+     draft head alone (3 drafts)                                           66.8 tok/s  x1.00 [long rounds 25% cheaper]
+     copy when 6 tokens match (7 copied)                                   66.6 tok/s  x1.00 [long rounds 25% cheaper]
+     copy when 4 match, 3 to 15 as it pays                                 66.1 tok/s  x0.99 [long rounds 25% cheaper]
+     the head's first draft agrees with the copy, then 3 to 15 copied      66.6 tok/s  x1.00 [long rounds 25% cheaper]
+     oracle: copy exactly as far as it is right                            67.8 tok/s  x1.02 [long rounds 25% cheaper]

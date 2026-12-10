@@ -1,0 +1,84 @@
+PERF-295 raw results, 2026-12-01, one laptop (see README.md). Times are microseconds per call. "P-core" = thread pinned to logical processor 0, "E-core" = 8.
+Addresses: 192.0.2.1 stands for the laptop's gateway (over Wi-Fi bridged into the hypervisor's virtual switch), 198.51.100.2 for the address of a virtual network of a
+virtual-machine product. Nobody listens at those addresses.
+
+=== udp_bench, WINDOWS, datagram 1,378 bytes unless said
+loopback 1378 bytes, unpinned:   median 25.7
+loopback 1378 bytes, P-core:     median 27.4
+loopback 1378 bytes, E-core:     median 50.5
+loopback 64 bytes:               identical to 1,378 (a cost per call, not per byte)
+to 192.0.2.1:9, P-core:          median 40.1, p90 53
+to 192.0.2.1:9, E-core:          median 82.5
+to the laptop's own Wi-Fi address, P-core: 24 to 25; E-core: 41.8
+to 198.51.100.2:9, P-core:       median 38.1, p10 33.7, p90 59.6, mean 87.2 (of 20,000 calls)
+
+=== udp_bench, LINUX (WSL2, same laptop)
+loopback 1378 bytes: median 1.1, p10 1.0, p90 1.8, mean 18.4 (the mean carries rare calls that wake the reader)
+loopback 64 bytes:   median 1.6, p10 1.0, p90 1.8
+to 127.0.0.2:9 (nobody listening), 1378 bytes: median 2.6, p10 2.3, p90 2.8
+
+=== udp_bench2, WINDOWS
+cheapest kernel call (thread priority), P-core: median 0.20 (E-core 0.30)
+empty non-blocking receive, P-core:  median 0.70, p90 0.80 (E-core 1.10)   [200,000 calls]
+send, send buffer set to 0:          median 30.30, p10 29.40, p90 32.60
+send, 200 us idle before each send:  median 25.80, p10 25.20, p90 36.10
+drain 1378 bytes: send, 30 in a row, per send: median 23.94, p10 21.64, p90 34.83; receive of a waiting packet: median 0.80, p10 0.70, p90 1.20 (90,000 calls)
+drain 64 bytes:   send median 23.31; receive median 0.70
+
+=== udp_bench2, LINUX (WSL2, same laptop)
+cheapest kernel call (getppid): median 0.09
+empty non-blocking receive: median 0.12, p90 0.13
+send, 200 us idle before each send: median 1.22, p90 2.57
+drain 1378 bytes: send, 30 in a row, per send: median 1.27, p90 32.61 (rare slow calls), mean 8.76; receive of a waiting packet: median 0.26, p90 0.57
+
+=== udp_par, WINDOWS, 1,378 bytes, 3,000 rounds (microseconds for the whole round, median / p90)
+1 send, one thread:                              31.4 / 33.7
+3 sends one after the other, one thread:        115.3 / 176.0   (about 38 each)
+3 sends at the same time, 3 threads, own socket: 92.2 / 374.3   (cores 0, 2, 4)
+6 sends one after the other, one thread:        221.1 / 324.5   (about 37 each)
+6 sends at the same time, 6 threads, own socket: 88.4 / 162.3   (cores 0, 2, 4, 6, 8, 10: the last two are efficiency cores)
+The "1 thread at the same time" line of the program (58.5) is a lone send after 150 us idle, not a parallel measurement.
+
+=== udp_par (second version, IDLE_US given: hot threads, the main thread spins instead of sleeping), WINDOWS, 3 sends as one step of the ring, 4,000 rounds, performance cores only
+cores 0,2,4, no idle:    one after the other median 85.3 (p90 95.2); at the same time 61.3 (p90 76.1)
+cores 0,2,6, no idle:    83.7 (93.3); 57.8 (66.1)
+cores 0,4,6, no idle:    96.6 (114.9); 71.3 (81.3)
+cores 0,2,4, 100 us spin: 85.6 (95.5); 58.6 (76.9)
+cores 0,2,6, 100 us spin: 89.7 (99.7); 56.8 (70.5)
+cores 0,4,6, 100 us spin: 87.3 (97.5); 69.3 (90.4)
+
+=== rio_probe, WINDOWS: the call that asks for the Registered I/O function table
+control (the ordinary AcceptEx extension-function call, plain TCP socket): ok
+UDP v4 with the registered-I/O flag (with and without the overlapped flag), UDP v6, TCP v4: refused, error 10045 (operation not supported), table sizes 104 and 112 bytes
+UDP v4 without the registered-I/O flag: refused too, error 10045 (as expected)
+
+=== what was read, with nothing changed (no administrator rights)
+a plain test program loads 9 modules, all the system's own (no third-party library injected in the process)
+the Winsock catalog lists only the system's providers (plus the virtual-machine sockets providers)
+loaded kernel drivers in the network path include: the system antivirus's network-inspection driver (real-time protection on), filter and virtual-adapter drivers of three VPN clients,
+the bridge protocol of a virtual-machine product, the hypervisor's virtual switch (it carries the default route)
+not readable without administrator rights: the virtual switch's extensions, the filtering platform's filters
+
+=== udp_bench3, WINDOWS (no trace running), 1,378 bytes, 100,000 calls, thread pinned to P-core 0
+UDP loopback IPv4: median 27.80, p10 27.10, p90 29.60, mean 30.57; thread time a call: kernel 28.44, user 0.16
+UDP loopback IPv6: median 27.70; kernel 28.28, user 0.00
+TCP loopback, no delay: median 48.90; kernel 50.47
+stream socket on a file path (AF_UNIX): median 1.80, p10 1.60, p90 2.00; kernel 1.41, user 0.47
+
+=== kernel CPU-sampling trace (trace/trace_send.ps1), sending thread of each program, samples 17,482 (loopback), 14,554 (gateway), 3,399 (file socket)
+during the trace the sends cost: loopback 38.1 us, gateway 51.9, file socket 2.3 (sampling overhead)
+inclusive share of samples with the module in the stack, loopback / gateway:
+  tcpip.sys 95.0 / 91.6; NETIO.SYS 74.6 / 72.0; first VPN client's socket-layer driver 21.3 / 10.7; second VPN client's filter driver - / 15.6;
+  system antivirus network-inspection driver - / 5.8; hardware-vendor driver 0.2 / 4.1; hypervisor virtual switch - / 12.7; Wi-Fi driver 0.1 / 6.6
+leaf (where the CPU was), loopback / gateway / file socket:
+  ExFreePoolWithTag 27.7 / 27.1 / (below 2.5, not among the top 12); ExAllocateHeapPool 26.9 / 25.6 / 6.9; ExpInsertPoolTrackerExpansion 1.1 / 1.4 / -
+  the ten hottest instruction addresses hold 82.3 % (ExAllocateHeapPool) and 80.2 % (ExFreePoolWithTag) of each function's samples: one hash-probe loop in each (they read PoolTrackTableMask and PoolTrackTableSize)
+callers of the allocations (loopback / gateway): NETIO OptionalCacheEffectiveMatchedFilters 67.2 / 50.1 %, VPN and hardware-vendor drivers the rest
+callers of the frees (loopback / gateway): NETIO OptionalReleaseEffectiveMatchedFilters 70.9 / 52.5 %, VPN filter driver - / 26.1, first VPN client's driver 29.1 / 15, hardware-vendor driver - / 6.5
+
+=== the system's pool-tag list (NtQuerySystemInformation, class SystemPoolTagInformation), 4.7 days after boot
+4,503 tags; in the order returned, the hash of the tag (x = tag * 0x9e5f; (x ^ (x >> 32)) & 4095) at list position i is about i for i below 4,096
+  (position 500: 494, 1000: 1000, 2000: 2000, 3000: 2995, 4000: 3911, 4090: 4088); the remaining 407 entries do not follow it (position 4100: 2363, 4200: 3854, 4400: 3055)
+  main part: 2,005 of 4,096 tags at their home slot, 2,911 within 3 slots, 426 more than 50 slots away, mean distance 48
+  the only tag-like constant in NETIO's OptionalCacheEffectiveMatchedFilters is Tscf = list entry 4,380 (overflow): 281,447,570 allocations since boot, the busiest tag; tfpg 14.8 million and WfpE 0.9 million are overflow too
+  overflow tags are 1.5 % of all counted allocations (32-bit counters)

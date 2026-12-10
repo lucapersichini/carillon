@@ -1,0 +1,17 @@
+{
+  "initial_example_compile": {
+    "error": "E0596: local/remote FnMut bindings needed mut",
+    "wall_ms": null
+  },
+  "initial_group_pool_test": {
+    "passed": 36,
+    "failed": 1,
+    "test_execution_seconds": 0.02,
+    "compiler_seconds": 3.72,
+    "reason": "reused position-zero attention workspace at next token; budget rejection worked",
+    "fix": "test admits4096bytes for both positions, without weakening runtime admission"
+  },
+  "lane_test_revision": "replace unbounded Barrier with bounded-channel rendezvous; production path unchanged",
+  "release_compiler_seconds": 28.75,
+  "scope": "private logs retained, no host/VM/cloud settings changed"
+}

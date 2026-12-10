@@ -1,0 +1,459 @@
+{
+  "schema": "mesh-token-profile-results-doc-v1",
+  "date": "2026-11-05",
+  "adr": "0097",
+  "kit_revision": "12f7bbf",
+  "topology": "sixteen non-interruptible 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD EPYC 9R14), original BF16 OLMoE, every expert on two owners, ADR 0095 defaults, glibc set, the 4/5 copy with the plain fit shipped to the nodes (lowbit_copy); one owner block, 20 rounds of 1, 2, 4 and 8 users on nodes 0 to U-1 (8 generations of 32 tokens) with the profile of the 13 phases of a step off and on; nothing scored; fourth attempt (the first three were lost: the operator VPN twice, a wrong check of the job once)",
+  "launch": {
+    "minutes_launch_to_cleanup": 34.2,
+    "compute_disks_endpoints_upper_bound_usd": 2.99,
+    "four_attempts_upper_bound_usd": 13.73
+  },
+  "credit_gate": {
+    "remaining_usd": 66.12,
+    "unposted_usd": 22.76,
+    "envelope_usd": 12.22
+  },
+  "cleanup": {
+    "supervisor_record": "verified-deleted",
+    "separate_read": "no instance, volume or stack (DELETE_COMPLETE); temporary role absent"
+  },
+  "adopted": {
+    "way": "nothing is adopted or changed by this test; the rules name the next work: the output projection of the session peer, bit for bit equal to the reference",
+    "open_point": "the 0.978 of PERF-148 is put down to the launches (0.988 of PERF-145 here, 1.003 in the lost third attempt)"
+  },
+  "result": {
+    "schema": "mesh-token-profile-v1",
+    "rounds": 20,
+    "user_runs": 64,
+    "prediction": {
+      "speed_within_3_percent_of_perf145": "75%",
+      "one_user_within_2_percent": "65%",
+      "profile_on_over_off_at_least_0_99": "90%",
+      "one_user_ms_per_token": {
+        "asks": 6.0,
+        "qkv": 4.0,
+        "head": 0.9,
+        "prompt_rows": 0.3,
+        "rest": 5.8
+      },
+      "eight_users_ms_per_token": {
+        "asks": 14.2,
+        "qkv": 11.0,
+        "head": 1.7,
+        "prompt_rows": 0.7,
+        "rest": 7.8
+      },
+      "plain_expert_ask_ms": {
+        "one": 0.2,
+        "eight": 0.31
+      },
+      "decode_step_one_user_ms": {
+        "experts": 5.5,
+        "qkv": 3.8,
+        "out_projection": 2.0,
+        "other_phases": 4.0
+      },
+      "owner_cpu_ms_per_token": 6.4,
+      "logits_equal_to_perf145": "97%"
+    },
+    "tokens_per_second": {
+      "profile_off": {
+        "1": 58.14,
+        "2": 47.92,
+        "4": 39.09,
+        "8": 27.62
+      },
+      "profile_on": {
+        "1": 57.27,
+        "2": 47.65,
+        "4": 39.03,
+        "8": 27.72
+      }
+    },
+    "rounds_per_cell": {
+      "1": {
+        "off": 4,
+        "on": 4
+      },
+      "2": {
+        "off": 2,
+        "on": 2
+      },
+      "4": {
+        "off": 2,
+        "on": 2
+      },
+      "8": {
+        "off": 2,
+        "on": 2
+      }
+    },
+    "profile_on_over_off": {
+      "1": 0.985,
+      "2": 0.994,
+      "4": 0.998,
+      "8": 1.004
+    },
+    "profile_off_over_perf145": {
+      "1": 0.988,
+      "2": 0.997,
+      "4": 0.985,
+      "8": 0.978
+    },
+    "perf145_reference": {
+      "1": 58.82,
+      "2": 48.08,
+      "4": 39.69,
+      "8": 28.25
+    },
+    "one_user_off_rounds": [
+      58.07,
+      58.36,
+      57.99,
+      58.13
+    ],
+    "where_a_token_goes_ms": {
+      "1": {
+        "window": 17.34,
+        "asks": 6.2,
+        "qkv": 4.14,
+        "head": 0.9,
+        "prompt_rows": 0.31,
+        "rest": 5.78,
+        "session_peer_cpus": 1.24
+      },
+      "2": {
+        "window": 20.94,
+        "asks": 7.78,
+        "qkv": 5.26,
+        "head": 1.16,
+        "prompt_rows": 0.4,
+        "rest": 6.33,
+        "session_peer_cpus": 1.08
+      },
+      "4": {
+        "window": 25.61,
+        "asks": 9.53,
+        "qkv": 7.27,
+        "head": 1.39,
+        "prompt_rows": 0.48,
+        "rest": 6.94,
+        "session_peer_cpus": 0.94
+      },
+      "8": {
+        "window": 36.15,
+        "asks": 13.93,
+        "qkv": 11.72,
+        "head": 1.74,
+        "prompt_rows": 0.7,
+        "rest": 8.07,
+        "session_peer_cpus": 0.73
+      }
+    },
+    "shares_of_the_token": {
+      "1": {
+        "asks": 0.358,
+        "qkv": 0.239,
+        "head": 0.052,
+        "prompt_rows": 0.018,
+        "rest": 0.333
+      },
+      "2": {
+        "asks": 0.372,
+        "qkv": 0.251,
+        "head": 0.055,
+        "prompt_rows": 0.019,
+        "rest": 0.302
+      },
+      "4": {
+        "asks": 0.372,
+        "qkv": 0.284,
+        "head": 0.054,
+        "prompt_rows": 0.019,
+        "rest": 0.271
+      },
+      "8": {
+        "asks": 0.385,
+        "qkv": 0.324,
+        "head": 0.048,
+        "prompt_rows": 0.019,
+        "rest": 0.223
+      }
+    },
+    "growth_from_one_to_eight_users_ms": {
+      "window": 18.81,
+      "asks": 7.73,
+      "qkv": 7.58,
+      "head": 0.84,
+      "prompt_rows": 0.39,
+      "rest": 2.29
+    },
+    "expert_and_rows_ask_ms_by_role": {
+      "1": {
+        "hosts a user and holds rows": {
+          "expert_ask_ms": 0.196,
+          "rows_ask_ms": 0.148
+        },
+        "holds rows": {
+          "expert_ask_ms": 0.236,
+          "rows_ask_ms": 0.183
+        },
+        "plain": {
+          "expert_ask_ms": 0.238,
+          "rows_ask_ms": null
+        }
+      },
+      "2": {
+        "hosts a user and holds rows": {
+          "expert_ask_ms": 0.296,
+          "rows_ask_ms": 0.218
+        },
+        "holds rows": {
+          "expert_ask_ms": 0.257,
+          "rows_ask_ms": 0.197
+        },
+        "plain": {
+          "expert_ask_ms": 0.249,
+          "rows_ask_ms": null
+        }
+      },
+      "4": {
+        "hosts a user and holds rows": {
+          "expert_ask_ms": 0.355,
+          "rows_ask_ms": 0.274
+        },
+        "holds rows": {
+          "expert_ask_ms": 0.286,
+          "rows_ask_ms": 0.221
+        },
+        "plain": {
+          "expert_ask_ms": 0.266,
+          "rows_ask_ms": null
+        }
+      },
+      "8": {
+        "hosts a user and holds rows": {
+          "expert_ask_ms": 0.444,
+          "rows_ask_ms": 0.366
+        },
+        "plain": {
+          "expert_ask_ms": 0.289,
+          "rows_ask_ms": null
+        }
+      }
+    },
+    "step_profile": {
+      "1": {
+        "decode_step_ms": 16.23,
+        "prompt_step_ms": 55.6,
+        "decode": {
+          "embed": 0.004,
+          "input_norm": 0.11,
+          "qkv": 4.383,
+          "qk_norm_rope": 0.187,
+          "attend": 0.789,
+          "out_projection": 2.758,
+          "residual_post_norm": 0.202,
+          "route": 0.51,
+          "experts": 5.729,
+          "combine": 0.221,
+          "head": 0.906,
+          "argmax": 0.028,
+          "observe": 0.217
+        },
+        "prompt": {
+          "embed": 0.01,
+          "input_norm": 0.48,
+          "qkv": 10.08,
+          "qk_norm_rope": 0.74,
+          "attend": 0.85,
+          "out_projection": 8.17,
+          "residual_post_norm": 0.71,
+          "route": 1.53,
+          "experts": 28.49,
+          "combine": 1.1,
+          "head": 0.92,
+          "argmax": 0.03,
+          "observe": 0.68
+        },
+        "decode_covered": 0.989,
+        "own_phases_ms": 5.03,
+        "own_share": 0.31,
+        "largest_own_phase": [
+          "out_projection",
+          2.758
+        ]
+      },
+      "2": {
+        "decode_step_ms": 19.36,
+        "prompt_step_ms": 71.5,
+        "decode": {
+          "embed": 0.004,
+          "input_norm": 0.114,
+          "qkv": 5.474,
+          "qk_norm_rope": 0.192,
+          "attend": 0.837,
+          "out_projection": 3.114,
+          "residual_post_norm": 0.206,
+          "route": 0.583,
+          "experts": 7.005,
+          "combine": 0.222,
+          "head": 1.158,
+          "argmax": 0.028,
+          "observe": 0.224
+        },
+        "prompt": {
+          "embed": 0.02,
+          "input_norm": 0.53,
+          "qkv": 12.93,
+          "qk_norm_rope": 0.83,
+          "attend": 0.97,
+          "out_projection": 9.14,
+          "residual_post_norm": 0.81,
+          "route": 1.68,
+          "experts": 39.48,
+          "combine": 1.23,
+          "head": 1.2,
+          "argmax": 0.03,
+          "observe": 0.69
+        },
+        "decode_covered": 0.99,
+        "own_phases_ms": 5.52,
+        "own_share": 0.285,
+        "largest_own_phase": [
+          "out_projection",
+          3.114
+        ]
+      },
+      "4": {
+        "decode_step_ms": 23.95,
+        "prompt_step_ms": 77.4,
+        "decode": {
+          "embed": 0.005,
+          "input_norm": 0.117,
+          "qkv": 7.523,
+          "qk_norm_rope": 0.197,
+          "attend": 0.841,
+          "out_projection": 3.544,
+          "residual_post_norm": 0.213,
+          "route": 0.672,
+          "experts": 8.746,
+          "combine": 0.226,
+          "head": 1.388,
+          "argmax": 0.029,
+          "observe": 0.234
+        },
+        "prompt": {
+          "embed": 0.02,
+          "input_norm": 0.49,
+          "qkv": 15.36,
+          "qk_norm_rope": 0.79,
+          "attend": 0.86,
+          "out_projection": 9.21,
+          "residual_post_norm": 0.76,
+          "route": 1.73,
+          "experts": 42.9,
+          "combine": 1.15,
+          "head": 1.43,
+          "argmax": 0.03,
+          "observe": 0.71
+        },
+        "decode_covered": 0.991,
+        "own_phases_ms": 6.08,
+        "own_share": 0.254,
+        "largest_own_phase": [
+          "out_projection",
+          3.544
+        ]
+      },
+      "8": {
+        "decode_step_ms": 33.73,
+        "prompt_step_ms": 108.7,
+        "decode": {
+          "embed": 0.006,
+          "input_norm": 0.122,
+          "qkv": 12.044,
+          "qk_norm_rope": 0.211,
+          "attend": 0.882,
+          "out_projection": 4.344,
+          "residual_post_norm": 0.232,
+          "route": 0.762,
+          "experts": 12.63,
+          "combine": 0.238,
+          "head": 1.733,
+          "argmax": 0.031,
+          "observe": 0.252
+        },
+        "prompt": {
+          "embed": 0.02,
+          "input_norm": 0.54,
+          "qkv": 22.13,
+          "qk_norm_rope": 0.84,
+          "attend": 0.92,
+          "out_projection": 11.01,
+          "residual_post_norm": 0.84,
+          "route": 2.16,
+          "experts": 64.28,
+          "combine": 1.24,
+          "head": 1.79,
+          "argmax": 0.03,
+          "observe": 0.81
+        },
+        "decode_covered": 0.993,
+        "own_phases_ms": 7.08,
+        "own_share": 0.21,
+        "largest_own_phase": [
+          "out_projection",
+          4.344
+        ]
+      }
+    },
+    "owners": {
+      "cpu_ms_per_token_mean": 6.443,
+      "cpu_ms_per_token_by_node": [
+        7.91,
+        8.74,
+        8.46,
+        8.1,
+        9.06,
+        8.25,
+        9.22,
+        9.39,
+        4.7,
+        3.65,
+        3.97,
+        4.05,
+        4.09,
+        4.39,
+        4.34,
+        4.75
+      ],
+      "expert_calls": 2367488,
+      "cpu_ms_per_expert_call": 0.7134,
+      "anonymous_memory_at_ready_gib": 0.537,
+      "cgroup_peak_gib": 0.567,
+      "seconds_to_first_users_round": 7.5,
+      "tokens": 16384
+    },
+    "logits": {
+      "one_hash_per_prompt": true,
+      "equal_to_perf148_shipped_plain_copies": true,
+      "equal_to_perf145_one_row_blocks_which_ran_4_5_sq": false
+    },
+    "problems": [],
+    "verdict": {
+      "session_peer_own_code_is_next": true,
+      "asks_dominate": true,
+      "one_user_speed_reading": "at least 0.98 of PERF-145",
+      "text": "no problem in the owners or users; speed off {1: 58.14, 2: 47.92, 4: 39.09, 8: 27.62} (over PERF-145 {1: 0.988, 2: 0.997, 4: 0.985, 8: 0.978}); profile on over off {1: 0.985, 2: 0.994, 4: 0.998, 8: 1.004}; token at one user {'window': 17.34, 'asks': 6.2, 'qkv': 4.14, 'head': 0.9, 'prompt_rows': 0.31, 'rest': 5.78, 'session_peer_cpus': 1.24}; own share of a decode step 0.31 with the largest ('out_projection', 2.758); asks and rows 0.597 of the token; growth {'window': 18.81, 'asks': 7.73, 'qkv': 7.58, 'head': 0.84, 'prompt_rows': 0.39, 'rest': 2.29}; logits equal to PERF-148's: True (to PERF-145's, which ran 4/5:sq: False)"
+    },
+    "rows_ask_owner_service_vs_seen": {
+      "owner_service_ms_per_ask": 0.1576,
+      "seen_by_users_ms_per_ask": 0.2925,
+      "calls": 2097152,
+      "ratio": 0.539,
+      "under_half": false
+    }
+  }
+}

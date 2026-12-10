@@ -1,0 +1,206 @@
+{
+  "status": "passed",
+  "process_id": 23996,
+  "run_id": "real-73a968e48824",
+  "transport": "quic",
+  "topology": "two private Hyper-V Windows11 guests",
+  "physical_lan": false,
+  "xdp": false,
+  "binary_sha256": "5D4F4431B3271852F68CE04D2F97EEA3552272FA21C0396D757264133575AA1F",
+  "guest_root": "C:\\MeshLab\\run",
+  "cases": [
+    {
+      "server": 0,
+      "provider_startup_seconds": 0.25621089999999996,
+      "result": {
+        "connections": 1,
+        "describe_ms": 11.3643,
+        "endpoint_setup_ms": 2.8583,
+        "requests": 10,
+        "reused_requests": 9,
+        "samples": [
+          {
+            "max_abs_error": 3.91155481338501e-08,
+            "output_elements": 2048,
+            "remote_experts": 3,
+            "sample": "pattern",
+            "wall_ms": 412.29670000000004
+          },
+          {
+            "max_abs_error": 9.458744898438454e-11,
+            "output_elements": 2048,
+            "remote_experts": 6,
+            "sample": "small",
+            "wall_ms": 334.51379999999995
+          }
+        ],
+        "status": "passed",
+        "transport": "quic"
+      },
+      "process_seconds": 1.3794716999999999,
+      "client": 1
+    },
+    {
+      "server": 1,
+      "provider_startup_seconds": 0.5499826,
+      "result": {
+        "connections": 1,
+        "describe_ms": 8.989199999999999,
+        "endpoint_setup_ms": 5.4193,
+        "requests": 8,
+        "reused_requests": 7,
+        "samples": [
+          {
+            "max_abs_error": 3.91155481338501e-08,
+            "output_elements": 2048,
+            "remote_experts": 5,
+            "sample": "pattern",
+            "wall_ms": 394.6685
+          },
+          {
+            "max_abs_error": 9.458744898438454e-11,
+            "output_elements": 2048,
+            "remote_experts": 2,
+            "sample": "small",
+            "wall_ms": 306.986
+          }
+        ],
+        "status": "passed",
+        "transport": "quic"
+      },
+      "process_seconds": 0.8216308,
+      "client": 0
+    }
+  ],
+  "faults": [
+    {
+      "exit_code": 2,
+      "watchdog_killed": false,
+      "error": "remote model mismatch",
+      "case": "catalog-mismatch",
+      "stdout_empty": true,
+      "seconds": 0.048284299999999995
+    },
+    {
+      "exit_code": 2,
+      "watchdog_killed": false,
+      "error": "remote expert error 1",
+      "case": "missing-remote-weights",
+      "stdout_empty": true,
+      "seconds": 0.09987489999999999
+    },
+    {
+      "exit_code": 2,
+      "watchdog_killed": false,
+      "error": "QUIC request deadline",
+      "case": "disconnected-peer",
+      "stdout_empty": true,
+      "seconds": 2.0391295
+    }
+  ],
+  "stages": [
+    {
+      "seconds": 43.9246347,
+      "guest": 0,
+      "stage": "boot-and-session"
+    },
+    {
+      "seconds": 40.1545655,
+      "guest": 1,
+      "stage": "boot-and-session"
+    },
+    {
+      "seconds": 22.4103153,
+      "guest": 0,
+      "file_hashes": {
+        "expert-16.safetensors": "73E2296A64059A852D014C6FDCFC96B93573170A2AE72F38D09F5F67BFA44DE0",
+        "expert-28.safetensors": "8DCB9B4E66CE5E03034A156315B1CF5F0561B0F7B320612FD13D56C435833317",
+        "oracle.json": "77F4951ED87682058E0AF25C785ECE4C50680D61BA063963672DBDCC5E25ACC9",
+        "expert-30.safetensors": "494B3B878D4DD96B6299C31987D803EF010C41F4CAAF7CC5562E1958AE78FF48",
+        "expert-22.safetensors": "E3EAE7AAB1CEEE2C3FB5F03498732AE43B3655886C95F340A3BA2F006703C4E4",
+        "expert-14.safetensors": "FBF1A3C03B165ADE07C3A2CD99A8CC935D5AFDEB1F6589D3DA13BD9723C8E374",
+        "expert-10.safetensors": "383ACDEF99402016C63895004B4DEE2633D6CA2C66E74B9253A6214EEB21E76D",
+        "router.safetensors": "78A840C90A9E1B9D4FA6FCB68663052FE5EC8F359975A7B4CA19BC67394F47D6",
+        "expert-34.safetensors": "3CB9723E4CA96C6AC7A7951D1E7363ACB26F66366F3799CE728D77204F0F5331",
+        "expert-36.safetensors": "B9C6580168A0A8FEF0AFCAF6A2FF06F01C6D386ED45677546D08A6206E054904",
+        "catalog.json": "67F9154BADF87AD0A6AA5471D3DDE86ED43A9FE0405569CCD63A99D71B0133DE"
+      },
+      "stage": "copy-hash-and-prepare",
+      "expert_ids": [
+        "expert-10.safetensors",
+        "expert-14.safetensors",
+        "expert-16.safetensors",
+        "expert-22.safetensors",
+        "expert-28.safetensors",
+        "expert-30.safetensors",
+        "expert-34.safetensors",
+        "expert-36.safetensors"
+      ]
+    },
+    {
+      "seconds": 20.001831499999998,
+      "guest": 1,
+      "file_hashes": {
+        "expert-5.safetensors": "D8332E2B715964B54E043E24B0FB1B49780ABB0A940AACE0100FD8AB45B67B16",
+        "expert-29.safetensors": "AC4BBD38CC209FC54A21FACA1E4FD049A19D7C23E1D3E8D58F8B70018C780323",
+        "oracle.json": "77F4951ED87682058E0AF25C785ECE4C50680D61BA063963672DBDCC5E25ACC9",
+        "expert-7.safetensors": "0D7DFC810A919ACA56E1A0361EA3C3E10FE8306E294F98EE9D17D568FDABABD4",
+        "router.safetensors": "78A840C90A9E1B9D4FA6FCB68663052FE5EC8F359975A7B4CA19BC67394F47D6",
+        "expert-31.safetensors": "98A2F43D1F3EA983475DDB7E2B19F686128F49CB2779ECDA6217003784BDFB1A",
+        "expert-33.safetensors": "B2238C750CF1D43E2F29F8FC1E64CDC17153C03BFC292DA6B996A8F2D4E61D49",
+        "expert-19.safetensors": "CE452CF2538B31051B898E3D6044DDFFD01EBA7201544C244D3EAF82982357D7",
+        "catalog.json": "67F9154BADF87AD0A6AA5471D3DDE86ED43A9FE0405569CCD63A99D71B0133DE"
+      },
+      "stage": "copy-hash-and-prepare",
+      "expert_ids": [
+        "expert-19.safetensors",
+        "expert-29.safetensors",
+        "expert-31.safetensors",
+        "expert-33.safetensors",
+        "expert-5.safetensors",
+        "expert-7.safetensors"
+      ]
+    }
+  ],
+  "cleanup": [
+    {
+      "result": {
+        "remaining_processes": 0,
+        "remaining_rules": 0,
+        "remaining_listeners": 0,
+        "PSComputerName": "windows-peer-a",
+        "RunspaceId": "anonymized-runspace",
+        "PSShowComputerName": true
+      },
+      "guest": 0
+    },
+    {
+      "result": {
+        "remaining_processes": 0,
+        "remaining_rules": 0,
+        "remaining_listeners": 0,
+        "PSComputerName": "windows-peer-b",
+        "RunspaceId": "anonymized-runspace",
+        "PSShowComputerName": true
+      },
+      "guest": 1
+    }
+  ],
+  "error": null,
+  "elapsed_seconds": 156.057522,
+  "boot_wait": {
+    "guest": 1,
+    "seconds": 37.588082,
+    "last_error": "An error has occurred which Windows PowerShell cannot handle. A remote session might have ended."
+  },
+  "final_vm_states": [
+    {
+      "Name": "windows-peer-a",
+      "state": "Off"
+    },
+    {
+      "Name": "windows-peer-b",
+      "state": "Off"
+    }
+  ]
+}

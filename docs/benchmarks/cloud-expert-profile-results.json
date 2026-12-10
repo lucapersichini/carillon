@@ -1,0 +1,1250 @@
+{
+  "schema": "mesh-cloud-expert-profile-summary-v1",
+  "date": "2026-10-28",
+  "source_commit": "ee7b6c15007767b94c42a3bbc3836b1ad7534d94",
+  "artifact_run": "40748994052",
+  "campaign_status": "incomplete-insufficient-campaign-lease",
+  "completed_local_samples": 12,
+  "planned_local_samples": 15,
+  "completed_predictions": 48,
+  "configuration": {
+    "nodes": 3,
+    "instance_type": "4 vCPU / 32 GiB (Intel Xeon Platinum 8375C)",
+    "storage": "64 GiB gp3 block storage per node",
+    "model": "allenai/OLMoE-1B-7B-0924",
+    "model_revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5",
+    "rust": "1.98.1",
+    "faer": "0.24.4",
+    "matrixmultiply": "0.3.10",
+    "network": "private same-AZ private network with cluster placement",
+    "kernel_threads": 1,
+    "cache_budget_bytes": 440401920,
+    "precision": "F32 numerical paths; original BF16 checkpoint shards",
+    "order": [
+      "reference,matrix,faer",
+      "matrix,faer,reference",
+      "faer,reference,matrix",
+      "matrix,faer,reference"
+    ],
+    "expert_profiling": true,
+    "executed_prompt_indices": [
+      0,
+      1
+    ],
+    "kernel_cpu_model": "not captured: optional hardware probe timed out during local the cloud CLI version startup",
+    "vcpu_and_memory": "preflight verified 4 vCPU / 32768 MiB per node",
+    "planned_order": [
+      "reference,matrix,faer",
+      "matrix,faer,reference",
+      "faer,reference,matrix",
+      "matrix,faer,reference",
+      "faer,reference,matrix"
+    ]
+  },
+  "samples": [
+    {
+      "sample": "cpu-p0-r0-faer",
+      "prompt": 0,
+      "backend": "faer",
+      "native_wall_seconds": 27.576037475,
+      "initialization_seconds": 2.398455872,
+      "first_prediction_seconds": 15.069262959,
+      "decode_tokens_per_second": 0.2400129404992979,
+      "step_wall_ms": [
+        15069.262959,
+        4160.527957,
+        4168.368887,
+        4170.429208
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "cache": {
+        "evictions": 819,
+        "hits": 188,
+        "misses": 836,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2323300,
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 25411687821
+        },
+        "decode": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 12648644243
+        },
+        "expert_compute": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 1591696300
+        },
+        "schema": "mesh-expert-profile-v1",
+        "scope": "catalog-experts-only",
+        "sha256": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 7853018161
+        },
+        "source_read": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 4117363589
+        },
+        "structure_validation": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 14189632
+        }
+      },
+      "cache_other_ns": 778472196,
+      "outside_catalog_scopes_ns": 572653354,
+      "route_count": 128,
+      "unique_layer_expert_pairs": 515,
+      "route_sha256": "d0a8e0ece84ecaecb3c796a376e5263d5c12c2829b6cf58d8e326977848f05fc",
+      "retained_raw_sha256": "d51b1782cf6b7a2c9827986b1f8b3115d699906fcd0a3ec2450f83ba69c50539"
+    },
+    {
+      "sample": "cpu-p0-r0-matrix",
+      "prompt": 0,
+      "backend": "matrix",
+      "native_wall_seconds": 30.380024945,
+      "initialization_seconds": 2.421835943,
+      "first_prediction_seconds": 16.476896036,
+      "decode_tokens_per_second": 0.21588844084853126,
+      "step_wall_ms": [
+        16476.896036,
+        4615.055102,
+        4649.736766,
+        4631.2740269999995
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "cache": {
+        "evictions": 819,
+        "hits": 188,
+        "misses": 836,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2321880,
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 25246541349
+        },
+        "decode": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 12526857481
+        },
+        "expert_compute": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 4025770509
+        },
+        "schema": "mesh-expert-profile-v1",
+        "scope": "catalog-experts-only",
+        "sha256": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 7786618720
+        },
+        "source_read": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 4166772610
+        },
+        "structure_validation": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 14449102
+        }
+      },
+      "cache_other_ns": 751843436,
+      "outside_catalog_scopes_ns": 1107713087,
+      "route_count": 128,
+      "unique_layer_expert_pairs": 515,
+      "route_sha256": "d0a8e0ece84ecaecb3c796a376e5263d5c12c2829b6cf58d8e326977848f05fc",
+      "retained_raw_sha256": "5c39364afa24e0af2c3615596511177c051df30e1e439c9f138bee48117cf3a2"
+    },
+    {
+      "sample": "cpu-p0-r0-reference",
+      "prompt": 0,
+      "backend": "reference",
+      "native_wall_seconds": 35.864413549,
+      "initialization_seconds": 2.435094053,
+      "first_prediction_seconds": 20.066311525,
+      "decode_tokens_per_second": 0.18998870884627403,
+      "step_wall_ms": [
+        20066.311525,
+        5245.905612,
+        5250.6355300000005,
+        5293.870921
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "cache": {
+        "evictions": 819,
+        "hits": 188,
+        "misses": 836,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2321972,
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 25573798745
+        },
+        "decode": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 12671578677
+        },
+        "expert_compute": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 7327958237
+        },
+        "schema": "mesh-expert-profile-v1",
+        "scope": "catalog-experts-only",
+        "sha256": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 7777223691
+        },
+        "source_read": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 4272595182
+        },
+        "structure_validation": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 14223379
+        }
+      },
+      "cache_other_ns": 838177816,
+      "outside_catalog_scopes_ns": 2962656567,
+      "route_count": 128,
+      "unique_layer_expert_pairs": 515,
+      "route_sha256": "d0a8e0ece84ecaecb3c796a376e5263d5c12c2829b6cf58d8e326977848f05fc",
+      "retained_raw_sha256": "1b6fbd71af4a41cf82e14ce0d07883781e69f2742e0bde032eecafdd04c04c2f"
+    },
+    {
+      "sample": "cpu-p0-r1-faer",
+      "prompt": 0,
+      "backend": "faer",
+      "native_wall_seconds": 27.637605047,
+      "initialization_seconds": 2.416318702,
+      "first_prediction_seconds": 15.07690798,
+      "decode_tokens_per_second": 0.23898171537186105,
+      "step_wall_ms": [
+        15076.90798,
+        4172.041370999999,
+        4173.218951,
+        4208.001317
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "cache": {
+        "evictions": 819,
+        "hits": 188,
+        "misses": 836,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2323300,
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 25467114476
+        },
+        "decode": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 12534655714
+        },
+        "expert_compute": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 1595238122
+        },
+        "schema": "mesh-expert-profile-v1",
+        "scope": "catalog-experts-only",
+        "sha256": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 7867655931
+        },
+        "source_read": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 4208827259
+        },
+        "structure_validation": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 14460852
+        }
+      },
+      "cache_other_ns": 841514720,
+      "outside_catalog_scopes_ns": 575252449,
+      "route_count": 128,
+      "unique_layer_expert_pairs": 515,
+      "route_sha256": "d0a8e0ece84ecaecb3c796a376e5263d5c12c2829b6cf58d8e326977848f05fc",
+      "retained_raw_sha256": "8b8ee901ac6ed20ea04bd88530ad3803598ee72766827c985fdcf2386fb5a311"
+    },
+    {
+      "sample": "cpu-p0-r1-matrix",
+      "prompt": 0,
+      "backend": "matrix",
+      "native_wall_seconds": 30.489048545,
+      "initialization_seconds": 2.414587893,
+      "first_prediction_seconds": 16.567032986,
+      "decode_tokens_per_second": 0.21559601514506124,
+      "step_wall_ms": [
+        16567.032986000002,
+        4628.88786,
+        4633.809321000001,
+        4652.216775
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "cache": {
+        "evictions": 819,
+        "hits": 188,
+        "misses": 836,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2321968,
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 25348799245
+        },
+        "decode": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 12581018638
+        },
+        "expert_compute": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 4046334405
+        },
+        "schema": "mesh-expert-profile-v1",
+        "scope": "catalog-experts-only",
+        "sha256": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 7788774116
+        },
+        "source_read": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 4194124195
+        },
+        "structure_validation": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 14614321
+        }
+      },
+      "cache_other_ns": 770267975,
+      "outside_catalog_scopes_ns": 1093914895,
+      "route_count": 128,
+      "unique_layer_expert_pairs": 515,
+      "route_sha256": "d0a8e0ece84ecaecb3c796a376e5263d5c12c2829b6cf58d8e326977848f05fc",
+      "retained_raw_sha256": "1c6ef9a925612a22827a497170b7ef7eaba0adf757680ae91f104cb24adff610"
+    },
+    {
+      "sample": "cpu-p0-r1-reference",
+      "prompt": 0,
+      "backend": "reference",
+      "native_wall_seconds": 35.7377956,
+      "initialization_seconds": 2.415269846,
+      "first_prediction_seconds": 20.008287582,
+      "decode_tokens_per_second": 0.1908154512014002,
+      "step_wall_ms": [
+        20008.287582,
+        5249.803085,
+        5235.109098,
+        5237.085072
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "cache": {
+        "evictions": 819,
+        "hits": 188,
+        "misses": 836,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2321900,
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 25434673637
+        },
+        "decode": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 12532334400
+        },
+        "expert_compute": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 7338029580
+        },
+        "schema": "mesh-expert-profile-v1",
+        "scope": "catalog-experts-only",
+        "sha256": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 7786814085
+        },
+        "source_read": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 4235126560
+        },
+        "structure_validation": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 13987092
+        }
+      },
+      "cache_other_ns": 866411500,
+      "outside_catalog_scopes_ns": 2965092383,
+      "route_count": 128,
+      "unique_layer_expert_pairs": 515,
+      "route_sha256": "d0a8e0ece84ecaecb3c796a376e5263d5c12c2829b6cf58d8e326977848f05fc",
+      "retained_raw_sha256": "dc7cbb63fc88f6912bd6332f0565dc6ca854ef919574d6aae39a027c21817ea1"
+    },
+    {
+      "sample": "cpu-p0-r2-faer",
+      "prompt": 0,
+      "backend": "faer",
+      "native_wall_seconds": 27.55701287,
+      "initialization_seconds": 2.40188353,
+      "first_prediction_seconds": 15.046937365,
+      "decode_tokens_per_second": 0.23995018845243893,
+      "step_wall_ms": [
+        15046.937365,
+        4167.997345,
+        4166.682803,
+        4167.914742
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "cache": {
+        "evictions": 819,
+        "hits": 188,
+        "misses": 836,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2323288,
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 25396096852
+        },
+        "decode": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 12653117773
+        },
+        "expert_compute": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 1586826878
+        },
+        "schema": "mesh-expert-profile-v1",
+        "scope": "catalog-experts-only",
+        "sha256": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 7851582981
+        },
+        "source_read": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 4080267016
+        },
+        "structure_validation": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 14477905
+        }
+      },
+      "cache_other_ns": 796651177,
+      "outside_catalog_scopes_ns": 574089140,
+      "route_count": 128,
+      "unique_layer_expert_pairs": 515,
+      "route_sha256": "d0a8e0ece84ecaecb3c796a376e5263d5c12c2829b6cf58d8e326977848f05fc",
+      "retained_raw_sha256": "baa4be7f4fed407296107642bdf8c5d7683425d6fa3fe73cd8593d821afd10a6"
+    },
+    {
+      "sample": "cpu-p0-r2-matrix",
+      "prompt": 0,
+      "backend": "matrix",
+      "native_wall_seconds": 30.616944485,
+      "initialization_seconds": 2.414468368,
+      "first_prediction_seconds": 16.568601184,
+      "decode_tokens_per_second": 0.21365661123017404,
+      "step_wall_ms": [
+        16568.601184,
+        4656.659229,
+        4695.360447999999,
+        4689.202744
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "cache": {
+        "evictions": 819,
+        "hits": 188,
+        "misses": 836,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2321924,
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 25461194290
+        },
+        "decode": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 12605257513
+        },
+        "expert_compute": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 4053021067
+        },
+        "schema": "mesh-expert-profile-v1",
+        "scope": "catalog-experts-only",
+        "sha256": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 7787030481
+        },
+        "source_read": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 4218906693
+        },
+        "structure_validation": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 14693045
+        }
+      },
+      "cache_other_ns": 835306558,
+      "outside_catalog_scopes_ns": 1102729128,
+      "route_count": 128,
+      "unique_layer_expert_pairs": 515,
+      "route_sha256": "d0a8e0ece84ecaecb3c796a376e5263d5c12c2829b6cf58d8e326977848f05fc",
+      "retained_raw_sha256": "bd086301730d990b71143132ac3edebbeed7504f2b13643aa3d0d67e5d423162"
+    },
+    {
+      "sample": "cpu-p0-r2-reference",
+      "prompt": 0,
+      "backend": "reference",
+      "native_wall_seconds": 35.776131749,
+      "initialization_seconds": 2.402644397,
+      "first_prediction_seconds": 19.943868543,
+      "decode_tokens_per_second": 0.18957732621858317,
+      "step_wall_ms": [
+        19943.868543,
+        5273.865930999999,
+        5298.940584,
+        5251.870728
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "cache": {
+        "evictions": 819,
+        "hits": 188,
+        "misses": 836,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2321968,
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 25481988858
+        },
+        "decode": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 12644934809
+        },
+        "expert_compute": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 7330371585
+        },
+        "schema": "mesh-expert-profile-v1",
+        "scope": "catalog-experts-only",
+        "sha256": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 7776307530
+        },
+        "source_read": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 4210972172
+        },
+        "structure_validation": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 13933667
+        }
+      },
+      "cache_other_ns": 835840680,
+      "outside_catalog_scopes_ns": 2963771306,
+      "route_count": 128,
+      "unique_layer_expert_pairs": 515,
+      "route_sha256": "d0a8e0ece84ecaecb3c796a376e5263d5c12c2829b6cf58d8e326977848f05fc",
+      "retained_raw_sha256": "c1f2d07413ce02641e519a717a161e76de8e0a8d73d5aac05928d92153479f5b"
+    },
+    {
+      "sample": "cpu-p1-r0-faer",
+      "prompt": 1,
+      "backend": "faer",
+      "native_wall_seconds": 29.789604997,
+      "initialization_seconds": 2.407807558,
+      "first_prediction_seconds": 17.109962483,
+      "decode_tokens_per_second": 0.23673761240846924,
+      "step_wall_ms": [
+        17109.962483,
+        4208.139496000001,
+        4221.461927,
+        4242.656142999999
+      ],
+      "generated_tokens": [
+        326,
+        310,
+        4158,
+        281
+      ],
+      "cache": {
+        "evictions": 879,
+        "hits": 256,
+        "misses": 896,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2323388,
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 1152,
+          "failures": 0,
+          "wall_ns": 27383526010
+        },
+        "decode": {
+          "calls": 896,
+          "failures": 0,
+          "wall_ns": 13587861785
+        },
+        "expert_compute": {
+          "calls": 1152,
+          "failures": 0,
+          "wall_ns": 1815034995
+        },
+        "schema": "mesh-expert-profile-v1",
+        "scope": "catalog-experts-only",
+        "sha256": {
+          "calls": 896,
+          "failures": 0,
+          "wall_ns": 8413695720
+        },
+        "source_read": {
+          "calls": 896,
+          "failures": 0,
+          "wall_ns": 4501160747
+        },
+        "structure_validation": {
+          "calls": 896,
+          "failures": 0,
+          "wall_ns": 15305767
+        }
+      },
+      "cache_other_ns": 865501991,
+      "outside_catalog_scopes_ns": 591043992,
+      "route_count": 144,
+      "unique_layer_expert_pairs": 577,
+      "route_sha256": "8c6f82f893e6eae9871c9d8f294ced68c0a56fcdd34ed4c6c6dd3f129d44de16",
+      "retained_raw_sha256": "66dc36d8094bf93625fecf97fcd98a18513b5993c50bcbc4a4438859e115bd67"
+    },
+    {
+      "sample": "cpu-p1-r0-matrix",
+      "prompt": 1,
+      "backend": "matrix",
+      "native_wall_seconds": 32.904636304,
+      "initialization_seconds": 2.418889853,
+      "first_prediction_seconds": 18.857248197,
+      "decode_tokens_per_second": 0.2136706517915792,
+      "step_wall_ms": [
+        18857.248197,
+        4659.071036,
+        4690.082646999999,
+        4691.1460720000005
+      ],
+      "generated_tokens": [
+        326,
+        310,
+        4158,
+        281
+      ],
+      "cache": {
+        "evictions": 879,
+        "hits": 256,
+        "misses": 896,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2322284,
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 1152,
+          "failures": 0,
+          "wall_ns": 27311960266
+        },
+        "decode": {
+          "calls": 896,
+          "failures": 0,
+          "wall_ns": 13524217366
+        },
+        "expert_compute": {
+          "calls": 1152,
+          "failures": 0,
+          "wall_ns": 4474623767
+        },
+        "schema": "mesh-expert-profile-v1",
+        "scope": "catalog-experts-only",
+        "sha256": {
+          "calls": 896,
+          "failures": 0,
+          "wall_ns": 8346557523
+        },
+        "source_read": {
+          "calls": 896,
+          "failures": 0,
+          "wall_ns": 4535999242
+        },
+        "structure_validation": {
+          "calls": 896,
+          "failures": 0,
+          "wall_ns": 15960600
+        }
+      },
+      "cache_other_ns": 889225535,
+      "outside_catalog_scopes_ns": 1118052271,
+      "route_count": 144,
+      "unique_layer_expert_pairs": 577,
+      "route_sha256": "8c6f82f893e6eae9871c9d8f294ced68c0a56fcdd34ed4c6c6dd3f129d44de16",
+      "retained_raw_sha256": "ac180d62a32bedc6b944b5c28e34d9e9da27e89d36bcc3a582614e440e9f76e3"
+    },
+    {
+      "sample": "cpu-p1-r0-reference",
+      "prompt": 1,
+      "backend": "reference",
+      "native_wall_seconds": 38.808571393,
+      "initialization_seconds": 2.412353645,
+      "first_prediction_seconds": 23.104829949,
+      "decode_tokens_per_second": 0.19112773698307894,
+      "step_wall_ms": [
+        23104.829949,
+        5233.184418999999,
+        5235.580506,
+        5227.54398
+      ],
+      "generated_tokens": [
+        326,
+        310,
+        4158,
+        281
+      ],
+      "cache": {
+        "evictions": 879,
+        "hits": 256,
+        "misses": 896,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2322212,
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 1152,
+          "failures": 0,
+          "wall_ns": 27278946481
+        },
+        "decode": {
+          "calls": 896,
+          "failures": 0,
+          "wall_ns": 13443024631
+        },
+        "expert_compute": {
+          "calls": 1152,
+          "failures": 0,
+          "wall_ns": 8255809486
+        },
+        "schema": "mesh-expert-profile-v1",
+        "scope": "catalog-experts-only",
+        "sha256": {
+          "calls": 896,
+          "failures": 0,
+          "wall_ns": 8350280086
+        },
+        "source_read": {
+          "calls": 896,
+          "failures": 0,
+          "wall_ns": 4552660046
+        },
+        "structure_validation": {
+          "calls": 896,
+          "failures": 0,
+          "wall_ns": 14582843
+        }
+      },
+      "cache_other_ns": 918398875,
+      "outside_catalog_scopes_ns": 3273815426,
+      "route_count": 144,
+      "unique_layer_expert_pairs": 577,
+      "route_sha256": "8c6f82f893e6eae9871c9d8f294ced68c0a56fcdd34ed4c6c6dd3f129d44de16",
+      "retained_raw_sha256": "918a6247ff45fb29fd82c6a233f533dd7fc3ef2ee71a807a9edb9e0d13e094d1"
+    }
+  ],
+  "first_prompt_summary": [
+    {
+      "backend": "reference",
+      "n": 3,
+      "wall_median_seconds": 35.776131749,
+      "decode_median_tokens_per_second": 0.18998870884627403,
+      "phase_median_seconds": {
+        "cache_access_inclusive": 25.481988858,
+        "source_read": 4.23512656,
+        "sha256": 7.777223691,
+        "structure_validation": 0.013987092,
+        "decode": 12.644934809,
+        "expert_compute": 7.330371585
+      },
+      "outside_catalog_median_seconds": 2.963771306
+    },
+    {
+      "backend": "matrix",
+      "n": 3,
+      "wall_median_seconds": 30.489048545,
+      "decode_median_tokens_per_second": 0.21559601514506124,
+      "phase_median_seconds": {
+        "cache_access_inclusive": 25.348799245,
+        "source_read": 4.194124195,
+        "sha256": 7.787030481,
+        "structure_validation": 0.014614321,
+        "decode": 12.581018638,
+        "expert_compute": 4.046334405
+      },
+      "outside_catalog_median_seconds": 1.102729128
+    },
+    {
+      "backend": "faer",
+      "n": 3,
+      "wall_median_seconds": 27.576037475,
+      "decode_median_tokens_per_second": 0.23995018845243893,
+      "phase_median_seconds": {
+        "cache_access_inclusive": 25.411687821,
+        "source_read": 4.117363589,
+        "sha256": 7.853018161,
+        "structure_validation": 0.014460852,
+        "decode": 12.648644243,
+        "expert_compute": 1.5916963
+      },
+      "outside_catalog_median_seconds": 0.57408914
+    }
+  ],
+  "numerical_verification": {
+    "schema": "mesh-retained-native-oracle-chain-v1",
+    "method": "Exact float-list/token/route identity with retained previous native outputs independently cloud-checked from original BF16 shards. No new oracle execution; not a fresh cloud campaign oracle pass.",
+    "previous_source": "1307bb21aae49ad51f5643a015c0dfa4569c943e",
+    "previous_oracle_sha256": "02ccd0d8cba0ca8864eff175244d2c15b2d34e2ec32962d5ed589e5911397abf",
+    "samples": [
+      {
+        "sample": "cpu-p0-r0-faer",
+        "exactly_equal_to_previous_checked_native": true,
+        "values": 201216,
+        "prior_native_sha256": "bc08a0da6dd610995e50357fe116759c4aceac333b53b00185158aef4f305f46",
+        "current_native_sha256": "d51b1782cf6b7a2c9827986b1f8b3115d699906fcd0a3ec2450f83ba69c50539",
+        "prior_gold_max_abs_error": 8.344650268554688e-06
+      },
+      {
+        "sample": "cpu-p0-r0-matrix",
+        "exactly_equal_to_previous_checked_native": true,
+        "values": 201216,
+        "prior_native_sha256": "53266d4546787e818ebd6c6b32feb562db21154c0e8c2ead7d68f72d1e1b75cc",
+        "current_native_sha256": "5c39364afa24e0af2c3615596511177c051df30e1e439c9f138bee48117cf3a2",
+        "prior_gold_max_abs_error": 1.239776611328125e-05
+      },
+      {
+        "sample": "cpu-p0-r0-reference",
+        "exactly_equal_to_previous_checked_native": true,
+        "values": 201216,
+        "prior_native_sha256": "5d748e0d71e6ea41070fde182bfcbdf629c023aa64e8b3a76269c06efb0d522b",
+        "current_native_sha256": "1b6fbd71af4a41cf82e14ce0d07883781e69f2742e0bde032eecafdd04c04c2f",
+        "prior_gold_max_abs_error": 3.3855438232421875e-05
+      },
+      {
+        "sample": "cpu-p0-r1-faer",
+        "exactly_equal_to_previous_checked_native": true,
+        "values": 201216,
+        "prior_native_sha256": "9829f38ac11a04b48711fcd56c3e367b97b6e8d69e0736fe94383ec197badc92",
+        "current_native_sha256": "8b8ee901ac6ed20ea04bd88530ad3803598ee72766827c985fdcf2386fb5a311",
+        "prior_gold_max_abs_error": 8.344650268554688e-06
+      },
+      {
+        "sample": "cpu-p0-r1-matrix",
+        "exactly_equal_to_previous_checked_native": true,
+        "values": 201216,
+        "prior_native_sha256": "864d7c55a3c036539480556c0f623cf30f8d59f43d790e77916f42d425beefb9",
+        "current_native_sha256": "1c6ef9a925612a22827a497170b7ef7eaba0adf757680ae91f104cb24adff610",
+        "prior_gold_max_abs_error": 1.239776611328125e-05
+      },
+      {
+        "sample": "cpu-p0-r1-reference",
+        "exactly_equal_to_previous_checked_native": true,
+        "values": 201216,
+        "prior_native_sha256": "eb978edc49c67114b4bee22073e4f0064a131493447883a3d4d114e377046997",
+        "current_native_sha256": "dc7cbb63fc88f6912bd6332f0565dc6ca854ef919574d6aae39a027c21817ea1",
+        "prior_gold_max_abs_error": 3.3855438232421875e-05
+      },
+      {
+        "sample": "cpu-p0-r2-faer",
+        "exactly_equal_to_previous_checked_native": true,
+        "values": 201216,
+        "prior_native_sha256": "17777ea45d8bb8314fb019222ddda4e95eca893bdede6ad8825ab905b0191233",
+        "current_native_sha256": "baa4be7f4fed407296107642bdf8c5d7683425d6fa3fe73cd8593d821afd10a6",
+        "prior_gold_max_abs_error": 8.344650268554688e-06
+      },
+      {
+        "sample": "cpu-p0-r2-matrix",
+        "exactly_equal_to_previous_checked_native": true,
+        "values": 201216,
+        "prior_native_sha256": "4d918602daed3653cde0f74ad6f3891fc90758298cb290d4808955e0c9f361b4",
+        "current_native_sha256": "bd086301730d990b71143132ac3edebbeed7504f2b13643aa3d0d67e5d423162",
+        "prior_gold_max_abs_error": 1.239776611328125e-05
+      },
+      {
+        "sample": "cpu-p0-r2-reference",
+        "exactly_equal_to_previous_checked_native": true,
+        "values": 201216,
+        "prior_native_sha256": "7e7fdf8a819e9eb4d0e8709ffb9b6023f059f16a8f56b0d06e07c21b06ff1cba",
+        "current_native_sha256": "c1f2d07413ce02641e519a717a161e76de8e0a8d73d5aac05928d92153479f5b",
+        "prior_gold_max_abs_error": 3.3855438232421875e-05
+      },
+      {
+        "sample": "cpu-p1-r0-faer",
+        "exactly_equal_to_previous_checked_native": true,
+        "values": 201216,
+        "prior_native_sha256": "d3788756bb8dfefb07f305f96d9ebfe16247604b3888d8a24a03ac0a10eecb3c",
+        "current_native_sha256": "66dc36d8094bf93625fecf97fcd98a18513b5993c50bcbc4a4438859e115bd67",
+        "prior_gold_max_abs_error": 1.239776611328125e-05
+      },
+      {
+        "sample": "cpu-p1-r0-matrix",
+        "exactly_equal_to_previous_checked_native": true,
+        "values": 201216,
+        "prior_native_sha256": "2ce225cdc6cb20d05746b2f3575de28a4bc6b6b8a3c91fe8fa692647e043374a",
+        "current_native_sha256": "ac180d62a32bedc6b944b5c28e34d9e9da27e89d36bcc3a582614e440e9f76e3",
+        "prior_gold_max_abs_error": 1.3828277587890625e-05
+      },
+      {
+        "sample": "cpu-p1-r0-reference",
+        "exactly_equal_to_previous_checked_native": true,
+        "values": 201216,
+        "prior_native_sha256": "6051128bdeeb50f6f5268f620fdc7cd34a509a03a45bc19d1ed8c72748689522",
+        "current_native_sha256": "918a6247ff45fb29fd82c6a233f533dd7fc3ef2ee71a807a9edb9e0d13e094d1",
+        "prior_gold_max_abs_error": 4.00543212890625e-05
+      }
+    ]
+  },
+  "fresh_cloud_oracle_executed": false,
+  "cloud_fault_checks_executed": 0,
+  "cloud_recovery_executed": false,
+  "phase_wall_seconds": {
+    "provisioning_readiness": 338.266881,
+    "runtime_staging_capabilities": 409.193568,
+    "cloud_downloads": 221.046034,
+    "conversion_reference_install": 259.977413,
+    "checkpoint_distribution_to_plan": 109.369115,
+    "cpu_samples_to_lease_failure": 766.138711,
+    "failed_to_stack_deletion": 245.632766,
+    "stack_deletion_verification": 677.099263
+  },
+  "operator_commands": {
+    "schema": "mesh-operator-command-costs-v1",
+    "scope": "captured CLI command wall, includes process startup/network/service; overlaps controller phases and hardware probe, do not add to them",
+    "commands": [
+      {
+        "hardware_probe": false,
+        "service": "stack",
+        "action": "create-stack",
+        "outcome": "completed",
+        "calls": 1,
+        "sum_seconds": 9.725586000000476,
+        "median_seconds": 9.725586000000476
+      },
+      {
+        "hardware_probe": false,
+        "service": "stack",
+        "action": "delete-stack",
+        "outcome": "completed",
+        "calls": 1,
+        "sum_seconds": 15.747686100017745,
+        "median_seconds": 15.747686100017745
+      },
+      {
+        "hardware_probe": false,
+        "service": "stack",
+        "action": "describe-stacks",
+        "outcome": "completed",
+        "calls": 42,
+        "sum_seconds": 497.3454078998766,
+        "median_seconds": 15.418852749993675
+      },
+      {
+        "hardware_probe": false,
+        "service": "stack",
+        "action": "list-stack-resources",
+        "outcome": "completed",
+        "calls": 1,
+        "sum_seconds": 15.750477699999465,
+        "median_seconds": 15.750477699999465
+      },
+      {
+        "hardware_probe": false,
+        "service": "stack",
+        "action": "validate-template",
+        "outcome": "completed",
+        "calls": 1,
+        "sum_seconds": 4.799456099994131,
+        "median_seconds": 4.799456099994131
+      },
+      {
+        "hardware_probe": false,
+        "service": "vm",
+        "action": "describe-availability-zones",
+        "outcome": "completed",
+        "calls": 1,
+        "sum_seconds": 6.260153999988688,
+        "median_seconds": 6.260153999988688
+      },
+      {
+        "hardware_probe": false,
+        "service": "vm",
+        "action": "describe-images",
+        "outcome": "completed",
+        "calls": 1,
+        "sum_seconds": 7.919266700002481,
+        "median_seconds": 7.919266700002481
+      },
+      {
+        "hardware_probe": false,
+        "service": "vm",
+        "action": "describe-instance-type-offerings",
+        "outcome": "completed",
+        "calls": 1,
+        "sum_seconds": 10.968509999991511,
+        "median_seconds": 10.968509999991511
+      },
+      {
+        "hardware_probe": false,
+        "service": "vm",
+        "action": "describe-instance-types",
+        "outcome": "completed",
+        "calls": 1,
+        "sum_seconds": 10.02335149999999,
+        "median_seconds": 10.02335149999999
+      },
+      {
+        "hardware_probe": false,
+        "service": "vm",
+        "action": "describe-instances",
+        "outcome": "completed",
+        "calls": 4,
+        "sum_seconds": 60.989245899996604,
+        "median_seconds": 15.090414250000322
+      },
+      {
+        "hardware_probe": false,
+        "service": "vm",
+        "action": "describe-volumes",
+        "outcome": "completed",
+        "calls": 1,
+        "sum_seconds": 15.972984399995767,
+        "median_seconds": 15.972984399995767
+      },
+      {
+        "hardware_probe": false,
+        "service": "access",
+        "action": "get-role",
+        "outcome": "completed",
+        "calls": 1,
+        "sum_seconds": 6.641767900000559,
+        "median_seconds": 6.641767900000559
+      },
+      {
+        "hardware_probe": false,
+        "service": "access",
+        "action": "simulate-custom-policy",
+        "outcome": "completed",
+        "calls": 12,
+        "sum_seconds": 68.87026790001255,
+        "median_seconds": 4.786401950004802
+      },
+      {
+        "hardware_probe": false,
+        "service": "pricing",
+        "action": "get-products",
+        "outcome": "completed",
+        "calls": 1,
+        "sum_seconds": 4.9102790000033565,
+        "median_seconds": 4.9102790000033565
+      },
+      {
+        "hardware_probe": false,
+        "service": "storage",
+        "action": "head-object",
+        "outcome": "completed",
+        "calls": 1,
+        "sum_seconds": 14.462179900001502,
+        "median_seconds": 14.462179900001502
+      },
+      {
+        "hardware_probe": false,
+        "service": "service-quotas",
+        "action": "get-service-quota",
+        "outcome": "completed",
+        "calls": 1,
+        "sum_seconds": 4.559093000003486,
+        "median_seconds": 4.559093000003486
+      },
+      {
+        "hardware_probe": false,
+        "service": "remote-command",
+        "action": "describe-instance-information",
+        "outcome": "completed",
+        "calls": 8,
+        "sum_seconds": 74.11933360001422,
+        "median_seconds": 11.981959949996963
+      },
+      {
+        "hardware_probe": false,
+        "service": "remote-command",
+        "action": "get-command-invocation",
+        "outcome": "completed",
+        "calls": 68,
+        "sum_seconds": 1099.8919741000138,
+        "median_seconds": 16.398482299991883
+      },
+      {
+        "hardware_probe": false,
+        "service": "remote-command",
+        "action": "send-command",
+        "outcome": "completed",
+        "calls": 28,
+        "sum_seconds": 452.32594520000566,
+        "median_seconds": 15.99225190001016
+      },
+      {
+        "hardware_probe": false,
+        "service": "token",
+        "action": "get-caller-identity",
+        "outcome": "completed",
+        "calls": 5,
+        "sum_seconds": 41.5370786000276,
+        "median_seconds": 6.959065999995801
+      }
+    ]
+  },
+  "cleanup": {
+    "stack_deleted": true,
+    "active_owned_instances": 0,
+    "owned_volumes": 0,
+    "temporary_role_deleted": true,
+    "verified_at_utc": "2026-10-28T20:01:13.396568+00:00"
+  },
+  "budget": {
+    "prior_reserved_usd": "6.86",
+    "new_campaign_upper_usd": "4.02",
+    "prospective_total_stressed_eur": "12.59",
+    "limit_eur": "15",
+    "credits_deducted": 0,
+    "final_bill": false
+  },
+  "limitations": [
+    "Only first two prompts; third prompt/faults/recovery/new oracle not run due lease admission failure.",
+    "Three repetitions for prompt 0, one for prompt 1, none for prompt 2.",
+    "Exact equality to previous independently checked native evidence is a retained-evidence chain, not a new independent oracle execution.",
+    "One numerical thread; 420 MiB decoded cache; new native process per request; OS file cache/order not controlled.",
+    "Read clocks include OS cache and scheduling; do not identify physical SSD latency.",
+    "Phase medians are not additive; inclusive cache contains read/hash/validation/decode.",
+    "Profiling observer overhead has no matched on/off measurement.",
+    "No current exact CPU model measurement; previous CPU identity must not be assumed.",
+    "Not best multicore/resident CPU, optimized remote backend, capacity beyond one host, longer-session or multi-user performance."
+  ]
+}

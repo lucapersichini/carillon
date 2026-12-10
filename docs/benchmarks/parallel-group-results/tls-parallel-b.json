@@ -1,0 +1,212 @@
+{
+  "scope": "one Windows host; two authenticated control clients, shared CPU model and optional separate expert process, fixed two-step trace; loopback only",
+  "sampled_combined_peak_working_set_bytes": 2888007680,
+  "untrusted": {
+    "scope": "untrusted TLS rejected",
+    "status": "passed"
+  },
+  "capacity": {
+    "scope": "capacity",
+    "status": "passed"
+  },
+  "expert_transport": "tls",
+  "idle_wait_ms": 6050.5466,
+  "clients": [
+    {
+      "cancelled": true,
+      "predictions": 2,
+      "replay_rejected": true,
+      "status": "passed",
+      "wall_ms": 25696.690700000003,
+      "wrong_position_rejected": true
+    },
+    {
+      "cancelled": true,
+      "predictions": 2,
+      "replay_rejected": true,
+      "status": "passed",
+      "wall_ms": 25702.887300000002,
+      "wrong_position_rejected": true
+    }
+  ],
+  "worker_failure_checks": [
+    {
+      "scope": "worker disconnected, no local fallback, failed context released",
+      "status": "passed",
+      "wall_ms": 2105.1438
+    },
+    {
+      "scope": "worker disconnected, no local fallback, failed context released",
+      "status": "passed",
+      "wall_ms": 2075.141
+    }
+  ],
+  "probe": {
+    "scope": "probe",
+    "status": "passed"
+  },
+  "generation_wall_ms": 25810.8629,
+  "queue_timing_scope": "after authenticated decode until serial backend dispatch",
+  "kernel_preemption": false,
+  "resident_sample_interval_ms": 100,
+  "parallel_experts": true,
+  "abandoned": {
+    "scope": "abandon",
+    "status": "passed"
+  },
+  "server": {
+    "cache": {
+      "hits": 4,
+      "misses": 286,
+      "resident_bytes": 880803840
+    },
+    "dense_admission_bytes": 1494761472,
+    "events": [
+      {
+        "comparison": {
+          "hidden": {
+            "max_abs_error": 3.24249267578125e-05,
+            "values": 2048
+          },
+          "logits": {
+            "absolute_tolerance": 0.0001,
+            "max_abs_error": 5.435943603515625e-05,
+            "original_component_tolerance_violations": 27,
+            "relative_tolerance": 0.0002,
+            "values": 50304
+          }
+        },
+        "expert_execution_ms": 890.5406000000002,
+        "group_dispatch": {
+          "configured_max_lanes": 2,
+          "dispatch_wall_ms": 5825.5584,
+          "groups": 16,
+          "local_lane_ms": 4843.6363999999985,
+          "parallel_groups": 16,
+          "remote_lane_ms": 4509.6947
+        },
+        "next_token_id": 806,
+        "position": 0,
+        "provider_prepare_ms": 3952.8133000000003,
+        "remote_calls": 60,
+        "remote_invocation_ms": 4509.489900000001,
+        "session_ordinal": 1,
+        "wall_ms": 6568.9283
+      },
+      {
+        "comparison": {
+          "hidden": {
+            "max_abs_error": 3.24249267578125e-05,
+            "values": 2048
+          },
+          "logits": {
+            "absolute_tolerance": 0.0001,
+            "max_abs_error": 5.435943603515625e-05,
+            "original_component_tolerance_violations": 27,
+            "relative_tolerance": 0.0002,
+            "values": 50304
+          }
+        },
+        "expert_execution_ms": 883.3443999999995,
+        "group_dispatch": {
+          "configured_max_lanes": 2,
+          "dispatch_wall_ms": 5646.7985,
+          "groups": 16,
+          "local_lane_ms": 4701.2189,
+          "parallel_groups": 16,
+          "remote_lane_ms": 4362.8135999999995
+        },
+        "next_token_id": 806,
+        "position": 0,
+        "provider_prepare_ms": 3817.6283,
+        "remote_calls": 60,
+        "remote_invocation_ms": 4362.612899999999,
+        "session_ordinal": 2,
+        "wall_ms": 6366.4675
+      },
+      {
+        "comparison": {
+          "hidden": {
+            "max_abs_error": 1.9073486328125e-06,
+            "values": 2048
+          },
+          "logits": {
+            "absolute_tolerance": 0.0001,
+            "max_abs_error": 2.765655517578125e-05,
+            "original_component_tolerance_violations": 0,
+            "relative_tolerance": 0.0002,
+            "values": 50304
+          }
+        },
+        "expert_execution_ms": 936.9210000000003,
+        "group_dispatch": {
+          "configured_max_lanes": 2,
+          "dispatch_wall_ms": 5584.4288000000015,
+          "groups": 16,
+          "local_lane_ms": 4816.1322,
+          "parallel_groups": 16,
+          "remote_lane_ms": 3870.7104000000004
+        },
+        "next_token_id": 2181,
+        "position": 1,
+        "provider_prepare_ms": 3878.9525999999996,
+        "remote_calls": 55,
+        "remote_invocation_ms": 3870.5359999999964,
+        "session_ordinal": 1,
+        "wall_ms": 6298.3838
+      },
+      {
+        "comparison": {
+          "hidden": {
+            "max_abs_error": 1.9073486328125e-06,
+            "values": 2048
+          },
+          "logits": {
+            "absolute_tolerance": 0.0001,
+            "max_abs_error": 2.765655517578125e-05,
+            "original_component_tolerance_violations": 0,
+            "relative_tolerance": 0.0002,
+            "values": 50304
+          }
+        },
+        "expert_execution_ms": 937.5964000000002,
+        "group_dispatch": {
+          "configured_max_lanes": 2,
+          "dispatch_wall_ms": 5732.409800000001,
+          "groups": 16,
+          "local_lane_ms": 4948.630499999999,
+          "parallel_groups": 16,
+          "remote_lane_ms": 3987.8219
+        },
+        "next_token_id": 2181,
+        "position": 1,
+        "provider_prepare_ms": 4010.7746000000006,
+        "remote_calls": 55,
+        "remote_invocation_ms": 3987.6461999999956,
+        "session_ordinal": 2,
+        "wall_ms": 6431.9980000000005
+      }
+    ],
+    "expert_transport": "tls",
+    "failed_steps": 2,
+    "final_kv_bytes": 0,
+    "final_sessions": 0,
+    "model_initialization_ms": 2830.1886999999997,
+    "parallel_groups": true,
+    "remote_calls": 232,
+    "schema": "session-service-check-v1",
+    "scope": "fixed two-step CPU model, loopback authenticated sessions; optional separate expert worker",
+    "stats": {
+      "abandoned": 0,
+      "accepted": 26,
+      "busy": 0,
+      "expired": 1,
+      "max_queue_wait_ms": 6563.0131,
+      "processed": 23,
+      "rejected": 0,
+      "replayed": 2,
+      "tls_failures": 1
+    }
+  },
+  "schema": "authenticated-session-trial-v1"
+}

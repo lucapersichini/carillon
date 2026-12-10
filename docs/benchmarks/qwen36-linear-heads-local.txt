@@ -1,0 +1,23 @@
+PERF-276: the linear layers of a node of 16 (one key head with two value heads), reading in passes. Local, one laptop
+(i7-1355U, Windows 11, AVX-VNNI, antivirus on), 2026-11-30. Random weights and inputs. The laptop's speed changes by about
+2.5 times between runs: compare within a run only.
+
+== where the time goes (qwen36-linear-parts-probe.rs, 512 rows, 2 threads, ms a row for 30 linear layers, 5 tries)
+in projection 0.45 to 0.57; decays 0.02; the rows' loop 0.46 to 0.53 (the delta rule 0.30 to 0.38, the silus 0.11 to 0.13);
+out projection 0.35 to 0.38; in all 1.28 to 1.49
+
+== the change of qwen36-linear-heads.diff (value heads side by side over a pass), final readings, medians of 15 each way
+(qwen36-linear-heads-probe.rs; ms a row for 30 linear layers, 2 threads, before -> after)
+1 key heads: the same bits and the same state over 8 passes, 1, 2 and 4 threads
+16 key heads: the same bits and the same state over 8 passes, 1, 2 and 4 threads
+a node's share, 1 rows together, 2 threads: 7.240 -> 7.399 ms a row for 30 linear layers (0.98 times); before [5.857, 6.292, 6.350, 6.500, 6.569, 6.606, 6.774, 7.240, 7.336, 7.350, 7.472, 7.501, 7.574, 7.689, 8.005] after [6.120, 6.607, 6.973, 6.989, 7.109, 7.158, 7.217, 7.399, 7.494, 7.532, 7.652, 7.671, 8.062, 8.451, 8.672]
+a node's share, 8 rows together, 2 threads: 3.112 -> 3.255 ms a row for 30 linear layers (0.96 times); before [2.730, 2.855, 2.866, 2.903, 3.008, 3.023, 3.083, 3.112, 3.297, 3.666, 3.792, 4.362, 4.831, 4.993, 6.237] after [2.908, 2.951, 3.033, 3.053, 3.079, 3.152, 3.170, 3.255, 3.275, 3.284, 3.491, 3.492, 4.093, 5.066, 5.701]
+a node's share, 64 rows together, 2 threads: 2.975 -> 2.485 ms a row for 30 linear layers (1.20 times); before [2.648, 2.652, 2.732, 2.753, 2.760, 2.791, 2.888, 2.975, 3.055, 3.195, 3.314, 3.315, 3.332, 3.394, 3.424] after [2.284, 2.324, 2.351, 2.370, 2.398, 2.404, 2.427, 2.485, 2.502, 2.536, 2.556, 2.586, 2.612, 2.784, 3.346]
+a node's share, 512 rows together, 2 threads: 3.071 -> 2.894 ms a row for 30 linear layers (1.06 times); before [2.712, 2.778, 2.887, 2.941, 2.977, 2.995, 3.024, 3.071, 3.155, 3.171, 3.177, 3.306, 3.309, 3.332, 3.388] after [2.552, 2.745, 2.781, 2.806, 2.850, 2.853, 2.879, 2.894, 2.895, 2.905, 2.947, 2.961, 2.986, 3.164, 3.230]
+a node's share, 1024 rows together, 2 threads: 3.129 -> 2.722 ms a row for 30 linear layers (1.15 times); before [2.997, 3.002, 3.025, 3.028, 3.043, 3.062, 3.105, 3.129, 3.137, 3.152, 3.156, 3.161, 3.191, 3.195, 3.205] after [2.490, 2.491, 2.600, 2.667, 2.688, 2.704, 2.720, 2.722, 2.756, 2.765, 2.779, 2.795, 2.821, 2.824, 2.960]
+
+== earlier runs of the same day, the change then with the delta rule's first two passes over the state also made one
+2 threads, 9 readings: 1 row 7.833 -> 8.217; 8 rows 3.132 -> 3.235; 64 rows 2.935 -> 2.553; 512 rows 3.455 -> 3.019
+2 threads, 15 readings: 64 rows 2.925 -> 2.557; 512 rows 3.230 -> 2.900; 1024 rows 3.242 -> 3.094
+1 thread, 9 readings: 64 rows 4.067 -> 4.016 (1.01 times); 512 rows 3.795 -> 4.024 (0.94 times): the delta rule's change
+alone gains nothing, and was taken out

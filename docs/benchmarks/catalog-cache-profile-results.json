@@ -1,0 +1,848 @@
+{
+  "architecture": "x86_64",
+  "experts": 4,
+  "hidden": 128,
+  "input": 64,
+  "kernel": "reference",
+  "os": "windows",
+  "outputs_bitwise_equal": true,
+  "records": [
+    {
+      "catalog_initialization_ns": 550600,
+      "entries_budget": 1,
+      "evictions": 7,
+      "hits": 0,
+      "misses": 8,
+      "payload_budget_bytes": 98304,
+      "phase": "empty-decoded-cache",
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 2610600
+        },
+        "decode": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 366200
+        },
+        "expert_compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 76100
+        },
+        "sha256": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 395800
+        },
+        "source_read": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 1615500
+        },
+        "structure_validation": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 45200
+        }
+      },
+      "resident_bytes": 98304,
+      "round": 0,
+      "slot": 0,
+      "wall_ns": 2695300
+    },
+    {
+      "catalog_initialization_ns": 0,
+      "entries_budget": 1,
+      "evictions": 8,
+      "hits": 0,
+      "misses": 8,
+      "payload_budget_bytes": 98304,
+      "phase": "retained-decoded-cache",
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 2481900
+        },
+        "decode": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 370900
+        },
+        "expert_compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 74600
+        },
+        "sha256": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 412400
+        },
+        "source_read": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 1472900
+        },
+        "structure_validation": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 43800
+        }
+      },
+      "resident_bytes": 98304,
+      "round": 0,
+      "slot": 0,
+      "wall_ns": 2564000
+    },
+    {
+      "catalog_initialization_ns": 463400,
+      "entries_budget": 2,
+      "evictions": 4,
+      "hits": 2,
+      "misses": 6,
+      "payload_budget_bytes": 196608,
+      "phase": "empty-decoded-cache",
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 1945500
+        },
+        "decode": {
+          "calls": 6,
+          "failures": 0,
+          "wall_ns": 295900
+        },
+        "expert_compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 74400
+        },
+        "sha256": {
+          "calls": 6,
+          "failures": 0,
+          "wall_ns": 307100
+        },
+        "source_read": {
+          "calls": 6,
+          "failures": 0,
+          "wall_ns": 1167300
+        },
+        "structure_validation": {
+          "calls": 6,
+          "failures": 0,
+          "wall_ns": 35000
+        }
+      },
+      "resident_bytes": 196608,
+      "round": 0,
+      "slot": 1,
+      "wall_ns": 2025900
+    },
+    {
+      "catalog_initialization_ns": 0,
+      "entries_budget": 2,
+      "evictions": 4,
+      "hits": 4,
+      "misses": 4,
+      "payload_budget_bytes": 196608,
+      "phase": "retained-decoded-cache",
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 1406700
+        },
+        "decode": {
+          "calls": 4,
+          "failures": 0,
+          "wall_ns": 189700
+        },
+        "expert_compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 75900
+        },
+        "sha256": {
+          "calls": 4,
+          "failures": 0,
+          "wall_ns": 224200
+        },
+        "source_read": {
+          "calls": 4,
+          "failures": 0,
+          "wall_ns": 861800
+        },
+        "structure_validation": {
+          "calls": 4,
+          "failures": 0,
+          "wall_ns": 22300
+        }
+      },
+      "resident_bytes": 196608,
+      "round": 0,
+      "slot": 1,
+      "wall_ns": 1487600
+    },
+    {
+      "catalog_initialization_ns": 498100,
+      "entries_budget": 4,
+      "evictions": 0,
+      "hits": 4,
+      "misses": 4,
+      "payload_budget_bytes": 393216,
+      "phase": "empty-decoded-cache",
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 1201400
+        },
+        "decode": {
+          "calls": 4,
+          "failures": 0,
+          "wall_ns": 203000
+        },
+        "expert_compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 78300
+        },
+        "sha256": {
+          "calls": 4,
+          "failures": 0,
+          "wall_ns": 220300
+        },
+        "source_read": {
+          "calls": 4,
+          "failures": 0,
+          "wall_ns": 700100
+        },
+        "structure_validation": {
+          "calls": 4,
+          "failures": 0,
+          "wall_ns": 22100
+        }
+      },
+      "resident_bytes": 393216,
+      "round": 0,
+      "slot": 2,
+      "wall_ns": 1285700
+    },
+    {
+      "catalog_initialization_ns": 0,
+      "entries_budget": 4,
+      "evictions": 0,
+      "hits": 8,
+      "misses": 0,
+      "payload_budget_bytes": 393216,
+      "phase": "retained-decoded-cache",
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 500
+        },
+        "decode": {
+          "calls": 0,
+          "failures": 0,
+          "wall_ns": 0
+        },
+        "expert_compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 71700
+        },
+        "sha256": {
+          "calls": 0,
+          "failures": 0,
+          "wall_ns": 0
+        },
+        "source_read": {
+          "calls": 0,
+          "failures": 0,
+          "wall_ns": 0
+        },
+        "structure_validation": {
+          "calls": 0,
+          "failures": 0,
+          "wall_ns": 0
+        }
+      },
+      "resident_bytes": 393216,
+      "round": 0,
+      "slot": 2,
+      "wall_ns": 75400
+    },
+    {
+      "catalog_initialization_ns": 437000,
+      "entries_budget": 2,
+      "evictions": 4,
+      "hits": 2,
+      "misses": 6,
+      "payload_budget_bytes": 196608,
+      "phase": "empty-decoded-cache",
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 3351300
+        },
+        "decode": {
+          "calls": 6,
+          "failures": 0,
+          "wall_ns": 455100
+        },
+        "expert_compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 141100
+        },
+        "sha256": {
+          "calls": 6,
+          "failures": 0,
+          "wall_ns": 330900
+        },
+        "source_read": {
+          "calls": 6,
+          "failures": 0,
+          "wall_ns": 2291400
+        },
+        "structure_validation": {
+          "calls": 6,
+          "failures": 0,
+          "wall_ns": 60900
+        }
+      },
+      "resident_bytes": 196608,
+      "round": 1,
+      "slot": 0,
+      "wall_ns": 3502800
+    },
+    {
+      "catalog_initialization_ns": 0,
+      "entries_budget": 2,
+      "evictions": 4,
+      "hits": 4,
+      "misses": 4,
+      "payload_budget_bytes": 196608,
+      "phase": "retained-decoded-cache",
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 1769000
+        },
+        "decode": {
+          "calls": 4,
+          "failures": 0,
+          "wall_ns": 202500
+        },
+        "expert_compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 75600
+        },
+        "sha256": {
+          "calls": 4,
+          "failures": 0,
+          "wall_ns": 225600
+        },
+        "source_read": {
+          "calls": 4,
+          "failures": 0,
+          "wall_ns": 1175300
+        },
+        "structure_validation": {
+          "calls": 4,
+          "failures": 0,
+          "wall_ns": 31200
+        }
+      },
+      "resident_bytes": 196608,
+      "round": 1,
+      "slot": 0,
+      "wall_ns": 1852300
+    },
+    {
+      "catalog_initialization_ns": 602700,
+      "entries_budget": 4,
+      "evictions": 0,
+      "hits": 4,
+      "misses": 4,
+      "payload_budget_bytes": 393216,
+      "phase": "empty-decoded-cache",
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 1429100
+        },
+        "decode": {
+          "calls": 4,
+          "failures": 0,
+          "wall_ns": 200800
+        },
+        "expert_compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 78600
+        },
+        "sha256": {
+          "calls": 4,
+          "failures": 0,
+          "wall_ns": 214900
+        },
+        "source_read": {
+          "calls": 4,
+          "failures": 0,
+          "wall_ns": 937300
+        },
+        "structure_validation": {
+          "calls": 4,
+          "failures": 0,
+          "wall_ns": 23700
+        }
+      },
+      "resident_bytes": 393216,
+      "round": 1,
+      "slot": 1,
+      "wall_ns": 1514400
+    },
+    {
+      "catalog_initialization_ns": 0,
+      "entries_budget": 4,
+      "evictions": 0,
+      "hits": 8,
+      "misses": 0,
+      "payload_budget_bytes": 393216,
+      "phase": "retained-decoded-cache",
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 600
+        },
+        "decode": {
+          "calls": 0,
+          "failures": 0,
+          "wall_ns": 0
+        },
+        "expert_compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 71300
+        },
+        "sha256": {
+          "calls": 0,
+          "failures": 0,
+          "wall_ns": 0
+        },
+        "source_read": {
+          "calls": 0,
+          "failures": 0,
+          "wall_ns": 0
+        },
+        "structure_validation": {
+          "calls": 0,
+          "failures": 0,
+          "wall_ns": 0
+        }
+      },
+      "resident_bytes": 393216,
+      "round": 1,
+      "slot": 1,
+      "wall_ns": 75000
+    },
+    {
+      "catalog_initialization_ns": 462000,
+      "entries_budget": 1,
+      "evictions": 7,
+      "hits": 0,
+      "misses": 8,
+      "payload_budget_bytes": 98304,
+      "phase": "empty-decoded-cache",
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 3055600
+        },
+        "decode": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 418800
+        },
+        "expert_compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 79500
+        },
+        "sha256": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 453100
+        },
+        "source_read": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 1930600
+        },
+        "structure_validation": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 53400
+        }
+      },
+      "resident_bytes": 98304,
+      "round": 1,
+      "slot": 2,
+      "wall_ns": 3143600
+    },
+    {
+      "catalog_initialization_ns": 0,
+      "entries_budget": 1,
+      "evictions": 8,
+      "hits": 0,
+      "misses": 8,
+      "payload_budget_bytes": 98304,
+      "phase": "retained-decoded-cache",
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 3124600
+        },
+        "decode": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 460900
+        },
+        "expert_compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 78100
+        },
+        "sha256": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 442200
+        },
+        "source_read": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 1969900
+        },
+        "structure_validation": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 49000
+        }
+      },
+      "resident_bytes": 98304,
+      "round": 1,
+      "slot": 2,
+      "wall_ns": 3211300
+    },
+    {
+      "catalog_initialization_ns": 513500,
+      "entries_budget": 4,
+      "evictions": 0,
+      "hits": 4,
+      "misses": 4,
+      "payload_budget_bytes": 393216,
+      "phase": "empty-decoded-cache",
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 1498700
+        },
+        "decode": {
+          "calls": 4,
+          "failures": 0,
+          "wall_ns": 233500
+        },
+        "expert_compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 81500
+        },
+        "sha256": {
+          "calls": 4,
+          "failures": 0,
+          "wall_ns": 220300
+        },
+        "source_read": {
+          "calls": 4,
+          "failures": 0,
+          "wall_ns": 965200
+        },
+        "structure_validation": {
+          "calls": 4,
+          "failures": 0,
+          "wall_ns": 25800
+        }
+      },
+      "resident_bytes": 393216,
+      "round": 2,
+      "slot": 0,
+      "wall_ns": 1586600
+    },
+    {
+      "catalog_initialization_ns": 0,
+      "entries_budget": 4,
+      "evictions": 0,
+      "hits": 8,
+      "misses": 0,
+      "payload_budget_bytes": 393216,
+      "phase": "retained-decoded-cache",
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 900
+        },
+        "decode": {
+          "calls": 0,
+          "failures": 0,
+          "wall_ns": 0
+        },
+        "expert_compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 73100
+        },
+        "sha256": {
+          "calls": 0,
+          "failures": 0,
+          "wall_ns": 0
+        },
+        "source_read": {
+          "calls": 0,
+          "failures": 0,
+          "wall_ns": 0
+        },
+        "structure_validation": {
+          "calls": 0,
+          "failures": 0,
+          "wall_ns": 0
+        }
+      },
+      "resident_bytes": 393216,
+      "round": 2,
+      "slot": 0,
+      "wall_ns": 77000
+    },
+    {
+      "catalog_initialization_ns": 790400,
+      "entries_budget": 1,
+      "evictions": 7,
+      "hits": 0,
+      "misses": 8,
+      "payload_budget_bytes": 98304,
+      "phase": "empty-decoded-cache",
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 3033500
+        },
+        "decode": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 496000
+        },
+        "expert_compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 78300
+        },
+        "sha256": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 448300
+        },
+        "source_read": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 1835500
+        },
+        "structure_validation": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 48100
+        }
+      },
+      "resident_bytes": 98304,
+      "round": 2,
+      "slot": 1,
+      "wall_ns": 3121100
+    },
+    {
+      "catalog_initialization_ns": 0,
+      "entries_budget": 1,
+      "evictions": 8,
+      "hits": 0,
+      "misses": 8,
+      "payload_budget_bytes": 98304,
+      "phase": "retained-decoded-cache",
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 2858200
+        },
+        "decode": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 471000
+        },
+        "expert_compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 74900
+        },
+        "sha256": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 435700
+        },
+        "source_read": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 1717400
+        },
+        "structure_validation": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 42400
+        }
+      },
+      "resident_bytes": 98304,
+      "round": 2,
+      "slot": 1,
+      "wall_ns": 2940900
+    },
+    {
+      "catalog_initialization_ns": 492700,
+      "entries_budget": 2,
+      "evictions": 4,
+      "hits": 2,
+      "misses": 6,
+      "payload_budget_bytes": 196608,
+      "phase": "empty-decoded-cache",
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 2101700
+        },
+        "decode": {
+          "calls": 6,
+          "failures": 0,
+          "wall_ns": 298500
+        },
+        "expert_compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 74100
+        },
+        "sha256": {
+          "calls": 6,
+          "failures": 0,
+          "wall_ns": 313600
+        },
+        "source_read": {
+          "calls": 6,
+          "failures": 0,
+          "wall_ns": 1313500
+        },
+        "structure_validation": {
+          "calls": 6,
+          "failures": 0,
+          "wall_ns": 35700
+        }
+      },
+      "resident_bytes": 196608,
+      "round": 2,
+      "slot": 2,
+      "wall_ns": 2183100
+    },
+    {
+      "catalog_initialization_ns": 0,
+      "entries_budget": 2,
+      "evictions": 4,
+      "hits": 4,
+      "misses": 4,
+      "payload_budget_bytes": 196608,
+      "phase": "retained-decoded-cache",
+      "profile": {
+        "cache_access_inclusive": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 1307400
+        },
+        "decode": {
+          "calls": 4,
+          "failures": 0,
+          "wall_ns": 187000
+        },
+        "expert_compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 72800
+        },
+        "sha256": {
+          "calls": 4,
+          "failures": 0,
+          "wall_ns": 209100
+        },
+        "source_read": {
+          "calls": 4,
+          "failures": 0,
+          "wall_ns": 779000
+        },
+        "structure_validation": {
+          "calls": 4,
+          "failures": 0,
+          "wall_ns": 26100
+        }
+      },
+      "resident_bytes": 196608,
+      "round": 2,
+      "slot": 2,
+      "wall_ns": 1385400
+    }
+  ],
+  "rounds": 3,
+  "schema": "mesh-authored-catalog-cache-v1",
+  "trace": [
+    0,
+    1,
+    0,
+    1,
+    2,
+    3,
+    0,
+    1
+  ],
+  "cpu_model": "13th Gen Intel(R) Core(TM) i7-1355U",
+  "ram_bytes": 34029125632,
+  "rust_version": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "build": "release; default target CPU; no native CPU flags",
+  "date": "2026-10-28",
+  "os_file_cache": "uncontrolled",
+  "profiling_overhead": "not measured",
+  "storage_type": "not independently verified; tiny authored fixture, OS-cache effects uncontrolled",
+  "source_files_sha256": {
+    "Cargo.lock": "88b65dc0fb7df466bf6ef8f2d0d42e8cb1afa0910e963bde0753caaeaaff3b9a",
+    "crates/mesh-model/examples/catalog-cache-bench.rs": "d91f80229412f7e196f8e12def91d151ba4cdb54cc64032269190cd8de9104a8",
+    "crates/mesh-model/src/profile.rs": "5e63e3e3ecf26623518b8bf9746e8b1993d03dfde8339f5f4eccd9fd62f679f4",
+    "crates/mesh-model/src/catalog.rs": "e886a08c87777ecdb73d541afa3fc947989376ffbf6b3ad3d8a73bb8d82a79a2",
+    "crates/mesh-model/src/lib.rs": "a603ea9c4747337e0e662f6101260298ad9bf21fa16b2152a321b9b5853ece98"
+  }
+}

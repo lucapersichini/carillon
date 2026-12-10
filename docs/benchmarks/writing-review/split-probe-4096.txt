@@ -1,0 +1,19 @@
+split from 4096
+context   8000, passes of 1 row(s), split           : best row 3.077 ms (mixer 2.166, experts 0.709); mixer middle of 8 2.366
+context   8000, passes of 1 row(s), whole           : best row 2.558 ms (mixer 1.666, experts 0.693); mixer middle of 8 1.739
+context   8000, passes of 1 row(s): mixer split minus whole, by pair: middle 0.692 ms, split dearer in 8 of 8
+context   8000, passes of 4 row(s), split           : best row 1.702 ms (mixer 1.073, experts 0.412); mixer middle of 8 1.255
+context   8000, passes of 4 row(s), whole           : best row 1.677 ms (mixer 1.036, experts 0.429); mixer middle of 8 1.106
+context   8000, passes of 4 row(s): mixer split minus whole, by pair: middle 0.110 ms, split dearer in 5 of 8
+context  12000, passes of 1 row(s), split           : best row 3.248 ms (mixer 2.289, experts 0.738); mixer middle of 8 2.543
+context  12000, passes of 1 row(s), whole           : best row 3.172 ms (mixer 2.167, experts 0.773); mixer middle of 8 2.422
+context  12000, passes of 1 row(s): mixer split minus whole, by pair: middle 0.188 ms, split dearer in 7 of 8
+context  12000, passes of 4 row(s), split           : best row 1.719 ms (mixer 1.094, experts 0.417); mixer middle of 8 1.229
+context  12000, passes of 4 row(s), whole           : best row 1.947 ms (mixer 1.324, experts 0.410); mixer middle of 8 1.435
+context  12000, passes of 4 row(s): mixer split minus whole, by pair: middle -0.169 ms, split dearer in 1 of 8
+context  16000, passes of 1 row(s), split           : best row 3.382 ms (mixer 2.374, experts 0.779); mixer middle of 8 2.564
+context  16000, passes of 1 row(s), whole           : best row 3.483 ms (mixer 2.497, experts 0.761); mixer middle of 8 2.548
+context  16000, passes of 1 row(s): mixer split minus whole, by pair: middle -0.017 ms, split dearer in 3 of 8
+context  16000, passes of 4 row(s), split           : best row 1.697 ms (mixer 1.078, experts 0.406); mixer middle of 8 1.226
+context  16000, passes of 4 row(s), whole           : best row 2.451 ms (mixer 1.789, experts 0.435); mixer middle of 8 1.982
+context  16000, passes of 4 row(s): mixer split minus whole, by pair: middle -0.726 ms, split dearer in 0 of 8

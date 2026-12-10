@@ -1,0 +1,10 @@
+PERF-366: the drawn run against PERF-362 (greedy), node 0, the 22 tasks both reached; medians over the tasks, and the median of each task's drawn/greedy ratio (drafts taken share: taken of read; ms a round: writing time / rounds; the 3 greedy loops: t22, t35, t06).
+tokens a round: greedy median 2.467, drawn median 2.231, drawn/greedy median 0.894
+drafts taken share: greedy median 0.796, drawn median 0.780, drawn/greedy median 0.985
+ms a round: greedy median 43.490, drawn median 42.927, drawn/greedy median 0.995
+all 22, drafts read a round: greedy 1.827, drawn 1.587, drawn/greedy median 0.861
+all 22, tokens a second: greedy 56.381, drawn 51.453, drawn/greedy median 0.911
+all 22, share of tokens from copies: greedy 0.171, drawn 0.134, drawn/greedy median 0.745
+without the 3 greedy loops, drafts read a round: greedy 1.815, drawn 1.571, drawn/greedy median 0.842
+without the 3 greedy loops, tokens a second: greedy 56.381, drawn 51.213, drawn/greedy median 0.912
+without the 3 greedy loops, share of tokens from copies: greedy 0.159, drawn 0.124, drawn/greedy median 0.743

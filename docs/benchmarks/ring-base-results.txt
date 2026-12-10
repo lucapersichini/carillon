@@ -1,0 +1,48 @@
+PERF-198 - The BASE of the ring: the levers that gain are on by default, not options. i7-1355U (2 performance + 8 efficiency cores, 12 logical CPUs), Windows 11, release, 2026-11-20, High priority, WSL not running, the made-up hybrid ring (the geometry of Nemotron 3 Nano, made-up weights, the real router's routes), one process a node, medians of 4 interleaved runs of a batch, the machine's load before each run 0 to 67 percent, median 18 to 23 (the owner's other programs), so only runs of one batch are compared. Every run checks every node's stream of the first 3 passes against the nodes run one after the other with ONE thread and summed as a tree: equal in all 104 runs.
+
+THE BASE (what `hybrid-ring-bench` and the library now do with nothing set):
+  wire              FP16, 2 bytes a value                           mesh_engine::allreduce::DEFAULT_WIRE (PERF-194)
+  threads           2 dense + 2 expert, parked pool workers          mesh_engine::hybrid_owner::default_threads() (PERF-191; 1 on a PC with fewer than 4 logical CPUs)
+  placement         the node's own thread on a core of the          mesh_peer::fast_core::pin_to_fastest_core (PERF-192); HYBRID_PLACEMENT=off to leave it to the scheduler
+                    fastest class, its sibling thread unused
+  read-ahead        the next layer's non-routed weights read        mesh_engine::read_ahead + UdpExchange (PERF-197): stops when the exchange ends; HYBRID_PREFETCH=0 to turn it off
+                    while the node waits for the exchange
+  also              the reliable authenticated UDP link (PERF-188), the butterfly (identical bits on every PC), the expert kernel (PERF-187), the one-process-a-node pool.
+NOT in the base (measured, they lose or do not pay on this PC, or are the owner's call): the overlap by halves (PERF-195), an exchange on a thread of its own (PERF-196), a helper thread that reads ahead (PERF-196), 4 + 4 threads (no gain at 1 row, up to 8 percent worse at 6), the routed experts' read-ahead (PERF-198: cannot be predicted, see routed-readahead-results.txt).
+The library carries the pieces (`default_threads`, `DEFAULT_WIRE`, `READ_AHEAD_LINES_PER_POLL`, `UdpExchange::set_read_ahead`, `fast_core`); the ring that calls them all in the product does not exist yet, the bench is its only caller.
+
+1. THE OWNER ALONE with a wait of 220 us after every layer's exchange (it stands for the exchange of a ring of 16 PCs; no exchange, so this is what a PC of its own gives the node). Pass in ms, medians of 4: all levers OFF = 1 + 1 threads, no placement, 4-byte wire, no read-ahead; BASE = nothing set.
+    1 row   OFF 37.5 (compute 26.0)   BASE 29.2 (compute 17.6)   -22 percent  [4 runs each, OFF 36.3 39.2 35.9 38.7, BASE 27.9 34.5 29.3 29.1]
+    6 rows  OFF 105.2 (compute 93.5)  BASE 72.3 (compute 60.5)   -31 percent  [OFF 107.3 103.1 110.6 101.1, BASE 72.0 72.6 75.0 71.9]
+    With nothing set at all (no HYBRID_ variable but the mode, 1 node, 1 row, wait 220): 2 + 2 threads, FP16, pass 27.3 ms (compute 15.7), the node's thread on a performance core in 100 percent of the layers, the same stream bits as the OFF run (hashes equal: threads and read-ahead change no bit, and with one node the wire is not used).
+
+2. TWO NODES ON ONE PC (the exchange is real, the loopback; the nodes SHARE this laptop's cores and memory, so it does not stand for two PCs), one lever at a time, pass / compute / exchange in ms, 4 runs each:
+    1 row                                          pass   compute  exchange  floor of a step (us)
+      all OFF                                      36.8    32.2     4.2       56
+      threads 2 + 2 only                           41.0    34.5     6.2       90
+      FP16 only                                    36.1    31.8     3.4       50
+      placement only                               37.2    33.6     3.7       50
+      read-ahead only (1 + 1 threads)              35.8    32.2     4.2       58
+      threads + FP16 + read-ahead (no placement)   41.0    33.1     7.2      100
+      threads + FP16 + placement (no read-ahead)   39.5    35.2     4.8       55
+      1 + 1 threads, FP16, placement, read-ahead   39.0    35.2     3.5       46
+      BASE (all four)                              38.9    33.0     5.7       66
+    6 rows
+      all OFF                                     127.1   111.0    13.9      152
+      threads 2 + 2 only                          141.5   113.8    29.1      257
+      FP16 only                                   121.4   112.4     8.5       90
+      placement only                              128.9   111.6    14.9      154
+      read-ahead only (1 + 1 threads)             126.7   111.8    16.3      155
+      threads + FP16 + read-ahead (no placement)  136.7   110.8    25.0      184
+      threads + FP16 + placement (no read-ahead)  169.6   141.3    27.9      103
+      1 + 1 threads, FP16, placement, read-ahead  127.7   117.2    10.4       90
+      BASE (all four)                             167.7   139.6    28.6      120
+    (a first batch of the same comparison, all OFF against BASE, 4 runs each: 1 row 36.4 -> 41.8, 6 rows 128.3 -> 171.6.)
+
+What the tables say.
+ - For the node on a PC of its own (table 1, the product's case) the base is 22 percent shorter at one row and 31 percent at six, with every bit the same.
+ - Two nodes on this one laptop do NOT gain from the base: 1 row +6 to +15 percent (the batches 38.9 / 36.8 and 41.8 / 36.4), 6 rows +32 to +34 percent. The cause is the sharing, not a lever: 2 + 2 threads a node (8 busy threads and the two nodes' own threads on 12 logical CPUs, 8 of them efficiency cores) lose 4 ms at 1 row and 14 at 6 against 1 + 1 threads by themselves (shared memory: PERF-191 saw the same, 4 + 4 threads no better than one at 2 nodes), and at 6 rows the placement on top of 2 + 2 threads costs a further 31 ms (136.7 without it, 167.7 with it, FP16 and read-ahead on in both; with 1 + 1 threads it costs nothing: 127.1 -> 128.9 alone, 121.4 for FP16 alone -> 127.7 with placement and read-ahead). HYPOTHESIS, not verified: each node pins its thread to its own fast core and removes that core's other thread from its mask, which on a laptop with TWO performance cores leaves both nodes' workers the efficiency cores alone; a PC of its own has its other performance core and all the efficiency cores for the workers (PERF-192 measured the owner alone at 6 rows, 2 + 2 threads: 54 to 56 ms with the placement and 55 to 57 without).
+ - The levers that act on the exchange show where bytes and steps are: FP16 alone cuts the 6-row exchange 13.9 -> 8.5 ms (-39 percent) and the step floor 152 -> 90 us; the placement cuts the step floor of the 2 + 2 threads' node from 90-100 to 55-66 us (the step on an efficiency core takes twice as long); the read-ahead alone does nothing here (probably because 1 + 1 threads leave it only the node's own thread to read with and the window of two nodes' exchange is about 100 us: not isolated).
+ - Not shown by any of this: the ring of 16 PCs, a real network, the Nemotron's real weights.
+
+Reproduce: cargo build --release -p mesh-peer --example hybrid-ring-bench; HYBRID_MODE=procs HYBRID_NODES=1 HYBRID_ROWS=1 HYBRID_PASSES=14 HYBRID_FAKE_WAIT_US=220 target/release/examples/hybrid-ring-bench.exe (the base); the OFF arm: HYBRID_DENSE_THREADS=1 HYBRID_EXPERT_THREADS=1 HYBRID_PLACEMENT=off HYBRID_WIRE=f32 HYBRID_PREFETCH=0.

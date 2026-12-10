@@ -1,0 +1,21 @@
+PERF-334, 2026-12-03 late evening, one Windows 11 laptop (i7-1355U), one thread. Two measurements.
+
+1. A PC's own work in a long sum of sixteen PCs on the 4-bit wire, a transport that answers at once (the ignored test time_a_halved_sum_s_own_work in
+crates/mesh-engine/src/allreduce.rs; best of 5 a line; the same bits every way). First run, a slower phase of the laptop (the temporary test before it was kept):
+
+  256 rows: rounding by value 14.48, 10.50, 11.53 ms; by vector 5.43, 5.01, 11.00 ms
+ 1024 rows: rounding by value 42.93, 45.18, 38.07 ms; by vector 19.75, 16.08, 20.92 ms
+
+Two runs of the kept test, quieter:
+
+  256 rows, rounding by value : 4.90 4.72 4.83 | 4.67 4.77 5.91 ms
+  256 rows, rounding by vector: 2.17 2.06 2.11 | 2.17 2.31 2.19 ms
+ 1024 rows, rounding by value : 21.11 20.12 20.19 | 20.68 20.25 20.99 ms
+ 1024 rows, rounding by vector: 9.08 8.56 9.53 | 10.42 9.34 9.42 ms
+
+2. The parts of that work over the 2,097,152 values of a 1,024-row sum (a temporary test, best of 7): packing in one pass 2.0 to 2.8 ms, unpacking 1.4 to 2.1,
+adding 0.7 to 1.0, rounding a vector in place a value at a time 14.5 to 25.3 ms, the same by vector 1.4 to 1.6 ms. The bytes of the whole halved sum (2.75
+vectors of 1.31 MB) are 28.8 ms of a 1 Gbit/s card.
+
+3. Eight processes of the node program on the same laptop under Linux (WSL2, 10 virtual CPUs), the sums alone: NOT usable and stopped at 500 s: a sum of one
+row took 4.4 ms against 0.16 ms on the ring of 16, 256 rows 142 ms: the processes contend for the processors.

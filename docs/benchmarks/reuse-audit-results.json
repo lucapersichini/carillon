@@ -1,0 +1,323 @@
+{
+  "schema": "mesh-authored-reuse-audit-validation-v1",
+  "os": "windows",
+  "pretrained_weights": false,
+  "network": false,
+  "cases": [
+    {
+      "case": "repeat-f32",
+      "authored": true,
+      "source_dtype": "F32",
+      "process_wall_seconds": 0.08392899998580106,
+      "result": {
+        "all_materialized_audited": true,
+        "audited_experts": 2,
+        "block_width": 32,
+        "catalog_fingerprint": "ea482806d3cd95cea5eb9d0642f6f836e69ed3bad04356e38a77745d153cac9e",
+        "catalog_open_ms": 0.9745,
+        "complete_model_coverage": false,
+        "declared_experts": 4,
+        "experts": [
+          {
+            "blocks": 12288,
+            "census_envelope_bytes": 11173888,
+            "coefficients": 393216,
+            "decoded_bytes": 1572864,
+            "elapsed_ms": 6.6646,
+            "expert_id": 0,
+            "operation_unique_blocks": 24,
+            "operation_unique_rows": 2,
+            "rows": 1280,
+            "scalar_groups": 1280,
+            "storage_unique_blocks": 1,
+            "storage_unique_rows": 2,
+            "zero_blocks": 0
+          },
+          {
+            "blocks": 12288,
+            "census_envelope_bytes": 11173888,
+            "coefficients": 393216,
+            "decoded_bytes": 1572864,
+            "elapsed_ms": 8.8032,
+            "expert_id": 1,
+            "operation_unique_blocks": 24,
+            "operation_unique_rows": 2,
+            "rows": 1280,
+            "scalar_groups": 1280,
+            "storage_unique_blocks": 1,
+            "storage_unique_rows": 2,
+            "zero_blocks": 0
+          }
+        ],
+        "limitations": "structural opportunities only; no speedup, numerical reassociation or whole-model accuracy claim",
+        "limits": {
+          "block_records": 262144,
+          "census_bytes": 268435456,
+          "decoded_bytes": 33554432,
+          "source_bytes": 67108864
+        },
+        "materialized_experts": 2,
+        "precision": "exact decoded f32 bits; supports BF16->f32 widening; signed zero distinct",
+        "schema": "mesh-catalog-reuse-audit-v1",
+        "scope": "gate/up same expert input; down separate hidden input; no cross-expert reuse",
+        "selection": "ascending materialized IDs, bounded prefix; not random",
+        "source_sha256": {
+          "audit": "37127f27960d07830dcaf018603bf4f9d9b68e2073fc90900b56ddeb7d948a5a",
+          "example": "9e62945864e1167072d29c81361290552acc2522cf60d04d5bf34145d257a7bf"
+        },
+        "timing": "per-expert elapsed includes read, SHA256, decode and census; not inference latency"
+      }
+    },
+    {
+      "case": "unique-f32",
+      "authored": true,
+      "source_dtype": "F32",
+      "process_wall_seconds": 0.05324559999280609,
+      "result": {
+        "all_materialized_audited": true,
+        "audited_experts": 2,
+        "block_width": 32,
+        "catalog_fingerprint": "b0c02281568668fdf9e5e921931ce77ba4221dfb946562d9d7fcc0c07eaadb46",
+        "catalog_open_ms": 0.6884,
+        "complete_model_coverage": true,
+        "declared_experts": 2,
+        "experts": [
+          {
+            "blocks": 12288,
+            "census_envelope_bytes": 11173888,
+            "coefficients": 393216,
+            "decoded_bytes": 1572864,
+            "elapsed_ms": 9.919,
+            "expert_id": 0,
+            "operation_unique_blocks": 12288,
+            "operation_unique_rows": 1280,
+            "rows": 1280,
+            "scalar_groups": 393216,
+            "storage_unique_blocks": 12288,
+            "storage_unique_rows": 1280,
+            "zero_blocks": 0
+          },
+          {
+            "blocks": 12288,
+            "census_envelope_bytes": 11173888,
+            "coefficients": 393216,
+            "decoded_bytes": 1572864,
+            "elapsed_ms": 11.3317,
+            "expert_id": 1,
+            "operation_unique_blocks": 12288,
+            "operation_unique_rows": 1280,
+            "rows": 1280,
+            "scalar_groups": 393216,
+            "storage_unique_blocks": 12288,
+            "storage_unique_rows": 1280,
+            "zero_blocks": 0
+          }
+        ],
+        "limitations": "structural opportunities only; no speedup, numerical reassociation or whole-model accuracy claim",
+        "limits": {
+          "block_records": 262144,
+          "census_bytes": 268435456,
+          "decoded_bytes": 33554432,
+          "source_bytes": 67108864
+        },
+        "materialized_experts": 2,
+        "precision": "exact decoded f32 bits; supports BF16->f32 widening; signed zero distinct",
+        "schema": "mesh-catalog-reuse-audit-v1",
+        "scope": "gate/up same expert input; down separate hidden input; no cross-expert reuse",
+        "selection": "ascending materialized IDs, bounded prefix; not random",
+        "source_sha256": {
+          "audit": "37127f27960d07830dcaf018603bf4f9d9b68e2073fc90900b56ddeb7d948a5a",
+          "example": "9e62945864e1167072d29c81361290552acc2522cf60d04d5bf34145d257a7bf"
+        },
+        "timing": "per-expert elapsed includes read, SHA256, decode and census; not inference latency"
+      }
+    },
+    {
+      "case": "repeat-bf16",
+      "authored": true,
+      "source_dtype": "BF16",
+      "process_wall_seconds": 0.05339519999688491,
+      "result": {
+        "all_materialized_audited": true,
+        "audited_experts": 2,
+        "block_width": 32,
+        "catalog_fingerprint": "fe792b41d321a8377573da21dd1ae30506129e6eb1e7bc1c6b2283cf374309e0",
+        "catalog_open_ms": 0.5640000000000001,
+        "complete_model_coverage": false,
+        "declared_experts": 4,
+        "experts": [
+          {
+            "blocks": 12288,
+            "census_envelope_bytes": 11173888,
+            "coefficients": 393216,
+            "decoded_bytes": 1572864,
+            "elapsed_ms": 6.7488,
+            "expert_id": 0,
+            "operation_unique_blocks": 24,
+            "operation_unique_rows": 2,
+            "rows": 1280,
+            "scalar_groups": 1280,
+            "storage_unique_blocks": 1,
+            "storage_unique_rows": 2,
+            "zero_blocks": 0
+          },
+          {
+            "blocks": 12288,
+            "census_envelope_bytes": 11173888,
+            "coefficients": 393216,
+            "decoded_bytes": 1572864,
+            "elapsed_ms": 7.3929,
+            "expert_id": 1,
+            "operation_unique_blocks": 24,
+            "operation_unique_rows": 2,
+            "rows": 1280,
+            "scalar_groups": 1280,
+            "storage_unique_blocks": 1,
+            "storage_unique_rows": 2,
+            "zero_blocks": 0
+          }
+        ],
+        "limitations": "structural opportunities only; no speedup, numerical reassociation or whole-model accuracy claim",
+        "limits": {
+          "block_records": 262144,
+          "census_bytes": 268435456,
+          "decoded_bytes": 33554432,
+          "source_bytes": 67108864
+        },
+        "materialized_experts": 2,
+        "precision": "exact decoded f32 bits; supports BF16->f32 widening; signed zero distinct",
+        "schema": "mesh-catalog-reuse-audit-v1",
+        "scope": "gate/up same expert input; down separate hidden input; no cross-expert reuse",
+        "selection": "ascending materialized IDs, bounded prefix; not random",
+        "source_sha256": {
+          "audit": "37127f27960d07830dcaf018603bf4f9d9b68e2073fc90900b56ddeb7d948a5a",
+          "example": "9e62945864e1167072d29c81361290552acc2522cf60d04d5bf34145d257a7bf"
+        },
+        "timing": "per-expert elapsed includes read, SHA256, decode and census; not inference latency"
+      }
+    }
+  ],
+  "bounded_prefix": {
+    "all_materialized_audited": false,
+    "audited_experts": 1,
+    "block_width": 32,
+    "catalog_fingerprint": "ea482806d3cd95cea5eb9d0642f6f836e69ed3bad04356e38a77745d153cac9e",
+    "catalog_open_ms": 0.5661,
+    "complete_model_coverage": false,
+    "declared_experts": 4,
+    "experts": [
+      {
+        "blocks": 12288,
+        "census_envelope_bytes": 11173888,
+        "coefficients": 393216,
+        "decoded_bytes": 1572864,
+        "elapsed_ms": 6.946199999999999,
+        "expert_id": 0,
+        "operation_unique_blocks": 24,
+        "operation_unique_rows": 2,
+        "rows": 1280,
+        "scalar_groups": 1280,
+        "storage_unique_blocks": 1,
+        "storage_unique_rows": 2,
+        "zero_blocks": 0
+      }
+    ],
+    "limitations": "structural opportunities only; no speedup, numerical reassociation or whole-model accuracy claim",
+    "limits": {
+      "block_records": 262144,
+      "census_bytes": 268435456,
+      "decoded_bytes": 33554432,
+      "source_bytes": 67108864
+    },
+    "materialized_experts": 2,
+    "precision": "exact decoded f32 bits; supports BF16->f32 widening; signed zero distinct",
+    "schema": "mesh-catalog-reuse-audit-v1",
+    "scope": "gate/up same expert input; down separate hidden input; no cross-expert reuse",
+    "selection": "ascending materialized IDs, bounded prefix; not random",
+    "source_sha256": {
+      "audit": "37127f27960d07830dcaf018603bf4f9d9b68e2073fc90900b56ddeb7d948a5a",
+      "example": "9e62945864e1167072d29c81361290552acc2522cf60d04d5bf34145d257a7bf"
+    },
+    "timing": "per-expert elapsed includes read, SHA256, decode and census; not inference latency"
+  },
+  "expected_failures": [
+    {
+      "case": "count-0",
+      "exit_code": 1,
+      "process_wall_seconds": 0.02811199999996461,
+      "stdout_empty": true
+    },
+    {
+      "case": "count-4097",
+      "exit_code": 1,
+      "process_wall_seconds": 0.028448599972762167,
+      "stdout_empty": true
+    },
+    {
+      "case": "corrupted-bundle",
+      "exit_code": 1,
+      "process_wall_seconds": 0.026509299990721047,
+      "stdout_empty": true,
+      "checksum_rejected": true
+    }
+  ],
+  "binary_sha256": "64d9ceda8d5363b12570aa8938d0bc353c6b784a6da71627a5d9af1476eb0970",
+  "harness_sha256": "fd84cba4376c72f834f191d40db0f433c92a9cd6e14a526de5568197b47b5761",
+  "validation": {
+    "workspace_tests": 313,
+    "faer_library_tests": 69,
+    "example_tests": 1,
+    "checks": [
+      {
+        "name": "fmt",
+        "seconds": 0.9082955,
+        "exit_code": 0
+      },
+      {
+        "name": "build",
+        "seconds": 1.5394102,
+        "exit_code": 0
+      },
+      {
+        "name": "workspace-test",
+        "seconds": 59.6654473,
+        "exit_code": 0
+      },
+      {
+        "name": "clippy",
+        "seconds": 2.1998909,
+        "exit_code": 0
+      },
+      {
+        "name": "model-faer",
+        "seconds": 5.7159718,
+        "exit_code": 0
+      },
+      {
+        "name": "example",
+        "seconds": 1.9433761,
+        "exit_code": 0
+      },
+      {
+        "name": "features-clippy",
+        "seconds": 3.7847251,
+        "exit_code": 0
+      },
+      {
+        "name": "release",
+        "seconds": 5.0484425,
+        "exit_code": 0
+      }
+    ],
+    "source_fingerprints_verified": true
+  },
+  "environment": {
+    "cpu": "Intel Core i7-1355U",
+    "physical_ram_bytes": 34029125632,
+    "rust": "1.98.1",
+    "safetensors": "0.6.2",
+    "profile": "release",
+    "caches_load": "uncontrolled; authored diagnostic timings only"
+  },
+  "catalog_source_sha256": "4263efd605872d60cf5c97fd60103c1c47df7649b45147a4996752a19694a7c3"
+}

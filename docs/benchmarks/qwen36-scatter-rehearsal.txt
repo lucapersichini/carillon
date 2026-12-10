@@ -1,0 +1,8 @@
+PERF-316 rehearsal, Windows laptop, 4 processes over UDP with the stand-in of 8 layers, emulated 1 Gbit/s with a switch, 4-bit wire, 1 computing thread each (oversubscribed, another job on the machine: the times mean little); script qwen36-scatter-rehearsal.py.
+
+u4-p1-fours      nodes agree; datagrams  26776; 32.7 tok/s | pass 124.2 ms: waiting 63.8 mixer 31.4 experts 23.4
+u4-p1-scattered  nodes agree; datagrams  23896; 29.8 tok/s | pass 138.8 ms: waiting 77.2 mixer 28.6 experts 21.8
+u4-p2-fours      nodes agree; datagrams  26776; 31.4 tok/s | pass 131.0 ms: waiting 61.2 mixer 34.4 experts 26.1
+u4-p2-scattered  nodes agree; datagrams  26776; 34.7 tok/s | pass 116.9 ms: waiting 51.4 mixer 35.3 experts 25.8
+u8-p2-fours      nodes agree; datagrams  50104; 38.7 tok/s | pass 210.6 ms: waiting 80.2 mixer 67.4 experts 51.9
+u8-p2-scattered  nodes agree; datagrams  44344; 42.5 tok/s | pass 193.1 ms: waiting 68.5 mixer 62.8 experts 49.9

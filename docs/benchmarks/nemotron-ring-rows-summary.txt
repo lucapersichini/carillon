@@ -1,0 +1,70 @@
+nodes with a result: 16 of 16
+integer kernel by node (CPU flags avx_vnni / avx512_vnni): [('vnni512', False, True)]
+
+scenario               kernel   rows rec   dgram passes |  pass ms  compute exchange | misses agree
+oracle                 avx2        1 -      8192    199 |     18.4      8.3      8.6 |      0   yes
+rows-avx2-r1           avx2        1 no     8192    191 |     18.0      7.9      8.6 |      0   yes
+rows-vnni-r1           vnni512     1 no     8192    191 |     17.7      7.6      8.6 |      0   yes
+rows-avx2-r2           avx2        2 no     8192     96 |     32.7     14.4     16.5 |      0   yes
+rows-vnni-r2           vnni512     2 no     8192     96 |     31.5     13.6     16.2 |      0   yes
+rows-avx2-r3           avx2        3 no     8192     64 |     46.0     24.1     19.9 |      0   yes
+rows-vnni-r3           vnni512     3 no     8192     64 |     45.8     23.1     20.6 |      0   yes
+rows-avx2-r4           avx2        4 no     8192     48 |     52.0     29.5     20.1 |      0   yes
+rows-vnni-r4           vnni512     4 no     8192     48 |     50.5     28.0     20.1 |      0   yes
+rows-avx2-r6           avx2        6 no     8192     32 |     71.9     43.0     25.7 |      0   yes
+rows-vnni-r6           vnni512     6 no     8192     32 |     68.6     39.6     25.8 |      0   yes
+rows-avx2-r8           avx2        8 no     8192     24 |     91.4     54.6     32.9 |      0   yes
+rows-vnni-r8           vnni512     8 no     8192     24 |     87.9     51.3     32.4 |      0   yes
+rows-avx2-r2-rec       avx2        2 yes    8192     96 |     40.0     18.8     16.8 |      0   yes
+rows-vnni-r2-rec       vnni512     2 yes    8192     96 |     39.0     17.9     16.8 |      0   yes
+rows-avx2-r4-rec       avx2        4 yes    8192     48 |     61.8     36.3     19.8 |      0   yes
+rows-vnni-r4-rec       vnni512     4 yes    8192     48 |     60.6     35.0     19.9 |      0   yes
+rows-avx2-r8-rec       avx2        8 yes    8192     24 |    110.2     69.0     32.4 |      0   yes
+rows-vnni-r8-rec       vnni512     8 yes    8192     24 |    107.4     65.8     33.0 |      0   yes
+dgram-1400-r1          vnni512     1 no     1400    191 |     26.5      8.3     16.6 |      0   yes
+dgram-30000-r1         vnni512     1 no    30000    191 |     19.2      7.9      9.8 |      0   yes
+dgram-1400-r4          vnni512     4 no     1400     48 |     87.8     29.3     56.1 |      0   yes
+dgram-30000-r4         vnni512     4 no    30000     48 |   1172.5     29.9   1130.0 |      0   yes
+rows-avx2-r1-again     avx2        1 no     8192    191 |     18.3      8.3      8.5 |      0   yes
+rows-vnni-r1-again     vnni512     1 no     8192    191 |     17.9      7.9      8.5 |      0   yes
+
+the line pass = a + b * (rows - 1), without the states kept (ms):
+  avx2     pass     a  21.67   b  10.12 an extra row
+  avx2     compute  a   8.83   b   6.70 an extra row
+  avx2     exchange a  11.42   b   3.06 an extra row
+  vnni512  pass     a  21.51   b   9.61 an extra row
+  vnni512  compute  a   8.56   b   6.22 an extra row
+  vnni512  exchange a  11.59   b   3.01 an extra row
+
+the kernels side by side, row by row (pass ms, compute ms; the second kernel against the first):
+  rows 1: avx2   18.0 /    7.9   vnni512   17.7 /    7.6   compute ratio 0.958, pass ratio 0.982
+  rows 2: avx2   32.7 /   14.4   vnni512   31.5 /   13.6   compute ratio 0.945, pass ratio 0.963
+  rows 3: avx2   46.0 /   24.1   vnni512   45.8 /   23.1   compute ratio 0.961, pass ratio 0.996
+  rows 4: avx2   52.0 /   29.5   vnni512   50.5 /   28.0   compute ratio 0.948, pass ratio 0.970
+  rows 6: avx2   71.9 /   43.0   vnni512   68.6 /   39.6   compute ratio 0.920, pass ratio 0.955
+  rows 8: avx2   91.4 /   54.6   vnni512   87.9 /   51.3   compute ratio 0.941, pass ratio 0.961
+  r1-again (the order effect): avx2 18.3 / 8.3   vnni512 17.9 / 7.9
+
+what keeping the Mamba-2 states costs (the rollback that never happens), pass ms without -> with:
+  avx2  rows 2:   32.7 ->   40.0 (compute 14.4 -> 18.8)
+  avx2  rows 4:   52.0 ->   61.8 (compute 29.5 -> 36.3)
+  avx2  rows 8:   91.4 ->  110.2 (compute 54.6 -> 69.0)
+  vnni  rows 2:   31.5 ->   39.0 (compute 13.6 -> 17.9)
+  vnni  rows 4:   50.5 ->   60.6 (compute 28.0 -> 35.0)
+  vnni  rows 8:   87.9 ->  107.4 (compute 51.3 -> 65.8)
+
+the datagram payload (pass ms, exchange ms; kernel vnni):
+  rows 1: 1400: 26.5 / 16.6   8192: 17.7 / 8.6   30000: 19.2 / 9.8
+  rows 4: 1400: 87.8 / 56.1   8192: 50.5 / 20.1   30000: 1172.5 / 1130.0
+
+where an extra row goes, by kind of layer (compute ms of a pass of R rows, mean over all passes of the scenario; kernel vnni, no states):
+  rows   Mamba-2 c/x                experts c/x                attention c/x             
+  1      2.13 / 3.74                4.47 / 3.90                0.97 / 0.97               
+  2      4.15 / 7.21                7.96 / 7.13                1.54 / 1.83               
+  3      8.01 / 9.62                12.41 / 8.79               2.70 / 2.19               
+  4      9.20 / 9.57                15.86 / 8.48               2.97 / 2.09               
+  6      12.41 / 12.25              22.88 / 10.99              4.30 / 2.59               
+  8      16.49 / 15.38              29.76 / 13.70              5.10 / 3.27               
+
+retransmitted datagrams of all links, by scenario:
+  oracle 51214, dgram-30000-r4 2394655, rows-avx2-r1-again 2443747, rows-vnni-r1-again 2493286

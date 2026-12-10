@@ -1,0 +1,181 @@
+{
+ "schema": "mesh-ring-of-eight-results-v1",
+ "date": "2026-11-02",
+ "kit_revision": "d291642",
+ "topology": "eight non-interruptible 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD EPYC 9R14, four cores, DDR5), an owner and a possible session peer on each; four CPUs and four expert threads in each owner; the experts of the checkpoint cut by id modulo 8",
+ "method": {
+  "settings": "ring with every expert on two owners (its residue modulo 8 and the previous one: 256 experts a node); one copy of every expert (128 a node); the first again. The owners restart between settings.",
+  "speed": "one user, 8 generations of 32 tokens, three repetitions on nodes 0, 1 and 2 with prompts 0, 1 and 2, the repetitions of the four-owner runs of earlier campaigns",
+  "references": "four owners with every expert twice: the two exact runs of PERF-121 (512 experts a node); four owners with one copy: PERF-116 with no second owner used (256 experts a node)",
+  "rule": {
+   "best_min": 1.05,
+   "same_memory_min": 1.1
+  }
+ },
+ "minutes_launch_to_cleanup": 41.3,
+ "launches": 5,
+ "references": {
+  "four_owners_every_expert_twice_tokens_per_second": [
+   29.44,
+   28.48,
+   29.38
+  ],
+  "four_owners_one_copy_tokens_per_second": [
+   24.34,
+   24.0,
+   24.86
+  ]
+ },
+ "settings": {
+  "ring-replicas": {
+   "tokens_per_second_by_repetition": [
+    33.5,
+    32.49,
+    33.54
+   ],
+   "logits_equal_to_four_owners_by_repetition": [
+    true,
+    true,
+    true
+   ],
+   "over_four_owners_every_expert_twice": {
+    "by_repetition": [
+     1.138,
+     1.1406,
+     1.1416
+    ],
+    "mean": 1.14
+   },
+   "over_four_owners_one_copy": {
+    "by_repetition": [
+     1.3764,
+     1.3535,
+     1.3488
+    ],
+    "mean": 1.3596
+   },
+   "first_repetition_where_the_time_goes": {
+    "ms_per_token": 29.85,
+    "dispatch_ms": 13.54,
+    "slowest_owner_ms": 12.91,
+    "busiest_owner_experts": 1.785,
+    "experts_from_a_second_owner": 0.179,
+    "qkv_ms": 5.0,
+    "head_ms": 1.25
+   }
+  },
+  "one-copy": {
+   "tokens_per_second_by_repetition": [
+    30.38,
+    29.43,
+    30.48
+   ],
+   "logits_equal_to_four_owners_by_repetition": [
+    true,
+    true,
+    true
+   ],
+   "over_four_owners_every_expert_twice": {
+    "by_repetition": [
+     1.0319,
+     1.0333,
+     1.0374
+    ],
+    "mean": 1.0342
+   },
+   "over_four_owners_one_copy": {
+    "by_repetition": [
+     1.2481,
+     1.2262,
+     1.2258
+    ],
+    "mean": 1.2334
+   },
+   "first_repetition_where_the_time_goes": {
+    "ms_per_token": 32.92,
+    "dispatch_ms": 17.02,
+    "slowest_owner_ms": 16.43,
+    "busiest_owner_experts": 2.462,
+    "experts_from_a_second_owner": 0.0,
+    "qkv_ms": 4.91,
+    "head_ms": 1.23
+   }
+  },
+  "ring-replicas-again": {
+   "tokens_per_second_by_repetition": [
+    33.73,
+    32.51,
+    33.44
+   ],
+   "logits_equal_to_four_owners_by_repetition": [
+    true,
+    true,
+    true
+   ],
+   "over_four_owners_every_expert_twice": {
+    "by_repetition": [
+     1.1457,
+     1.1414,
+     1.1383
+    ],
+    "mean": 1.1418
+   },
+   "over_four_owners_one_copy": {
+    "by_repetition": [
+     1.3858,
+     1.3545,
+     1.345
+    ],
+    "mean": 1.3618
+   },
+   "first_repetition_where_the_time_goes": {
+    "ms_per_token": 29.65,
+    "dispatch_ms": 13.48,
+    "slowest_owner_ms": 12.84,
+    "busiest_owner_experts": 1.785,
+    "experts_from_a_second_owner": 0.179,
+    "qkv_ms": 4.94,
+    "head_ms": 1.26
+   }
+  }
+ },
+ "four_owners_every_expert_twice_where_the_time_goes": {
+  "ms_per_token": 34.0,
+  "dispatch_ms": 15.7,
+  "slowest_owner_ms": 15.36,
+  "busiest_owner_experts": 2.134,
+  "experts_from_a_second_owner": 0.341,
+  "qkv_ms": 6.25,
+  "head_ms": 1.79
+ },
+ "logits_equal_to_four_owners_everywhere": true,
+ "verdict": {
+  "ring_with_second_copies": {
+   "tokens_per_second": [
+    33.61,
+    32.5,
+    33.49
+   ],
+   "over_one_copy": [
+    1.3811,
+    1.354,
+    1.3469
+   ],
+   "over_one_copy_mean": 1.3607,
+   "over_best": [
+    1.1418,
+    1.141,
+    1.1399
+   ],
+   "over_best_mean": 1.1409
+  },
+  "drift_between_its_two_runs": [
+   1.0068,
+   1.0007,
+   0.9971
+  ],
+  "better_use_of_the_same_memory": true,
+  "faster_than_todays_best": true,
+  "text": "eight owners with the second copies are adopted as the better use of the same memory"
+ }
+}

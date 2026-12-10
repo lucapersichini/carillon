@@ -1,0 +1,103 @@
+{
+  "cache": {
+    "evictions": 349,
+    "hits": 0,
+    "misses": 384,
+    "peak_resident_bytes": 880803840,
+    "resident_bytes": 880803840
+  },
+  "cache_payload_bytes": 524288,
+  "dense_weight_payload_bytes": 1494761472,
+  "generated_ids": [
+    510,
+    806,
+    2181
+  ],
+  "initialization_ms": 1507.114,
+  "rss_measured": false,
+  "runs": [
+    {
+      "comparison": {
+        "absolute_tolerance": 0.0001,
+        "max_abs_error": 5.435943603515625e-05,
+        "original_component_tolerance_violations": 27,
+        "relative_tolerance": 0.0002,
+        "values": 50304
+      },
+      "decoded_bytes": 6,
+      "expert_execution_ms": 788.3634000000003,
+      "head_ms": 154.3493,
+      "hidden_comparison": {
+        "max_abs_error": 3.24249267578125e-05,
+        "values": 2048
+      },
+      "input_token": 510,
+      "layer_positions": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "next_token_id": 806,
+      "position": 0,
+      "provider_prepare_ms": 4206.1674,
+      "rejected_wall_ms": null,
+      "wall_ms": 5397.266100000001
+    },
+    {
+      "comparison": {
+        "absolute_tolerance": 0.0001,
+        "max_abs_error": 2.765655517578125e-05,
+        "original_component_tolerance_violations": 0,
+        "relative_tolerance": 0.0002,
+        "values": 50304
+      },
+      "decoded_bytes": 6,
+      "expert_execution_ms": 964.4000000000002,
+      "head_ms": 107.15719999999999,
+      "hidden_comparison": {
+        "max_abs_error": 1.9073486328125e-06,
+        "values": 2048
+      },
+      "input_token": 806,
+      "layer_positions": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "next_token_id": 2181,
+      "position": 1,
+      "provider_prepare_ms": 4474.028199999998,
+      "rejected_wall_ms": 7132.4274000000005,
+      "wall_ms": 5857.0597
+    }
+  ],
+  "schema": "full-generation-check-v1",
+  "scope": "two full-depth CPU greedy predictions; one feedback token, position-one causal attention; no arbitrary prompt",
+  "stack_workspace_bytes": 1591424
+}

@@ -1,0 +1,735 @@
+PERF-191 - the made-up hybrid ring with ONE PROCESS A NODE (apps/mesh-peer/examples/hybrid-ring-bench.rs, HYBRID_MODE=procs), each node with its own pool of expert workers and 1 to 4 dense and expert threads; i7-1355U (2 P cores = logical CPUs 0-3, 8 E cores = 4-11), Windows 11, release, 2026-11-20, High priority, the owner's WSL project not running, the machine's own background load 0 to 44 percent (logged before every run: the state of this laptop drifts by up to 30 percent between batches, so only runs of the SAME batch, interleaved, are compared).
+Every run checks, and the program exits with an error otherwise: the final residual stream of every node after each of the first 3 passes has the same bits on every node AND equals the nodes run one after the other in the parent with ONE thread and summed as a tree (tree_sum_reference): "true ref true" on every line below. So the multi-thread kernels, the pooled projections and the link give the same bits as one thread.
+Columns: pass_p50_ms / pass_mean_ms = a pass of node 0 (1 row = one token), compute_ms and exchange_ms = its mean split, floor_us_per_layer = the least exchange time over the nodes in a layer (the transport), skew_us_per_layer = the longest compute less the mean (what the others wait for), node0_compute_ms_by_layer_kind = Mamba-2 (23 layers) / MoE (23) / attention (6). n=1 is the owner alone (no exchange). The first 2 passes of every run are not counted.
+
+SECTION A - the first build: the dense projections (Mamba-2, attention, head) start threads for every call (rowkernels::project)
+
+A1: owner alone, thread sweep (1 and 6 rows, two runs each)
+## rep=1 n=1 rows=1 dense=1 expert=1 masks=- load_before=4 free_gb=18.7 no-wsl 2026-11-20T09:35:44.0389864+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=20.2 pass_mean_ms=20.3 compute_ms=20.3 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=1 n=1 rows=1 dense=2 expert=2 masks=- load_before=18 free_gb=18.7 no-wsl 2026-11-20T09:35:46.8890782+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=26.4 pass_mean_ms=27.7 compute_ms=27.7 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=1 n=1 rows=1 dense=4 expert=4 masks=- load_before=10 free_gb=18.8 no-wsl 2026-11-20T09:35:49.8823390+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=34.8 pass_mean_ms=36.0 compute_ms=35.9 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=1 n=1 rows=1 dense=1 expert=4 masks=- load_before=4 free_gb=18.8 no-wsl 2026-11-20T09:35:52.9114038+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e4 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=23.0 pass_mean_ms=24.8 compute_ms=24.7 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=1 n=1 rows=1 dense=4 expert=1 masks=- load_before=17 free_gb=18.8 no-wsl 2026-11-20T09:35:55.8115802+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=4 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=38.8 pass_mean_ms=38.4 compute_ms=38.4 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=1 n=1 rows=6 dense=1 expert=1 masks=- load_before=9 free_gb=18.8 no-wsl 2026-11-20T09:35:58.8947950+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=72.7 pass_mean_ms=72.8 compute_ms=72.7 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=1 n=1 rows=6 dense=4 expert=4 masks=- load_before=7 free_gb=18.8 no-wsl 2026-11-20T09:36:03.8025673+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=71.9 pass_mean_ms=72.7 compute_ms=72.5 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=2 n=1 rows=1 dense=1 expert=1 masks=- load_before=22 free_gb=18.8 no-wsl 2026-11-20T09:36:07.4111510+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=21.9 pass_mean_ms=21.7 compute_ms=21.7 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=2 n=1 rows=1 dense=2 expert=2 masks=- load_before=19 free_gb=18.8 no-wsl 2026-11-20T09:36:10.3173814+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=29.2 pass_mean_ms=29.0 compute_ms=29.0 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=2 n=1 rows=1 dense=4 expert=4 masks=- load_before=44 free_gb=18.8 no-wsl 2026-11-20T09:36:13.3065116+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=39.1 pass_mean_ms=38.4 compute_ms=38.4 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=2 n=1 rows=1 dense=1 expert=4 masks=- load_before=8 free_gb=18.8 no-wsl 2026-11-20T09:36:16.4084495+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e4 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=20.6 pass_mean_ms=20.5 compute_ms=20.5 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=2 n=1 rows=1 dense=4 expert=1 masks=- load_before=19 free_gb=18.8 no-wsl 2026-11-20T09:36:19.2520269+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=4 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=38.2 pass_mean_ms=38.0 compute_ms=38.0 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=2 n=1 rows=6 dense=1 expert=1 masks=- load_before=16 free_gb=18.8 no-wsl 2026-11-20T09:36:22.3694953+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=88.8 pass_mean_ms=86.2 compute_ms=86.0 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=2 n=1 rows=6 dense=4 expert=4 masks=- load_before=0 free_gb=18.8 no-wsl 2026-11-20T09:36:26.1985945+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=68.1 pass_mean_ms=71.1 compute_ms=70.8 exchange_ms=0.0 exchange_us_per_layer=0
+
+A2: owner alone by layer kind
+## rep=1 n=1 rows=1 dense=1 expert=1 masks=- load_before=28 free_gb=18.7 no-wsl 2026-11-20T09:37:46.5088266+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=22.6 pass_mean_ms=23.3 compute_ms=23.3 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=6.9 moe=12.7 attention=1.5
+## rep=1 n=1 rows=1 dense=4 expert=1 masks=- load_before=28 free_gb=18.7 no-wsl 2026-11-20T09:37:49.5820067+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=4 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=38.3 pass_mean_ms=38.0 compute_ms=37.9 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=15.8 moe=14.0 attention=6.6
+## rep=1 n=1 rows=1 dense=1 expert=4 masks=- load_before=15 free_gb=18.7 no-wsl 2026-11-20T09:37:52.7856184+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e4 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=24.2 pass_mean_ms=24.4 compute_ms=24.3 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e4 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=8.4 moe=12.4 attention=1.5
+## rep=1 n=1 rows=1 dense=4 expert=4 masks=- load_before=23 free_gb=18.7 no-wsl 2026-11-20T09:37:55.7839690+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=36.7 pass_mean_ms=36.9 compute_ms=36.8 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e4 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=17.7 moe=10.6 attention=6.9
+## rep=1 n=1 rows=6 dense=1 expert=1 masks=- load_before=20 free_gb=18.8 no-wsl 2026-11-20T09:37:58.9811689+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=80.1 pass_mean_ms=77.9 compute_ms=77.7 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e1 n=1 rows=6 node0_compute_ms_by_layer_kind mamba=26.5 moe=38.7 attention=5.2
+## rep=1 n=1 rows=6 dense=4 expert=4 masks=- load_before=20 free_gb=18.7 no-wsl 2026-11-20T09:38:02.7395970+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=89.6 pass_mean_ms=87.4 compute_ms=87.1 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e4 n=1 rows=6 node0_compute_ms_by_layer_kind mamba=36.1 moe=35.1 attention=11.3
+
+A3: rings of 2 and 4 node processes
+## rep=1 n=2 rows=1 dense=1 expert=1 masks=- load_before=19 free_gb=18.8 no-wsl 2026-11-20T09:38:32.4369830+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=2 rows=1 floor_us_per_layer=45 skew_us_per_layer=35 pass_p50_ms=33.2 pass_mean_ms=35.4 compute_ms=31.4 exchange_ms=4.0 exchange_us_per_layer=76
+hybrid_ring procs_d1_e1 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=9.0 moe=17.8 attention=1.9
+## rep=1 n=2 rows=1 dense=1 expert=4 masks=- load_before=13 free_gb=18.7 no-wsl 2026-11-20T09:38:36.0912122+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=1 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e4 n=2 rows=1 floor_us_per_layer=71 skew_us_per_layer=20 pass_p50_ms=39.5 pass_mean_ms=40.2 compute_ms=35.5 exchange_ms=4.6 exchange_us_per_layer=89
+hybrid_ring procs_d1_e4 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=11.4 moe=19.0 attention=2.2
+## rep=1 n=2 rows=1 dense=2 expert=2 masks=- load_before=32 free_gb=18.8 no-wsl 2026-11-20T09:38:39.6448406+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=2 rows=1 floor_us_per_layer=86 skew_us_per_layer=55 pass_p50_ms=54.7 pass_mean_ms=55.2 compute_ms=48.0 exchange_ms=7.2 exchange_us_per_layer=139
+hybrid_ring procs_d2_e2 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=19.6 moe=19.0 attention=6.4
+## rep=1 n=2 rows=1 dense=4 expert=4 masks=- load_before=31 free_gb=18.7 no-wsl 2026-11-20T09:38:43.4109936+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=2 rows=1 floor_us_per_layer=104 skew_us_per_layer=35 pass_p50_ms=62.8 pass_mean_ms=63.1 compute_ms=56.2 exchange_ms=6.8 exchange_us_per_layer=131
+hybrid_ring procs_d4_e4 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=24.5 moe=18.8 attention=10.0
+## rep=1 n=4 rows=1 dense=1 expert=1 masks=- load_before=19 free_gb=18.8 no-wsl 2026-11-20T09:38:47.2146618+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=4 rows=1 floor_us_per_layer=302 skew_us_per_layer=331 pass_p50_ms=113.5 pass_mean_ms=110.9 compute_ms=77.5 exchange_ms=33.4 exchange_us_per_layer=642
+hybrid_ring procs_d1_e1 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=23.0 moe=43.4 attention=4.9
+## rep=1 n=4 rows=1 dense=1 expert=2 masks=- load_before=38 free_gb=19.2 no-wsl 2026-11-20T09:38:57.0372402+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=1 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e2 n=4 rows=1 floor_us_per_layer=293 skew_us_per_layer=222 pass_p50_ms=98.2 pass_mean_ms=98.7 compute_ms=72.4 exchange_ms=26.2 exchange_us_per_layer=503
+hybrid_ring procs_d1_e2 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=23.4 moe=37.9 attention=4.7
+## rep=1 n=4 rows=1 dense=2 expert=2 masks=- load_before=33 free_gb=19.2 no-wsl 2026-11-20T09:39:02.8086399+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=4 rows=1 floor_us_per_layer=297 skew_us_per_layer=156 pass_p50_ms=121.0 pass_mean_ms=121.4 compute_ms=98.1 exchange_ms=23.1 exchange_us_per_layer=444
+hybrid_ring procs_d2_e2 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=40.3 moe=37.6 attention=14.3
+## rep=1 n=2 rows=6 dense=1 expert=1 masks=- load_before=22 free_gb=19.2 no-wsl 2026-11-20T09:39:08.5810833+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=2 rows=6 floor_us_per_layer=163 skew_us_per_layer=60 pass_p50_ms=133.9 pass_mean_ms=133.4 compute_ms=115.5 exchange_ms=17.7 exchange_us_per_layer=341
+hybrid_ring procs_d1_e1 n=2 rows=6 node0_compute_ms_by_layer_kind mamba=40.0 moe=57.2 attention=7.4
+## rep=1 n=2 rows=6 dense=4 expert=4 masks=- load_before=29 free_gb=19.2 no-wsl 2026-11-20T09:39:15.5801227+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=2 rows=6 floor_us_per_layer=339 skew_us_per_layer=78 pass_p50_ms=169.7 pass_mean_ms=168.9 compute_ms=144.9 exchange_ms=23.6 exchange_us_per_layer=454
+hybrid_ring procs_d4_e4 n=2 rows=6 node0_compute_ms_by_layer_kind mamba=60.2 moe=55.8 attention=20.6
+## rep=1 n=4 rows=6 dense=1 expert=1 masks=- load_before=38 free_gb=19.2 no-wsl 2026-11-20T09:39:20.8921951+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=4 rows=6 floor_us_per_layer=758 skew_us_per_layer=1440 pass_p50_ms=384.7 pass_mean_ms=380.1 compute_ms=226.4 exchange_ms=153.3 exchange_us_per_layer=2948
+hybrid_ring procs_d1_e1 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=79.2 moe=113.7 attention=15.2
+## rep=2 n=2 rows=1 dense=1 expert=1 masks=- load_before=14 free_gb=19.1 no-wsl 2026-11-20T09:39:34.6094158+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=2 rows=1 floor_us_per_layer=64 skew_us_per_layer=35 pass_p50_ms=38.2 pass_mean_ms=39.4 compute_ms=34.0 exchange_ms=5.3 exchange_us_per_layer=102
+hybrid_ring procs_d1_e1 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=10.5 moe=18.7 attention=2.0
+## rep=2 n=2 rows=1 dense=1 expert=4 masks=- load_before=14 free_gb=19.2 no-wsl 2026-11-20T09:39:38.1182726+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=1 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e4 n=2 rows=1 floor_us_per_layer=83 skew_us_per_layer=19 pass_p50_ms=40.8 pass_mean_ms=40.6 compute_ms=35.1 exchange_ms=5.5 exchange_us_per_layer=105
+hybrid_ring procs_d1_e4 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=11.1 moe=18.9 attention=2.1
+## rep=2 n=2 rows=1 dense=2 expert=2 masks=- load_before=14 free_gb=19.2 no-wsl 2026-11-20T09:39:41.6603719+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=2 rows=1 floor_us_per_layer=94 skew_us_per_layer=51 pass_p50_ms=56.5 pass_mean_ms=57.1 compute_ms=49.4 exchange_ms=7.7 exchange_us_per_layer=147
+hybrid_ring procs_d2_e2 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=20.9 moe=18.5 attention=6.9
+## rep=2 n=2 rows=1 dense=4 expert=4 masks=- load_before=22 free_gb=19.2 no-wsl 2026-11-20T09:39:45.4109270+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=2 rows=1 floor_us_per_layer=131 skew_us_per_layer=33 pass_p50_ms=76.2 pass_mean_ms=73.8 compute_ms=65.7 exchange_ms=8.1 exchange_us_per_layer=156
+hybrid_ring procs_d4_e4 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=30.3 moe=19.7 attention=12.7
+## rep=2 n=4 rows=1 dense=1 expert=1 masks=- load_before=16 free_gb=19.1 no-wsl 2026-11-20T09:39:49.4226561+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=4 rows=1 floor_us_per_layer=262 skew_us_per_layer=313 pass_p50_ms=101.0 pass_mean_ms=99.8 compute_ms=69.3 exchange_ms=30.4 exchange_us_per_layer=584
+hybrid_ring procs_d1_e1 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=21.1 moe=38.6 attention=4.2
+## rep=2 n=4 rows=1 dense=1 expert=2 masks=- load_before=23 free_gb=19.3 no-wsl 2026-11-20T09:39:54.5970674+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=1 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e2 n=4 rows=1 floor_us_per_layer=267 skew_us_per_layer=164 pass_p50_ms=92.8 pass_mean_ms=92.0 compute_ms=68.9 exchange_ms=23.0 exchange_us_per_layer=442
+hybrid_ring procs_d1_e2 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=21.8 moe=36.9 attention=4.4
+## rep=2 n=4 rows=1 dense=2 expert=2 masks=- load_before=23 free_gb=19.3 no-wsl 2026-11-20T09:39:59.9968687+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=4 rows=1 floor_us_per_layer=259 skew_us_per_layer=91 pass_p50_ms=108.1 pass_mean_ms=107.9 compute_ms=89.8 exchange_ms=18.0 exchange_us_per_layer=346
+hybrid_ring procs_d2_e2 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=36.2 moe=35.6 attention=12.3
+## rep=2 n=2 rows=6 dense=1 expert=1 masks=- load_before=18 free_gb=19.4 no-wsl 2026-11-20T09:40:05.1706687+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=2 rows=6 floor_us_per_layer=137 skew_us_per_layer=69 pass_p50_ms=116.9 pass_mean_ms=116.8 compute_ms=101.1 exchange_ms=15.5 exchange_us_per_layer=298
+hybrid_ring procs_d1_e1 n=2 rows=6 node0_compute_ms_by_layer_kind mamba=33.0 moe=52.4 attention=6.3
+## rep=2 n=2 rows=6 dense=4 expert=4 masks=- load_before=16 free_gb=19.5 no-wsl 2026-11-20T09:40:09.7703947+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=2 rows=6 floor_us_per_layer=236 skew_us_per_layer=52 pass_p50_ms=116.0 pass_mean_ms=116.8 compute_ms=99.5 exchange_ms=17.0 exchange_us_per_layer=326
+hybrid_ring procs_d4_e4 n=2 rows=6 node0_compute_ms_by_layer_kind mamba=38.8 moe=43.0 attention=12.1
+## rep=2 n=4 rows=6 dense=1 expert=1 masks=- load_before=10 free_gb=19.4 no-wsl 2026-11-20T09:40:14.3728951+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=4 rows=6 floor_us_per_layer=779 skew_us_per_layer=1419 pass_p50_ms=374.4 pass_mean_ms=362.0 compute_ms=213.0 exchange_ms=148.6 exchange_us_per_layer=2857
+hybrid_ring procs_d1_e1 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=75.3 moe=104.2 attention=14.7
+
+SECTION B - the dense projections on the parked workers (rowkernels::project_pooled, the same bits): B1 first batch (note the d1e1 baseline drifted to 27 ms)
+## rep=1 n=1 rows=1 dense=1 expert=1 masks=- load_before=13 free_gb=19.5 no-wsl 2026-11-20T09:42:24.5173969+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=27.2 pass_mean_ms=27.3 compute_ms=27.3 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=8.2 moe=15.0 attention=1.7
+## rep=1 n=1 rows=1 dense=2 expert=2 masks=- load_before=0 free_gb=19.5 no-wsl 2026-11-20T09:42:27.5848276+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=20.9 pass_mean_ms=20.3 compute_ms=20.3 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d2_e2 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=5.9 moe=11.4 attention=1.3
+## rep=1 n=1 rows=1 dense=4 expert=4 masks=- load_before=5 free_gb=19.5 no-wsl 2026-11-20T09:42:30.4848129+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=18.1 pass_mean_ms=20.8 compute_ms=20.8 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e4 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=6.3 moe=11.5 attention=1.3
+## rep=1 n=1 rows=1 dense=4 expert=1 masks=- load_before=14 free_gb=19.6 no-wsl 2026-11-20T09:42:33.3376602+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=4 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=26.0 pass_mean_ms=26.7 compute_ms=26.6 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=8.4 moe=14.9 attention=1.4
+## rep=1 n=1 rows=6 dense=1 expert=1 masks=- load_before=5 free_gb=19.6 no-wsl 2026-11-20T09:42:36.2728544+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=82.5 pass_mean_ms=82.2 compute_ms=82.0 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e1 n=1 rows=6 node0_compute_ms_by_layer_kind mamba=28.1 moe=41.1 attention=5.4
+## rep=1 n=1 rows=6 dense=4 expert=4 masks=- load_before=2 free_gb=19.6 no-wsl 2026-11-20T09:42:40.0531450+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=56.6 pass_mean_ms=57.0 compute_ms=56.8 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e4 n=1 rows=6 node0_compute_ms_by_layer_kind mamba=22.3 moe=27.7 attention=3.5
+## rep=2 n=1 rows=1 dense=1 expert=1 masks=- load_before=7 free_gb=19.6 no-wsl 2026-11-20T09:42:43.4850716+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=27.7 pass_mean_ms=27.3 compute_ms=27.3 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=8.1 moe=15.1 attention=1.7
+## rep=2 n=1 rows=1 dense=2 expert=2 masks=- load_before=14 free_gb=19.6 no-wsl 2026-11-20T09:42:46.4495696+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=18.0 pass_mean_ms=17.9 compute_ms=17.9 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d2_e2 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=5.5 moe=9.9 attention=1.2
+## rep=2 n=1 rows=1 dense=4 expert=4 masks=- load_before=10 free_gb=19.6 no-wsl 2026-11-20T09:42:49.6769922+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=18.6 pass_mean_ms=21.4 compute_ms=21.4 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e4 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=6.5 moe=11.8 attention=1.4
+## rep=2 n=1 rows=1 dense=4 expert=1 masks=- load_before=4 free_gb=19.6 no-wsl 2026-11-20T09:42:52.5929858+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=4 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=23.7 pass_mean_ms=23.4 compute_ms=23.4 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=7.9 moe=12.6 attention=1.3
+## rep=2 n=1 rows=6 dense=1 expert=1 masks=- load_before=4 free_gb=19.6 no-wsl 2026-11-20T09:42:55.5060941+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=73.6 pass_mean_ms=75.0 compute_ms=74.8 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e1 n=1 rows=6 node0_compute_ms_by_layer_kind mamba=25.5 moe=37.6 attention=4.8
+## rep=2 n=1 rows=6 dense=4 expert=4 masks=- load_before=14 free_gb=19.6 no-wsl 2026-11-20T09:42:59.2550192+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=58.3 pass_mean_ms=58.2 compute_ms=58.0 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e4 n=1 rows=6 node0_compute_ms_by_layer_kind mamba=22.3 moe=28.4 attention=3.7
+
+B2: owner alone, 1 row, interleaved, 4 runs a configuration
+## rep=1 n=1 rows=1 dense=1 expert=1 masks=- load_before=4 free_gb=19.6 no-wsl 2026-11-20T09:43:19.3510623+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=26.1 pass_mean_ms=26.0 compute_ms=26.0 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=7.8 moe=14.4 attention=1.6
+## rep=1 n=1 rows=1 dense=2 expert=2 masks=- load_before=12 free_gb=19.6 no-wsl 2026-11-20T09:43:22.4747584+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=18.8 pass_mean_ms=19.0 compute_ms=19.0 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d2_e2 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=5.6 moe=10.6 attention=1.2
+## rep=1 n=1 rows=1 dense=4 expert=4 masks=- load_before=20 free_gb=19.6 no-wsl 2026-11-20T09:43:25.4819760+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=18.0 pass_mean_ms=19.1 compute_ms=19.0 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e4 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=5.8 moe=10.5 attention=1.3
+## rep=1 n=1 rows=1 dense=2 expert=1 masks=- load_before=26 free_gb=19.6 no-wsl 2026-11-20T09:43:28.4767917+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=2 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=23.5 pass_mean_ms=23.4 compute_ms=23.4 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d2_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=6.3 moe=14.3 attention=1.2
+## rep=1 n=1 rows=1 dense=1 expert=2 masks=- load_before=13 free_gb=19.6 no-wsl 2026-11-20T09:43:31.5904829+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e2 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=22.1 pass_mean_ms=22.1 compute_ms=22.1 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e2 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=7.7 moe=10.8 attention=1.6
+## rep=2 n=1 rows=1 dense=1 expert=1 masks=- load_before=10 free_gb=19.6 no-wsl 2026-11-20T09:43:34.6411128+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=26.1 pass_mean_ms=24.8 compute_ms=24.8 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=7.5 moe=13.8 attention=1.5
+## rep=2 n=1 rows=1 dense=2 expert=2 masks=- load_before=5 free_gb=19.6 no-wsl 2026-11-20T09:43:37.7877856+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=20.1 pass_mean_ms=19.6 compute_ms=19.6 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d2_e2 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=5.8 moe=11.0 attention=1.2
+## rep=2 n=1 rows=1 dense=4 expert=4 masks=- load_before=13 free_gb=19.6 no-wsl 2026-11-20T09:43:40.7763769+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=18.2 pass_mean_ms=20.1 compute_ms=20.1 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e4 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=6.2 moe=11.0 attention=1.3
+## rep=2 n=1 rows=1 dense=2 expert=1 masks=- load_before=15 free_gb=19.6 no-wsl 2026-11-20T09:43:43.8010742+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=2 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=22.9 pass_mean_ms=22.9 compute_ms=22.9 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d2_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=6.6 moe=13.3 attention=1.2
+## rep=2 n=1 rows=1 dense=1 expert=2 masks=- load_before=9 free_gb=19.6 no-wsl 2026-11-20T09:43:46.8528064+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e2 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=21.2 pass_mean_ms=21.8 compute_ms=21.8 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e2 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=7.0 moe=11.5 attention=1.4
+## rep=3 n=1 rows=1 dense=1 expert=1 masks=- load_before=12 free_gb=19.6 no-wsl 2026-11-20T09:43:49.8957354+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=25.7 pass_mean_ms=25.2 compute_ms=25.2 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=7.6 moe=14.0 attention=1.6
+## rep=3 n=1 rows=1 dense=2 expert=2 masks=- load_before=12 free_gb=19.6 no-wsl 2026-11-20T09:43:53.0853567+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=19.7 pass_mean_ms=19.5 compute_ms=19.5 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d2_e2 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=5.9 moe=10.9 attention=1.2
+## rep=3 n=1 rows=1 dense=4 expert=4 masks=- load_before=7 free_gb=19.6 no-wsl 2026-11-20T09:43:56.0804734+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=18.0 pass_mean_ms=18.9 compute_ms=18.8 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e4 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=5.7 moe=10.4 attention=1.2
+## rep=3 n=1 rows=1 dense=2 expert=1 masks=- load_before=0 free_gb=19.6 no-wsl 2026-11-20T09:43:59.0499088+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=2 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=23.5 pass_mean_ms=24.5 compute_ms=24.4 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d2_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=6.7 moe=15.0 attention=1.2
+## rep=3 n=1 rows=1 dense=1 expert=2 masks=- load_before=4 free_gb=19.6 no-wsl 2026-11-20T09:44:02.1226168+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e2 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=21.6 pass_mean_ms=22.0 compute_ms=22.0 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e2 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=7.9 moe=10.3 attention=1.6
+## rep=4 n=1 rows=1 dense=1 expert=1 masks=- load_before=14 free_gb=19.6 no-wsl 2026-11-20T09:44:05.1447512+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=26.3 pass_mean_ms=26.6 compute_ms=26.5 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=8.1 moe=14.7 attention=1.6
+## rep=4 n=1 rows=1 dense=2 expert=2 masks=- load_before=16 free_gb=19.6 no-wsl 2026-11-20T09:44:08.2579924+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=19.5 pass_mean_ms=18.8 compute_ms=18.8 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d2_e2 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=5.6 moe=10.6 attention=1.1
+## rep=4 n=1 rows=1 dense=4 expert=4 masks=- load_before=19 free_gb=19.6 no-wsl 2026-11-20T09:44:11.2393879+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=17.6 pass_mean_ms=19.1 compute_ms=19.1 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e4 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=5.7 moe=10.5 attention=1.2
+## rep=4 n=1 rows=1 dense=2 expert=1 masks=- load_before=4 free_gb=19.6 no-wsl 2026-11-20T09:44:14.2861812+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=2 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=23.5 pass_mean_ms=23.4 compute_ms=23.4 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d2_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=6.3 moe=14.5 attention=1.2
+## rep=4 n=1 rows=1 dense=1 expert=2 masks=- load_before=0 free_gb=19.6 no-wsl 2026-11-20T09:44:17.3667829+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e2 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=21.6 pass_mean_ms=21.7 compute_ms=21.6 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e2 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=7.8 moe=10.1 attention=1.6
+
+B3: owner alone, 6 rows, interleaved
+## rep=1 n=1 rows=6 dense=1 expert=1 masks=- load_before=2 free_gb=19.6 no-wsl 2026-11-20T09:44:20.4574291+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=79.5 pass_mean_ms=77.8 compute_ms=77.7 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e1 n=1 rows=6 node0_compute_ms_by_layer_kind mamba=25.1 moe=40.6 attention=4.8
+## rep=1 n=1 rows=6 dense=2 expert=2 masks=- load_before=2 free_gb=19.6 no-wsl 2026-11-20T09:44:24.1726821+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=67.8 pass_mean_ms=68.5 compute_ms=68.4 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d2_e2 n=1 rows=6 node0_compute_ms_by_layer_kind mamba=24.7 moe=32.2 attention=4.6
+## rep=1 n=1 rows=6 dense=4 expert=4 masks=- load_before=32 free_gb=19.6 no-wsl 2026-11-20T09:44:27.7547468+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=55.9 pass_mean_ms=55.9 compute_ms=55.7 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e4 n=1 rows=6 node0_compute_ms_by_layer_kind mamba=21.4 moe=27.4 attention=3.5
+## rep=2 n=1 rows=6 dense=1 expert=1 masks=- load_before=24 free_gb=19.6 no-wsl 2026-11-20T09:44:31.1845013+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=75.2 pass_mean_ms=75.3 compute_ms=75.2 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e1 n=1 rows=6 node0_compute_ms_by_layer_kind mamba=25.4 moe=37.9 attention=4.7
+## rep=2 n=1 rows=6 dense=2 expert=2 masks=- load_before=13 free_gb=19.6 no-wsl 2026-11-20T09:44:34.8625705+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=53.0 pass_mean_ms=52.9 compute_ms=52.7 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d2_e2 n=1 rows=6 node0_compute_ms_by_layer_kind mamba=17.5 moe=27.7 attention=3.3
+## rep=2 n=1 rows=6 dense=4 expert=4 masks=- load_before=13 free_gb=19.6 no-wsl 2026-11-20T09:44:38.4424173+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=57.7 pass_mean_ms=57.3 compute_ms=57.1 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e4 n=1 rows=6 node0_compute_ms_by_layer_kind mamba=21.8 moe=28.1 attention=3.6
+## rep=3 n=1 rows=6 dense=1 expert=1 masks=- load_before=6 free_gb=19.6 no-wsl 2026-11-20T09:44:41.9461737+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=84.1 pass_mean_ms=84.2 compute_ms=84.0 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e1 n=1 rows=6 node0_compute_ms_by_layer_kind mamba=26.2 moe=40.1 attention=5.0
+## rep=3 n=1 rows=6 dense=2 expert=2 masks=- load_before=6 free_gb=19.6 no-wsl 2026-11-20T09:44:45.7789074+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=52.3 pass_mean_ms=53.3 compute_ms=53.1 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d2_e2 n=1 rows=6 node0_compute_ms_by_layer_kind mamba=17.7 moe=27.6 attention=3.5
+## rep=3 n=1 rows=6 dense=4 expert=4 masks=- load_before=5 free_gb=19.6 no-wsl 2026-11-20T09:44:49.1821065+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=55.7 pass_mean_ms=55.5 compute_ms=55.3 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e4 n=1 rows=6 node0_compute_ms_by_layer_kind mamba=21.5 moe=26.7 attention=3.8
+
+B4: rings of 2 and 4 node processes, 3 runs
+## rep=1 n=2 rows=1 dense=1 expert=1 masks=- load_before=15 free_gb=19.5 no-wsl 2026-11-20T09:45:08.6030341+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=2 rows=1 floor_us_per_layer=42 skew_us_per_layer=19 pass_p50_ms=33.9 pass_mean_ms=35.1 compute_ms=31.8 exchange_ms=3.3 exchange_us_per_layer=63
+hybrid_ring procs_d1_e1 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=9.3 moe=17.8 attention=1.9
+## rep=1 n=2 rows=1 dense=2 expert=2 masks=- load_before=27 free_gb=19.5 no-wsl 2026-11-20T09:45:12.2648104+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=2 rows=1 floor_us_per_layer=73 skew_us_per_layer=21 pass_p50_ms=37.7 pass_mean_ms=38.2 compute_ms=33.4 exchange_ms=4.8 exchange_us_per_layer=91
+hybrid_ring procs_d2_e2 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=9.9 moe=18.8 attention=2.0
+## rep=1 n=2 rows=1 dense=4 expert=4 masks=- load_before=23 free_gb=19.5 no-wsl 2026-11-20T09:45:15.9349087+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=2 rows=1 floor_us_per_layer=83 skew_us_per_layer=14 pass_p50_ms=35.9 pass_mean_ms=37.8 compute_ms=32.9 exchange_ms=4.9 exchange_us_per_layer=93
+hybrid_ring procs_d4_e4 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=9.6 moe=18.8 attention=2.0
+## rep=1 n=4 rows=1 dense=1 expert=1 masks=- load_before=33 free_gb=19.5 no-wsl 2026-11-20T09:45:19.6085630+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=4 rows=1 floor_us_per_layer=154 skew_us_per_layer=160 pass_p50_ms=74.8 pass_mean_ms=75.1 compute_ms=59.6 exchange_ms=15.4 exchange_us_per_layer=296
+hybrid_ring procs_d1_e1 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=17.3 moe=33.3 attention=3.5
+## rep=1 n=4 rows=1 dense=1 expert=2 masks=- load_before=11 free_gb=19.4 no-wsl 2026-11-20T09:45:24.6470164+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=1 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e2 n=4 rows=1 floor_us_per_layer=161 skew_us_per_layer=88 pass_p50_ms=72.6 pass_mean_ms=72.8 compute_ms=58.8 exchange_ms=13.9 exchange_us_per_layer=267
+hybrid_ring procs_d1_e2 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=17.0 moe=33.7 attention=3.4
+## rep=1 n=4 rows=1 dense=2 expert=2 masks=- load_before=26 free_gb=19.5 no-wsl 2026-11-20T09:45:29.8126260+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=4 rows=1 floor_us_per_layer=283 skew_us_per_layer=69 pass_p50_ms=84.4 pass_mean_ms=83.3 compute_ms=65.1 exchange_ms=18.0 exchange_us_per_layer=347
+hybrid_ring procs_d2_e2 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=19.5 moe=36.4 attention=3.9
+## rep=2 n=2 rows=1 dense=1 expert=1 masks=- load_before=34 free_gb=19.5 no-wsl 2026-11-20T09:45:35.2682939+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=2 rows=1 floor_us_per_layer=46 skew_us_per_layer=16 pass_p50_ms=33.4 pass_mean_ms=34.2 compute_ms=31.2 exchange_ms=2.9 exchange_us_per_layer=57
+hybrid_ring procs_d1_e1 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=9.1 moe=17.5 attention=1.9
+## rep=2 n=2 rows=1 dense=2 expert=2 masks=- load_before=2 free_gb=19.5 no-wsl 2026-11-20T09:45:39.0100091+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=2 rows=1 floor_us_per_layer=75 skew_us_per_layer=19 pass_p50_ms=37.8 pass_mean_ms=37.7 compute_ms=33.0 exchange_ms=4.6 exchange_us_per_layer=89
+hybrid_ring procs_d2_e2 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=9.9 moe=18.4 attention=2.1
+## rep=2 n=2 rows=1 dense=4 expert=4 masks=- load_before=6 free_gb=19.5 no-wsl 2026-11-20T09:45:42.7695526+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=2 rows=1 floor_us_per_layer=88 skew_us_per_layer=14 pass_p50_ms=36.6 pass_mean_ms=36.1 compute_ms=31.1 exchange_ms=5.0 exchange_us_per_layer=96
+hybrid_ring procs_d4_e4 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=9.0 moe=17.6 attention=1.9
+## rep=2 n=4 rows=1 dense=1 expert=1 masks=- load_before=32 free_gb=19.5 no-wsl 2026-11-20T09:45:46.5327001+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=4 rows=1 floor_us_per_layer=171 skew_us_per_layer=185 pass_p50_ms=74.3 pass_mean_ms=76.3 compute_ms=59.1 exchange_ms=17.1 exchange_us_per_layer=330
+hybrid_ring procs_d1_e1 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=17.4 moe=33.1 attention=3.5
+## rep=2 n=4 rows=1 dense=1 expert=2 masks=- load_before=10 free_gb=19.3 no-wsl 2026-11-20T09:45:51.7561085+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=1 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e2 n=4 rows=1 floor_us_per_layer=232 skew_us_per_layer=134 pass_p50_ms=89.5 pass_mean_ms=84.6 compute_ms=65.8 exchange_ms=18.6 exchange_us_per_layer=358
+hybrid_ring procs_d1_e2 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=20.1 moe=35.8 attention=4.0
+## rep=2 n=4 rows=1 dense=2 expert=2 masks=- load_before=25 free_gb=19.5 no-wsl 2026-11-20T09:45:57.2116276+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=4 rows=1 floor_us_per_layer=258 skew_us_per_layer=55 pass_p50_ms=78.4 pass_mean_ms=77.3 compute_ms=61.0 exchange_ms=16.2 exchange_us_per_layer=312
+hybrid_ring procs_d2_e2 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=18.0 moe=34.3 attention=3.7
+## rep=3 n=2 rows=1 dense=1 expert=1 masks=- load_before=6 free_gb=19.5 no-wsl 2026-11-20T09:46:02.4845514+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=2 rows=1 floor_us_per_layer=47 skew_us_per_layer=63 pass_p50_ms=38.6 pass_mean_ms=39.7 compute_ms=33.6 exchange_ms=6.1 exchange_us_per_layer=118
+hybrid_ring procs_d1_e1 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=9.9 moe=18.7 attention=2.0
+## rep=3 n=2 rows=1 dense=2 expert=2 masks=- load_before=6 free_gb=19.5 no-wsl 2026-11-20T09:46:06.3385011+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=2 rows=1 floor_us_per_layer=77 skew_us_per_layer=22 pass_p50_ms=37.2 pass_mean_ms=37.4 compute_ms=32.6 exchange_ms=4.8 exchange_us_per_layer=93
+hybrid_ring procs_d2_e2 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=9.9 moe=18.0 attention=2.0
+## rep=3 n=2 rows=1 dense=4 expert=4 masks=- load_before=2 free_gb=19.5 no-wsl 2026-11-20T09:46:10.1521322+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=2 rows=1 floor_us_per_layer=85 skew_us_per_layer=14 pass_p50_ms=35.7 pass_mean_ms=36.4 compute_ms=31.4 exchange_ms=5.0 exchange_us_per_layer=95
+hybrid_ring procs_d4_e4 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=9.1 moe=18.0 attention=1.8
+## rep=3 n=4 rows=1 dense=1 expert=1 masks=- load_before=12 free_gb=19.5 no-wsl 2026-11-20T09:46:13.8685745+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=4 rows=1 floor_us_per_layer=166 skew_us_per_layer=167 pass_p50_ms=74.7 pass_mean_ms=74.5 compute_ms=56.8 exchange_ms=17.6 exchange_us_per_layer=339
+hybrid_ring procs_d1_e1 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=16.6 moe=31.9 attention=3.3
+## rep=3 n=4 rows=1 dense=1 expert=2 masks=- load_before=0 free_gb=19.3 no-wsl 2026-11-20T09:46:19.0017819+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=1 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e2 n=4 rows=1 floor_us_per_layer=178 skew_us_per_layer=95 pass_p50_ms=71.9 pass_mean_ms=73.0 compute_ms=58.8 exchange_ms=14.0 exchange_us_per_layer=270
+hybrid_ring procs_d1_e2 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=17.3 moe=33.1 attention=3.4
+## rep=3 n=4 rows=1 dense=2 expert=2 masks=- load_before=14 free_gb=19.5 no-wsl 2026-11-20T09:46:24.2200112+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=4 rows=1 floor_us_per_layer=193 skew_us_per_layer=42 pass_p50_ms=68.7 pass_mean_ms=69.4 compute_ms=57.6 exchange_ms=11.7 exchange_us_per_layer=225
+hybrid_ring procs_d2_e2 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=16.5 moe=32.9 attention=3.3
+
+SECTION C - the pool workers spin 200 us after a job: an experiment with the spin from the environment (200 / 20 / 0 us), 2 nodes, 1 and 4+4 threads; the spin is NOT the cause of the slower exchange of multi-thread nodes (code reverted)
+## rep=1 n=2 rows=1 dense=4 expert=4 masks=- load_before=6 free_gb=19.5 no-wsl 2026-11-20T09:47:39.1245981+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=2 rows=1 floor_us_per_layer=77 skew_us_per_layer=13 pass_p50_ms=34.0 pass_mean_ms=35.3 compute_ms=30.6 exchange_ms=4.6 exchange_us_per_layer=89
+hybrid_ring procs_d4_e4 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=8.8 moe=17.5 attention=1.8
+## rep=1 n=2 rows=1 dense=1 expert=1 masks=- load_before=10 free_gb=19.5 no-wsl 2026-11-20T09:47:42.7875337+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=2 rows=1 floor_us_per_layer=40 skew_us_per_layer=16 pass_p50_ms=33.0 pass_mean_ms=33.7 compute_ms=30.9 exchange_ms=2.7 exchange_us_per_layer=53
+hybrid_ring procs_d1_e1 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=9.0 moe=17.5 attention=1.8
+## rep=1 n=2 rows=1 dense=4 expert=4 masks=- load_before=3 free_gb=19.5 no-wsl 2026-11-20T09:48:01.2653442+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=2 rows=1 floor_us_per_layer=85 skew_us_per_layer=13 pass_p50_ms=35.8 pass_mean_ms=36.5 compute_ms=31.5 exchange_ms=5.0 exchange_us_per_layer=97
+hybrid_ring procs_d4_e4 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=9.0 moe=17.9 attention=1.8
+## rep=1 n=2 rows=1 dense=1 expert=1 masks=- load_before=13 free_gb=19.5 no-wsl 2026-11-20T09:48:04.9017567+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=2 rows=1 floor_us_per_layer=42 skew_us_per_layer=13 pass_p50_ms=33.5 pass_mean_ms=34.1 compute_ms=31.4 exchange_ms=2.7 exchange_us_per_layer=52
+hybrid_ring procs_d1_e1 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=9.0 moe=17.6 attention=1.8
+## rep=1 n=2 rows=1 dense=4 expert=4 masks=- load_before=20 free_gb=19.5 no-wsl 2026-11-20T09:48:23.4108096+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=2 rows=1 floor_us_per_layer=85 skew_us_per_layer=13 pass_p50_ms=35.3 pass_mean_ms=36.0 compute_ms=30.8 exchange_ms=5.1 exchange_us_per_layer=98
+hybrid_ring procs_d4_e4 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=8.9 moe=17.6 attention=1.8
+## rep=1 n=2 rows=1 dense=1 expert=1 masks=- load_before=9 free_gb=19.5 no-wsl 2026-11-20T09:48:27.0702758+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=2 rows=1 floor_us_per_layer=44 skew_us_per_layer=15 pass_p50_ms=33.8 pass_mean_ms=34.1 compute_ms=30.9 exchange_ms=3.1 exchange_us_per_layer=60
+hybrid_ring procs_d1_e1 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=9.1 moe=17.4 attention=1.9
+## rep=1 n=2 rows=1 dense=4 expert=4 masks=- load_before=18 free_gb=19.5 no-wsl 2026-11-20T09:47:46.3492749+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=2 rows=1 floor_us_per_layer=90 skew_us_per_layer=26 pass_p50_ms=42.4 pass_mean_ms=42.6 compute_ms=36.7 exchange_ms=5.9 exchange_us_per_layer=113
+hybrid_ring procs_d4_e4 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=11.5 moe=20.0 attention=2.5
+## rep=1 n=2 rows=1 dense=1 expert=1 masks=- load_before=5 free_gb=19.5 no-wsl 2026-11-20T09:47:50.2338610+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=2 rows=1 floor_us_per_layer=41 skew_us_per_layer=14 pass_p50_ms=33.2 pass_mean_ms=33.8 compute_ms=31.1 exchange_ms=2.7 exchange_us_per_layer=51
+hybrid_ring procs_d1_e1 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=9.1 moe=17.6 attention=1.8
+## rep=1 n=2 rows=1 dense=4 expert=4 masks=- load_before=9 free_gb=19.5 no-wsl 2026-11-20T09:48:08.5538812+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=2 rows=1 floor_us_per_layer=86 skew_us_per_layer=22 pass_p50_ms=41.2 pass_mean_ms=41.2 compute_ms=35.8 exchange_ms=5.4 exchange_us_per_layer=103
+hybrid_ring procs_d4_e4 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=11.2 moe=19.6 attention=2.4
+## rep=1 n=2 rows=1 dense=1 expert=1 masks=- load_before=9 free_gb=19.5 no-wsl 2026-11-20T09:48:12.2647611+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=2 rows=1 floor_us_per_layer=45 skew_us_per_layer=18 pass_p50_ms=33.5 pass_mean_ms=34.3 compute_ms=31.2 exchange_ms=3.1 exchange_us_per_layer=59
+hybrid_ring procs_d1_e1 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=9.1 moe=17.6 attention=1.9
+## rep=1 n=2 rows=1 dense=4 expert=4 masks=- load_before=5 free_gb=19.5 no-wsl 2026-11-20T09:48:30.7038630+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=2 rows=1 floor_us_per_layer=87 skew_us_per_layer=21 pass_p50_ms=41.9 pass_mean_ms=41.7 compute_ms=36.2 exchange_ms=5.5 exchange_us_per_layer=105
+hybrid_ring procs_d4_e4 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=11.3 moe=19.9 attention=2.5
+## rep=1 n=2 rows=1 dense=1 expert=1 masks=- load_before=1 free_gb=19.5 no-wsl 2026-11-20T09:48:34.4841288+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=2 rows=1 floor_us_per_layer=42 skew_us_per_layer=16 pass_p50_ms=33.3 pass_mean_ms=33.5 compute_ms=30.6 exchange_ms=2.9 exchange_us_per_layer=56
+hybrid_ring procs_d1_e1 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=9.0 moe=17.2 attention=1.8
+## rep=1 n=2 rows=1 dense=4 expert=4 masks=- load_before=8 free_gb=19.5 no-wsl 2026-11-20T09:47:53.8428854+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=2 rows=1 floor_us_per_layer=113 skew_us_per_layer=26 pass_p50_ms=46.5 pass_mean_ms=46.7 compute_ms=39.6 exchange_ms=7.1 exchange_us_per_layer=136
+hybrid_ring procs_d4_e4 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=11.9 moe=22.2 attention=2.8
+## rep=1 n=2 rows=1 dense=1 expert=1 masks=- load_before=8 free_gb=19.5 no-wsl 2026-11-20T09:47:57.6534188+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=2 rows=1 floor_us_per_layer=42 skew_us_per_layer=14 pass_p50_ms=33.4 pass_mean_ms=33.3 compute_ms=30.5 exchange_ms=2.8 exchange_us_per_layer=55
+hybrid_ring procs_d1_e1 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=8.9 moe=17.0 attention=1.8
+## rep=1 n=2 rows=1 dense=4 expert=4 masks=- load_before=7 free_gb=19.5 no-wsl 2026-11-20T09:48:15.8947382+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=2 rows=1 floor_us_per_layer=115 skew_us_per_layer=24 pass_p50_ms=46.1 pass_mean_ms=47.0 compute_ms=39.8 exchange_ms=7.2 exchange_us_per_layer=138
+hybrid_ring procs_d4_e4 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=12.1 moe=22.3 attention=2.8
+## rep=1 n=2 rows=1 dense=1 expert=1 masks=- load_before=11 free_gb=19.5 no-wsl 2026-11-20T09:48:19.7560186+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=2 rows=1 floor_us_per_layer=46 skew_us_per_layer=22 pass_p50_ms=33.7 pass_mean_ms=34.7 compute_ms=31.2 exchange_ms=3.5 exchange_us_per_layer=67
+hybrid_ring procs_d1_e1 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=9.2 moe=17.6 attention=1.8
+## rep=1 n=2 rows=1 dense=4 expert=4 masks=- load_before=0 free_gb=19.5 no-wsl 2026-11-20T09:48:38.1115687+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=2 rows=1 floor_us_per_layer=104 skew_us_per_layer=21 pass_p50_ms=45.7 pass_mean_ms=45.2 compute_ms=38.8 exchange_ms=6.3 exchange_us_per_layer=122
+hybrid_ring procs_d4_e4 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=11.7 moe=21.7 attention=2.8
+## rep=1 n=2 rows=1 dense=1 expert=1 masks=- load_before=3 free_gb=19.5 no-wsl 2026-11-20T09:48:41.9511351+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=2 rows=1 floor_us_per_layer=42 skew_us_per_layer=15 pass_p50_ms=33.3 pass_mean_ms=34.3 compute_ms=31.5 exchange_ms=2.7 exchange_us_per_layer=52
+hybrid_ring procs_d1_e1 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=9.1 moe=17.7 attention=2.0
+
+SECTION D - the final code (the pooled projection limited to four parts after a test caught 8 threads leaving rows undone): D1 owner alone, 1 row, interleaved, 4 runs
+## rep=1 n=1 rows=1 dense=1 expert=1 masks=- load_before=13 free_gb=19.5 no-wsl 2026-11-20T09:53:19.1783298+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=26.5 pass_mean_ms=26.4 compute_ms=26.4 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=7.9 moe=14.7 attention=1.7
+## rep=1 n=1 rows=1 dense=2 expert=2 masks=- load_before=10 free_gb=19.5 no-wsl 2026-11-20T09:53:22.4609135+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=18.8 pass_mean_ms=19.1 compute_ms=19.1 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d2_e2 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=5.7 moe=10.6 attention=1.2
+## rep=1 n=1 rows=1 dense=4 expert=4 masks=- load_before=18 free_gb=19.5 no-wsl 2026-11-20T09:53:25.5131675+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=16.9 pass_mean_ms=17.2 compute_ms=17.2 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e4 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=5.3 moe=9.4 attention=1.1
+## rep=1 n=1 rows=1 dense=2 expert=1 masks=- load_before=2 free_gb=19.5 no-wsl 2026-11-20T09:53:28.5545158+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=2 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=23.5 pass_mean_ms=22.2 compute_ms=22.2 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d2_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=6.4 moe=13.1 attention=1.2
+## rep=1 n=1 rows=1 dense=1 expert=2 masks=- load_before=6 free_gb=19.5 no-wsl 2026-11-20T09:53:31.6815479+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e2 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=21.8 pass_mean_ms=21.7 compute_ms=21.7 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e2 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=7.2 moe=11.1 attention=1.5
+## rep=1 n=1 rows=1 dense=4 expert=1 masks=- load_before=3 free_gb=19.5 no-wsl 2026-11-20T09:53:34.7485656+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=4 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=24.8 pass_mean_ms=23.9 compute_ms=23.9 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=7.4 moe=13.8 attention=1.1
+## rep=1 n=1 rows=1 dense=1 expert=4 masks=- load_before=0 free_gb=19.5 no-wsl 2026-11-20T09:53:37.8876157+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e4 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=21.6 pass_mean_ms=23.2 compute_ms=23.1 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e4 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=7.5 moe=12.4 attention=1.4
+## rep=2 n=1 rows=1 dense=1 expert=1 masks=- load_before=0 free_gb=19.5 no-wsl 2026-11-20T09:53:40.9448662+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=24.2 pass_mean_ms=24.2 compute_ms=24.2 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=7.3 moe=13.4 attention=1.5
+## rep=2 n=1 rows=1 dense=2 expert=2 masks=- load_before=0 free_gb=19.5 no-wsl 2026-11-20T09:53:44.0824848+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=18.7 pass_mean_ms=19.5 compute_ms=19.4 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d2_e2 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=5.9 moe=10.8 attention=1.2
+## rep=2 n=1 rows=1 dense=4 expert=4 masks=- load_before=8 free_gb=19.5 no-wsl 2026-11-20T09:53:47.1040590+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=17.6 pass_mean_ms=17.7 compute_ms=17.7 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e4 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=5.5 moe=9.7 attention=1.2
+## rep=2 n=1 rows=1 dense=2 expert=1 masks=- load_before=7 free_gb=19.5 no-wsl 2026-11-20T09:53:50.1531213+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=2 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=22.0 pass_mean_ms=21.9 compute_ms=21.9 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d2_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=6.0 moe=13.3 attention=1.1
+## rep=2 n=1 rows=1 dense=1 expert=2 masks=- load_before=0 free_gb=19.5 no-wsl 2026-11-20T09:53:53.4399198+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e2 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=20.2 pass_mean_ms=21.3 compute_ms=21.3 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e2 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=7.2 moe=10.6 attention=1.5
+## rep=2 n=1 rows=1 dense=4 expert=1 masks=- load_before=8 free_gb=19.5 no-wsl 2026-11-20T09:53:56.5683815+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=4 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=22.0 pass_mean_ms=22.5 compute_ms=22.5 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=7.2 moe=12.8 attention=1.1
+## rep=2 n=1 rows=1 dense=1 expert=4 masks=- load_before=0 free_gb=19.5 no-wsl 2026-11-20T09:53:59.7203849+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e4 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=20.0 pass_mean_ms=20.8 compute_ms=20.8 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e4 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=7.0 moe=10.6 attention=1.4
+## rep=3 n=1 rows=1 dense=1 expert=1 masks=- load_before=7 free_gb=19.5 no-wsl 2026-11-20T09:54:02.8511137+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=25.7 pass_mean_ms=25.4 compute_ms=25.4 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=7.7 moe=14.0 attention=1.6
+## rep=3 n=1 rows=1 dense=2 expert=2 masks=- load_before=10 free_gb=19.5 no-wsl 2026-11-20T09:54:06.0295078+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=16.9 pass_mean_ms=17.5 compute_ms=17.5 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d2_e2 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=5.3 moe=9.7 attention=1.1
+## rep=3 n=1 rows=1 dense=4 expert=4 masks=- load_before=3 free_gb=19.5 no-wsl 2026-11-20T09:54:09.0694201+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=17.9 pass_mean_ms=18.4 compute_ms=18.4 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e4 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=5.7 moe=10.1 attention=1.2
+## rep=3 n=1 rows=1 dense=2 expert=1 masks=- load_before=4 free_gb=19.5 no-wsl 2026-11-20T09:54:12.1404695+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=2 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=24.7 pass_mean_ms=25.1 compute_ms=25.1 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d2_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=7.6 moe=14.5 attention=1.3
+## rep=3 n=1 rows=1 dense=1 expert=2 masks=- load_before=20 free_gb=19.5 no-wsl 2026-11-20T09:54:15.3552286+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e2 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=19.2 pass_mean_ms=19.4 compute_ms=19.4 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e2 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=6.5 moe=9.8 attention=1.3
+## rep=3 n=1 rows=1 dense=4 expert=1 masks=- load_before=0 free_gb=19.5 no-wsl 2026-11-20T09:54:18.4462860+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=4 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=25.3 pass_mean_ms=25.3 compute_ms=25.2 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=7.7 moe=15.0 attention=1.1
+## rep=3 n=1 rows=1 dense=1 expert=4 masks=- load_before=8 free_gb=19.5 no-wsl 2026-11-20T09:54:21.6541007+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e4 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=21.4 pass_mean_ms=21.8 compute_ms=21.7 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e4 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=7.3 moe=11.1 attention=1.4
+## rep=4 n=1 rows=1 dense=1 expert=1 masks=- load_before=10 free_gb=19.5 no-wsl 2026-11-20T09:54:24.7317100+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=25.9 pass_mean_ms=25.5 compute_ms=25.5 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=7.6 moe=14.1 attention=1.6
+## rep=4 n=1 rows=1 dense=2 expert=2 masks=- load_before=11 free_gb=19.5 no-wsl 2026-11-20T09:54:27.9188451+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=18.6 pass_mean_ms=18.8 compute_ms=18.8 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d2_e2 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=5.7 moe=10.4 attention=1.2
+## rep=4 n=1 rows=1 dense=4 expert=4 masks=- load_before=18 free_gb=19.5 no-wsl 2026-11-20T09:54:31.0347226+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=17.8 pass_mean_ms=18.2 compute_ms=18.1 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e4 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=5.6 moe=9.9 attention=1.2
+## rep=4 n=1 rows=1 dense=2 expert=1 masks=- load_before=22 free_gb=19.5 no-wsl 2026-11-20T09:54:34.1104658+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=2 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=22.3 pass_mean_ms=22.1 compute_ms=22.1 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d2_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=6.0 moe=13.4 attention=1.1
+## rep=4 n=1 rows=1 dense=1 expert=2 masks=- load_before=5 free_gb=19.5 no-wsl 2026-11-20T09:54:37.2030200+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e2 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=21.4 pass_mean_ms=21.5 compute_ms=21.5 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e2 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=7.4 moe=10.6 attention=1.5
+## rep=4 n=1 rows=1 dense=4 expert=1 masks=- load_before=0 free_gb=19.5 no-wsl 2026-11-20T09:54:40.3638215+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=4 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e1 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=24.7 pass_mean_ms=23.8 compute_ms=23.8 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e1 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=7.6 moe=13.7 attention=1.1
+## rep=4 n=1 rows=1 dense=1 expert=4 masks=- load_before=6 free_gb=19.5 no-wsl 2026-11-20T09:54:43.5215065+01:00
+hybrid_ring check_procs n=1 rows=1 dense_threads=1 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e4 n=1 rows=1 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=21.2 pass_mean_ms=21.5 compute_ms=21.5 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e4 n=1 rows=1 node0_compute_ms_by_layer_kind mamba=7.4 moe=10.6 attention=1.5
+
+D2: owner alone, 6 rows, 3 runs
+## rep=1 n=1 rows=6 dense=1 expert=1 masks=- load_before=3 free_gb=19.5 no-wsl 2026-11-20T09:54:46.6708597+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=78.1 pass_mean_ms=78.9 compute_ms=78.7 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e1 n=1 rows=6 node0_compute_ms_by_layer_kind mamba=26.4 moe=39.7 attention=5.0
+## rep=1 n=1 rows=6 dense=2 expert=2 masks=- load_before=21 free_gb=19.5 no-wsl 2026-11-20T09:54:50.4574197+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=55.0 pass_mean_ms=54.9 compute_ms=54.7 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d2_e2 n=1 rows=6 node0_compute_ms_by_layer_kind mamba=18.5 moe=28.5 attention=3.5
+## rep=1 n=1 rows=6 dense=4 expert=4 masks=- load_before=30 free_gb=19.5 no-wsl 2026-11-20T09:54:53.9067926+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=59.5 pass_mean_ms=59.8 compute_ms=59.6 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e4 n=1 rows=6 node0_compute_ms_by_layer_kind mamba=23.8 moe=28.5 attention=3.9
+## rep=2 n=1 rows=6 dense=1 expert=1 masks=- load_before=7 free_gb=19.5 no-wsl 2026-11-20T09:54:57.3816717+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=78.5 pass_mean_ms=78.1 compute_ms=77.9 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e1 n=1 rows=6 node0_compute_ms_by_layer_kind mamba=26.3 moe=39.3 attention=4.9
+## rep=2 n=1 rows=6 dense=2 expert=2 masks=- load_before=0 free_gb=19.5 no-wsl 2026-11-20T09:55:01.2043190+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=55.2 pass_mean_ms=54.5 compute_ms=54.3 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d2_e2 n=1 rows=6 node0_compute_ms_by_layer_kind mamba=18.5 moe=27.9 attention=3.5
+## rep=2 n=1 rows=6 dense=4 expert=4 masks=- load_before=12 free_gb=19.5 no-wsl 2026-11-20T09:55:04.6933000+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=58.7 pass_mean_ms=59.6 compute_ms=59.4 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e4 n=1 rows=6 node0_compute_ms_by_layer_kind mamba=23.7 moe=28.3 attention=3.8
+## rep=3 n=1 rows=6 dense=1 expert=1 masks=- load_before=5 free_gb=19.5 no-wsl 2026-11-20T09:55:08.2521257+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=84.2 pass_mean_ms=84.7 compute_ms=84.5 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d1_e1 n=1 rows=6 node0_compute_ms_by_layer_kind mamba=27.6 moe=44.3 attention=5.2
+## rep=3 n=1 rows=6 dense=2 expert=2 masks=- load_before=5 free_gb=19.5 no-wsl 2026-11-20T09:55:12.1428390+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=55.5 pass_mean_ms=55.5 compute_ms=55.3 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d2_e2 n=1 rows=6 node0_compute_ms_by_layer_kind mamba=18.5 moe=28.8 attention=3.4
+## rep=3 n=1 rows=6 dense=4 expert=4 masks=- load_before=12 free_gb=19.5 no-wsl 2026-11-20T09:55:15.5826494+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=1 rows=6 floor_us_per_layer=0 skew_us_per_layer=0 pass_p50_ms=58.7 pass_mean_ms=59.2 compute_ms=59.0 exchange_ms=0.0 exchange_us_per_layer=0
+hybrid_ring procs_d4_e4 n=1 rows=6 node0_compute_ms_by_layer_kind mamba=23.5 moe=28.0 attention=3.8
+
+D3: rings, 3 runs of each configuration
+## rep=1 n=2 rows=1 dense=1 expert=1 masks=- load_before=0 free_gb=19.5 no-wsl 2026-11-20T09:55:19.1413588+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=2 rows=1 floor_us_per_layer=44 skew_us_per_layer=14 pass_p50_ms=36.0 pass_mean_ms=36.2 compute_ms=33.4 exchange_ms=2.8 exchange_us_per_layer=53
+hybrid_ring procs_d1_e1 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=9.9 moe=18.7 attention=2.0
+## rep=1 n=2 rows=1 dense=4 expert=4 masks=- load_before=27 free_gb=19.5 no-wsl 2026-11-20T09:55:22.7940315+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=2 rows=1 floor_us_per_layer=83 skew_us_per_layer=14 pass_p50_ms=34.6 pass_mean_ms=34.9 compute_ms=30.1 exchange_ms=4.7 exchange_us_per_layer=90
+hybrid_ring procs_d4_e4 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=8.7 moe=17.1 attention=1.8
+## rep=1 n=4 rows=1 dense=1 expert=1 masks=- load_before=7 free_gb=19.5 no-wsl 2026-11-20T09:55:26.4881592+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=4 rows=1 floor_us_per_layer=164 skew_us_per_layer=169 pass_p50_ms=78.5 pass_mean_ms=78.5 compute_ms=59.5 exchange_ms=18.9 exchange_us_per_layer=364
+hybrid_ring procs_d1_e1 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=17.7 moe=33.8 attention=3.6
+## rep=1 n=4 rows=1 dense=2 expert=2 masks=- load_before=44 free_gb=19.7 no-wsl 2026-11-20T09:55:31.8047433+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=4 rows=1 floor_us_per_layer=192 skew_us_per_layer=49 pass_p50_ms=73.6 pass_mean_ms=73.6 compute_ms=61.0 exchange_ms=12.5 exchange_us_per_layer=240
+hybrid_ring procs_d2_e2 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=17.6 moe=34.9 attention=3.5
+## rep=1 n=2 rows=6 dense=1 expert=1 masks=- load_before=32 free_gb=20.3 no-wsl 2026-11-20T09:55:37.1966685+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=2 rows=6 floor_us_per_layer=133 skew_us_per_layer=48 pass_p50_ms=116.0 pass_mean_ms=115.7 compute_ms=101.4 exchange_ms=14.1 exchange_us_per_layer=272
+hybrid_ring procs_d1_e1 n=2 rows=6 node0_compute_ms_by_layer_kind mamba=33.6 moe=52.1 attention=6.3
+## rep=1 n=2 rows=6 dense=4 expert=4 masks=- load_before=19 free_gb=20.2 no-wsl 2026-11-20T09:55:42.6114387+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=2 rows=6 floor_us_per_layer=219 skew_us_per_layer=33 pass_p50_ms=101.4 pass_mean_ms=101.2 compute_ms=86.3 exchange_ms=14.7 exchange_us_per_layer=282
+hybrid_ring procs_d4_e4 n=2 rows=6 node0_compute_ms_by_layer_kind mamba=29.2 moe=45.9 attention=5.0
+## rep=1 n=4 rows=6 dense=1 expert=1 masks=- load_before=13 free_gb=20.3 no-wsl 2026-11-20T09:55:47.7137050+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=4 rows=6 floor_us_per_layer=732 skew_us_per_layer=1332 pass_p50_ms=353.4 pass_mean_ms=344.5 compute_ms=207.5 exchange_ms=136.6 exchange_us_per_layer=2627
+hybrid_ring procs_d1_e1 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=71.6 moe=103.1 attention=13.7
+## rep=1 n=4 rows=6 dense=2 expert=2 masks=- load_before=17 free_gb=20.4 no-wsl 2026-11-20T09:55:58.3231922+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=4 rows=6 floor_us_per_layer=777 skew_us_per_layer=335 pass_p50_ms=284.6 pass_mean_ms=284.3 compute_ms=197.5 exchange_ms=86.2 exchange_us_per_layer=1659
+hybrid_ring procs_d2_e2 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=68.0 moe=99.7 attention=13.3
+## rep=2 n=2 rows=1 dense=1 expert=1 masks=- load_before=20 free_gb=20.4 no-wsl 2026-11-20T09:56:07.7482058+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=2 rows=1 floor_us_per_layer=48 skew_us_per_layer=17 pass_p50_ms=34.3 pass_mean_ms=34.4 compute_ms=31.0 exchange_ms=3.4 exchange_us_per_layer=65
+hybrid_ring procs_d1_e1 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=9.1 moe=17.4 attention=1.8
+## rep=2 n=2 rows=1 dense=4 expert=4 masks=- load_before=11 free_gb=20.4 no-wsl 2026-11-20T09:56:11.6097998+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=2 rows=1 floor_us_per_layer=100 skew_us_per_layer=12 pass_p50_ms=36.6 pass_mean_ms=36.3 compute_ms=30.5 exchange_ms=5.7 exchange_us_per_layer=110
+hybrid_ring procs_d4_e4 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=9.0 moe=17.2 attention=1.8
+## rep=2 n=4 rows=1 dense=1 expert=1 masks=- load_before=16 free_gb=20.4 no-wsl 2026-11-20T09:56:15.4505683+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=4 rows=1 floor_us_per_layer=165 skew_us_per_layer=172 pass_p50_ms=75.1 pass_mean_ms=74.3 compute_ms=55.9 exchange_ms=18.3 exchange_us_per_layer=352
+hybrid_ring procs_d1_e1 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=16.2 moe=31.4 attention=3.3
+## rep=2 n=4 rows=1 dense=2 expert=2 masks=- load_before=16 free_gb=20.3 no-wsl 2026-11-20T09:56:20.5742698+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=4 rows=1 floor_us_per_layer=207 skew_us_per_layer=47 pass_p50_ms=71.5 pass_mean_ms=71.2 compute_ms=58.1 exchange_ms=13.0 exchange_us_per_layer=250
+hybrid_ring procs_d2_e2 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=16.6 moe=33.2 attention=3.4
+## rep=2 n=2 rows=6 dense=1 expert=1 masks=- load_before=16 free_gb=20.4 no-wsl 2026-11-20T09:56:25.7332779+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=2 rows=6 floor_us_per_layer=138 skew_us_per_layer=89 pass_p50_ms=122.4 pass_mean_ms=121.1 compute_ms=104.0 exchange_ms=16.9 exchange_us_per_layer=325
+hybrid_ring procs_d1_e1 n=2 rows=6 node0_compute_ms_by_layer_kind mamba=34.7 moe=53.0 attention=6.5
+## rep=2 n=2 rows=6 dense=4 expert=4 masks=- load_before=0 free_gb=20.4 no-wsl 2026-11-20T09:56:31.3885450+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=2 rows=6 floor_us_per_layer=227 skew_us_per_layer=40 pass_p50_ms=102.2 pass_mean_ms=103.5 compute_ms=87.4 exchange_ms=15.9 exchange_us_per_layer=305
+hybrid_ring procs_d4_e4 n=2 rows=6 node0_compute_ms_by_layer_kind mamba=30.4 moe=45.1 attention=5.3
+## rep=2 n=4 rows=6 dense=1 expert=1 masks=- load_before=7 free_gb=20.4 no-wsl 2026-11-20T09:56:36.5897819+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=4 rows=6 floor_us_per_layer=590 skew_us_per_layer=1135 pass_p50_ms=308.2 pass_mean_ms=307.7 compute_ms=188.2 exchange_ms=119.1 exchange_us_per_layer=2291
+hybrid_ring procs_d1_e1 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=64.0 moe=94.9 attention=12.5
+## rep=2 n=4 rows=6 dense=2 expert=2 masks=- load_before=27 free_gb=20.3 no-wsl 2026-11-20T09:56:46.4114132+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=4 rows=6 floor_us_per_layer=665 skew_us_per_layer=281 pass_p50_ms=263.2 pass_mean_ms=253.8 compute_ms=176.7 exchange_ms=76.7 exchange_us_per_layer=1474
+hybrid_ring procs_d2_e2 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=59.9 moe=89.9 attention=12.1
+## rep=3 n=2 rows=1 dense=1 expert=1 masks=- load_before=2 free_gb=20.4 no-wsl 2026-11-20T09:56:55.3151864+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=2 rows=1 floor_us_per_layer=53 skew_us_per_layer=18 pass_p50_ms=35.7 pass_mean_ms=37.2 compute_ms=33.5 exchange_ms=3.6 exchange_us_per_layer=70
+hybrid_ring procs_d1_e1 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=9.8 moe=18.9 attention=2.0
+## rep=3 n=2 rows=1 dense=4 expert=4 masks=- load_before=2 free_gb=20.4 no-wsl 2026-11-20T09:56:59.2453213+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=2 rows=1 floor_us_per_layer=97 skew_us_per_layer=15 pass_p50_ms=36.3 pass_mean_ms=36.3 compute_ms=30.4 exchange_ms=5.8 exchange_us_per_layer=111
+hybrid_ring procs_d4_e4 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=8.9 moe=17.2 attention=1.8
+## rep=3 n=4 rows=1 dense=1 expert=1 masks=- load_before=4 free_gb=20.4 no-wsl 2026-11-20T09:57:03.1459163+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=4 rows=1 floor_us_per_layer=174 skew_us_per_layer=191 pass_p50_ms=76.5 pass_mean_ms=76.8 compute_ms=57.9 exchange_ms=18.8 exchange_us_per_layer=362
+hybrid_ring procs_d1_e1 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=16.9 moe=32.6 attention=3.5
+## rep=3 n=4 rows=1 dense=2 expert=2 masks=- load_before=4 free_gb=20.2 no-wsl 2026-11-20T09:57:08.4018658+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=4 rows=1 floor_us_per_layer=207 skew_us_per_layer=46 pass_p50_ms=70.8 pass_mean_ms=71.5 compute_ms=58.6 exchange_ms=12.9 exchange_us_per_layer=247
+hybrid_ring procs_d2_e2 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=16.7 moe=33.5 attention=3.4
+## rep=3 n=2 rows=6 dense=1 expert=1 masks=- load_before=6 free_gb=20.4 no-wsl 2026-11-20T09:57:13.7226905+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=2 rows=6 floor_us_per_layer=148 skew_us_per_layer=53 pass_p50_ms=125.3 pass_mean_ms=125.5 compute_ms=108.1 exchange_ms=17.1 exchange_us_per_layer=329
+hybrid_ring procs_d1_e1 n=2 rows=6 node0_compute_ms_by_layer_kind mamba=36.3 moe=54.3 attention=7.2
+## rep=3 n=2 rows=6 dense=4 expert=4 masks=- load_before=39 free_gb=20.4 no-wsl 2026-11-20T09:57:19.3604231+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=4 expert_threads=4 passes=3: same bits on every node true ref true
+hybrid_ring procs_d4_e4 n=2 rows=6 floor_us_per_layer=237 skew_us_per_layer=43 pass_p50_ms=105.5 pass_mean_ms=104.8 compute_ms=88.8 exchange_ms=15.8 exchange_us_per_layer=304
+hybrid_ring procs_d4_e4 n=2 rows=6 node0_compute_ms_by_layer_kind mamba=31.0 moe=46.0 attention=5.4
+## rep=3 n=4 rows=6 dense=1 expert=1 masks=- load_before=12 free_gb=20.4 no-wsl 2026-11-20T09:57:24.6298669+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=1 expert_threads=1 passes=3: same bits on every node true ref true
+hybrid_ring procs_d1_e1 n=4 rows=6 floor_us_per_layer=605 skew_us_per_layer=1160 pass_p50_ms=311.1 pass_mean_ms=307.3 compute_ms=186.9 exchange_ms=120.0 exchange_us_per_layer=2308
+hybrid_ring procs_d1_e1 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=63.0 moe=93.9 attention=11.8
+## rep=3 n=4 rows=6 dense=2 expert=2 masks=- load_before=24 free_gb=20.4 no-wsl 2026-11-20T09:57:34.4805458+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=2 expert_threads=2 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2 n=4 rows=6 floor_us_per_layer=620 skew_us_per_layer=212 pass_p50_ms=241.1 pass_mean_ms=240.9 compute_ms=173.1 exchange_ms=67.4 exchange_us_per_layer=1296
+hybrid_ring procs_d2_e2 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=57.6 moe=89.6 attention=11.1
+
+SUMMARY (owner alone, 1 row, ms a pass, p50 of 4 interleaved runs, section D1; the same bits at every thread count)
+  dense 1 + expert 1 threads  24.2-26.5      dense 2 + expert 2: 16.9-18.8      dense 4 + expert 4: 16.9-17.9
+  dense 2 + expert 1: 22.0-24.7   dense 1 + expert 2: 19.2-21.8   dense 4 + expert 1: 22.0-25.3   dense 1 + expert 4: 20.0-21.6
+  6 rows: 78.1-84.2 at 1 thread, 55.0-55.5 at 2+2, 58.7-59.5 at 4+4
+  before the pooled projections (section A) 4+4 threads were SLOWER than one: 36-38 ms (1 row), 71-73 (6 rows): a thread started for every projection call (Mamba-2 15.8-17.7 ms against 6.9, attention 6.6-6.9 against 1.5).
+  by layer kind at 1 thread, 1 row: Mamba-2 6.9-8.2, MoE 12.7-15.1, attention 1.5-1.7 ms; at 2+2 threads 5.5-5.9 / 9.9-11.4 / 1.2-1.3.
+RINGS (one PC; a node's compute is bound by the PC's shared memory, so these measure the software, not 16 PCs): 2 nodes 33.4-38.6 ms at 1 thread, 34.6-36.6 at 4+4 (no gain: both nodes share the memory); 4 nodes 71-78 at 1 thread, 70-74 at 2+2; 6 rows 2 nodes 116-125 / 101-105, 4 nodes 308-353 / 241-285.
+THE EXCHANGE STEP OF A NODE WITH WORKER THREADS: at 2 nodes the transport floor is 42-53 us a layer with one thread and 73-100 us with 2+2 or 4+4 threads, in every batch. It is not the workers' spin (200 / 20 / 0 us: 77-85 / 86-90 / 104-115 us, shorter spin only slows the compute); the cause is not found (a hypothesis: the waiting thread placed on an efficiency core or sharing a core with a worker, PERF-189). At 208 steps a token it would cost 8 ms: if it holds on a real PC it eats the gain of the threads.
+NOT MEASURED: pinned placements, nodes on separate PCs, 16 nodes, the real weights, a LAN.

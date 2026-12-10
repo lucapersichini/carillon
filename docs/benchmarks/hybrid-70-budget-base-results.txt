@@ -1,0 +1,50 @@
+PERF-199 - Tokens a second of the ring WITH THE BASE (PERF-198), DERIVED from the pieces measured on one i7-1355U (16 PCs, butterfly, one user, loopback: no network, no real PCs), 2026-11-20. Script: hybrid-70-budget-base.py; the second part replays the real continuations of PERF-185 (Qwen3-0.6B, ten repository files, a free draft) on the same pass costs. Nothing measured on a ring of PCs.
+
+a pass of ONE row and tokens a second without a draft
+  last derivation, optimistic end (no base)         32.7 ms   30.6 tok/s
+  with the base, optimistic end                     30.8 ms   32.4 tok/s
+  last derivation, pessimistic end (no base)        45.4 ms   22.0 tok/s
+  with the base, pessimistic end                    44.1 ms   22.7 tok/s
+
+best tokens a second (rows of the pass) by per-position acceptance p of a free draft
+  p      base optimistic          base pessimistic         before optimistic        before pessimistic      
+  0.67    41.9 (R=3)              28.0 (R=3)              37.1 (R=2)              26.7 (R=2)             
+  0.78    47.4 (R=4)              31.6 (R=3)              41.7 (R=3)              30.0 (R=3)             
+  0.9     58.4 (R=6)              38.2 (R=5)              50.0 (R=5)              35.9 (R=5)             
+  0.95    67.4 (R=8)              43.5 (R=8)              56.7 (R=8)              40.7 (R=8)             
+  1.0     80.1 (R=8)              51.7 (R=8)              67.3 (R=8)              48.4 (R=8)             
+
+smallest p that reaches 70 (None: not even with perfect guesses)
+  base optimistic      0.962
+  base pessimistic     None
+  before optimistic    None
+  before pessimistic   None
+
+=== the real drafts of PERF-185 replayed on these pass costs ===
+prompts: rust_expert (code), rust_speculation (code), rust_bench (code), python_budget (code), json_census (data), json_lines (data), md_index (table), txt_table (table), adr_structured (doc), prose_adr (prose)
+=== base optimistic: tokens a second (the draft is free; PC software only, no wire) by text kind, then overall ===
+drafter                            code     data      doc    prose    table   overall | tok/pass   rows   p-hat
+no draft                           32.4     32.4     32.4     32.4     32.4      32.4 |   1.00   1.00   0.000
+repo_today (n<=4, 5 drafts)        28.7     48.7     48.1     50.2     28.5      34.3 |   2.50   5.26   0.352
+cost_aware (leave-one-out)         38.6     58.1     58.8     63.7     38.3      44.9 |   2.26   2.98   0.637
+oracle_k (ceiling)                 49.8     71.9     67.1     69.7     54.5      57.5 |   2.78   2.78   1.000
+=== base pessimistic: tokens a second (the draft is free; PC software only, no wire) by text kind, then overall ===
+drafter                            code     data      doc    prose    table   overall | tok/pass   rows   p-hat
+no draft                           22.7     22.7     22.7     22.7     22.7      22.7 |   1.00   1.00   0.000
+repo_today (n<=4, 5 drafts)        18.8     31.8     31.4     32.8     18.6      22.5 |   2.50   5.26   0.352
+cost_aware (leave-one-out)         25.7     38.0     37.9     41.8     26.1      29.8 |   2.14   2.75   0.651
+oracle_k (ceiling)                 33.8     47.1     44.3     45.8     36.7      38.5 |   2.78   2.78   1.000
+=== before optimistic: tokens a second (the draft is free; PC software only, no wire) by text kind, then overall ===
+drafter                            code     data      doc    prose    table   overall | tok/pass   rows   p-hat
+no draft                           30.6     30.6     30.6     30.6     30.6      30.6 |   1.00   1.00   0.000
+repo_today (n<=4, 5 drafts)        24.7     41.5     41.1     42.9     24.3      29.4 |   2.50   5.26   0.352
+cost_aware (leave-one-out)         34.3     49.4     50.0     56.0     34.3      39.5 |   2.12   2.70   0.657
+oracle_k (ceiling)                 45.0     61.6     58.2     60.0     48.7      51.0 |   2.78   2.78   1.000
+=== before pessimistic: tokens a second (the draft is free; PC software only, no wire) by text kind, then overall ===
+drafter                            code     data      doc    prose    table   overall | tok/pass   rows   p-hat
+no draft                           22.0     22.0     22.0     22.0     22.0      22.0 |   1.00   1.00   0.000
+repo_today (n<=4, 5 drafts)        17.7     29.9     29.5     30.8     17.5      21.1 |   2.50   5.26   0.352
+cost_aware (leave-one-out)         24.7     35.5     35.9     40.2     24.7      28.4 |   2.12   2.70   0.657
+oracle_k (ceiling)                 32.4     44.3     41.8     43.2     35.0      36.6 |   2.78   2.78   1.000
+
+Reading. 'before' is the last derivation (PERF-191/192: 2 + 2 threads, 4-byte wire, no read-ahead, no placement); 'base' adds FP16 (per-row step term 20-29 -> 8-14 us), the read-ahead and the placement (owner 17-19 -> 15.7-17.6 ms at one row, step 48-62 -> 46-66 us, the pessimistic step is the 2-node floor of the base batch). One row gains 6 percent (optimistic) and 3 (pessimistic); the gain is larger with rows (FP16): the cost-aware drafts 39.5 -> 44.9 (optimistic) and 28.4 -> 29.8. 70 is not reached: at the optimistic end it needs a per-position acceptance of 0.96 (the lookup source gives 0.67 where it proposes), at the pessimistic end not even perfect guesses. The earlier derived 41.4 / 72.3 stay not reproduced.

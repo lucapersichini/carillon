@@ -1,0 +1,17 @@
+PERF-304 (2026-12-02): the processor's work inside one step of a sum on the 4-bit wire, 1,024 rows of 2,048 values (crates/mesh-engine/examples/sum-work-bench.rs), one thread, best of 15, ms. One laptop; its speed swung 1.3 times between runs, so compare numbers of the same run.
+
+BEFORE (per-block pack with scalar FP16 conversions, then a block-by-block unpack):
+  run 1: copy 0.28, pack 2.40, unpack 0.69, add 0.64; pack + unpack of the sender's own values 3.42; a step's work 4.75
+  run 2: copy 0.28, pack 2.50, unpack 0.72, add 0.59; pack + unpack of the sender's own values 3.31; a step's work 4.62
+  (pack is 52 percent of a step; 4.6 us a row a step; a butterfly sum has 4 steps and a token 80 sums)
+
+AFTER (pack_round_into: one loop, the FP16 scale by F16C, the rounded values written back from the integer codes; unpack_run: one loop), three runs, each with the old way measured in the same run:
+  run 1: the rounding in one pass 1.82 against `pack_into` then `unpack_into` 2.80 (-35 percent); a step's work 2.78 against 3.75 (-26); unpack 0.36
+  run 2: 2.11 against 3.94 (-46); a step 3.13 against 4.96 (-37); unpack 0.38
+  run 3: 2.23 against 3.41 (-35); a step 3.34 against 4.51 (-26); unpack 0.41
+
+ONE NODE ALONE (crates/mesh-model/examples/qwen36-node-read.rs --wire-int4: node 0's share of 16 of the stand-in at the real widths, its exchange answering zeros so there is no network, 2 threads, 4,096 tokens, best of 5 by total, old and new alternating, three rounds), ms:
+  round 1 old: mixer 1999 experts 1190 exchange 1528 total 4853   new: mixer 2085 experts 1249 exchange 1148 total 4627
+  round 2 old: mixer 2330 experts 1434 exchange 1784 total 5720   new: mixer 2384 experts 1385 exchange 1275 total 5216
+  round 3 old: mixer 2000 experts 1134 exchange 1534 total 4809   new: mixer 2087 experts 1249 exchange 1167 total 4651
+  The sums' machinery fell 25 percent (-380, -509, -367 ms), the read 4.7, 8.8 and 3.3 percent.

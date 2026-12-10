@@ -1,0 +1,4584 @@
+{
+  "int_kernel": "vnni512",
+  "layer_bytes_at_load": 1709460960,
+  "load_s": 26.779328697,
+  "model": "qwen3.6",
+  "node": 0,
+  "nodes": 16,
+  "partial": false,
+  "rss_mib": 2884.078125,
+  "scenarios": [
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 22.644082,
+          "rounds": 31,
+          "tokens": 31
+        }
+      },
+      "cache": "int8",
+      "decode_cpu_cores": 1.9819215009818687,
+      "decode_ms": {
+        "max": 24.503708999999997,
+        "mean": 22.78565135483871,
+        "min": 22.256549,
+        "p50": 22.644082,
+        "p90": 23.258569
+      },
+      "decode_passes": 31,
+      "decode_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "draft_head": false,
+      "draft_rounds": {
+        "rounds": 0,
+        "tokens": 0
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 368,
+        "ahead": 0,
+        "delivered": 21728,
+        "duplicates": 286,
+        "rejected": 0,
+        "retransmitted": 833,
+        "sent": 21728
+      },
+      "name": "warm-up",
+      "network": {
+        "ack_every": 16,
+        "busy_poll_micros": 50,
+        "datagram": 1436,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 1000,
+          "mtu": 1500,
+          "switch": true
+        },
+        "min_datagrams": 1,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 2,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 64,
+        "wire": "int4"
+      },
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.162701935483871,
+        "draft": 0.0,
+        "embed": 0.001765483870967742,
+        "exchange": 15.01564606451613,
+        "experts": 2.8675193548387097,
+        "head": 1.0369562580645162,
+        "in_parts": 0,
+        "mixer": 3.5234424193548386,
+        "passes": 31,
+        "rows": 31,
+        "total": 22.775264483870966
+      },
+      "prefill_ms": 389.656552,
+      "prefill_per_pass_ms": {
+        "argmax": 0.32603299999999996,
+        "draft": 0.0,
+        "embed": 0.12688200000000002,
+        "exchange": 222.215723,
+        "experts": 86.580989,
+        "head": 1.01904,
+        "in_parts": 0,
+        "mixer": 75.32327699999999,
+        "passes": 1,
+        "rows": 33,
+        "total": 389.576221
+      },
+      "prefill_tokens_per_second": 84.68996563927918,
+      "prompt_cpu_cores": 1.3088444196707234,
+      "prompt_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "prompt_tokens": 33,
+      "round_choice": {
+        "draft_cost": 0.7056872844696045,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          true
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 8192,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {
+        "enp39s0.bw_in_allowance_exceeded": 0,
+        "enp39s0.bw_out_allowance_exceeded": 0,
+        "enp39s0.conntrack_allowance_exceeded": 0,
+        "enp39s0.linklocal_allowance_exceeded": 0,
+        "enp39s0.pps_allowance_exceeded": 0,
+        "enp39s0.rx_dropped": 0,
+        "enp39s0.rx_errors": 0,
+        "enp39s0.rx_missed_errors": 0,
+        "enp39s0.tx_dropped": 0,
+        "enp39s0.tx_errors": 0,
+        "socket.drops": 0,
+        "softnet.dropped": 0,
+        "softnet.time_squeeze": 0,
+        "udp.InCsumErrors": 0,
+        "udp.InDatagrams": 22942,
+        "udp.InErrors": 0,
+        "udp.MemErrors": 0,
+        "udp.NoPorts": 0,
+        "udp.OutDatagrams": 17186,
+        "udp.RcvbufErrors": 0,
+        "udp.SndbufErrors": 0
+      },
+      "threads": 2,
+      "tokens": [
+        8160,
+        579,
+        264,
+        7047,
+        1817,
+        25,
+        271,
+        16,
+        13,
+        220,
+        2972,
+        15771,
+        2598,
+        2570,
+        5952,
+        64700,
+        198,
+        256,
+        471,
+        2972,
+        13410,
+        64700,
+        32671,
+        198,
+        256,
+        471,
+        2972,
+        6065,
+        64700,
+        38754,
+        1330,
+        10300
+      ],
+      "tokens_per_second": 43.887268545765856,
+      "written": 31
+    },
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 23.482348,
+          "rounds": 1,
+          "tokens": 1
+        }
+      },
+      "cache": "int8",
+      "decode_cpu_cores": 2.1277412435154477,
+      "decode_ms": {
+        "max": 23.482348,
+        "mean": 23.482348,
+        "min": 23.482348,
+        "p50": 23.482348,
+        "p90": 23.482348
+      },
+      "decode_passes": 1,
+      "decode_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "draft_head": false,
+      "draft_rounds": {
+        "rounds": 0,
+        "tokens": 0
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 1851,
+        "ahead": 0,
+        "delivered": 7208,
+        "duplicates": 1764,
+        "rejected": 0,
+        "retransmitted": 3658,
+        "sent": 7208
+      },
+      "name": "s-sums-gigabit",
+      "network": {
+        "ack_every": 16,
+        "busy_poll_micros": 50,
+        "datagram": 1436,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 1000,
+          "mtu": 1500,
+          "switch": true
+        },
+        "min_datagrams": 1,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 2,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 64,
+        "wire": "int4"
+      },
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.201712,
+        "draft": 0.0,
+        "embed": 0.00239,
+        "exchange": 15.404637000000001,
+        "experts": 2.9618499999999996,
+        "head": 1.0301200000000001,
+        "in_parts": 0,
+        "mixer": 3.708327,
+        "passes": 1,
+        "rows": 1,
+        "total": 23.471948
+      },
+      "prefill_ms": 411.890916,
+      "prefill_per_pass_ms": {
+        "argmax": 0.282362,
+        "draft": 0.0,
+        "embed": 0.14420200000000002,
+        "exchange": 248.463993,
+        "experts": 83.078304,
+        "head": 1.00935,
+        "in_parts": 0,
+        "mixer": 74.70538499999999,
+        "passes": 1,
+        "rows": 33,
+        "total": 411.77479500000004
+      },
+      "prefill_tokens_per_second": 80.11830005981487,
+      "prompt_cpu_cores": 1.3110266327631102,
+      "prompt_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "prompt_tokens": 33,
+      "round_choice": {
+        "draft_cost": 0.7056872844696045,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          true
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 8192,
+      "stopped": false,
+      "sums": [
+        {
+          "int4_us": 162.0025783777237,
+          "network": "s-sums-gigabit",
+          "q8_us": 208.003431558609,
+          "rows": 1
+        },
+        {
+          "int4_us": 276.8315076828003,
+          "network": "s-sums-gigabit",
+          "q8_us": 365.2885854244232,
+          "rows": 2
+        },
+        {
+          "int4_us": 461.9773328304291,
+          "network": "s-sums-gigabit",
+          "q8_us": 690.3966069221497,
+          "rows": 4
+        },
+        {
+          "int4_us": 2131.633520126343,
+          "network": "s-sums-gigabit",
+          "q8_us": 2589.033603668213,
+          "rows": 32
+        },
+        {
+          "int4_us": 13773.172378540039,
+          "network": "s-sums-gigabit",
+          "q8_us": 17555.68504333496,
+          "rows": 256
+        },
+        {
+          "int4_us": 57522.85385131836,
+          "network": "s-sums-gigabit",
+          "q8_us": 68720.0927734375,
+          "rows": 1024
+        },
+        {
+          "network": "s-sums-gigabit",
+          "profile_rows": 1,
+          "profile_total_us": 161.4352355,
+          "steps_us": [
+            {
+              "calls": 6.0075,
+              "step": "seal",
+              "us": 4.6842394999999994
+            },
+            {
+              "calls": 6.0105,
+              "step": "send",
+              "us": 19.789261
+            },
+            {
+              "calls": 6.0105,
+              "step": "receive",
+              "us": 18.564758
+            },
+            {
+              "calls": 58.3535,
+              "step": "empty poll",
+              "us": 62.698045
+            },
+            {
+              "calls": 6.0105,
+              "step": "open",
+              "us": 1.6636555000000002
+            },
+            {
+              "calls": 0.0,
+              "step": "yield",
+              "us": 0.0
+            },
+            {
+              "calls": 6.0,
+              "step": "unpack",
+              "us": 3.3137605
+            }
+          ]
+        },
+        {
+          "network": "s-sums-gigabit",
+          "profile_rows": 4,
+          "profile_total_us": 469.912605,
+          "steps_us": [
+            {
+              "calls": 24.573,
+              "step": "seal",
+              "us": 10.3247435
+            },
+            {
+              "calls": 6.882,
+              "step": "send",
+              "us": 37.12735
+            },
+            {
+              "calls": 24.882,
+              "step": "receive",
+              "us": 55.977315499999996
+            },
+            {
+              "calls": 153.7965,
+              "step": "empty poll",
+              "us": 165.6209015
+            },
+            {
+              "calls": 24.882,
+              "step": "open",
+              "us": 7.244221
+            },
+            {
+              "calls": 0.003,
+              "step": "yield",
+              "us": 0.003945
+            },
+            {
+              "calls": 6.0,
+              "step": "unpack",
+              "us": 49.3586835
+            }
+          ]
+        },
+        {
+          "network": "s-sums-gigabit",
+          "rows_of_80_sums": {
+            "a_sum_us": [
+              {
+                "calls": 6.041666666666667,
+                "step": "seal",
+                "us": 11.020160714285714
+              },
+              {
+                "calls": 6.064285714285714,
+                "step": "send",
+                "us": 18.237187499999997
+              },
+              {
+                "calls": 6.064285714285714,
+                "step": "receive",
+                "us": 17.64136726190476
+              },
+              {
+                "calls": 57.23095238095238,
+                "step": "empty poll",
+                "us": 63.02836904761905
+              },
+              {
+                "calls": 6.064285714285714,
+                "step": "open",
+                "us": 1.6125791666666665
+              },
+              {
+                "calls": 0.03333333333333333,
+                "step": "yield",
+                "us": 0.026916666666666665
+              },
+              {
+                "calls": 6.0,
+                "step": "unpack",
+                "us": 3.119054166666667
+              }
+            ],
+            "looks_a_sum": 0.0,
+            "ms": 13.922015,
+            "rows": 1,
+            "turns_a_sum": 0.0,
+            "way": "in turn",
+            "work_us": 0,
+            "yields_a_sum": 0.0
+          }
+        },
+        {
+          "network": "s-sums-gigabit",
+          "rows_of_80_sums": {
+            "a_sum_us": [
+              {
+                "calls": 6.002380952380952,
+                "step": "seal",
+                "us": 3.123457142857143
+              },
+              {
+                "calls": 6.004761904761905,
+                "step": "send",
+                "us": 18.001215476190477
+              },
+              {
+                "calls": 6.004761904761905,
+                "step": "receive",
+                "us": 13.68086369047619
+              },
+              {
+                "calls": 88.93988095238095,
+                "step": "empty poll",
+                "us": 99.36529285714286
+              },
+              {
+                "calls": 6.004761904761905,
+                "step": "open",
+                "us": 1.6502208333333335
+              },
+              {
+                "calls": 0.0,
+                "step": "yield",
+                "us": 0.0
+              },
+              {
+                "calls": 0.0,
+                "step": "unpack",
+                "us": 0.0
+              }
+            ],
+            "looks_a_sum": 11.78452380952381,
+            "ms": 15.801083,
+            "rows": 1,
+            "turns_a_sum": 11.78452380952381,
+            "way": "in flight, the first way (every link at every turn, the processor given away at once)",
+            "work_us": 0,
+            "yields_a_sum": 7.149404761904762
+          }
+        },
+        {
+          "network": "s-sums-gigabit",
+          "rows_of_80_sums": {
+            "a_sum_us": [
+              {
+                "calls": 6.005952380952381,
+                "step": "seal",
+                "us": 3.0479482142857144
+              },
+              {
+                "calls": 6.008333333333334,
+                "step": "send",
+                "us": 18.281622023809526
+              },
+              {
+                "calls": 6.008333333333334,
+                "step": "receive",
+                "us": 14.12545892857143
+              },
+              {
+                "calls": 96.3,
+                "step": "empty poll",
+                "us": 105.73927857142858
+              },
+              {
+                "calls": 6.008333333333334,
+                "step": "open",
+                "us": 1.6055279761904762
+              },
+              {
+                "calls": 0.0,
+                "step": "yield",
+                "us": 0.0
+              },
+              {
+                "calls": 0.0,
+                "step": "unpack",
+                "us": 0.0
+              }
+            ],
+            "looks_a_sum": 12.754761904761905,
+            "ms": 15.951153999999999,
+            "rows": 1,
+            "turns_a_sum": 12.754761904761905,
+            "way": "in flight, every link at every turn, the processor kept 300 us",
+            "work_us": 0,
+            "yields_a_sum": 0.0
+          }
+        },
+        {
+          "network": "s-sums-gigabit",
+          "rows_of_80_sums": {
+            "a_sum_us": [
+              {
+                "calls": 6.024404761904762,
+                "step": "seal",
+                "us": 3.0603517857142855
+              },
+              {
+                "calls": 6.0339285714285715,
+                "step": "send",
+                "us": 18.428886904761903
+              },
+              {
+                "calls": 6.0339285714285715,
+                "step": "receive",
+                "us": 16.583311904761906
+              },
+              {
+                "calls": 66.25,
+                "step": "empty poll",
+                "us": 74.02947023809523
+              },
+              {
+                "calls": 6.0339285714285715,
+                "step": "open",
+                "us": 1.6450654761904762
+              },
+              {
+                "calls": 0.0,
+                "step": "yield",
+                "us": 0.0
+              },
+              {
+                "calls": 0.0,
+                "step": "unpack",
+                "us": 0.0
+              }
+            ],
+            "looks_a_sum": 1.688095238095238,
+            "ms": 15.401839,
+            "rows": 1,
+            "turns_a_sum": 31.976190476190474,
+            "way": "in flight, every link every 100 us, the processor given away at once",
+            "work_us": 0,
+            "yields_a_sum": 26.77261904761905
+          }
+        },
+        {
+          "network": "s-sums-gigabit",
+          "rows_of_80_sums": {
+            "a_sum_us": [
+              {
+                "calls": 6.016666666666667,
+                "step": "seal",
+                "us": 2.8936374999999996
+              },
+              {
+                "calls": 6.033333333333333,
+                "step": "send",
+                "us": 18.884095238095238
+              },
+              {
+                "calls": 6.033333333333333,
+                "step": "receive",
+                "us": 17.35538273809524
+              },
+              {
+                "calls": 83.49880952380953,
+                "step": "empty poll",
+                "us": 90.59328392857144
+              },
+              {
+                "calls": 6.033333333333333,
+                "step": "open",
+                "us": 1.6023166666666666
+              },
+              {
+                "calls": 0.0,
+                "step": "yield",
+                "us": 0.0
+              },
+              {
+                "calls": 0.0,
+                "step": "unpack",
+                "us": 0.0
+              }
+            ],
+            "looks_a_sum": 1.6595238095238096,
+            "ms": 15.208148,
+            "rows": 1,
+            "turns_a_sum": 43.30238095238095,
+            "way": "in flight, as a blocking wait",
+            "work_us": 0,
+            "yields_a_sum": 0.027976190476190477
+          }
+        },
+        {
+          "network": "s-sums-gigabit",
+          "rows_of_80_sums": {
+            "a_sum_us": [
+              {
+                "calls": 6.0303571428571425,
+                "step": "seal",
+                "us": 8.876460714285715
+              },
+              {
+                "calls": 6.061904761904762,
+                "step": "send",
+                "us": 18.98212857142857
+              },
+              {
+                "calls": 6.061904761904762,
+                "step": "receive",
+                "us": 18.064448214285715
+              },
+              {
+                "calls": 60.00595238095238,
+                "step": "empty poll",
+                "us": 64.67243035714286
+              },
+              {
+                "calls": 6.061904761904762,
+                "step": "open",
+                "us": 1.6921589285714287
+              },
+              {
+                "calls": 0.008333333333333333,
+                "step": "yield",
+                "us": 0.007738095238095238
+              },
+              {
+                "calls": 6.0,
+                "step": "unpack",
+                "us": 3.193010119047619
+              }
+            ],
+            "looks_a_sum": 0.0,
+            "ms": 19.727561,
+            "rows": 1,
+            "turns_a_sum": 0.0,
+            "way": "in turn",
+            "work_us": 80,
+            "yields_a_sum": 0.0
+          }
+        },
+        {
+          "network": "s-sums-gigabit",
+          "rows_of_80_sums": {
+            "a_sum_us": [
+              {
+                "calls": 6.005952380952381,
+                "step": "seal",
+                "us": 2.4535285714285715
+              },
+              {
+                "calls": 6.016666666666667,
+                "step": "send",
+                "us": 17.894934523809525
+              },
+              {
+                "calls": 6.016666666666667,
+                "step": "receive",
+                "us": 13.811005952380953
+              },
+              {
+                "calls": 93.69404761904762,
+                "step": "empty poll",
+                "us": 100.84816011904763
+              },
+              {
+                "calls": 6.016666666666667,
+                "step": "open",
+                "us": 1.652317857142857
+              },
+              {
+                "calls": 0.0,
+                "step": "yield",
+                "us": 0.0
+              },
+              {
+                "calls": 0.0,
+                "step": "unpack",
+                "us": 0.0
+              }
+            ],
+            "looks_a_sum": 12.442261904761905,
+            "ms": 21.556499,
+            "rows": 1,
+            "turns_a_sum": 12.442261904761905,
+            "way": "in flight, the first way (every link at every turn, the processor given away at once)",
+            "work_us": 80,
+            "yields_a_sum": 7.623214285714286
+          }
+        },
+        {
+          "network": "s-sums-gigabit",
+          "rows_of_80_sums": {
+            "a_sum_us": [
+              {
+                "calls": 6.0130952380952385,
+                "step": "seal",
+                "us": 2.4396392857142857
+              },
+              {
+                "calls": 6.025,
+                "step": "send",
+                "us": 18.340230357142858
+              },
+              {
+                "calls": 6.025,
+                "step": "receive",
+                "us": 14.3830125
+              },
+              {
+                "calls": 98.04285714285714,
+                "step": "empty poll",
+                "us": 106.8897101190476
+              },
+              {
+                "calls": 6.025,
+                "step": "open",
+                "us": 1.6547559523809523
+              },
+              {
+                "calls": 0.0,
+                "step": "yield",
+                "us": 0.0
+              },
+              {
+                "calls": 0.0,
+                "step": "unpack",
+                "us": 0.0
+              }
+            ],
+            "looks_a_sum": 12.980952380952381,
+            "ms": 21.558249,
+            "rows": 1,
+            "turns_a_sum": 12.980952380952381,
+            "way": "in flight, every link at every turn, the processor kept 300 us",
+            "work_us": 80,
+            "yields_a_sum": 0.0
+          }
+        },
+        {
+          "network": "s-sums-gigabit",
+          "rows_of_80_sums": {
+            "a_sum_us": [
+              {
+                "calls": 6.011904761904762,
+                "step": "seal",
+                "us": 2.4238880952380955
+              },
+              {
+                "calls": 6.021428571428571,
+                "step": "send",
+                "us": 18.201679761904764
+              },
+              {
+                "calls": 6.021428571428571,
+                "step": "receive",
+                "us": 16.519884523809523
+              },
+              {
+                "calls": 67.0952380952381,
+                "step": "empty poll",
+                "us": 73.61090357142857
+              },
+              {
+                "calls": 6.021428571428571,
+                "step": "open",
+                "us": 1.6927386904761905
+              },
+              {
+                "calls": 0.0,
+                "step": "yield",
+                "us": 0.0
+              },
+              {
+                "calls": 0.0,
+                "step": "unpack",
+                "us": 0.0
+              }
+            ],
+            "looks_a_sum": 2.026190476190476,
+            "ms": 21.208796,
+            "rows": 1,
+            "turns_a_sum": 30.582142857142856,
+            "way": "in flight, every link every 100 us, the processor given away at once",
+            "work_us": 80,
+            "yields_a_sum": 25.335714285714285
+          }
+        },
+        {
+          "network": "s-sums-gigabit",
+          "rows_of_80_sums": {
+            "a_sum_us": [
+              {
+                "calls": 6.038095238095238,
+                "step": "seal",
+                "us": 2.4038922619047622
+              },
+              {
+                "calls": 6.064880952380952,
+                "step": "send",
+                "us": 18.745785714285713
+              },
+              {
+                "calls": 6.064880952380952,
+                "step": "receive",
+                "us": 17.1621125
+              },
+              {
+                "calls": 86.96964285714286,
+                "step": "empty poll",
+                "us": 93.10552261904762
+              },
+              {
+                "calls": 6.064880952380952,
+                "step": "open",
+                "us": 1.6502392857142858
+              },
+              {
+                "calls": 0.0,
+                "step": "yield",
+                "us": 0.0
+              },
+              {
+                "calls": 0.0,
+                "step": "unpack",
+                "us": 0.0
+              }
+            ],
+            "looks_a_sum": 2.0482142857142858,
+            "ms": 21.260896000000002,
+            "rows": 1,
+            "turns_a_sum": 44.460119047619045,
+            "way": "in flight, as a blocking wait",
+            "work_us": 80,
+            "yields_a_sum": 0.1886904761904762
+          }
+        },
+        {
+          "network": "s-sums-gigabit",
+          "rows_of_80_sums": {
+            "a_sum_us": [
+              {
+                "calls": 6.0148809523809526,
+                "step": "seal",
+                "us": 9.183639583333333
+              },
+              {
+                "calls": 6.035416666666666,
+                "step": "send",
+                "us": 18.35467410714286
+              },
+              {
+                "calls": 6.035416666666666,
+                "step": "receive",
+                "us": 17.92061607142857
+              },
+              {
+                "calls": 58.09285714285714,
+                "step": "empty poll",
+                "us": 63.12869315476191
+              },
+              {
+                "calls": 6.035416666666666,
+                "step": "open",
+                "us": 1.5991369047619048
+              },
+              {
+                "calls": 0.02142857142857143,
+                "step": "yield",
+                "us": 0.01738392857142857
+              },
+              {
+                "calls": 6.0,
+                "step": "unpack",
+                "us": 3.2359544642857143
+              }
+            ],
+            "looks_a_sum": 0.0,
+            "ms": 25.406847,
+            "rows": 2,
+            "turns_a_sum": 0.0,
+            "way": "in turn",
+            "work_us": 0,
+            "yields_a_sum": 0.0
+          }
+        },
+        {
+          "network": "s-sums-gigabit",
+          "rows_of_80_sums": {
+            "a_sum_us": [
+              {
+                "calls": 6.049107142857143,
+                "step": "seal",
+                "us": 2.649596428571429
+              },
+              {
+                "calls": 6.116666666666666,
+                "step": "send",
+                "us": 18.081038392857142
+              },
+              {
+                "calls": 6.116666666666666,
+                "step": "receive",
+                "us": 13.005588392857144
+              },
+              {
+                "calls": 38.01845238095238,
+                "step": "empty poll",
+                "us": 44.23760416666667
+              },
+              {
+                "calls": 6.116666666666666,
+                "step": "open",
+                "us": 1.6388744047619048
+              },
+              {
+                "calls": 0.0,
+                "step": "yield",
+                "us": 0.0
+              },
+              {
+                "calls": 0.0,
+                "step": "unpack",
+                "us": 0.0
+              }
+            ],
+            "looks_a_sum": 4.698214285714286,
+            "ms": 19.185716,
+            "rows": 2,
+            "turns_a_sum": 4.698214285714286,
+            "way": "in flight, the first way (every link at every turn, the processor given away at once)",
+            "work_us": 0,
+            "yields_a_sum": 1.5095238095238095
+          }
+        },
+        {
+          "network": "s-sums-gigabit",
+          "rows_of_80_sums": {
+            "a_sum_us": [
+              {
+                "calls": 6.049702380952381,
+                "step": "seal",
+                "us": 2.531179761904762
+              },
+              {
+                "calls": 6.103571428571429,
+                "step": "send",
+                "us": 18.270177976190478
+              },
+              {
+                "calls": 6.103571428571429,
+                "step": "receive",
+                "us": 12.959496428571429
+              },
+              {
+                "calls": 38.38511904761905,
+                "step": "empty poll",
+                "us": 44.89173035714286
+              },
+              {
+                "calls": 6.103571428571429,
+                "step": "open",
+                "us": 1.6355238095238094
+              },
+              {
+                "calls": 0.0,
+                "step": "yield",
+                "us": 0.0
+              },
+              {
+                "calls": 0.0,
+                "step": "unpack",
+                "us": 0.0
+              }
+            ],
+            "looks_a_sum": 4.6988095238095235,
+            "ms": 19.045495,
+            "rows": 2,
+            "turns_a_sum": 4.6988095238095235,
+            "way": "in flight, every link at every turn, the processor kept 300 us",
+            "work_us": 0,
+            "yields_a_sum": 0.0
+          }
+        },
+        {
+          "network": "s-sums-gigabit",
+          "rows_of_80_sums": {
+            "a_sum_us": [
+              {
+                "calls": 6.0339285714285715,
+                "step": "seal",
+                "us": 2.647275892857143
+              },
+              {
+                "calls": 6.064880952380952,
+                "step": "send",
+                "us": 18.358708630952382
+              },
+              {
+                "calls": 6.064880952380952,
+                "step": "receive",
+                "us": 13.575703273809523
+              },
+              {
+                "calls": 28.5625,
+                "step": "empty poll",
+                "us": 33.911418154761904
+              },
+              {
+                "calls": 6.064880952380952,
+                "step": "open",
+                "us": 1.6773133928571429
+              },
+              {
+                "calls": 0.0,
+                "step": "yield",
+                "us": 0.0
+              },
+              {
+                "calls": 0.0,
+                "step": "unpack",
+                "us": 0.0
+              }
+            ],
+            "looks_a_sum": 0.9413690476190476,
+            "ms": 18.298287,
+            "rows": 2,
+            "turns_a_sum": 8.663095238095238,
+            "way": "in flight, every link every 100 us, the processor given away at once",
+            "work_us": 0,
+            "yields_a_sum": 5.029166666666667
+          }
+        },
+        {
+          "network": "s-sums-gigabit",
+          "rows_of_80_sums": {
+            "a_sum_us": [
+              {
+                "calls": 6.032440476190477,
+                "step": "seal",
+                "us": 2.656028869047619
+              },
+              {
+                "calls": 6.058928571428571,
+                "step": "send",
+                "us": 18.094675595238094
+              },
+              {
+                "calls": 6.058928571428571,
+                "step": "receive",
+                "us": 14.284386904761906
+              },
+              {
+                "calls": 31.776488095238093,
+                "step": "empty poll",
+                "us": 37.160567559523805
+              },
+              {
+                "calls": 6.058928571428571,
+                "step": "open",
+                "us": 1.600753869047619
+              },
+              {
+                "calls": 0.0,
+                "step": "yield",
+                "us": 0.0
+              },
+              {
+                "calls": 0.0,
+                "step": "unpack",
+                "us": 0.0
+              }
+            ],
+            "looks_a_sum": 0.9413690476190476,
+            "ms": 18.274667,
+            "rows": 2,
+            "turns_a_sum": 10.892261904761904,
+            "way": "in flight, as a blocking wait",
+            "work_us": 0,
+            "yields_a_sum": 0.0
+          }
+        },
+        {
+          "network": "s-sums-gigabit",
+          "rows_of_80_sums": {
+            "a_sum_us": [
+              {
+                "calls": 6.0425595238095235,
+                "step": "seal",
+                "us": 11.760427083333335
+              },
+              {
+                "calls": 6.086309523809524,
+                "step": "send",
+                "us": 18.71210119047619
+              },
+              {
+                "calls": 6.086309523809524,
+                "step": "receive",
+                "us": 17.300806845238096
+              },
+              {
+                "calls": 50.305952380952384,
+                "step": "empty poll",
+                "us": 54.64663779761905
+              },
+              {
+                "calls": 6.086309523809524,
+                "step": "open",
+                "us": 1.5588425595238096
+              },
+              {
+                "calls": 0.0,
+                "step": "yield",
+                "us": 0.0
+              },
+              {
+                "calls": 6.0,
+                "step": "unpack",
+                "us": 3.27946875
+              }
+            ],
+            "looks_a_sum": 0.0,
+            "ms": 26.77556,
+            "rows": 2,
+            "turns_a_sum": 0.0,
+            "way": "in turn",
+            "work_us": 80,
+            "yields_a_sum": 0.0
+          }
+        },
+        {
+          "network": "s-sums-gigabit",
+          "rows_of_80_sums": {
+            "a_sum_us": [
+              {
+                "calls": 6.086607142857143,
+                "step": "seal",
+                "us": 2.9230854166666664
+              },
+              {
+                "calls": 6.169642857142857,
+                "step": "send",
+                "us": 18.48500148809524
+              },
+              {
+                "calls": 6.169642857142857,
+                "step": "receive",
+                "us": 13.87083363095238
+              },
+              {
+                "calls": 60.70059523809524,
+                "step": "empty poll",
+                "us": 68.30320625
+              },
+              {
+                "calls": 6.169642857142857,
+                "step": "open",
+                "us": 1.6567113095238095
+              },
+              {
+                "calls": 0.0,
+                "step": "yield",
+                "us": 0.0
+              },
+              {
+                "calls": 0.0,
+                "step": "unpack",
+                "us": 0.0
+              }
+            ],
+            "looks_a_sum": 7.8601190476190474,
+            "ms": 24.773961,
+            "rows": 2,
+            "turns_a_sum": 7.8601190476190474,
+            "way": "in flight, the first way (every link at every turn, the processor given away at once)",
+            "work_us": 80,
+            "yields_a_sum": 3.9803571428571427
+          }
+        },
+        {
+          "network": "s-sums-gigabit",
+          "rows_of_80_sums": {
+            "a_sum_us": [
+              {
+                "calls": 6.097619047619047,
+                "step": "seal",
+                "us": 3.007982738095238
+              },
+              {
+                "calls": 6.179464285714285,
+                "step": "send",
+                "us": 18.76419494047619
+              },
+              {
+                "calls": 6.179464285714285,
+                "step": "receive",
+                "us": 13.912270238095239
+              },
+              {
+                "calls": 62.90148809523809,
+                "step": "empty poll",
+                "us": 70.77491071428572
+              },
+              {
+                "calls": 6.179464285714285,
+                "step": "open",
+                "us": 1.6238988095238096
+              },
+              {
+                "calls": 0.0,
+                "step": "yield",
+                "us": 0.0
+              },
+              {
+                "calls": 0.0,
+                "step": "unpack",
+                "us": 0.0
+              }
+            ],
+            "looks_a_sum": 8.116964285714285,
+            "ms": 24.555308,
+            "rows": 2,
+            "turns_a_sum": 8.116964285714285,
+            "way": "in flight, every link at every turn, the processor kept 300 us",
+            "work_us": 80,
+            "yields_a_sum": 0.0035714285714285713
+          }
+        },
+        {
+          "network": "s-sums-gigabit",
+          "rows_of_80_sums": {
+            "a_sum_us": [
+              {
+                "calls": 6.061904761904762,
+                "step": "seal",
+                "us": 2.7978910714285714
+              },
+              {
+                "calls": 6.147321428571429,
+                "step": "send",
+                "us": 18.95926994047619
+              },
+              {
+                "calls": 6.147321428571429,
+                "step": "receive",
+                "us": 14.698760714285715
+              },
+              {
+                "calls": 44.79761904761905,
+                "step": "empty poll",
+                "us": 50.396727976190476
+              },
+              {
+                "calls": 6.147321428571429,
+                "step": "open",
+                "us": 1.666538392857143
+              },
+              {
+                "calls": 0.0,
+                "step": "yield",
+                "us": 0.0
+              },
+              {
+                "calls": 0.0,
+                "step": "unpack",
+                "us": 0.0
+              }
+            ],
+            "looks_a_sum": 1.2544642857142858,
+            "ms": 23.606348999999998,
+            "rows": 2,
+            "turns_a_sum": 17.951785714285716,
+            "way": "in flight, every link every 100 us, the processor given away at once",
+            "work_us": 80,
+            "yields_a_sum": 13.606845238095238
+          }
+        },
+        {
+          "network": "s-sums-gigabit",
+          "rows_of_80_sums": {
+            "a_sum_us": [
+              {
+                "calls": 6.130952380952381,
+                "step": "seal",
+                "us": 2.8430675595238095
+              },
+              {
+                "calls": 6.238988095238096,
+                "step": "send",
+                "us": 19.224651785714286
+              },
+              {
+                "calls": 6.238988095238096,
+                "step": "receive",
+                "us": 15.645852083333335
+              },
+              {
+                "calls": 54.80625,
+                "step": "empty poll",
+                "us": 60.32362470238095
+              },
+              {
+                "calls": 6.238988095238096,
+                "step": "open",
+                "us": 1.6625568452380952
+              },
+              {
+                "calls": 0.0,
+                "step": "yield",
+                "us": 0.0
+              },
+              {
+                "calls": 0.0,
+                "step": "unpack",
+                "us": 0.0
+              }
+            ],
+            "looks_a_sum": 1.275297619047619,
+            "ms": 23.662792,
+            "rows": 2,
+            "turns_a_sum": 25.24345238095238,
+            "way": "in flight, as a blocking wait",
+            "work_us": 80,
+            "yields_a_sum": 0.23779761904761904
+          }
+        }
+      ],
+      "system_counted": {
+        "enp39s0.bw_in_allowance_exceeded": 0,
+        "enp39s0.bw_out_allowance_exceeded": 0,
+        "enp39s0.conntrack_allowance_exceeded": 0,
+        "enp39s0.linklocal_allowance_exceeded": 0,
+        "enp39s0.pps_allowance_exceeded": 0,
+        "enp39s0.rx_dropped": 0,
+        "enp39s0.rx_errors": 0,
+        "enp39s0.rx_missed_errors": 0,
+        "enp39s0.tx_dropped": 0,
+        "enp39s0.tx_errors": 0,
+        "socket.drops": 0,
+        "softnet.dropped": 0,
+        "softnet.time_squeeze": 0,
+        "udp.InCsumErrors": 0,
+        "udp.InDatagrams": 6053577,
+        "udp.InErrors": 0,
+        "udp.MemErrors": 0,
+        "udp.NoPorts": 0,
+        "udp.OutDatagrams": 1661946,
+        "udp.RcvbufErrors": 0,
+        "udp.SndbufErrors": 0
+      },
+      "threads": 2,
+      "tokens": [
+        8160,
+        579
+      ],
+      "tokens_per_second": 42.58517930149063,
+      "written": 1
+    },
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 25.945352,
+          "rounds": 7,
+          "tokens": 7
+        }
+      },
+      "cache": "int8",
+      "decode_cpu_cores": 1.9882126603307868,
+      "decode_ms": {
+        "max": 26.169765,
+        "mean": 25.859932857142862,
+        "min": 25.237635,
+        "p50": 25.945352,
+        "p90": 26.071123
+      },
+      "decode_passes": 7,
+      "decode_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "draft_head": false,
+      "draft_rounds": {
+        "rounds": 0,
+        "tokens": 0
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 73895,
+        "ahead": 0,
+        "delivered": 791072,
+        "duplicates": 35953,
+        "rejected": 0,
+        "retransmitted": 38637,
+        "sent": 791072
+      },
+      "name": "r-parts2-a",
+      "network": {
+        "ack_every": 16,
+        "busy_poll_micros": 50,
+        "datagram": 1436,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 1000,
+          "mtu": 1500,
+          "switch": true
+        },
+        "min_datagrams": 1,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 2,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 64,
+        "wire": "int4"
+      },
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.1531257142857143,
+        "draft": 0.0,
+        "embed": 0.0018928571428571427,
+        "exchange": 15.175241571428572,
+        "experts": 3.147855571428572,
+        "head": 1.0555875714285714,
+        "in_parts": 0,
+        "mixer": 6.107341714285714,
+        "passes": 7,
+        "rows": 7,
+        "total": 25.84162985714286
+      },
+      "prefill_ms": 26891.503324999998,
+      "prefill_per_pass_ms": {
+        "argmax": 0.0565655,
+        "draft": 0.0,
+        "embed": 3.41439075,
+        "exchange": 1658.82653725,
+        "experts": 2184.912833,
+        "head": 0.2543,
+        "in_parts": 4,
+        "mixer": 2735.695799,
+        "passes": 4,
+        "rows": 4000,
+        "total": 6721.57229375
+      },
+      "prefill_tokens_per_second": 148.745867854898,
+      "prompt_cpu_cores": 2.0541804228541065,
+      "prompt_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "prompt_tokens": 4000,
+      "round_choice": {
+        "draft_cost": 0.7056872844696045,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          true
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 8192,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {
+        "enp39s0.bw_in_allowance_exceeded": 0,
+        "enp39s0.bw_out_allowance_exceeded": 0,
+        "enp39s0.conntrack_allowance_exceeded": 0,
+        "enp39s0.linklocal_allowance_exceeded": 0,
+        "enp39s0.pps_allowance_exceeded": 0,
+        "enp39s0.rx_dropped": 0,
+        "enp39s0.rx_errors": 0,
+        "enp39s0.rx_missed_errors": 0,
+        "enp39s0.tx_dropped": 0,
+        "enp39s0.tx_errors": 0,
+        "socket.drops": 0,
+        "softnet.dropped": 0,
+        "softnet.time_squeeze": 0,
+        "udp.InCsumErrors": 0,
+        "udp.InDatagrams": 903645,
+        "udp.InErrors": 0,
+        "udp.MemErrors": 0,
+        "udp.NoPorts": 0,
+        "udp.OutDatagrams": 240706,
+        "udp.RcvbufErrors": 0,
+        "udp.SndbufErrors": 0
+      },
+      "threads": 2,
+      "tokens": [
+        264,
+        2569,
+        421,
+        1503,
+        524,
+        12655,
+        6865,
+        4829
+      ],
+      "tokens_per_second": 38.66986064984258,
+      "written": 7
+    },
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 26.423438,
+          "rounds": 7,
+          "tokens": 7
+        }
+      },
+      "cache": "int8",
+      "decode_cpu_cores": 1.9479258388272616,
+      "decode_ms": {
+        "max": 27.069104,
+        "mean": 26.396072000000004,
+        "min": 25.905264000000003,
+        "p50": 26.423438,
+        "p90": 26.501538
+      },
+      "decode_passes": 7,
+      "decode_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "draft_head": false,
+      "draft_rounds": {
+        "rounds": 0,
+        "tokens": 0
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 67388,
+        "ahead": 0,
+        "delivered": 789232,
+        "duplicates": 30368,
+        "rejected": 0,
+        "retransmitted": 42492,
+        "sent": 789232
+      },
+      "name": "r-parts1-a",
+      "network": {
+        "ack_every": 16,
+        "busy_poll_micros": 50,
+        "datagram": 1436,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 1000,
+          "mtu": 1500,
+          "switch": true
+        },
+        "min_datagrams": 1,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 1,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 64,
+        "wire": "int4"
+      },
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.08575528571428571,
+        "draft": 0.0,
+        "embed": 0.0021257142857142855,
+        "exchange": 15.262355,
+        "experts": 3.282107142857143,
+        "head": 1.1119622857142857,
+        "in_parts": 0,
+        "mixer": 6.454097142857143,
+        "passes": 7,
+        "rows": 7,
+        "total": 26.38640057142857
+      },
+      "prefill_ms": 41201.371209000004,
+      "prefill_per_pass_ms": {
+        "argmax": 0.08200325,
+        "draft": 0.0,
+        "embed": 3.4856862499999997,
+        "exchange": 5516.4709665,
+        "experts": 2020.8123480000002,
+        "head": 0.28365524999999997,
+        "in_parts": 0,
+        "mixer": 2621.715602,
+        "passes": 4,
+        "rows": 4000,
+        "total": 10299.115135
+      },
+      "prefill_tokens_per_second": 97.08414750832958,
+      "prompt_cpu_cores": 1.290005603754975,
+      "prompt_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "prompt_tokens": 4000,
+      "round_choice": {
+        "draft_cost": 0.7056872844696045,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          true
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 8192,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {
+        "enp39s0.bw_in_allowance_exceeded": 0,
+        "enp39s0.bw_out_allowance_exceeded": 0,
+        "enp39s0.conntrack_allowance_exceeded": 0,
+        "enp39s0.linklocal_allowance_exceeded": 0,
+        "enp39s0.pps_allowance_exceeded": 0,
+        "enp39s0.rx_dropped": 0,
+        "enp39s0.rx_errors": 0,
+        "enp39s0.rx_missed_errors": 0,
+        "enp39s0.tx_dropped": 0,
+        "enp39s0.tx_errors": 0,
+        "socket.drops": 0,
+        "softnet.dropped": 0,
+        "softnet.time_squeeze": 0,
+        "udp.InCsumErrors": 0,
+        "udp.InDatagrams": 899101,
+        "udp.InErrors": 0,
+        "udp.MemErrors": 0,
+        "udp.NoPorts": 0,
+        "udp.OutDatagrams": 242482,
+        "udp.RcvbufErrors": 0,
+        "udp.SndbufErrors": 0
+      },
+      "threads": 2,
+      "tokens": [
+        264,
+        2569,
+        421,
+        1503,
+        524,
+        12655,
+        6865,
+        4829
+      ],
+      "tokens_per_second": 37.884424621966474,
+      "written": 7
+    },
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 26.044823,
+          "rounds": 7,
+          "tokens": 7
+        }
+      },
+      "cache": "int8",
+      "decode_cpu_cores": 1.970112560630015,
+      "decode_ms": {
+        "max": 26.389868,
+        "mean": 26.096525142857143,
+        "min": 25.76052,
+        "p50": 26.044823,
+        "p90": 26.382156000000002
+      },
+      "decode_passes": 7,
+      "decode_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "draft_head": false,
+      "draft_rounds": {
+        "rounds": 0,
+        "tokens": 0
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 52466,
+        "ahead": 0,
+        "delivered": 793792,
+        "duplicates": 13429,
+        "rejected": 0,
+        "retransmitted": 13255,
+        "sent": 793792
+      },
+      "name": "r-parts4-a",
+      "network": {
+        "ack_every": 16,
+        "busy_poll_micros": 50,
+        "datagram": 1436,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 1000,
+          "mtu": 1500,
+          "switch": true
+        },
+        "min_datagrams": 1,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 4,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 64,
+        "wire": "int4"
+      },
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.168783,
+        "draft": 0.0,
+        "embed": 0.001862857142857143,
+        "exchange": 15.164005857142856,
+        "experts": 3.1668524285714286,
+        "head": 1.0343458571428572,
+        "in_parts": 0,
+        "mixer": 6.383652571428572,
+        "passes": 7,
+        "rows": 7,
+        "total": 26.085698
+      },
+      "prefill_ms": 26101.202186,
+      "prefill_per_pass_ms": {
+        "argmax": 0.052893,
+        "draft": 0.0,
+        "embed": 3.54665975,
+        "exchange": 1322.9571905,
+        "experts": 2291.3090397499996,
+        "head": 0.27943025,
+        "in_parts": 4,
+        "mixer": 2765.4271725,
+        "passes": 4,
+        "rows": 4000,
+        "total": 6523.93818825
+      },
+      "prefill_tokens_per_second": 153.24964618470696,
+      "prompt_cpu_cores": 2.1589043757387483,
+      "prompt_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "prompt_tokens": 4000,
+      "round_choice": {
+        "draft_cost": 0.7056872844696045,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          true
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 8192,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {
+        "enp39s0.bw_in_allowance_exceeded": 0,
+        "enp39s0.bw_out_allowance_exceeded": 0,
+        "enp39s0.conntrack_allowance_exceeded": 0,
+        "enp39s0.linklocal_allowance_exceeded": 0,
+        "enp39s0.pps_allowance_exceeded": 0,
+        "enp39s0.rx_dropped": 0,
+        "enp39s0.rx_errors": 0,
+        "enp39s0.rx_missed_errors": 0,
+        "enp39s0.tx_dropped": 0,
+        "enp39s0.tx_errors": 0,
+        "socket.drops": 0,
+        "softnet.dropped": 0,
+        "softnet.time_squeeze": 0,
+        "udp.InCsumErrors": 0,
+        "udp.InDatagrams": 859540,
+        "udp.InErrors": 0,
+        "udp.MemErrors": 0,
+        "udp.NoPorts": 0,
+        "udp.OutDatagrams": 185390,
+        "udp.RcvbufErrors": 0,
+        "udp.SndbufErrors": 0
+      },
+      "threads": 2,
+      "tokens": [
+        264,
+        2569,
+        421,
+        1503,
+        524,
+        12655,
+        6865,
+        4829
+      ],
+      "tokens_per_second": 38.31927793167164,
+      "written": 7
+    },
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 26.401336,
+          "rounds": 7,
+          "tokens": 7
+        }
+      },
+      "cache": "int8",
+      "decode_cpu_cores": 1.9811163311027973,
+      "decode_ms": {
+        "max": 28.736627000000002,
+        "mean": 26.67405985714286,
+        "min": 26.046502999999998,
+        "p50": 26.401336,
+        "p90": 26.486296
+      },
+      "decode_passes": 7,
+      "decode_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "draft_head": false,
+      "draft_rounds": {
+        "rounds": 0,
+        "tokens": 0
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 40672,
+        "ahead": 0,
+        "delivered": 798912,
+        "duplicates": 5450,
+        "rejected": 0,
+        "retransmitted": 2143,
+        "sent": 798912
+      },
+      "name": "r-parts8-a",
+      "network": {
+        "ack_every": 16,
+        "busy_poll_micros": 50,
+        "datagram": 1436,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 1000,
+          "mtu": 1500,
+          "switch": true
+        },
+        "min_datagrams": 1,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 8,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 64,
+        "wire": "int4"
+      },
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.16456342857142858,
+        "draft": 0.0,
+        "embed": 0.0018971428571428572,
+        "exchange": 15.461663142857144,
+        "experts": 3.8630530000000003,
+        "head": 1.022524,
+        "in_parts": 0,
+        "mixer": 5.978363142857143,
+        "passes": 7,
+        "rows": 7,
+        "total": 26.66159557142857
+      },
+      "prefill_ms": 26593.919102,
+      "prefill_per_pass_ms": {
+        "argmax": 0.12473375000000002,
+        "draft": 0.0,
+        "embed": 3.5655094999999997,
+        "exchange": 1152.3962385,
+        "experts": 2411.885714,
+        "head": 0.2521525,
+        "in_parts": 4,
+        "mixer": 2934.483355,
+        "passes": 4,
+        "rows": 4000,
+        "total": 6647.08813225
+      },
+      "prefill_tokens_per_second": 150.41032443011304,
+      "prompt_cpu_cores": 2.2230645783584775,
+      "prompt_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "prompt_tokens": 4000,
+      "round_choice": {
+        "draft_cost": 0.7056872844696045,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          true
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 8192,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {
+        "enp39s0.bw_in_allowance_exceeded": 0,
+        "enp39s0.bw_out_allowance_exceeded": 0,
+        "enp39s0.conntrack_allowance_exceeded": 0,
+        "enp39s0.linklocal_allowance_exceeded": 0,
+        "enp39s0.pps_allowance_exceeded": 0,
+        "enp39s0.rx_dropped": 0,
+        "enp39s0.rx_errors": 0,
+        "enp39s0.rx_missed_errors": 0,
+        "enp39s0.tx_dropped": 0,
+        "enp39s0.tx_errors": 0,
+        "socket.drops": 0,
+        "softnet.dropped": 0,
+        "softnet.time_squeeze": 0,
+        "udp.InCsumErrors": 0,
+        "udp.InDatagrams": 841749,
+        "udp.InErrors": 0,
+        "udp.MemErrors": 0,
+        "udp.NoPorts": 0,
+        "udp.OutDatagrams": 158421,
+        "udp.RcvbufErrors": 0,
+        "udp.SndbufErrors": 0
+      },
+      "threads": 2,
+      "tokens": [
+        264,
+        2569,
+        421,
+        1503,
+        524,
+        12655,
+        6865,
+        4829
+      ],
+      "tokens_per_second": 37.48960620751613,
+      "written": 7
+    },
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 25.774130999999997,
+          "rounds": 7,
+          "tokens": 7
+        }
+      },
+      "cache": "int8",
+      "decode_cpu_cores": 1.9781582753007092,
+      "decode_ms": {
+        "max": 27.336087,
+        "mean": 25.990777,
+        "min": 25.625518,
+        "p50": 25.774130999999997,
+        "p90": 25.893921
+      },
+      "decode_passes": 7,
+      "decode_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "draft_head": false,
+      "draft_rounds": {
+        "rounds": 0,
+        "tokens": 0
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 36585,
+        "ahead": 0,
+        "delivered": 798912,
+        "duplicates": 1369,
+        "rejected": 0,
+        "retransmitted": 4630,
+        "sent": 798912
+      },
+      "name": "r-parts8-b",
+      "network": {
+        "ack_every": 16,
+        "busy_poll_micros": 50,
+        "datagram": 1436,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 1000,
+          "mtu": 1500,
+          "switch": true
+        },
+        "min_datagrams": 1,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 8,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 64,
+        "wire": "int4"
+      },
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.17702171428571428,
+        "draft": 0.0,
+        "embed": 0.00187,
+        "exchange": 15.41291757142857,
+        "experts": 3.2263255714285712,
+        "head": 1.0229,
+        "in_parts": 0,
+        "mixer": 5.9512160000000005,
+        "passes": 7,
+        "rows": 7,
+        "total": 25.98122257142857
+      },
+      "prefill_ms": 26379.526646,
+      "prefill_per_pass_ms": {
+        "argmax": 0.10743349999999999,
+        "draft": 0.0,
+        "embed": 3.3912877499999996,
+        "exchange": 1178.65265825,
+        "experts": 2399.624782,
+        "head": 0.25969749999999997,
+        "in_parts": 4,
+        "mixer": 2868.42096875,
+        "passes": 4,
+        "rows": 4000,
+        "total": 6593.57887125
+      },
+      "prefill_tokens_per_second": 151.6327435923317,
+      "prompt_cpu_cores": 2.2236941721371135,
+      "prompt_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "prompt_tokens": 4000,
+      "round_choice": {
+        "draft_cost": 0.7056872844696045,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          true
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 8192,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {
+        "enp39s0.bw_in_allowance_exceeded": 0,
+        "enp39s0.bw_out_allowance_exceeded": 0,
+        "enp39s0.conntrack_allowance_exceeded": 0,
+        "enp39s0.linklocal_allowance_exceeded": 0,
+        "enp39s0.pps_allowance_exceeded": 0,
+        "enp39s0.rx_dropped": 0,
+        "enp39s0.rx_errors": 0,
+        "enp39s0.rx_missed_errors": 0,
+        "enp39s0.tx_dropped": 0,
+        "enp39s0.tx_errors": 0,
+        "socket.drops": 0,
+        "softnet.dropped": 0,
+        "softnet.time_squeeze": 0,
+        "udp.InCsumErrors": 0,
+        "udp.InDatagrams": 840148,
+        "udp.InErrors": 0,
+        "udp.MemErrors": 0,
+        "udp.NoPorts": 0,
+        "udp.OutDatagrams": 156860,
+        "udp.RcvbufErrors": 0,
+        "udp.SndbufErrors": 0
+      },
+      "threads": 2,
+      "tokens": [
+        264,
+        2569,
+        421,
+        1503,
+        524,
+        12655,
+        6865,
+        4829
+      ],
+      "tokens_per_second": 38.475186794146246,
+      "written": 7
+    },
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 26.206119,
+          "rounds": 7,
+          "tokens": 7
+        }
+      },
+      "cache": "int8",
+      "decode_cpu_cores": 1.911771452507557,
+      "decode_ms": {
+        "max": 26.461602,
+        "mean": 26.14818657142857,
+        "min": 25.810133999999998,
+        "p50": 26.206119,
+        "p90": 26.453443
+      },
+      "decode_passes": 7,
+      "decode_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "draft_head": false,
+      "draft_rounds": {
+        "rounds": 0,
+        "tokens": 0
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 53490,
+        "ahead": 0,
+        "delivered": 793792,
+        "duplicates": 14466,
+        "rejected": 0,
+        "retransmitted": 14061,
+        "sent": 793792
+      },
+      "name": "r-parts4-b",
+      "network": {
+        "ack_every": 16,
+        "busy_poll_micros": 50,
+        "datagram": 1436,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 1000,
+          "mtu": 1500,
+          "switch": true
+        },
+        "min_datagrams": 1,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 4,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 64,
+        "wire": "int4"
+      },
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.18518900000000002,
+        "draft": 0.0,
+        "embed": 0.004382857142857142,
+        "exchange": 15.608678142857144,
+        "experts": 3.088878428571429,
+        "head": 1.028096142857143,
+        "in_parts": 0,
+        "mixer": 6.043589857142856,
+        "passes": 7,
+        "rows": 7,
+        "total": 26.138702285714288
+      },
+      "prefill_ms": 26266.032467999998,
+      "prefill_per_pass_ms": {
+        "argmax": 0.1884345,
+        "draft": 0.0,
+        "embed": 3.53961675,
+        "exchange": 1337.82818225,
+        "experts": 2290.3768255,
+        "head": 0.24086225,
+        "in_parts": 4,
+        "mixer": 2794.6283245,
+        "passes": 4,
+        "rows": 4000,
+        "total": 6565.26033725
+      },
+      "prefill_tokens_per_second": 152.2879408937461,
+      "prompt_cpu_cores": 2.1491635519530967,
+      "prompt_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "prompt_tokens": 4000,
+      "round_choice": {
+        "draft_cost": 0.7056872844696045,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          true
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 8192,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {
+        "enp39s0.bw_in_allowance_exceeded": 0,
+        "enp39s0.bw_out_allowance_exceeded": 0,
+        "enp39s0.conntrack_allowance_exceeded": 0,
+        "enp39s0.linklocal_allowance_exceeded": 0,
+        "enp39s0.pps_allowance_exceeded": 0,
+        "enp39s0.rx_dropped": 0,
+        "enp39s0.rx_errors": 0,
+        "enp39s0.rx_missed_errors": 0,
+        "enp39s0.tx_dropped": 0,
+        "enp39s0.tx_errors": 0,
+        "socket.drops": 0,
+        "softnet.dropped": 0,
+        "softnet.time_squeeze": 0,
+        "udp.InCsumErrors": 0,
+        "udp.InDatagrams": 861366,
+        "udp.InErrors": 0,
+        "udp.MemErrors": 0,
+        "udp.NoPorts": 0,
+        "udp.OutDatagrams": 187231,
+        "udp.RcvbufErrors": 0,
+        "udp.SndbufErrors": 0
+      },
+      "threads": 2,
+      "tokens": [
+        264,
+        2569,
+        421,
+        1503,
+        524,
+        12655,
+        6865,
+        4829
+      ],
+      "tokens_per_second": 38.24356986547868,
+      "written": 7
+    },
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 25.976153,
+          "rounds": 7,
+          "tokens": 7
+        }
+      },
+      "cache": "int8",
+      "decode_cpu_cores": 1.9780016219943717,
+      "decode_ms": {
+        "max": 26.292257,
+        "mean": 25.993469,
+        "min": 25.68333,
+        "p50": 25.976153,
+        "p90": 26.219905
+      },
+      "decode_passes": 7,
+      "decode_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "draft_head": false,
+      "draft_rounds": {
+        "rounds": 0,
+        "tokens": 0
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 67688,
+        "ahead": 0,
+        "delivered": 789232,
+        "duplicates": 30651,
+        "rejected": 0,
+        "retransmitted": 47393,
+        "sent": 789232
+      },
+      "name": "r-parts1-b",
+      "network": {
+        "ack_every": 16,
+        "busy_poll_micros": 50,
+        "datagram": 1436,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 1000,
+          "mtu": 1500,
+          "switch": true
+        },
+        "min_datagrams": 1,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 1,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 64,
+        "wire": "int4"
+      },
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.16118685714285713,
+        "draft": 0.0,
+        "embed": 0.0019600000000000004,
+        "exchange": 15.251228714285714,
+        "experts": 3.2172014285714288,
+        "head": 1.0358988571428571,
+        "in_parts": 0,
+        "mixer": 6.141473428571429,
+        "passes": 7,
+        "rows": 7,
+        "total": 25.98207585714286
+      },
+      "prefill_ms": 41361.367562,
+      "prefill_per_pass_ms": {
+        "argmax": 0.16680899999999999,
+        "draft": 0.0,
+        "embed": 3.44133425,
+        "exchange": 5551.99017525,
+        "experts": 2026.8426977499998,
+        "head": 0.28096775,
+        "in_parts": 0,
+        "mixer": 2619.89884625,
+        "passes": 4,
+        "rows": 4000,
+        "total": 10339.1576785
+      },
+      "prefill_tokens_per_second": 96.70860118452482,
+      "prompt_cpu_cores": 1.289850962997164,
+      "prompt_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "prompt_tokens": 4000,
+      "round_choice": {
+        "draft_cost": 0.7056872844696045,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          true
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 8192,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {
+        "enp39s0.bw_in_allowance_exceeded": 0,
+        "enp39s0.bw_out_allowance_exceeded": 0,
+        "enp39s0.conntrack_allowance_exceeded": 0,
+        "enp39s0.linklocal_allowance_exceeded": 0,
+        "enp39s0.pps_allowance_exceeded": 0,
+        "enp39s0.rx_dropped": 0,
+        "enp39s0.rx_errors": 0,
+        "enp39s0.rx_missed_errors": 0,
+        "enp39s0.tx_dropped": 0,
+        "enp39s0.tx_errors": 0,
+        "socket.drops": 0,
+        "softnet.dropped": 0,
+        "softnet.time_squeeze": 0,
+        "udp.InCsumErrors": 0,
+        "udp.InDatagrams": 904261,
+        "udp.InErrors": 0,
+        "udp.MemErrors": 0,
+        "udp.NoPorts": 0,
+        "udp.OutDatagrams": 248364,
+        "udp.RcvbufErrors": 0,
+        "udp.SndbufErrors": 0
+      },
+      "threads": 2,
+      "tokens": [
+        264,
+        2569,
+        421,
+        1503,
+        524,
+        12655,
+        6865,
+        4829
+      ],
+      "tokens_per_second": 38.47120213158159,
+      "written": 7
+    },
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 26.334685999999998,
+          "rounds": 7,
+          "tokens": 7
+        }
+      },
+      "cache": "int8",
+      "decode_cpu_cores": 1.9472054931879295,
+      "decode_ms": {
+        "max": 26.989834000000002,
+        "mean": 26.40578185714286,
+        "min": 25.928212,
+        "p50": 26.334685999999998,
+        "p90": 26.66494
+      },
+      "decode_passes": 7,
+      "decode_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "draft_head": false,
+      "draft_rounds": {
+        "rounds": 0,
+        "tokens": 0
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 75744,
+        "ahead": 0,
+        "delivered": 791072,
+        "duplicates": 37702,
+        "rejected": 0,
+        "retransmitted": 32344,
+        "sent": 791072
+      },
+      "name": "r-parts2-b",
+      "network": {
+        "ack_every": 16,
+        "busy_poll_micros": 50,
+        "datagram": 1436,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 1000,
+          "mtu": 1500,
+          "switch": true
+        },
+        "min_datagrams": 1,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 2,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 64,
+        "wire": "int4"
+      },
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.14487999999999998,
+        "draft": 0.0,
+        "embed": 0.0019472857142857143,
+        "exchange": 15.328131142857144,
+        "experts": 3.1361287142857144,
+        "head": 1.0593031428571427,
+        "in_parts": 0,
+        "mixer": 6.550885571428572,
+        "passes": 7,
+        "rows": 7,
+        "total": 26.395450285714283
+      },
+      "prefill_ms": 27030.802819,
+      "prefill_per_pass_ms": {
+        "argmax": 0.34634325,
+        "draft": 0.0,
+        "embed": 3.397993,
+        "exchange": 1649.416699,
+        "experts": 2191.67218975,
+        "head": 0.25591250000000004,
+        "in_parts": 4,
+        "mixer": 2772.97407925,
+        "passes": 4,
+        "rows": 4000,
+        "total": 6756.6084965
+      },
+      "prefill_tokens_per_second": 147.97932665131177,
+      "prompt_cpu_cores": 2.04766392117458,
+      "prompt_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "prompt_tokens": 4000,
+      "round_choice": {
+        "draft_cost": 0.7056872844696045,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          true
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 8192,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {
+        "enp39s0.bw_in_allowance_exceeded": 0,
+        "enp39s0.bw_out_allowance_exceeded": 0,
+        "enp39s0.conntrack_allowance_exceeded": 0,
+        "enp39s0.linklocal_allowance_exceeded": 0,
+        "enp39s0.pps_allowance_exceeded": 0,
+        "enp39s0.rx_dropped": 0,
+        "enp39s0.rx_errors": 0,
+        "enp39s0.rx_missed_errors": 0,
+        "enp39s0.tx_dropped": 0,
+        "enp39s0.tx_errors": 0,
+        "socket.drops": 0,
+        "softnet.dropped": 0,
+        "softnet.time_squeeze": 0,
+        "udp.InCsumErrors": 0,
+        "udp.InDatagrams": 899205,
+        "udp.InErrors": 0,
+        "udp.MemErrors": 0,
+        "udp.NoPorts": 0,
+        "udp.OutDatagrams": 235447,
+        "udp.RcvbufErrors": 0,
+        "udp.SndbufErrors": 0
+      },
+      "threads": 2,
+      "tokens": [
+        264,
+        2569,
+        421,
+        1503,
+        524,
+        12655,
+        6865,
+        4829
+      ],
+      "tokens_per_second": 37.87049387176152,
+      "written": 7
+    },
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 26.850683,
+          "rounds": 7,
+          "tokens": 7
+        }
+      },
+      "cache": "int8",
+      "decode_cpu_cores": 1.9279681904007429,
+      "decode_ms": {
+        "max": 30.630820999999997,
+        "mean": 27.40737985714286,
+        "min": 26.758793999999998,
+        "p50": 26.850683,
+        "p90": 27.066115000000003
+      },
+      "decode_passes": 7,
+      "decode_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "draft_head": false,
+      "draft_rounds": {
+        "rounds": 0,
+        "tokens": 0
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 140388,
+        "ahead": 0,
+        "delivered": 1145792,
+        "duplicates": 87886,
+        "rejected": 0,
+        "retransmitted": 79839,
+        "sent": 1145792
+      },
+      "name": "r-nohalving",
+      "network": {
+        "ack_every": 16,
+        "busy_poll_micros": 50,
+        "datagram": 1436,
+        "halving": false,
+        "link": {
+          "delay_us": 0,
+          "mbps": 1000,
+          "mtu": 1500,
+          "switch": true
+        },
+        "min_datagrams": 1,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 2,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 64,
+        "wire": "int4"
+      },
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.18416285714285713,
+        "draft": 0.0,
+        "embed": 0.0020185714285714286,
+        "exchange": 16.085702285714284,
+        "experts": 3.211775571428572,
+        "head": 1.059262142857143,
+        "in_parts": 0,
+        "mixer": 6.6796495714285715,
+        "passes": 7,
+        "rows": 7,
+        "total": 27.395995571428568
+      },
+      "prefill_ms": 27071.624783,
+      "prefill_per_pass_ms": {
+        "argmax": 0.056143,
+        "draft": 0.0,
+        "embed": 3.40995575,
+        "exchange": 1518.42109625,
+        "experts": 2274.0370154999996,
+        "head": 0.2602,
+        "in_parts": 4,
+        "mixer": 2832.22698125,
+        "passes": 4,
+        "rows": 4000,
+        "total": 6766.547422250001
+      },
+      "prefill_tokens_per_second": 147.75618501154224,
+      "prompt_cpu_cores": 2.072280481008225,
+      "prompt_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "prompt_tokens": 4000,
+      "round_choice": {
+        "draft_cost": 0.7056872844696045,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          true
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 8192,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {
+        "enp39s0.bw_in_allowance_exceeded": 0,
+        "enp39s0.bw_out_allowance_exceeded": 0,
+        "enp39s0.conntrack_allowance_exceeded": 0,
+        "enp39s0.linklocal_allowance_exceeded": 0,
+        "enp39s0.pps_allowance_exceeded": 0,
+        "enp39s0.rx_dropped": 0,
+        "enp39s0.rx_errors": 0,
+        "enp39s0.rx_missed_errors": 0,
+        "enp39s0.tx_dropped": 0,
+        "enp39s0.tx_errors": 0,
+        "socket.drops": 0,
+        "softnet.dropped": 0,
+        "softnet.time_squeeze": 0,
+        "udp.InCsumErrors": 0,
+        "udp.InDatagrams": 1366066,
+        "udp.InErrors": 0,
+        "udp.MemErrors": 0,
+        "udp.NoPorts": 0,
+        "udp.OutDatagrams": 421249,
+        "udp.RcvbufErrors": 0,
+        "udp.SndbufErrors": 0
+      },
+      "threads": 2,
+      "tokens": [
+        264,
+        2569,
+        421,
+        1503,
+        524,
+        12655,
+        6865,
+        4829
+      ],
+      "tokens_per_second": 36.48652316319037,
+      "written": 7
+    },
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 26.914733,
+          "rounds": 7,
+          "tokens": 7
+        }
+      },
+      "cache": "int8",
+      "decode_cpu_cores": 1.9584097600537018,
+      "decode_ms": {
+        "max": 27.625121,
+        "mean": 26.984008142857142,
+        "min": 26.719120999999998,
+        "p50": 26.914733,
+        "p90": 27.157464
+      },
+      "decode_passes": 7,
+      "decode_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "draft_head": false,
+      "draft_rounds": {
+        "rounds": 0,
+        "tokens": 0
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 28334,
+        "ahead": 0,
+        "delivered": 791072,
+        "duplicates": 6570,
+        "rejected": 0,
+        "retransmitted": 21098,
+        "sent": 791072
+      },
+      "name": "r-window256",
+      "network": {
+        "ack_every": 32,
+        "busy_poll_micros": 50,
+        "datagram": 1436,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 1000,
+          "mtu": 1500,
+          "switch": true
+        },
+        "min_datagrams": 1,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 2,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 256,
+        "wire": "int4"
+      },
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.16673457142857143,
+        "draft": 0.0,
+        "embed": 0.001907142857142857,
+        "exchange": 15.517291714285715,
+        "experts": 3.2778665714285715,
+        "head": 1.0339271428571428,
+        "in_parts": 0,
+        "mixer": 6.798192571428571,
+        "passes": 7,
+        "rows": 7,
+        "total": 26.973153857142854
+      },
+      "prefill_ms": 26277.982517,
+      "prefill_per_pass_ms": {
+        "argmax": 0.09478825,
+        "draft": 0.0,
+        "embed": 3.43177875,
+        "exchange": 1375.8084417500002,
+        "experts": 2252.888827,
+        "head": 0.27486025000000003,
+        "in_parts": 4,
+        "mixer": 2799.2011855,
+        "passes": 4,
+        "rows": 4000,
+        "total": 6568.27734225
+      },
+      "prefill_tokens_per_second": 152.21868716185813,
+      "prompt_cpu_cores": 2.0880598276345155,
+      "prompt_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "prompt_tokens": 4000,
+      "round_choice": {
+        "draft_cost": 0.7056872844696045,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          true
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 8192,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {
+        "enp39s0.bw_in_allowance_exceeded": 0,
+        "enp39s0.bw_out_allowance_exceeded": 0,
+        "enp39s0.conntrack_allowance_exceeded": 0,
+        "enp39s0.linklocal_allowance_exceeded": 0,
+        "enp39s0.pps_allowance_exceeded": 0,
+        "enp39s0.rx_dropped": 0,
+        "enp39s0.rx_errors": 0,
+        "enp39s0.rx_missed_errors": 0,
+        "enp39s0.tx_dropped": 0,
+        "enp39s0.tx_errors": 0,
+        "socket.drops": 0,
+        "softnet.dropped": 0,
+        "softnet.time_squeeze": 0,
+        "udp.InCsumErrors": 0,
+        "udp.InDatagrams": 840533,
+        "udp.InErrors": 0,
+        "udp.MemErrors": 0,
+        "udp.NoPorts": 0,
+        "udp.OutDatagrams": 154700,
+        "udp.RcvbufErrors": 0,
+        "udp.SndbufErrors": 0
+      },
+      "threads": 2,
+      "tokens": [
+        264,
+        2569,
+        421,
+        1503,
+        524,
+        12655,
+        6865,
+        4829
+      ],
+      "tokens_per_second": 37.058986741549255,
+      "written": 7
+    },
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 22.387438999999997,
+          "rounds": 7,
+          "tokens": 7
+        }
+      },
+      "cache": "int8",
+      "decode_cpu_cores": 1.9476938033088687,
+      "decode_ms": {
+        "max": 24.579802,
+        "mean": 22.731356285714288,
+        "min": 22.094807,
+        "p50": 22.387438999999997,
+        "p90": 23.134647
+      },
+      "decode_passes": 7,
+      "decode_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "draft_head": false,
+      "draft_rounds": {
+        "rounds": 0,
+        "tokens": 0
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 23251,
+        "ahead": 0,
+        "delivered": 141792,
+        "duplicates": 23251,
+        "rejected": 0,
+        "retransmitted": 19870,
+        "sent": 141792
+      },
+      "name": "f-parts2-on-a",
+      "network": {
+        "ack_every": 0,
+        "busy_poll_micros": 50,
+        "datagram": 8192,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 0,
+          "mtu": 1500,
+          "switch": false
+        },
+        "min_datagrams": 2,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 2,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 8,
+        "wire": "int4"
+      },
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.14492,
+        "draft": 0.0,
+        "embed": 0.0017857142857142859,
+        "exchange": 10.743160428571429,
+        "experts": 3.3484920000000002,
+        "head": 1.0319628571428572,
+        "in_parts": 0,
+        "mixer": 7.282047571428571,
+        "passes": 7,
+        "rows": 7,
+        "total": 22.720813285714286
+      },
+      "prefill_ms": 26592.056632,
+      "prefill_per_pass_ms": {
+        "argmax": 0.08495075,
+        "draft": 0.0,
+        "embed": 3.454694,
+        "exchange": 1655.90229125,
+        "experts": 2132.0771435,
+        "head": 0.2536525,
+        "in_parts": 4,
+        "mixer": 2719.5833225,
+        "passes": 4,
+        "rows": 4000,
+        "total": 6646.7228724999995
+      },
+      "prefill_tokens_per_second": 150.42085895629947,
+      "prompt_cpu_cores": 1.8385189382226848,
+      "prompt_slow_waits": {
+        "count": 6,
+        "first": [
+          {
+            "ahead": 0,
+            "duplicates": 16,
+            "ms": 954.6756591796875,
+            "partner": 2,
+            "retransmitted": 4,
+            "swap": 3634
+          },
+          {
+            "ahead": 0,
+            "duplicates": 8,
+            "ms": 282.6278076171875,
+            "partner": 8,
+            "retransmitted": 26,
+            "swap": 3639
+          },
+          {
+            "ahead": 0,
+            "duplicates": 8,
+            "ms": 1150.254150390625,
+            "partner": 4,
+            "retransmitted": 2,
+            "swap": 3642
+          },
+          {
+            "ahead": 0,
+            "duplicates": 72,
+            "ms": 2216.7197265625,
+            "partner": 8,
+            "retransmitted": 290,
+            "swap": 3646
+          },
+          {
+            "ahead": 0,
+            "duplicates": 32,
+            "ms": 307.6752624511719,
+            "partner": 1,
+            "retransmitted": 20,
+            "swap": 3647
+          },
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 209.66415405273438,
+            "partner": 8,
+            "retransmitted": 72,
+            "swap": 3653
+          }
+        ]
+      },
+      "prompt_tokens": 4000,
+      "round_choice": {
+        "draft_cost": 0.7056872844696045,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          true
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 8192,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {
+        "enp39s0.bw_in_allowance_exceeded": 0,
+        "enp39s0.bw_out_allowance_exceeded": 0,
+        "enp39s0.conntrack_allowance_exceeded": 0,
+        "enp39s0.linklocal_allowance_exceeded": 0,
+        "enp39s0.pps_allowance_exceeded": 0,
+        "enp39s0.rx_dropped": 0,
+        "enp39s0.rx_errors": 0,
+        "enp39s0.rx_missed_errors": 0,
+        "enp39s0.tx_dropped": 0,
+        "enp39s0.tx_errors": 0,
+        "socket.drops": 0,
+        "softnet.dropped": 0,
+        "softnet.time_squeeze": 0,
+        "udp.InCsumErrors": 0,
+        "udp.InDatagrams": 184944,
+        "udp.InErrors": 0,
+        "udp.MemErrors": 0,
+        "udp.NoPorts": 0,
+        "udp.OutDatagrams": 98789,
+        "udp.RcvbufErrors": 0,
+        "udp.SndbufErrors": 0
+      },
+      "threads": 2,
+      "tokens": [
+        264,
+        2569,
+        421,
+        1503,
+        524,
+        12655,
+        6865,
+        4829
+      ],
+      "tokens_per_second": 43.99209565108345,
+      "written": 7
+    },
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 23.004855000000003,
+          "rounds": 7,
+          "tokens": 7
+        }
+      },
+      "cache": "int8",
+      "decode_cpu_cores": 1.9185939236611598,
+      "decode_ms": {
+        "max": 23.896263,
+        "mean": 23.076471571428574,
+        "min": 22.287168,
+        "p50": 23.004855000000003,
+        "p90": 23.242808
+      },
+      "decode_passes": 7,
+      "decode_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "draft_head": false,
+      "draft_rounds": {
+        "rounds": 0,
+        "tokens": 0
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 21546,
+        "ahead": 0,
+        "delivered": 141792,
+        "duplicates": 21546,
+        "rejected": 0,
+        "retransmitted": 23334,
+        "sent": 141792
+      },
+      "name": "f-parts2-norows-a",
+      "network": {
+        "ack_every": 0,
+        "busy_poll_micros": 50,
+        "datagram": 8192,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 0,
+          "mtu": 1500,
+          "switch": false
+        },
+        "min_datagrams": 2,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 2,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 8,
+        "wire": "int4"
+      },
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.1250072857142857,
+        "draft": 0.0,
+        "embed": 0.0018171428571428572,
+        "exchange": 10.138255714285716,
+        "experts": 4.040662714285714,
+        "head": 1.0469085714285715,
+        "in_parts": 0,
+        "mixer": 7.528255285714287,
+        "passes": 7,
+        "rows": 7,
+        "total": 23.067498714285712
+      },
+      "prefill_ms": 27257.625405,
+      "prefill_per_pass_ms": {
+        "argmax": 0.095511,
+        "draft": 0.0,
+        "embed": 3.370453,
+        "exchange": 1530.5509477500002,
+        "experts": 2131.13825175,
+        "head": 0.24851499999999999,
+        "in_parts": 4,
+        "mixer": 3012.531321,
+        "passes": 4,
+        "rows": 4000,
+        "total": 6813.175839500001
+      },
+      "prefill_tokens_per_second": 146.7479261515664,
+      "prompt_cpu_cores": 1.8592962134264297,
+      "prompt_slow_waits": {
+        "count": 7,
+        "first": [
+          {
+            "ahead": 0,
+            "duplicates": 72,
+            "ms": 354.2825927734375,
+            "partner": 8,
+            "retransmitted": 95,
+            "swap": 2372
+          },
+          {
+            "ahead": 0,
+            "duplicates": 16,
+            "ms": 217.3994903564453,
+            "partner": 1,
+            "retransmitted": 64,
+            "swap": 2378
+          },
+          {
+            "ahead": 0,
+            "duplicates": 72,
+            "ms": 306.7309875488281,
+            "partner": 8,
+            "retransmitted": 162,
+            "swap": 4052
+          },
+          {
+            "ahead": 0,
+            "duplicates": 34,
+            "ms": 142.5140380859375,
+            "partner": 1,
+            "retransmitted": 38,
+            "swap": 4450
+          },
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 432.4833984375,
+            "partner": 8,
+            "retransmitted": 72,
+            "swap": 4451
+          },
+          {
+            "ahead": 0,
+            "duplicates": 16,
+            "ms": 220.14930725097656,
+            "partner": 8,
+            "retransmitted": 24,
+            "swap": 4458
+          },
+          {
+            "ahead": 0,
+            "duplicates": 72,
+            "ms": 211.60137939453125,
+            "partner": 8,
+            "retransmitted": 289,
+            "swap": 4472
+          }
+        ]
+      },
+      "prompt_tokens": 4000,
+      "round_choice": {
+        "draft_cost": 0.7056872844696045,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          true
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 8192,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {
+        "enp39s0.bw_in_allowance_exceeded": 0,
+        "enp39s0.bw_out_allowance_exceeded": 0,
+        "enp39s0.conntrack_allowance_exceeded": 0,
+        "enp39s0.linklocal_allowance_exceeded": 0,
+        "enp39s0.pps_allowance_exceeded": 0,
+        "enp39s0.rx_dropped": 0,
+        "enp39s0.rx_errors": 0,
+        "enp39s0.rx_missed_errors": 0,
+        "enp39s0.tx_dropped": 0,
+        "enp39s0.tx_errors": 0,
+        "socket.drops": 0,
+        "softnet.dropped": 0,
+        "softnet.time_squeeze": 0,
+        "udp.InCsumErrors": 0,
+        "udp.InDatagrams": 186699,
+        "udp.InErrors": 0,
+        "udp.MemErrors": 0,
+        "udp.NoPorts": 0,
+        "udp.OutDatagrams": 100146,
+        "udp.RcvbufErrors": 0,
+        "udp.SndbufErrors": 0
+      },
+      "threads": 2,
+      "tokens": [
+        264,
+        2569,
+        421,
+        1503,
+        524,
+        12655,
+        6865,
+        4829
+      ],
+      "tokens_per_second": 43.33418117690572,
+      "written": 7
+    },
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 21.297320000000003,
+          "rounds": 7,
+          "tokens": 7
+        }
+      },
+      "cache": "int8",
+      "decode_cpu_cores": 1.987823612962808,
+      "decode_ms": {
+        "max": 23.035465000000002,
+        "mean": 21.554037571428573,
+        "min": 20.800585,
+        "p50": 21.297320000000003,
+        "p90": 21.843035
+      },
+      "decode_passes": 7,
+      "decode_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "draft_head": false,
+      "draft_rounds": {
+        "rounds": 0,
+        "tokens": 0
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 29749,
+        "ahead": 0,
+        "delivered": 141792,
+        "duplicates": 29749,
+        "rejected": 0,
+        "retransmitted": 28144,
+        "sent": 141792
+      },
+      "name": "f-parts2-norows-b",
+      "network": {
+        "ack_every": 0,
+        "busy_poll_micros": 50,
+        "datagram": 8192,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 0,
+          "mtu": 1500,
+          "switch": false
+        },
+        "min_datagrams": 2,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 2,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 8,
+        "wire": "int4"
+      },
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.16152571428571427,
+        "draft": 0.0,
+        "embed": 0.00174,
+        "exchange": 9.787453142857142,
+        "experts": 3.239542,
+        "head": 1.0255985714285714,
+        "in_parts": 0,
+        "mixer": 7.148037,
+        "passes": 7,
+        "rows": 7,
+        "total": 21.544533285714287
+      },
+      "prefill_ms": 62406.190049000004,
+      "prefill_per_pass_ms": {
+        "argmax": 0.18652950000000001,
+        "draft": 0.0,
+        "embed": 3.3971035,
+        "exchange": 10294.030145749999,
+        "experts": 2144.25376275,
+        "head": 0.24751975,
+        "in_parts": 4,
+        "mixer": 3021.4448027500002,
+        "passes": 4,
+        "rows": 4000,
+        "total": 15600.268837250002
+      },
+      "prefill_tokens_per_second": 64.09620579079231,
+      "prompt_cpu_cores": 0.9151335748052837,
+      "prompt_slow_waits": {
+        "count": 54,
+        "first": [
+          {
+            "ahead": 0,
+            "duplicates": 8,
+            "ms": 131.4792022705078,
+            "partner": 4,
+            "retransmitted": 3,
+            "swap": 1843
+          },
+          {
+            "ahead": 0,
+            "duplicates": 80,
+            "ms": 168.22300720214844,
+            "partner": 8,
+            "retransmitted": 80,
+            "swap": 1847
+          },
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 396.5183410644531,
+            "partner": 8,
+            "retransmitted": 72,
+            "swap": 3576
+          },
+          {
+            "ahead": 0,
+            "duplicates": 72,
+            "ms": 226.71917724609375,
+            "partner": 8,
+            "retransmitted": 161,
+            "swap": 4234
+          },
+          {
+            "ahead": 0,
+            "duplicates": 72,
+            "ms": 307.4996643066406,
+            "partner": 8,
+            "retransmitted": 145,
+            "swap": 4241
+          },
+          {
+            "ahead": 0,
+            "duplicates": 8,
+            "ms": 2200.85400390625,
+            "partner": 4,
+            "retransmitted": 2,
+            "swap": 4244
+          },
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 166.41236877441406,
+            "partner": 1,
+            "retransmitted": 72,
+            "swap": 4254
+          },
+          {
+            "ahead": 0,
+            "duplicates": 8,
+            "ms": 268.3276062011719,
+            "partner": 4,
+            "retransmitted": 3,
+            "swap": 4258
+          },
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 223.25592041015625,
+            "partner": 2,
+            "retransmitted": 16,
+            "swap": 4260
+          },
+          {
+            "ahead": 0,
+            "duplicates": 16,
+            "ms": 196.2781524658203,
+            "partner": 8,
+            "retransmitted": 16,
+            "swap": 4262
+          },
+          {
+            "ahead": 0,
+            "duplicates": 48,
+            "ms": 480.349609375,
+            "partner": 1,
+            "retransmitted": 38,
+            "swap": 4275
+          },
+          {
+            "ahead": 0,
+            "duplicates": 72,
+            "ms": 511.8420104980469,
+            "partner": 8,
+            "retransmitted": 121,
+            "swap": 4276
+          },
+          {
+            "ahead": 0,
+            "duplicates": 8,
+            "ms": 716.769775390625,
+            "partner": 4,
+            "retransmitted": 6,
+            "swap": 4286
+          },
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 130.1656036376953,
+            "partner": 2,
+            "retransmitted": 16,
+            "swap": 4288
+          },
+          {
+            "ahead": 0,
+            "duplicates": 8,
+            "ms": 158.01239013671875,
+            "partner": 8,
+            "retransmitted": 72,
+            "swap": 4290
+          },
+          {
+            "ahead": 0,
+            "duplicates": 41,
+            "ms": 401.4040832519531,
+            "partner": 1,
+            "retransmitted": 47,
+            "swap": 4303
+          },
+          {
+            "ahead": 0,
+            "duplicates": 8,
+            "ms": 111.21817779541016,
+            "partner": 8,
+            "retransmitted": 64,
+            "swap": 4311
+          },
+          {
+            "ahead": 0,
+            "duplicates": 8,
+            "ms": 608.8887329101562,
+            "partner": 4,
+            "retransmitted": 6,
+            "swap": 4314
+          },
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 146.97808837890625,
+            "partner": 2,
+            "retransmitted": 16,
+            "swap": 4316
+          },
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 131.36911010742188,
+            "partner": 1,
+            "retransmitted": 24,
+            "swap": 4324
+          },
+          {
+            "ahead": 0,
+            "duplicates": 72,
+            "ms": 361.8864440917969,
+            "partner": 8,
+            "retransmitted": 143,
+            "swap": 4325
+          },
+          {
+            "ahead": 0,
+            "duplicates": 16,
+            "ms": 759.2324829101562,
+            "partner": 2,
+            "retransmitted": 3,
+            "swap": 4327
+          },
+          {
+            "ahead": 0,
+            "duplicates": 80,
+            "ms": 237.60061645507812,
+            "partner": 8,
+            "retransmitted": 145,
+            "swap": 4332
+          },
+          {
+            "ahead": 0,
+            "duplicates": 16,
+            "ms": 2412.37744140625,
+            "partner": 2,
+            "retransmitted": 3,
+            "swap": 4334
+          },
+          {
+            "ahead": 0,
+            "duplicates": 8,
+            "ms": 823.923583984375,
+            "partner": 4,
+            "retransmitted": 3,
+            "swap": 4342
+          },
+          {
+            "ahead": 0,
+            "duplicates": 38,
+            "ms": 267.6808776855469,
+            "partner": 1,
+            "retransmitted": 69,
+            "swap": 4352
+          },
+          {
+            "ahead": 0,
+            "duplicates": 72,
+            "ms": 821.5654907226562,
+            "partner": 8,
+            "retransmitted": 298,
+            "swap": 4353
+          },
+          {
+            "ahead": 0,
+            "duplicates": 16,
+            "ms": 2800.932861328125,
+            "partner": 2,
+            "retransmitted": 3,
+            "swap": 4355
+          },
+          {
+            "ahead": 0,
+            "duplicates": 8,
+            "ms": 230.90843200683594,
+            "partner": 8,
+            "retransmitted": 72,
+            "swap": 4360
+          },
+          {
+            "ahead": 0,
+            "duplicates": 32,
+            "ms": 184.55502319335938,
+            "partner": 1,
+            "retransmitted": 16,
+            "swap": 4361
+          },
+          {
+            "ahead": 0,
+            "duplicates": 8,
+            "ms": 2449.394775390625,
+            "partner": 4,
+            "retransmitted": 2,
+            "swap": 4363
+          },
+          {
+            "ahead": 0,
+            "duplicates": 16,
+            "ms": 176.16453552246094,
+            "partner": 2,
+            "retransmitted": 3,
+            "swap": 4369
+          }
+        ]
+      },
+      "prompt_tokens": 4000,
+      "round_choice": {
+        "draft_cost": 0.7056872844696045,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          true
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 8192,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {
+        "enp39s0.bw_in_allowance_exceeded": 0,
+        "enp39s0.bw_out_allowance_exceeded": 0,
+        "enp39s0.conntrack_allowance_exceeded": 0,
+        "enp39s0.linklocal_allowance_exceeded": 0,
+        "enp39s0.pps_allowance_exceeded": 0,
+        "enp39s0.rx_dropped": 0,
+        "enp39s0.rx_errors": 0,
+        "enp39s0.rx_missed_errors": 0,
+        "enp39s0.tx_dropped": 0,
+        "enp39s0.tx_errors": 0,
+        "socket.drops": 0,
+        "softnet.dropped": 0,
+        "softnet.time_squeeze": 0,
+        "udp.InCsumErrors": 0,
+        "udp.InDatagrams": 199721,
+        "udp.InErrors": 0,
+        "udp.MemErrors": 0,
+        "udp.NoPorts": 0,
+        "udp.OutDatagrams": 112855,
+        "udp.RcvbufErrors": 0,
+        "udp.SndbufErrors": 0
+      },
+      "threads": 2,
+      "tokens": [
+        264,
+        2569,
+        421,
+        1503,
+        524,
+        12655,
+        6865,
+        4829
+      ],
+      "tokens_per_second": 46.3950198048078,
+      "written": 7
+    },
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 22.50937,
+          "rounds": 7,
+          "tokens": 7
+        }
+      },
+      "cache": "int8",
+      "decode_cpu_cores": 1.9523911680956656,
+      "decode_ms": {
+        "max": 23.740491,
+        "mean": 22.676541000000004,
+        "min": 22.060215,
+        "p50": 22.50937,
+        "p90": 22.791511
+      },
+      "decode_passes": 7,
+      "decode_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "draft_head": false,
+      "draft_rounds": {
+        "rounds": 0,
+        "tokens": 0
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 24790,
+        "ahead": 0,
+        "delivered": 141792,
+        "duplicates": 24790,
+        "rejected": 0,
+        "retransmitted": 19539,
+        "sent": 141792
+      },
+      "name": "f-parts2-on-b",
+      "network": {
+        "ack_every": 0,
+        "busy_poll_micros": 50,
+        "datagram": 8192,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 0,
+          "mtu": 1500,
+          "switch": false
+        },
+        "min_datagrams": 2,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 2,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 8,
+        "wire": "int4"
+      },
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.20277628571428571,
+        "draft": 0.0,
+        "embed": 0.001754285714285714,
+        "exchange": 11.176447857142858,
+        "experts": 3.321615,
+        "head": 1.039006,
+        "in_parts": 0,
+        "mixer": 6.751987428571428,
+        "passes": 7,
+        "rows": 7,
+        "total": 22.66587085714286
+      },
+      "prefill_ms": 23185.465557,
+      "prefill_per_pass_ms": {
+        "argmax": 0.046013,
+        "draft": 0.0,
+        "embed": 3.3522705,
+        "exchange": 751.61078925,
+        "experts": 2133.34243575,
+        "head": 0.31138299999999997,
+        "in_parts": 4,
+        "mixer": 2771.1153130000002,
+        "passes": 4,
+        "rows": 4000,
+        "total": 5795.094217
+      },
+      "prefill_tokens_per_second": 172.52187540363394,
+      "prompt_cpu_cores": 2.102179037286405,
+      "prompt_slow_waits": {
+        "count": 3,
+        "first": [
+          {
+            "ahead": 0,
+            "duplicates": 16,
+            "ms": 161.47242736816406,
+            "partner": 2,
+            "retransmitted": 6,
+            "swap": 1674
+          },
+          {
+            "ahead": 0,
+            "duplicates": 8,
+            "ms": 363.318359375,
+            "partner": 4,
+            "retransmitted": 2,
+            "swap": 1675
+          },
+          {
+            "ahead": 0,
+            "duplicates": 16,
+            "ms": 185.775634765625,
+            "partner": 2,
+            "retransmitted": 4,
+            "swap": 1681
+          }
+        ]
+      },
+      "prompt_tokens": 4000,
+      "round_choice": {
+        "draft_cost": 0.7056872844696045,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          true
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 8192,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {
+        "enp39s0.bw_in_allowance_exceeded": 0,
+        "enp39s0.bw_out_allowance_exceeded": 0,
+        "enp39s0.conntrack_allowance_exceeded": 0,
+        "enp39s0.linklocal_allowance_exceeded": 0,
+        "enp39s0.pps_allowance_exceeded": 0,
+        "enp39s0.rx_dropped": 0,
+        "enp39s0.rx_errors": 0,
+        "enp39s0.rx_missed_errors": 0,
+        "enp39s0.tx_dropped": 0,
+        "enp39s0.tx_errors": 0,
+        "socket.drops": 0,
+        "softnet.dropped": 0,
+        "softnet.time_squeeze": 0,
+        "udp.InCsumErrors": 0,
+        "udp.InDatagrams": 186149,
+        "udp.InErrors": 0,
+        "udp.MemErrors": 0,
+        "udp.NoPorts": 0,
+        "udp.OutDatagrams": 99662,
+        "udp.RcvbufErrors": 0,
+        "udp.SndbufErrors": 0
+      },
+      "threads": 2,
+      "tokens": [
+        264,
+        2569,
+        421,
+        1503,
+        524,
+        12655,
+        6865,
+        4829
+      ],
+      "tokens_per_second": 44.098436353233936,
+      "written": 7
+    },
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 22.750513,
+          "rounds": 7,
+          "tokens": 7
+        }
+      },
+      "cache": "int8",
+      "decode_cpu_cores": 2.0073777279090974,
+      "decode_ms": {
+        "max": 23.236768,
+        "mean": 22.767305857142855,
+        "min": 22.417299,
+        "p50": 22.750513,
+        "p90": 22.932544999999998
+      },
+      "decode_passes": 7,
+      "decode_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "draft_head": false,
+      "draft_rounds": {
+        "rounds": 0,
+        "tokens": 0
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 16216,
+        "ahead": 0,
+        "delivered": 146112,
+        "duplicates": 16216,
+        "rejected": 0,
+        "retransmitted": 16725,
+        "sent": 146112
+      },
+      "name": "f-parts8-on",
+      "network": {
+        "ack_every": 0,
+        "busy_poll_micros": 50,
+        "datagram": 8192,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 0,
+          "mtu": 1500,
+          "switch": false
+        },
+        "min_datagrams": 2,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 8,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 8,
+        "wire": "int4"
+      },
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.16630857142857144,
+        "draft": 0.0,
+        "embed": 0.0018214285714285713,
+        "exchange": 10.237088285714284,
+        "experts": 4.171749857142857,
+        "head": 1.0407744285714287,
+        "in_parts": 0,
+        "mixer": 6.963781571428571,
+        "passes": 7,
+        "rows": 7,
+        "total": 22.757667142857144
+      },
+      "prefill_ms": 26444.955195,
+      "prefill_per_pass_ms": {
+        "argmax": 0.1565515,
+        "draft": 0.0,
+        "embed": 3.38608525,
+        "exchange": 1058.55669925,
+        "experts": 2455.76976975,
+        "head": 0.24675,
+        "in_parts": 4,
+        "mixer": 2947.5562124999997,
+        "passes": 4,
+        "rows": 4000,
+        "total": 6610.028919750001
+      },
+      "prefill_tokens_per_second": 151.25758279810918,
+      "prompt_cpu_cores": 2.1512609575168398,
+      "prompt_slow_waits": {
+        "count": 6,
+        "first": [
+          {
+            "ahead": 0,
+            "duplicates": 16,
+            "ms": 364.8648986816406,
+            "partner": 8,
+            "retransmitted": 30,
+            "swap": 11542
+          },
+          {
+            "ahead": 0,
+            "duplicates": 16,
+            "ms": 215.59901428222656,
+            "partner": 8,
+            "retransmitted": 20,
+            "swap": 11556
+          },
+          {
+            "ahead": 0,
+            "duplicates": 16,
+            "ms": 388.29815673828125,
+            "partner": 8,
+            "retransmitted": 20,
+            "swap": 12438
+          },
+          {
+            "ahead": 0,
+            "duplicates": 16,
+            "ms": 367.39990234375,
+            "partner": 8,
+            "retransmitted": 22,
+            "swap": 12886
+          },
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 356.78204345703125,
+            "partner": 8,
+            "retransmitted": 16,
+            "swap": 15126
+          },
+          {
+            "ahead": 0,
+            "duplicates": 16,
+            "ms": 339.84600830078125,
+            "partner": 8,
+            "retransmitted": 18,
+            "swap": 16022
+          }
+        ]
+      },
+      "prompt_tokens": 4000,
+      "round_choice": {
+        "draft_cost": 0.7056872844696045,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          true
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 8192,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {
+        "enp39s0.bw_in_allowance_exceeded": 0,
+        "enp39s0.bw_out_allowance_exceeded": 0,
+        "enp39s0.conntrack_allowance_exceeded": 0,
+        "enp39s0.linklocal_allowance_exceeded": 0,
+        "enp39s0.pps_allowance_exceeded": 0,
+        "enp39s0.rx_dropped": 0,
+        "enp39s0.rx_errors": 0,
+        "enp39s0.rx_missed_errors": 0,
+        "enp39s0.tx_dropped": 0,
+        "enp39s0.tx_errors": 0,
+        "socket.drops": 0,
+        "softnet.dropped": 0,
+        "softnet.time_squeeze": 0,
+        "udp.InCsumErrors": 0,
+        "udp.InDatagrams": 179067,
+        "udp.InErrors": 0,
+        "udp.MemErrors": 0,
+        "udp.NoPorts": 0,
+        "udp.OutDatagrams": 90313,
+        "udp.RcvbufErrors": 0,
+        "udp.SndbufErrors": 0
+      },
+      "threads": 2,
+      "tokens": [
+        264,
+        2569,
+        421,
+        1503,
+        524,
+        12655,
+        6865,
+        4829
+      ],
+      "tokens_per_second": 43.92263214078388,
+      "written": 7
+    },
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 21.474711,
+          "rounds": 7,
+          "tokens": 7
+        }
+      },
+      "cache": "int8",
+      "decode_cpu_cores": 1.9835180755618997,
+      "decode_ms": {
+        "max": 22.079788,
+        "mean": 21.599993714285716,
+        "min": 21.007057,
+        "p50": 21.474711,
+        "p90": 22.037255
+      },
+      "decode_passes": 7,
+      "decode_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "draft_head": false,
+      "draft_rounds": {
+        "rounds": 0,
+        "tokens": 0
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 17659,
+        "ahead": 0,
+        "delivered": 146112,
+        "duplicates": 17659,
+        "rejected": 0,
+        "retransmitted": 14396,
+        "sent": 146112
+      },
+      "name": "f-parts8-norows",
+      "network": {
+        "ack_every": 0,
+        "busy_poll_micros": 50,
+        "datagram": 8192,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 0,
+          "mtu": 1500,
+          "switch": false
+        },
+        "min_datagrams": 2,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 8,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 8,
+        "wire": "int4"
+      },
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.15667571428571428,
+        "draft": 0.0,
+        "embed": 0.0015328571428571429,
+        "exchange": 10.58682657142857,
+        "experts": 3.615913857142857,
+        "head": 1.035323,
+        "in_parts": 0,
+        "mixer": 6.029048857142857,
+        "passes": 7,
+        "rows": 7,
+        "total": 21.589380714285713
+      },
+      "prefill_ms": 26577.656828,
+      "prefill_per_pass_ms": {
+        "argmax": 0.17190424999999998,
+        "draft": 0.0,
+        "embed": 3.51462925,
+        "exchange": 1160.360143,
+        "experts": 2368.6404175,
+        "head": 0.244725,
+        "in_parts": 4,
+        "mixer": 2964.97219,
+        "passes": 4,
+        "rows": 4000,
+        "total": 6643.119904499999
+      },
+      "prefill_tokens_per_second": 150.5023571448155,
+      "prompt_cpu_cores": 2.0645160693750704,
+      "prompt_slow_waits": {
+        "count": 9,
+        "first": [
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 175.81932067871094,
+            "partner": 4,
+            "retransmitted": 6,
+            "swap": 793
+          },
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 215.25469970703125,
+            "partner": 4,
+            "retransmitted": 6,
+            "swap": 6617
+          },
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 242.96934509277344,
+            "partner": 4,
+            "retransmitted": 6,
+            "swap": 7961
+          },
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 412.2989501953125,
+            "partner": 4,
+            "retransmitted": 6,
+            "swap": 9305
+          },
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 341.9417724609375,
+            "partner": 4,
+            "retransmitted": 6,
+            "swap": 12441
+          },
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 109.76691436767578,
+            "partner": 4,
+            "retransmitted": 0,
+            "swap": 17369
+          },
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 141.7294158935547,
+            "partner": 4,
+            "retransmitted": 0,
+            "swap": 17383
+          },
+          {
+            "ahead": 0,
+            "duplicates": 3,
+            "ms": 358.9633483886719,
+            "partner": 8,
+            "retransmitted": 16,
+            "swap": 17814
+          },
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 195.7079315185547,
+            "partner": 8,
+            "retransmitted": 16,
+            "swap": 17828
+          }
+        ]
+      },
+      "prompt_tokens": 4000,
+      "round_choice": {
+        "draft_cost": 0.7056872844696045,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          true
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 8192,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {
+        "enp39s0.bw_in_allowance_exceeded": 0,
+        "enp39s0.bw_out_allowance_exceeded": 0,
+        "enp39s0.conntrack_allowance_exceeded": 0,
+        "enp39s0.linklocal_allowance_exceeded": 0,
+        "enp39s0.pps_allowance_exceeded": 0,
+        "enp39s0.rx_dropped": 0,
+        "enp39s0.rx_errors": 0,
+        "enp39s0.rx_missed_errors": 0,
+        "enp39s0.tx_dropped": 0,
+        "enp39s0.tx_errors": 0,
+        "socket.drops": 0,
+        "softnet.dropped": 0,
+        "softnet.time_squeeze": 0,
+        "udp.InCsumErrors": 0,
+        "udp.InDatagrams": 178201,
+        "udp.InErrors": 0,
+        "udp.MemErrors": 0,
+        "udp.NoPorts": 0,
+        "udp.OutDatagrams": 89346,
+        "udp.RcvbufErrors": 0,
+        "udp.SndbufErrors": 0
+      },
+      "threads": 2,
+      "tokens": [
+        264,
+        2569,
+        421,
+        1503,
+        524,
+        12655,
+        6865,
+        4829
+      ],
+      "tokens_per_second": 46.29630976876739,
+      "written": 7
+    }
+  ],
+  "split_embedding": false,
+  "threads": 2,
+  "waited_for_ring_s": 0.464509124,
+  "wall_s": 633.466171007,
+  "wire_choice": {
+    "chosen": "q8",
+    "int4_ms_a_token": 8.023920059204102,
+    "q8_ms_a_token": 6.964628219604492
+  }
+}

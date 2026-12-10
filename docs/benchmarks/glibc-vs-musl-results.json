@@ -1,0 +1,211 @@
+{
+ "schema": "mesh-libc-results-v1",
+ "date": "2026-11-03",
+ "kit_revision": "d19714b",
+ "binaries_built_from": "d19714b",
+ "topology": "sixteen non-interruptible 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD EPYC 9R14, four cores, DDR5, Linux, glibc 2.34), an owner and a possible session peer on each; every expert on two owners (128 a node), the query, key and value rows from the first 8 owners, the output projection on the session peer, the profile of the phases on",
+ "method": {
+  "settings": "the binaries built for musl, for glibc (same commit, native Ubuntu 22.04 build, symbols up to GLIBC_2.34), for musl again; the owners and the session peer on the same libc in each; the owners restart between settings",
+  "speed": "one user, 8 generations of 32 tokens, three repetitions on nodes 0, 1 and 2 with prompts 0, 1 and 2; glibc against the mean of the two musl runs in the same campaign",
+  "rule": {
+   "min_gain": 1.03,
+   "no_repetition_below": 1.0
+  }
+ },
+ "minutes_launch_to_cleanup": 28.8,
+ "launches": 1,
+ "compute_disks_endpoints_upper_bound_usd": 2.52,
+ "prediction_before_the_run": {
+  "decode_step_ms": "about 19.3 (18.5 to 20.5)",
+  "speed_gain": "+10% (+3% to +15%)",
+  "musl_decode_step_ms": 21.2
+ },
+ "libm_differences_glibc_against_musl": {
+  "inputs": {
+   "exp_f32": 200000,
+   "exp_f64": 200000,
+   "powf": 64,
+   "sin": 32768,
+   "cos": 32768
+  },
+  "differing": {
+   "exp_f32": 0,
+   "exp_f64": 138,
+   "powf": 0,
+   "sin": 453,
+   "cos": 282
+  },
+  "largest_gap_ulp": 1,
+  "with_glibc_fma_and_avx2_variants_off": {
+   "exp_f64": 0,
+   "sin": 453,
+   "cos": 282
+  },
+  "libm_crate_sincosf_against_musl": {
+   "sin": 0,
+   "cos": 0
+  },
+  "libm_crate_exp_f64_against_musl_percent_differing": 9.8
+ },
+ "tokens_per_second": {
+  "musl": [
+   41.35,
+   40.95,
+   41.85
+  ],
+  "gnu": [
+   46.95,
+   45.48,
+   46.16
+  ],
+  "musl-again": [
+   41.35,
+   41.08,
+   41.74
+  ]
+ },
+ "gnu_over_musl": {
+  "by_repetition": [
+   1.1355,
+   1.109,
+   1.1045
+  ],
+  "mean": 1.1163
+ },
+ "drift_between_the_two_musl_runs": [
+  1.0,
+  1.0032,
+  0.9973
+ ],
+ "logits_equal_to_earlier_runs_everywhere": false,
+ "binaries_that_ran_were_the_ones_asked": true,
+ "decode_step_ms": {
+  "musl": 21.443,
+  "gnu": 19.355,
+  "saved": 2.089
+ },
+ "decode_phases_ms": {
+  "experts": {
+   "musl": 9.852,
+   "gnu": 8.936
+  },
+  "qkv": {
+   "musl": 4.98,
+   "gnu": 4.235
+  },
+  "out_projection": {
+   "musl": 2.809,
+   "gnu": 2.752
+  },
+  "head": {
+   "musl": 1.327,
+   "gnu": 1.099
+  },
+  "attend": {
+   "musl": 0.786,
+   "gnu": 0.765
+  },
+  "route": {
+   "musl": 0.515,
+   "gnu": 0.47
+  },
+  "combine": {
+   "musl": 0.153,
+   "gnu": 0.22
+  },
+  "observe": {
+   "musl": 0.342,
+   "gnu": 0.22
+  },
+  "residual_post_norm": {
+   "musl": 0.141,
+   "gnu": 0.194
+  },
+  "qk_norm_rope": {
+   "musl": 0.219,
+   "gnu": 0.184
+  },
+  "input_norm": {
+   "musl": 0.094,
+   "gnu": 0.094
+  },
+  "argmax": {
+   "musl": 0.027,
+   "gnu": 0.028
+  },
+  "embed": {
+   "musl": 0.003,
+   "gnu": 0.004
+  }
+ },
+ "prompt_step_ms_per_generation": {
+  "musl": 107.38,
+  "gnu": 92.52
+ },
+ "prompt_phases_ms_per_generation": {
+  "experts": {
+   "musl": 50.37,
+   "gnu": 44.17
+  },
+  "qkv": {
+   "musl": 34.71,
+   "gnu": 31.98
+  },
+  "out_projection": {
+   "musl": 8.43,
+   "gnu": 7.55
+  },
+  "route": {
+   "musl": 1.6,
+   "gnu": 1.46
+  },
+  "head": {
+   "musl": 1.39,
+   "gnu": 1.21
+  },
+  "combine": {
+   "musl": 0.91,
+   "gnu": 1.09
+  },
+  "qk_norm_rope": {
+   "musl": 0.86,
+   "gnu": 0.79
+  },
+  "attend": {
+   "musl": 0.85,
+   "gnu": 0.76
+  },
+  "residual_post_norm": {
+   "musl": 0.87,
+   "gnu": 0.73
+  },
+  "observe": {
+   "musl": 1.35,
+   "gnu": 0.63
+  },
+  "input_norm": {
+   "musl": 0.47,
+   "gnu": 0.39
+  },
+  "argmax": {
+   "musl": 0.03,
+   "gnu": 0.03
+  },
+  "embed": {
+   "musl": 0.03,
+   "gnu": 0.01
+  }
+ },
+ "lane_wait_us_per_request_of_the_rows": {
+  "musl": 199.4,
+  "gnu": 172.2
+ },
+ "verdict": {
+  "adopted": false,
+  "exact": false,
+  "text": "the logits differ from the earlier runs: a bug, not a result"
+ },
+ "musl_runs_equal_to_earlier_hashes": true,
+ "glibc_runs_equal_to_earlier_hashes": false,
+ "glibc_first_differing_step": 0
+}

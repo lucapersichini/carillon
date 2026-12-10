@@ -1,0 +1,154 @@
+{
+  "kernel_preemption": false,
+  "clients": [
+    {
+      "cancelled": true,
+      "predictions": 2,
+      "replay_rejected": true,
+      "status": "passed",
+      "wall_ms": 39876.244,
+      "wrong_position_rejected": true
+    },
+    {
+      "cancelled": true,
+      "predictions": 2,
+      "replay_rejected": true,
+      "status": "passed",
+      "wall_ms": 39884.3865,
+      "wrong_position_rejected": true
+    }
+  ],
+  "sampled_combined_peak_working_set_bytes": 2432372736,
+  "generation_wall_ms": 39980.5624,
+  "probe": {
+    "scope": "probe",
+    "status": "passed"
+  },
+  "resident_sample_interval_ms": 100,
+  "schema": "authenticated-session-trial-v1",
+  "idle_wait_ms": 6016.1847,
+  "abandoned": {
+    "scope": "abandon",
+    "status": "passed"
+  },
+  "untrusted": {
+    "scope": "untrusted TLS rejected",
+    "status": "passed"
+  },
+  "server": {
+    "cache": {
+      "hits": 0,
+      "misses": 512,
+      "resident_bytes": 880803840
+    },
+    "dense_admission_bytes": 1494761472,
+    "events": [
+      {
+        "comparison": {
+          "hidden": {
+            "max_abs_error": 3.24249267578125e-05,
+            "values": 2048
+          },
+          "logits": {
+            "absolute_tolerance": 0.0001,
+            "max_abs_error": 5.435943603515625e-05,
+            "original_component_tolerance_violations": 27,
+            "relative_tolerance": 0.0002,
+            "values": 50304
+          }
+        },
+        "expert_execution_ms": 1617.6848000000002,
+        "next_token_id": 806,
+        "position": 0,
+        "provider_prepare_ms": 7767.592100000003,
+        "session_ordinal": 1,
+        "wall_ms": 10150.354
+      },
+      {
+        "comparison": {
+          "hidden": {
+            "max_abs_error": 3.24249267578125e-05,
+            "values": 2048
+          },
+          "logits": {
+            "absolute_tolerance": 0.0001,
+            "max_abs_error": 5.435943603515625e-05,
+            "original_component_tolerance_violations": 27,
+            "relative_tolerance": 0.0002,
+            "values": 50304
+          }
+        },
+        "expert_execution_ms": 1635.9217,
+        "next_token_id": 806,
+        "position": 0,
+        "provider_prepare_ms": 7950.0913,
+        "session_ordinal": 2,
+        "wall_ms": 10355.7876
+      },
+      {
+        "comparison": {
+          "hidden": {
+            "max_abs_error": 1.9073486328125e-06,
+            "values": 2048
+          },
+          "logits": {
+            "absolute_tolerance": 0.0001,
+            "max_abs_error": 2.765655517578125e-05,
+            "original_component_tolerance_violations": 0,
+            "relative_tolerance": 0.0002,
+            "values": 50304
+          }
+        },
+        "expert_execution_ms": 1700.2988999999993,
+        "next_token_id": 2181,
+        "position": 1,
+        "provider_prepare_ms": 7483.1278,
+        "session_ordinal": 1,
+        "wall_ms": 9922.8747
+      },
+      {
+        "comparison": {
+          "hidden": {
+            "max_abs_error": 1.9073486328125e-06,
+            "values": 2048
+          },
+          "logits": {
+            "absolute_tolerance": 0.0001,
+            "max_abs_error": 2.765655517578125e-05,
+            "original_component_tolerance_violations": 0,
+            "relative_tolerance": 0.0002,
+            "values": 50304
+          }
+        },
+        "expert_execution_ms": 1590.4568999999997,
+        "next_token_id": 2181,
+        "position": 1,
+        "provider_prepare_ms": 7088.037600000001,
+        "session_ordinal": 2,
+        "wall_ms": 9401.4073
+      }
+    ],
+    "final_kv_bytes": 0,
+    "final_sessions": 0,
+    "model_initialization_ms": 3758.4157999999998,
+    "schema": "session-service-check-v1",
+    "scope": "fixed two-step local CPU model served over loopback pinned TLS, no remote expert workers",
+    "stats": {
+      "abandoned": 0,
+      "accepted": 20,
+      "busy": 0,
+      "expired": 1,
+      "max_queue_wait_ms": 10349.981,
+      "processed": 17,
+      "rejected": 0,
+      "replayed": 2,
+      "tls_failures": 1
+    }
+  },
+  "queue_timing_scope": "after authenticated decode until serial backend dispatch",
+  "scope": "one Windows host; two authenticated control clients and shared CPU model, fixed two-step trace",
+  "capacity": {
+    "scope": "capacity",
+    "status": "passed"
+  }
+}

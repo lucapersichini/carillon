@@ -1,0 +1,37 @@
+PERF-273: one node's full-attention caches written to its disk and read back. Local, one laptop (i7-1355U, 32 GB, Windows 11,
+antivirus on), 2026-11-30. Test: qwen36::ring::save_tests::time_saved_caches (crates/mesh-engine/src/qwen36/ring.rs), release:
+
+  MESH_SAVE_DIR=<folder> cargo test --release -p mesh-engine --lib time_saved_caches -- --ignored --nocapture
+
+The sizes of Qwen3.6-35B-A3B on a ring of 16 (10 full layers, a node's one key/value head of 256 values; split: the first
+8,192 positions whole and an eighth of all positions), arbitrary numbers. Left out: the linear layers' states, the tokens,
+the nodes' agreement. "on the disk after": from the start to the end of the flush to the drive. "read from the disk": the
+file read past the system's cache. "read from memory into the caches": read_cache on the file just written (still cached).
+
+== internal NVMe SSD
+int8, split, 262144 positions, try 0: 213 MB; made into bytes in 0.44 s; written to a file in 0.69 s, on the disk after 0.91 s; read from the disk in 0.10 s; read from memory into the caches in 0.27 s
+int8, split, 262144 positions, try 1: 213 MB; made into bytes in 0.29 s; written to a file in 0.55 s, on the disk after 1.07 s; read from the disk in 0.11 s; read from memory into the caches in 0.26 s
+int8, split, 262144 positions, try 2: 213 MB; made into bytes in 0.59 s; written to a file in 1.20 s, on the disk after 1.49 s; read from the disk in 0.12 s; read from memory into the caches in 0.28 s
+bf16, split, 262144 positions, try 0: 419 MB; made into bytes in 0.53 s; written to a file in 1.10 s, on the disk after 1.54 s; read from the disk in 0.17 s; read from memory into the caches in 0.74 s
+bf16, split, 262144 positions, try 1: 419 MB; made into bytes in 0.54 s; written to a file in 1.14 s, on the disk after 4.78 s; read from the disk in 0.66 s; read from memory into the caches in 0.75 s
+bf16, split, 262144 positions, try 2: 419 MB; made into bytes in 0.77 s; written to a file in 1.77 s, on the disk after 17.79 s; read from the disk in 0.17 s; read from memory into the caches in 0.48 s
+f32, split, 262144 positions, try 0: 839 MB; made into bytes in 0.32 s; written to a file in 1.16 s, on the disk after 5.10 s; read from the disk in 0.34 s; read from memory into the caches in 1.65 s
+f32, split, 262144 positions, try 1: 839 MB; made into bytes in 0.34 s; written to a file in 1.39 s, on the disk after 35.39 s; read from the disk in 0.38 s; read from memory into the caches in 2.02 s
+f32, split, 262144 positions, try 2: 839 MB; made into bytes in 0.48 s; written to a file in 1.32 s, on the disk after 2.03 s; read from the disk in 0.34 s; read from memory into the caches in 1.85 s
+int8, not split, 262144 positions, try 0: 1363 MB; made into bytes in 3.62 s; written to a file in 7.45 s, on the disk after 33.94 s; read from the disk in 1.11 s; read from memory into the caches in 2.48 s
+int8, not split, 262144 positions, try 1: 1363 MB; made into bytes in 3.57 s; written to a file in 6.58 s, on the disk after 15.39 s; read from the disk in 0.81 s; read from memory into the caches in 2.50 s
+int8, not split, 262144 positions, try 2: 1363 MB; made into bytes in 2.97 s; written to a file in 5.02 s, on the disk after 10.24 s; read from the disk in 0.54 s; read from memory into the caches in 2.17 s
+
+== SATA SSD behind USB (run before the "made into bytes" timing was added)
+int8, split, 262144 positions, try 0: 213 MB; handed to the system in 2.76 s, on the disk after 2.77 s; read from the disk in 0.68 s; read from memory into the caches in 0.69 s
+int8, split, 262144 positions, try 1: 213 MB; handed to the system in 2.43 s, on the disk after 2.44 s; read from the disk in 0.67 s; read from memory into the caches in 0.68 s
+int8, split, 262144 positions, try 2: 213 MB; handed to the system in 2.59 s, on the disk after 2.60 s; read from the disk in 0.70 s; read from memory into the caches in 0.70 s
+bf16, split, 262144 positions, try 0: 419 MB; handed to the system in 4.23 s, on the disk after 4.24 s; read from the disk in 1.54 s; read from memory into the caches in 1.99 s
+bf16, split, 262144 positions, try 1: 419 MB; handed to the system in 3.58 s, on the disk after 3.58 s; read from the disk in 1.23 s; read from memory into the caches in 1.59 s
+bf16, split, 262144 positions, try 2: 419 MB; handed to the system in 7.75 s, on the disk after 7.75 s; read from the disk in 1.40 s; read from memory into the caches in 1.95 s
+f32, split, 262144 positions, try 0: 839 MB; handed to the system in 8.29 s, on the disk after 8.32 s; read from the disk in 4.39 s; read from memory into the caches in 3.56 s
+f32, split, 262144 positions, try 1: 839 MB; handed to the system in 5.58 s, on the disk after 5.59 s; read from the disk in 2.62 s; read from memory into the caches in 3.47 s
+f32, split, 262144 positions, try 2: 839 MB; handed to the system in 11.29 s, on the disk after 11.30 s; read from the disk in 2.65 s; read from memory into the caches in 3.28 s
+int8, not split, 262144 positions, try 0: 1363 MB; handed to the system in 22.03 s, on the disk after 22.03 s; read from the disk in 4.10 s; read from memory into the caches in 5.12 s
+int8, not split, 262144 positions, try 1: 1363 MB; handed to the system in 26.10 s, on the disk after 26.12 s; read from the disk in 4.03 s; read from memory into the caches in 5.14 s
+int8, not split, 262144 positions, try 2: 1363 MB; handed to the system in 23.28 s, on the disk after 23.29 s; read from the disk in 3.97 s; read from memory into the caches in 5.30 s

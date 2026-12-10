@@ -1,0 +1,52 @@
+PERF-328, 2026-12-03: the integer kernel unpacking a block signed where 8 inputs or more meet it, one laptop (i7-1355U), the threads bound to two fast cores except where said; other work ran.
+
+-- int-pass-bench (1,024 rows; codes: as before; signed: the new way; "a row alone" reads the codes in both), a quieter moment; this run kept a signed copy of the 6-bit matrices, then dropped (a row alone slower) --
+linear qkv+z (768 x 2048, 6 bits), 1 thread: codes 92, signed 129 G; a row alone 37.1 / 47.5 us
+linear qkv+z, 2 threads: codes 138, signed 192 G; a row alone 17.6 / 19.8 us
+linear out, 1 thread: 67 / 78; 2 threads: 77 / 83; a row alone 8.8 / 10.1 and 7.7 / 8.3 us
+full attention q, 1 thread: 92 / 111; 2 threads: 159 / 181; a row alone 16.9 / 23.9 and 12.7 / 13.9 us
+expert gate_up (4 bits, always unpacked per block), 1 thread: 95 / 123; 2 threads: 147 / 185
+
+-- int-pass-bench, the version kept (every block unpacked, nothing stored), the laptop busier --
+linear qkv+z, 1 thread: codes 66, signed 73 G; 2 threads: 103 / 129 G; a row alone (codes in both) 55.9 / 58.2 and 30.0 / 35.3 us
+linear out, 1 thread: 46 / 54; 2 threads: 56 / 62
+full attention q, 1 thread: 66 / 76; 2 threads: 107 / 131
+expert gate_up, 1 thread: 62 / 74; 2 threads: 111 / 142
+
+-- one node's read (qwen36-node-read --kernels: node 0 of 16 of the stand-in, no network, 2,048 tokens, 2 threads on the fast cores, 15 pairs in turn) --
+rep 0, codes: 2048 tokens in 3.12 s alone; mixer 1353 ms, experts 969 ms, exchange 698 ms, total 3114 ms
+rep 0, blocks signed: 2048 tokens in 3.28 s alone; mixer 1375 ms, experts 1009 ms, exchange 789 ms, total 3274 ms
+rep 1, blocks signed: 2048 tokens in 3.08 s alone; mixer 1265 ms, experts 965 ms, exchange 744 ms, total 3073 ms
+rep 1, codes: 2048 tokens in 3.17 s alone; mixer 1375 ms, experts 947 ms, exchange 744 ms, total 3170 ms
+rep 2, codes: 2048 tokens in 3.09 s alone; mixer 1308 ms, experts 936 ms, exchange 744 ms, total 3086 ms
+rep 2, blocks signed: 2048 tokens in 2.85 s alone; mixer 1130 ms, experts 887 ms, exchange 732 ms, total 2845 ms
+rep 3, blocks signed: 2048 tokens in 2.98 s alone; mixer 1251 ms, experts 858 ms, exchange 771 ms, total 2980 ms
+rep 3, codes: 2048 tokens in 3.14 s alone; mixer 1345 ms, experts 936 ms, exchange 759 ms, total 3141 ms
+rep 4, codes: 2048 tokens in 3.90 s alone; mixer 1702 ms, experts 1199 ms, exchange 885 ms, total 3901 ms
+rep 4, blocks signed: 2048 tokens in 3.45 s alone; mixer 1424 ms, experts 1086 ms, exchange 824 ms, total 3445 ms
+rep 5, blocks signed: 2048 tokens in 3.66 s alone; mixer 1489 ms, experts 1139 ms, exchange 915 ms, total 3660 ms
+rep 5, codes: 2048 tokens in 4.49 s alone; mixer 2159 ms, experts 1232 ms, exchange 961 ms, total 4486 ms
+rep 6, codes: 2048 tokens in 4.01 s alone; mixer 1663 ms, experts 1317 ms, exchange 898 ms, total 4003 ms
+rep 6, blocks signed: 2048 tokens in 3.20 s alone; mixer 1339 ms, experts 957 ms, exchange 792 ms, total 3196 ms
+rep 7, blocks signed: 2048 tokens in 3.09 s alone; mixer 1303 ms, experts 911 ms, exchange 774 ms, total 3088 ms
+rep 7, codes: 2048 tokens in 3.20 s alone; mixer 1315 ms, experts 1001 ms, exchange 776 ms, total 3193 ms
+rep 8, codes: 2048 tokens in 3.22 s alone; mixer 1388 ms, experts 955 ms, exchange 768 ms, total 3214 ms
+rep 8, blocks signed: 2048 tokens in 3.04 s alone; mixer 1269 ms, experts 912 ms, exchange 748 ms, total 3033 ms
+rep 9, blocks signed: 2048 tokens in 3.17 s alone; mixer 1307 ms, experts 931 ms, exchange 812 ms, total 3162 ms
+rep 9, codes: 2048 tokens in 3.22 s alone; mixer 1354 ms, experts 983 ms, exchange 776 ms, total 3218 ms
+rep 10, codes: 2048 tokens in 3.16 s alone; mixer 1357 ms, experts 967 ms, exchange 735 ms, total 3162 ms
+rep 10, blocks signed: 2048 tokens in 3.06 s alone; mixer 1230 ms, experts 929 ms, exchange 792 ms, total 3054 ms
+rep 11, blocks signed: 2048 tokens in 2.95 s alone; mixer 1208 ms, experts 893 ms, exchange 751 ms, total 2951 ms
+rep 11, codes: 2048 tokens in 3.19 s alone; mixer 1418 ms, experts 942 ms, exchange 728 ms, total 3187 ms
+rep 12, codes: 2048 tokens in 4.50 s alone; mixer 1949 ms, experts 1462 ms, exchange 960 ms, total 4493 ms
+rep 12, blocks signed: 2048 tokens in 3.04 s alone; mixer 1248 ms, experts 889 ms, exchange 792 ms, total 3038 ms
+rep 13, blocks signed: 2048 tokens in 3.67 s alone; mixer 1498 ms, experts 1168 ms, exchange 876 ms, total 3663 ms
+rep 13, codes: 2048 tokens in 3.38 s alone; mixer 1460 ms, experts 1011 ms, exchange 793 ms, total 3373 ms
+rep 14, codes: 2048 tokens in 3.61 s alone; mixer 1580 ms, experts 1079 ms, exchange 837 ms, total 3605 ms
+rep 14, blocks signed: 2048 tokens in 3.82 s alone; mixer 1621 ms, experts 1156 ms, exchange 921 ms, total 3820 ms
+codes: best 3.09 s, middle 3.22 s
+blocks signed: best 2.85 s, middle 3.09 s
+by pair, signed over codes, middle: the read 0.949 (faster in 12 of 15), mixer 0.914 (12 of 15), experts 0.948 (11 of 15), the sums' work 1.000
+
+-- the same not bound to cores, 9 pairs: best 4.25 s against 4.29, middles 5.03 and 5.02: nothing to be seen in the noise --
+engine and model tests: 418 passed, 0 failed (the kernels compared on 1 to 13 inputs, with and without the new way)

@@ -1,0 +1,39 @@
+nodes with a result: 16 of 16
+kernel: ['vnni512'] | busy polling taken: [True]
+
+scenario               rows |  pass ms  compute exchange      p90 | misses agree
+oracle                    1 |     20.5      9.0      9.1     21.6 |      0   yes
+rows-r1-ep1-1             1 |     19.8      8.4      9.0     20.8 |      0   yes
+rows-r1-ep2-1             1 |     19.8      8.3      9.0     20.7 |      0   yes
+rows-r1-ep2-2             1 |     20.0      8.4      9.2     20.8 |      0   yes
+rows-r1-ep1-2             1 |     20.1      8.4      9.2     20.9 |      0   yes
+rows-r2-ep1-1             2 |     27.6     13.2     11.8     28.1 |      0   yes
+rows-r2-ep2-1             2 |     27.5     13.2     11.6     27.8 |      0   yes
+rows-r2-ep2-2             2 |     27.2     13.1     11.5     27.7 |      0   yes
+rows-r2-ep1-2             2 |     27.5     13.2     11.7     27.9 |      0   yes
+rows-r4-ep1-1             4 |     49.1     28.7     17.5     50.2 |      0   yes
+rows-r4-ep2-1             4 |     50.8     30.3     17.6     51.0 |      0   yes
+rows-r4-ep2-2             4 |     51.9     30.7     18.3     52.3 |      0   yes
+rows-r4-ep1-2             4 |     49.5     28.4     18.2     50.8 |      0   yes
+rows-r8-ep1-1             8 |     84.9     51.6     29.2     86.0 |      0   yes
+rows-r8-ep2-1             8 |     90.7     57.0     29.7     91.5 |      0   yes
+rows-r8-ep2-2             8 |     90.3     56.9     29.2     90.5 |      0   yes
+rows-r8-ep1-2             8 |     84.4     51.2     29.2     85.0 |      0   yes
+rows-r1-chunk4-1          1 |     20.2      8.4      9.2     20.9 |      0   yes
+rows-r1-chunk2-1          1 |     20.1      8.4      9.2     20.8 |      0   yes
+rows-r1-chunk2-2          1 |     20.4      8.7      9.2     21.2 |      0   yes
+rows-r1-chunk4-2          1 |     20.1      8.5      9.2     21.1 |      0   yes
+rows-r4-chunk4-1          4 |     48.8     28.5     17.4     49.3 |      0   yes
+rows-r4-chunk2-1          4 |     48.9     28.3     17.7     49.8 |      0   yes
+rows-r4-chunk2-2          4 |     49.9     28.3     18.8     53.0 |      0   yes
+rows-r4-chunk4-2          4 |     49.2     28.6     17.8     49.6 |      0   yes
+
+the experts of a layer on one thread against two (pass ms; the states kept from 2 rows):
+  rows 1: 1 thread 19.8 20.1 (mean 20.0, compute 8.4)   2 threads 19.8 20.0 (mean 19.9, compute 8.3)   1 thread - 2 threads = 0.1 ms (0.3 percent), compute 0.1
+  rows 2: 1 thread 27.6 27.5 (mean 27.6, compute 13.2)   2 threads 27.5 27.2 (mean 27.3, compute 13.2)   1 thread - 2 threads = 0.2 ms (0.9 percent), compute 0.0
+  rows 4: 1 thread 49.1 49.5 (mean 49.3, compute 28.6)   2 threads 50.8 51.9 (mean 51.3, compute 30.5)   1 thread - 2 threads = -2.0 ms (-4.1 percent), compute -1.9
+  rows 8: 1 thread 84.9 84.4 (mean 84.6, compute 51.4)   2 threads 90.7 90.3 (mean 90.5, compute 57.0)   1 thread - 2 threads = -5.9 ms (-6.9 percent), compute -5.5
+
+the integer kernel, 4 inputs at a time against 2 (pass ms, no states kept at 1 row, kept at 4):
+  rows 1: chunk 4 20.2 20.1 (mean 20.1, compute 8.5)   chunk 2 20.1 20.4 (mean 20.2, compute 8.6)   chunk 4 - chunk 2 = -0.1 ms (-0.5 percent), compute -0.1
+  rows 4: chunk 4 48.8 49.2 (mean 49.0, compute 28.5)   chunk 2 48.9 49.9 (mean 49.4, compute 28.3)   chunk 4 - chunk 2 = -0.4 ms (-0.9 percent), compute 0.2

@@ -1,0 +1,320 @@
+PERF-194 - the FP16 wire (two bytes a value) in the butterfly all-reduce and the ring bench; i7-1355U (2 P cores = logical CPUs 0-3, 8 E cores = 4-11), Windows 11, release, 2026-11-20, High priority, WSL not running, loopback, the made-up hybrid ring (one process a node, 2 dense + 2 expert threads, 1 and 6 rows).
+The owner decided on 2026-11-20 to adopt FP16 for the exchanged partial sums (ADR 0101 gate 1, after PERF-193). Semantics (mesh-engine allreduce::Wire, butterfly_sum_wire, tree_sum_reference_wire): before each swap a PC rounds its running sum to FP16 and sends that (2 bytes a value); it adds the partner's rounded sum to ITS OWN ROUNDED ONE, so both PCs of a swap add the same two numbers and keep the same bits; the last sum is not sent and stays float32; a value of 65,520 or more (or NaN) is refused with EngineError::NonFinite before anything is sent. The partials keep the exchange points PERF-193 measured on the real hybrid MoE.
+Checks: every run below checks that every node's stream equals the nodes run one after the other with ONE thread and the FP16 reference summed in butterfly order (same bits on every node and equal to the reference: "true ref true" on every line; no run failed its check). Unit tests: all 65,536 FP16 values round-trip; the rounding of 11 million floats (ties and boundaries among them) is the nearest with ties to even; the vectorised conversion (F16C instructions) equals the scalar one on 4 million random floats, ties and boundaries, and on ALL 2^32 float32 values (the ignored test, 18 to 29 seconds); the butterfly over 2-byte channels equals the reference on 1 to 16 nodes; a mutation that keeps a PC's own share unrounded is caught by two tests; the same over the real authenticated UDP link on 2, 4 and 8 nodes, 1 and 6 rows, on both wires.
+Columns: floor_us_per_layer = the least exchange time over the nodes in a layer (the transport), pass_p50_ms = a pass of node 0, compute_ms / exchange_ms its mean split. Runs of a batch are interleaved (configuration by configuration, repeated); the laptop drifts, so compare within the batch (load_before in the ## lines).
+
+SECTION A - the first version, one value at a time through the scalar conversion functions (2 nodes pinned by the fast-core helper, 4 nodes pinned: two nodes per fast core, an artefact; four runs): no gain, the conversion cost the bytes it saved (4 nodes 6 rows: floor 761-1025 us with FP16 against 2,000-2,500 with 4 bytes in a batch whose 4-byte runs were pinned two to a core; unpinned the FP16 floor was higher than the 4-byte one: 1,046-1,412 against 717-1,128).
+SECTION B - the final version (F16C conversion, eight values at a time), five interleaved runs each
+
+--- first version, 4 nodes unpinned ---
+## rep=1 n=4 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f32 load_before=0 free_gb=19.7 no-wsl 2026-11-20T17:36:54.3041503+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 floor_us_per_layer=270 skew_us_per_layer=120 pass_p50_ms=82.4 pass_mean_ms=93.3 compute_ms=73.0 exchange_ms=20.2 exchange_us_per_layer=388
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=21.7 moe=41.0 attention=4.4
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 placement: node thread on P cpus at the layer's start 26% / exchange start 23% / exchange end 27%, moved P<->E during the exchange 5%; floor cells (the least exchange of a layer) 223 on P cpus mean 214 us, 713 on E cpus mean 287 us
+## rep=1 n=4 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 load_before=19 free_gb=19.8 no-wsl 2026-11-20T17:37:00.0693704+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 floor_us_per_layer=388 skew_us_per_layer=118 pass_p50_ms=85.6 pass_mean_ms=107.6 compute_ms=80.6 exchange_ms=26.8 exchange_us_per_layer=516
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=23.8 moe=45.4 attention=4.8
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 placement: node thread on P cpus at the layer's start 16% / exchange start 13% / exchange end 16%, moved P<->E during the exchange 3%; floor cells (the least exchange of a layer) 148 on P cpus mean 259 us, 788 on E cpus mean 412 us
+## rep=1 n=4 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f32 load_before=18 free_gb=19.8 no-wsl 2026-11-20T17:37:06.3434538+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 floor_us_per_layer=1042 skew_us_per_layer=345 pass_p50_ms=373.0 pass_mean_ms=360.3 compute_ms=269.7 exchange_ms=89.7 exchange_us_per_layer=1725
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=84.8 moe=144.3 attention=15.7
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 placement: node thread on P cpus at the layer's start 2% / exchange start 1% / exchange end 2%, moved P<->E during the exchange 1%; floor cells (the least exchange of a layer) 22 on P cpus mean 559 us, 914 on E cpus mean 1053 us
+## rep=1 n=4 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 load_before=20 free_gb=19.8 no-wsl 2026-11-20T17:37:17.4167204+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 floor_us_per_layer=1369 skew_us_per_layer=297 pass_p50_ms=345.5 pass_mean_ms=348.8 compute_ms=265.1 exchange_ms=82.8 exchange_us_per_layer=1592
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=80.6 moe=143.5 attention=15.8
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 placement: node thread on P cpus at the layer's start 1% / exchange start 1% / exchange end 1%, moved P<->E during the exchange 1%; floor cells (the least exchange of a layer) 11 on P cpus mean 872 us, 925 on E cpus mean 1375 us
+## rep=2 n=4 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f32 load_before=9 free_gb=19.9 no-wsl 2026-11-20T17:37:28.2663835+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 floor_us_per_layer=383 skew_us_per_layer=168 pass_p50_ms=134.7 pass_mean_ms=126.9 compute_ms=96.9 exchange_ms=29.8 exchange_us_per_layer=573
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=28.1 moe=54.6 attention=5.9
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 placement: node thread on P cpus at the layer's start 15% / exchange start 12% / exchange end 15%, moved P<->E during the exchange 4%; floor cells (the least exchange of a layer) 121 on P cpus mean 232 us, 815 on E cpus mean 405 us
+## rep=2 n=4 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 load_before=20 free_gb=19.8 no-wsl 2026-11-20T17:37:34.8651459+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 floor_us_per_layer=567 skew_us_per_layer=189 pass_p50_ms=205.4 pass_mean_ms=166.0 compute_ms=126.7 exchange_ms=39.1 exchange_us_per_layer=752
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=36.6 moe=71.8 attention=7.3
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 placement: node thread on P cpus at the layer's start 15% / exchange start 12% / exchange end 15%, moved P<->E during the exchange 4%; floor cells (the least exchange of a layer) 121 on P cpus mean 282 us, 815 on E cpus mean 609 us
+## rep=2 n=4 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f32 load_before=4 free_gb=19.9 no-wsl 2026-11-20T17:37:42.1365049+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 floor_us_per_layer=1007 skew_us_per_layer=330 pass_p50_ms=354.2 pass_mean_ms=355.2 compute_ms=260.7 exchange_ms=93.7 exchange_us_per_layer=1802
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=85.3 moe=136.8 attention=15.8
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 placement: node thread on P cpus at the layer's start 1% / exchange start 1% / exchange end 1%, moved P<->E during the exchange 1%; floor cells (the least exchange of a layer) 10 on P cpus mean 588 us, 926 on E cpus mean 1011 us
+## rep=2 n=4 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 load_before=14 free_gb=19.8 no-wsl 2026-11-20T17:37:53.1949725+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 floor_us_per_layer=1412 skew_us_per_layer=329 pass_p50_ms=374.0 pass_mean_ms=368.0 compute_ms=278.5 exchange_ms=88.5 exchange_us_per_layer=1703
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=85.6 moe=150.4 attention=16.2
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 placement: node thread on P cpus at the layer's start 1% / exchange start 1% / exchange end 1%, moved P<->E during the exchange 1%; floor cells (the least exchange of a layer) 11 on P cpus mean 831 us, 925 on E cpus mean 1419 us
+## rep=3 n=4 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f32 load_before=15 free_gb=19.9 no-wsl 2026-11-20T17:38:04.4873333+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 floor_us_per_layer=409 skew_us_per_layer=160 pass_p50_ms=126.8 pass_mean_ms=137.3 compute_ms=108.1 exchange_ms=29.1 exchange_us_per_layer=559
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=31.4 moe=60.6 attention=6.3
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 placement: node thread on P cpus at the layer's start 14% / exchange start 10% / exchange end 14%, moved P<->E during the exchange 4%; floor cells (the least exchange of a layer) 92 on P cpus mean 269 us, 844 on E cpus mean 425 us
+## rep=3 n=4 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 load_before=17 free_gb=19.8 no-wsl 2026-11-20T17:38:11.2339691+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 floor_us_per_layer=375 skew_us_per_layer=109 pass_p50_ms=92.5 pass_mean_ms=98.2 compute_ms=72.8 exchange_ms=25.2 exchange_us_per_layer=485
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=21.8 moe=40.6 attention=4.4
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 placement: node thread on P cpus at the layer's start 12% / exchange start 10% / exchange end 12%, moved P<->E during the exchange 3%; floor cells (the least exchange of a layer) 80 on P cpus mean 314 us, 856 on E cpus mean 381 us
+## rep=3 n=4 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f32 load_before=20 free_gb=19.8 no-wsl 2026-11-20T17:38:17.4207236+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 floor_us_per_layer=1128 skew_us_per_layer=329 pass_p50_ms=387.7 pass_mean_ms=377.9 compute_ms=282.1 exchange_ms=94.9 exchange_us_per_layer=1826
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=88.1 moe=153.6 attention=16.2
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 placement: node thread on P cpus at the layer's start 1% / exchange start 0% / exchange end 0%, moved P<->E during the exchange 0%; floor cells (the least exchange of a layer) 3 on P cpus mean 590 us, 933 on E cpus mean 1130 us
+## rep=3 n=4 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 load_before=0 free_gb=19.8 no-wsl 2026-11-20T17:38:28.9040738+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 floor_us_per_layer=1375 skew_us_per_layer=291 pass_p50_ms=362.7 pass_mean_ms=351.1 compute_ms=266.3 exchange_ms=83.9 exchange_us_per_layer=1614
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=83.6 moe=143.6 attention=14.8
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 placement: node thread on P cpus at the layer's start 3% / exchange start 2% / exchange end 3%, moved P<->E during the exchange 1%; floor cells (the least exchange of a layer) 19 on P cpus mean 779 us, 917 on E cpus mean 1388 us
+## rep=4 n=4 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f32 load_before=11 free_gb=19.8 no-wsl 2026-11-20T17:38:39.7621643+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 floor_us_per_layer=248 skew_us_per_layer=106 pass_p50_ms=83.3 pass_mean_ms=83.1 compute_ms=64.4 exchange_ms=18.6 exchange_us_per_layer=359
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=19.0 moe=36.3 attention=3.8
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 placement: node thread on P cpus at the layer's start 49% / exchange start 41% / exchange end 49%, moved P<->E during the exchange 10%; floor cells (the least exchange of a layer) 388 on P cpus mean 222 us, 548 on E cpus mean 266 us
+## rep=4 n=4 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 load_before=24 free_gb=20.1 no-wsl 2026-11-20T17:38:45.7659626+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 floor_us_per_layer=332 skew_us_per_layer=85 pass_p50_ms=87.7 pass_mean_ms=88.4 compute_ms=65.9 exchange_ms=22.3 exchange_us_per_layer=429
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=19.2 moe=37.4 attention=3.8
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 placement: node thread on P cpus at the layer's start 53% / exchange start 44% / exchange end 53%, moved P<->E during the exchange 11%; floor cells (the least exchange of a layer) 433 on P cpus mean 306 us, 503 on E cpus mean 354 us
+## rep=4 n=4 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f32 load_before=11 free_gb=20.2 no-wsl 2026-11-20T17:38:51.7210687+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 floor_us_per_layer=794 skew_us_per_layer=285 pass_p50_ms=286.0 pass_mean_ms=297.3 compute_ms=202.9 exchange_ms=93.8 exchange_us_per_layer=1804
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=68.7 moe=102.2 attention=13.3
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 placement: node thread on P cpus at the layer's start 41% / exchange start 24% / exchange end 41%, moved P<->E during the exchange 22%; floor cells (the least exchange of a layer) 334 on P cpus mean 662 us, 602 on E cpus mean 867 us
+## rep=4 n=4 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 load_before=17 free_gb=20.1 no-wsl 2026-11-20T17:39:01.7553088+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 floor_us_per_layer=1046 skew_us_per_layer=280 pass_p50_ms=279.2 pass_mean_ms=281.0 compute_ms=207.4 exchange_ms=73.1 exchange_us_per_layer=1405
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=71.4 moe=103.7 attention=13.8
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 placement: node thread on P cpus at the layer's start 43% / exchange start 26% / exchange end 43%, moved P<->E during the exchange 22%; floor cells (the least exchange of a layer) 390 on P cpus mean 949 us, 546 on E cpus mean 1115 us
+## rep=5 n=4 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f32 load_before=39 free_gb=20.2 no-wsl 2026-11-20T17:39:11.5458847+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 floor_us_per_layer=288 skew_us_per_layer=70 pass_p50_ms=85.0 pass_mean_ms=85.5 compute_ms=66.7 exchange_ms=18.7 exchange_us_per_layer=360
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=19.9 moe=37.6 attention=3.9
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 placement: node thread on P cpus at the layer's start 56% / exchange start 45% / exchange end 57%, moved P<->E during the exchange 13%; floor cells (the least exchange of a layer) 412 on P cpus mean 266 us, 524 on E cpus mean 305 us
+## rep=5 n=4 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 load_before=16 free_gb=20.2 no-wsl 2026-11-20T17:39:17.6453782+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 floor_us_per_layer=357 skew_us_per_layer=60 pass_p50_ms=86.0 pass_mean_ms=86.7 compute_ms=65.3 exchange_ms=21.3 exchange_us_per_layer=410
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=19.2 moe=36.9 attention=3.8
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 placement: node thread on P cpus at the layer's start 51% / exchange start 36% / exchange end 51%, moved P<->E during the exchange 17%; floor cells (the least exchange of a layer) 364 on P cpus mean 342 us, 572 on E cpus mean 367 us
+## rep=5 n=4 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f32 load_before=11 free_gb=20.2 no-wsl 2026-11-20T17:39:23.7100522+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 floor_us_per_layer=717 skew_us_per_layer=300 pass_p50_ms=274.6 pass_mean_ms=274.5 compute_ms=200.3 exchange_ms=73.7 exchange_us_per_layer=1418
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=67.7 moe=100.4 attention=13.3
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 placement: node thread on P cpus at the layer's start 48% / exchange start 26% / exchange end 48%, moved P<->E during the exchange 26%; floor cells (the least exchange of a layer) 374 on P cpus mean 655 us, 562 on E cpus mean 758 us
+## rep=5 n=4 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 load_before=37 free_gb=20.2 no-wsl 2026-11-20T17:39:33.4499508+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 floor_us_per_layer=1100 skew_us_per_layer=345 pass_p50_ms=283.9 pass_mean_ms=291.3 compute_ms=213.8 exchange_ms=77.0 exchange_us_per_layer=1481
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=73.7 moe=106.7 attention=14.3
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 placement: node thread on P cpus at the layer's start 45% / exchange start 29% / exchange end 45%, moved P<->E during the exchange 23%; floor cells (the least exchange of a layer) 295 on P cpus mean 976 us, 641 on E cpus mean 1157 us
+
+--- final version ---
+## rep=1 n=2 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f32 load_before=1 free_gb=20 no-wsl 2026-11-20T17:43:53.9294992+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=2 rows=1 floor_us_per_layer=51 skew_us_per_layer=26 pass_p50_ms=36.1 pass_mean_ms=37.3 compute_ms=33.2 exchange_ms=4.0 exchange_us_per_layer=77
+hybrid_ring procs_d2_e2_f32 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=9.7 moe=18.5 attention=2.1
+hybrid_ring procs_d2_e2_f32 n=2 rows=1 placement: node thread on P cpus at the layer's start 100% / exchange start 100% / exchange end 100%, moved P<->E during the exchange 0%; floor cells (the least exchange of a layer) 936 on P cpus mean 51 us, 0 on E cpus mean 0 us
+## rep=1 n=2 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 load_before=16 free_gb=20 no-wsl 2026-11-20T17:43:57.8786820+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=2 rows=1 floor_us_per_layer=50 skew_us_per_layer=35 pass_p50_ms=36.9 pass_mean_ms=40.9 compute_ms=35.6 exchange_ms=5.2 exchange_us_per_layer=100
+hybrid_ring procs_d2_e2_f16 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=10.3 moe=20.2 attention=2.1
+hybrid_ring procs_d2_e2_f16 n=2 rows=1 placement: node thread on P cpus at the layer's start 100% / exchange start 100% / exchange end 100%, moved P<->E during the exchange 0%; floor cells (the least exchange of a layer) 936 on P cpus mean 50 us, 0 on E cpus mean 0 us
+## rep=1 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f32 load_before=16 free_gb=20 no-wsl 2026-11-20T17:44:01.7761735+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=2 rows=6 floor_us_per_layer=194 skew_us_per_layer=223 pass_p50_ms=152.3 pass_mean_ms=152.9 compute_ms=121.3 exchange_ms=31.2 exchange_us_per_layer=601
+hybrid_ring procs_d2_e2_f32 n=2 rows=6 node0_compute_ms_by_layer_kind mamba=42.5 moe=60.3 attention=8.8
+hybrid_ring procs_d2_e2_f32 n=2 rows=6 placement: node thread on P cpus at the layer's start 100% / exchange start 100% / exchange end 100%, moved P<->E during the exchange 0%; floor cells (the least exchange of a layer) 936 on P cpus mean 194 us, 0 on E cpus mean 0 us
+## rep=1 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 load_before=7 free_gb=20 no-wsl 2026-11-20T17:44:07.9691218+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=2 rows=6 floor_us_per_layer=101 skew_us_per_layer=282 pass_p50_ms=147.1 pass_mean_ms=162.9 compute_ms=135.7 exchange_ms=27.0 exchange_us_per_layer=519
+hybrid_ring procs_d2_e2_f16 n=2 rows=6 node0_compute_ms_by_layer_kind mamba=47.9 moe=67.8 attention=9.3
+hybrid_ring procs_d2_e2_f16 n=2 rows=6 placement: node thread on P cpus at the layer's start 100% / exchange start 100% / exchange end 100%, moved P<->E during the exchange 0%; floor cells (the least exchange of a layer) 936 on P cpus mean 101 us, 0 on E cpus mean 0 us
+## rep=1 n=4 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f32 load_before=10 free_gb=20 no-wsl 2026-11-20T17:44:14.3588300+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 floor_us_per_layer=312 skew_us_per_layer=134 pass_p50_ms=79.7 pass_mean_ms=109.9 compute_ms=86.3 exchange_ms=23.4 exchange_us_per_layer=450
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=24.9 moe=48.9 attention=5.3
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 placement: node thread on P cpus at the layer's start 24% / exchange start 20% / exchange end 24%, moved P<->E during the exchange 4%; floor cells (the least exchange of a layer) 197 on P cpus mean 168 us, 739 on E cpus mean 351 us
+## rep=1 n=4 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 load_before=24 free_gb=20 no-wsl 2026-11-20T17:44:20.4298055+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 floor_us_per_layer=308 skew_us_per_layer=135 pass_p50_ms=81.3 pass_mean_ms=112.2 compute_ms=88.4 exchange_ms=23.6 exchange_us_per_layer=454
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=25.7 moe=49.9 attention=5.1
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 placement: node thread on P cpus at the layer's start 22% / exchange start 20% / exchange end 22%, moved P<->E during the exchange 4%; floor cells (the least exchange of a layer) 196 on P cpus mean 194 us, 740 on E cpus mean 339 us
+## rep=1 n=4 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f32 load_before=12 free_gb=20 no-wsl 2026-11-20T17:44:26.4579354+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 floor_us_per_layer=962 skew_us_per_layer=323 pass_p50_ms=360.2 pass_mean_ms=342.0 compute_ms=255.0 exchange_ms=86.2 exchange_us_per_layer=1658
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=81.4 moe=136.5 attention=14.7
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 placement: node thread on P cpus at the layer's start 3% / exchange start 2% / exchange end 4%, moved P<->E during the exchange 2%; floor cells (the least exchange of a layer) 35 on P cpus mean 493 us, 901 on E cpus mean 980 us
+## rep=1 n=4 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 load_before=13 free_gb=20 no-wsl 2026-11-20T17:44:37.0075755+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 floor_us_per_layer=595 skew_us_per_layer=322 pass_p50_ms=320.4 pass_mean_ms=315.0 compute_ms=268.8 exchange_ms=45.4 exchange_us_per_layer=872
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=85.0 moe=144.1 attention=16.6
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 placement: node thread on P cpus at the layer's start 3% / exchange start 2% / exchange end 3%, moved P<->E during the exchange 1%; floor cells (the least exchange of a layer) 24 on P cpus mean 289 us, 912 on E cpus mean 603 us
+## rep=2 n=2 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f32 load_before=19 free_gb=19.9 no-wsl 2026-11-20T17:44:47.1297384+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=2 rows=1 floor_us_per_layer=64 skew_us_per_layer=47 pass_p50_ms=43.2 pass_mean_ms=43.9 compute_ms=38.0 exchange_ms=5.8 exchange_us_per_layer=112
+hybrid_ring procs_d2_e2_f32 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=11.0 moe=21.9 attention=2.2
+hybrid_ring procs_d2_e2_f32 n=2 rows=1 placement: node thread on P cpus at the layer's start 100% / exchange start 100% / exchange end 100%, moved P<->E during the exchange 0%; floor cells (the least exchange of a layer) 936 on P cpus mean 64 us, 0 on E cpus mean 0 us
+## rep=2 n=2 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 load_before=6 free_gb=19.9 no-wsl 2026-11-20T17:44:51.4917053+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=2 rows=1 floor_us_per_layer=68 skew_us_per_layer=265 pass_p50_ms=71.2 pass_mean_ms=75.0 compute_ms=55.0 exchange_ms=19.9 exchange_us_per_layer=382
+hybrid_ring procs_d2_e2_f16 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=10.7 moe=35.1 attention=2.2
+hybrid_ring procs_d2_e2_f16 n=2 rows=1 placement: node thread on P cpus at the layer's start 100% / exchange start 100% / exchange end 100%, moved P<->E during the exchange 0%; floor cells (the least exchange of a layer) 936 on P cpus mean 68 us, 0 on E cpus mean 0 us
+## rep=2 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f32 load_before=39 free_gb=19.8 no-wsl 2026-11-20T17:44:56.9270280+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=2 rows=6 floor_us_per_layer=738 skew_us_per_layer=446 pass_p50_ms=222.9 pass_mean_ms=249.1 compute_ms=160.4 exchange_ms=88.4 exchange_us_per_layer=1699
+hybrid_ring procs_d2_e2_f32 n=2 rows=6 node0_compute_ms_by_layer_kind mamba=56.2 moe=78.7 attention=11.5
+hybrid_ring procs_d2_e2_f32 n=2 rows=6 placement: node thread on P cpus at the layer's start 100% / exchange start 100% / exchange end 100%, moved P<->E during the exchange 0%; floor cells (the least exchange of a layer) 936 on P cpus mean 738 us, 0 on E cpus mean 0 us
+## rep=2 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 load_before=19 free_gb=19.8 no-wsl 2026-11-20T17:45:05.4416750+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=2 rows=6 floor_us_per_layer=141 skew_us_per_layer=429 pass_p50_ms=191.1 pass_mean_ms=220.4 compute_ms=177.2 exchange_ms=41.4 exchange_us_per_layer=796
+hybrid_ring procs_d2_e2_f16 n=2 rows=6 node0_compute_ms_by_layer_kind mamba=64.3 moe=84.0 attention=12.6
+hybrid_ring procs_d2_e2_f16 n=2 rows=6 placement: node thread on P cpus at the layer's start 100% / exchange start 100% / exchange end 100%, moved P<->E during the exchange 0%; floor cells (the least exchange of a layer) 936 on P cpus mean 141 us, 0 on E cpus mean 0 us
+## rep=2 n=4 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f32 load_before=8 free_gb=19.8 no-wsl 2026-11-20T17:45:13.2814830+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 floor_us_per_layer=316 skew_us_per_layer=164 pass_p50_ms=101.1 pass_mean_ms=103.8 compute_ms=78.3 exchange_ms=25.2 exchange_us_per_layer=486
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=23.9 moe=43.4 attention=4.9
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 placement: node thread on P cpus at the layer's start 12% / exchange start 11% / exchange end 12%, moved P<->E during the exchange 3%; floor cells (the least exchange of a layer) 94 on P cpus mean 215 us, 842 on E cpus mean 327 us
+## rep=2 n=4 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 load_before=15 free_gb=19.8 no-wsl 2026-11-20T17:45:19.4756724+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 floor_us_per_layer=300 skew_us_per_layer=185 pass_p50_ms=104.3 pass_mean_ms=110.8 compute_ms=84.2 exchange_ms=26.4 exchange_us_per_layer=508
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=25.1 moe=46.9 attention=4.8
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 placement: node thread on P cpus at the layer's start 10% / exchange start 9% / exchange end 10%, moved P<->E during the exchange 2%; floor cells (the least exchange of a layer) 95 on P cpus mean 205 us, 841 on E cpus mean 311 us
+## rep=2 n=4 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f32 load_before=21 free_gb=19.7 no-wsl 2026-11-20T17:45:25.9452303+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 floor_us_per_layer=1147 skew_us_per_layer=573 pass_p50_ms=412.9 pass_mean_ms=433.2 compute_ms=315.8 exchange_ms=116.4 exchange_us_per_layer=2239
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=105.4 moe=160.0 attention=20.9
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 placement: node thread on P cpus at the layer's start 0% / exchange start 0% / exchange end 0%, moved P<->E during the exchange 0%; floor cells (the least exchange of a layer) 0 on P cpus mean 0 us, 936 on E cpus mean 1147 us
+## rep=2 n=4 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 load_before=16 free_gb=19.4 no-wsl 2026-11-20T17:45:39.7966836+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 floor_us_per_layer=597 skew_us_per_layer=524 pass_p50_ms=335.6 pass_mean_ms=346.8 compute_ms=289.7 exchange_ms=56.1 exchange_us_per_layer=1079
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=96.4 moe=148.8 attention=19.1
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 placement: node thread on P cpus at the layer's start 0% / exchange start 0% / exchange end 0%, moved P<->E during the exchange 0%; floor cells (the least exchange of a layer) 0 on P cpus mean 0 us, 936 on E cpus mean 597 us
+## rep=3 n=2 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f32 load_before=19 free_gb=19.4 no-wsl 2026-11-20T17:45:50.9183853+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=2 rows=1 floor_us_per_layer=85 skew_us_per_layer=82 pass_p50_ms=52.1 pass_mean_ms=52.7 compute_ms=42.2 exchange_ms=10.4 exchange_us_per_layer=200
+hybrid_ring procs_d2_e2_f32 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=12.1 moe=24.4 attention=2.4
+hybrid_ring procs_d2_e2_f32 n=2 rows=1 placement: node thread on P cpus at the layer's start 100% / exchange start 100% / exchange end 100%, moved P<->E during the exchange 0%; floor cells (the least exchange of a layer) 936 on P cpus mean 85 us, 0 on E cpus mean 0 us
+## rep=3 n=2 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 load_before=8 free_gb=19.4 no-wsl 2026-11-20T17:45:55.6197447+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=2 rows=1 floor_us_per_layer=71 skew_us_per_layer=108 pass_p50_ms=52.9 pass_mean_ms=54.3 compute_ms=42.1 exchange_ms=12.2 exchange_us_per_layer=234
+hybrid_ring procs_d2_e2_f16 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=12.7 moe=24.0 attention=2.3
+hybrid_ring procs_d2_e2_f16 n=2 rows=1 placement: node thread on P cpus at the layer's start 100% / exchange start 100% / exchange end 100%, moved P<->E during the exchange 0%; floor cells (the least exchange of a layer) 936 on P cpus mean 71 us, 0 on E cpus mean 0 us
+## rep=3 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f32 load_before=6 free_gb=19.4 no-wsl 2026-11-20T17:46:00.4823850+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=2 rows=6 floor_us_per_layer=446 skew_us_per_layer=333 pass_p50_ms=252.4 pass_mean_ms=267.3 compute_ms=200.5 exchange_ms=66.4 exchange_us_per_layer=1278
+hybrid_ring procs_d2_e2_f32 n=2 rows=6 node0_compute_ms_by_layer_kind mamba=71.9 moe=95.2 attention=14.5
+hybrid_ring procs_d2_e2_f32 n=2 rows=6 placement: node thread on P cpus at the layer's start 100% / exchange start 100% / exchange end 100%, moved P<->E during the exchange 0%; floor cells (the least exchange of a layer) 936 on P cpus mean 446 us, 0 on E cpus mean 0 us
+## rep=3 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 load_before=17 free_gb=19.6 no-wsl 2026-11-20T17:46:12.7900351+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=2 rows=6 floor_us_per_layer=128 skew_us_per_layer=293 pass_p50_ms=189.9 pass_mean_ms=198.6 compute_ms=174.5 exchange_ms=23.8 exchange_us_per_layer=457
+hybrid_ring procs_d2_e2_f16 n=2 rows=6 node0_compute_ms_by_layer_kind mamba=62.9 moe=83.3 attention=12.7
+hybrid_ring procs_d2_e2_f16 n=2 rows=6 placement: node thread on P cpus at the layer's start 100% / exchange start 100% / exchange end 100%, moved P<->E during the exchange 0%; floor cells (the least exchange of a layer) 936 on P cpus mean 128 us, 0 on E cpus mean 0 us
+## rep=3 n=4 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f32 load_before=0 free_gb=19.7 no-wsl 2026-11-20T17:46:20.3554936+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 floor_us_per_layer=316 skew_us_per_layer=133 pass_p50_ms=85.1 pass_mean_ms=100.6 compute_ms=77.5 exchange_ms=23.0 exchange_us_per_layer=442
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=23.2 moe=43.6 attention=4.7
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 placement: node thread on P cpus at the layer's start 14% / exchange start 11% / exchange end 14%, moved P<->E during the exchange 4%; floor cells (the least exchange of a layer) 95 on P cpus mean 251 us, 841 on E cpus mean 323 us
+## rep=3 n=4 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 load_before=11 free_gb=19.8 no-wsl 2026-11-20T17:46:26.4492771+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 floor_us_per_layer=335 skew_us_per_layer=140 pass_p50_ms=92.1 pass_mean_ms=121.2 compute_ms=96.7 exchange_ms=24.3 exchange_us_per_layer=467
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=28.3 moe=54.6 attention=5.7
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 placement: node thread on P cpus at the layer's start 14% / exchange start 10% / exchange end 14%, moved P<->E during the exchange 4%; floor cells (the least exchange of a layer) 105 on P cpus mean 208 us, 831 on E cpus mean 351 us
+## rep=3 n=4 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f32 load_before=17 free_gb=19.7 no-wsl 2026-11-20T17:46:33.0097352+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 floor_us_per_layer=1166 skew_us_per_layer=344 pass_p50_ms=392.7 pass_mean_ms=380.9 compute_ms=282.7 exchange_ms=97.3 exchange_us_per_layer=1871
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=89.4 moe=152.8 attention=16.4
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 placement: node thread on P cpus at the layer's start 0% / exchange start 0% / exchange end 0%, moved P<->E during the exchange 0%; floor cells (the least exchange of a layer) 0 on P cpus mean 0 us, 936 on E cpus mean 1166 us
+## rep=3 n=4 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 load_before=23 free_gb=19.8 no-wsl 2026-11-20T17:46:45.0440426+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 floor_us_per_layer=629 skew_us_per_layer=371 pass_p50_ms=312.4 pass_mean_ms=326.7 compute_ms=276.6 exchange_ms=49.2 exchange_us_per_layer=946
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=89.0 moe=145.6 attention=17.9
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 placement: node thread on P cpus at the layer's start 2% / exchange start 1% / exchange end 2%, moved P<->E during the exchange 1%; floor cells (the least exchange of a layer) 17 on P cpus mean 357 us, 919 on E cpus mean 635 us
+## rep=4 n=2 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f32 load_before=18 free_gb=19.8 no-wsl 2026-11-20T17:46:55.5175023+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=2 rows=1 floor_us_per_layer=82 skew_us_per_layer=107 pass_p50_ms=51.0 pass_mean_ms=51.5 compute_ms=39.6 exchange_ms=11.7 exchange_us_per_layer=226
+hybrid_ring procs_d2_e2_f32 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=10.9 moe=23.6 attention=2.2
+hybrid_ring procs_d2_e2_f32 n=2 rows=1 placement: node thread on P cpus at the layer's start 100% / exchange start 100% / exchange end 100%, moved P<->E during the exchange 0%; floor cells (the least exchange of a layer) 936 on P cpus mean 82 us, 0 on E cpus mean 0 us
+## rep=4 n=2 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 load_before=2 free_gb=19.7 no-wsl 2026-11-20T17:47:00.0809372+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=2 rows=1 floor_us_per_layer=65 skew_us_per_layer=74 pass_p50_ms=46.5 pass_mean_ms=47.0 compute_ms=38.3 exchange_ms=8.7 exchange_us_per_layer=167
+hybrid_ring procs_d2_e2_f16 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=11.1 moe=22.1 attention=2.2
+hybrid_ring procs_d2_e2_f16 n=2 rows=1 placement: node thread on P cpus at the layer's start 100% / exchange start 100% / exchange end 100%, moved P<->E during the exchange 0%; floor cells (the least exchange of a layer) 936 on P cpus mean 65 us, 0 on E cpus mean 0 us
+## rep=4 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f32 load_before=22 free_gb=19.7 no-wsl 2026-11-20T17:47:04.5380905+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=2 rows=6 floor_us_per_layer=248 skew_us_per_layer=507 pass_p50_ms=197.8 pass_mean_ms=207.0 compute_ms=157.2 exchange_ms=49.5 exchange_us_per_layer=952
+hybrid_ring procs_d2_e2_f32 n=2 rows=6 node0_compute_ms_by_layer_kind mamba=52.6 moe=79.4 attention=14.2
+hybrid_ring procs_d2_e2_f32 n=2 rows=6 placement: node thread on P cpus at the layer's start 100% / exchange start 100% / exchange end 100%, moved P<->E during the exchange 0%; floor cells (the least exchange of a layer) 936 on P cpus mean 248 us, 0 on E cpus mean 0 us
+## rep=4 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 load_before=25 free_gb=19.6 no-wsl 2026-11-20T17:47:12.7328406+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=2 rows=6 floor_us_per_layer=150 skew_us_per_layer=478 pass_p50_ms=198.8 pass_mean_ms=199.9 compute_ms=161.2 exchange_ms=38.4 exchange_us_per_layer=738
+hybrid_ring procs_d2_e2_f16 n=2 rows=6 node0_compute_ms_by_layer_kind mamba=54.7 moe=82.7 attention=12.7
+hybrid_ring procs_d2_e2_f16 n=2 rows=6 placement: node thread on P cpus at the layer's start 100% / exchange start 100% / exchange end 100%, moved P<->E during the exchange 0%; floor cells (the least exchange of a layer) 936 on P cpus mean 150 us, 0 on E cpus mean 0 us
+## rep=4 n=4 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f32 load_before=28 free_gb=19.7 no-wsl 2026-11-20T17:47:20.6017616+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 floor_us_per_layer=267 skew_us_per_layer=86 pass_p50_ms=82.1 pass_mean_ms=82.4 compute_ms=63.1 exchange_ms=19.2 exchange_us_per_layer=370
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=18.8 moe=35.5 attention=3.7
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 placement: node thread on P cpus at the layer's start 47% / exchange start 38% / exchange end 47%, moved P<->E during the exchange 12%; floor cells (the least exchange of a layer) 339 on P cpus mean 239 us, 597 on E cpus mean 284 us
+## rep=4 n=4 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 load_before=26 free_gb=19.7 no-wsl 2026-11-20T17:47:26.6989708+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 floor_us_per_layer=251 skew_us_per_layer=65 pass_p50_ms=79.9 pass_mean_ms=79.3 compute_ms=62.9 exchange_ms=16.3 exchange_us_per_layer=313
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=18.6 moe=35.4 attention=3.7
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 placement: node thread on P cpus at the layer's start 49% / exchange start 38% / exchange end 49%, moved P<->E during the exchange 13%; floor cells (the least exchange of a layer) 330 on P cpus mean 244 us, 606 on E cpus mean 254 us
+## rep=4 n=4 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f32 load_before=12 free_gb=19.8 no-wsl 2026-11-20T17:47:32.6216835+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 floor_us_per_layer=867 skew_us_per_layer=314 pass_p50_ms=298.7 pass_mean_ms=306.2 compute_ms=214.8 exchange_ms=90.8 exchange_us_per_layer=1747
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=73.7 moe=104.9 attention=14.1
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 placement: node thread on P cpus at the layer's start 43% / exchange start 26% / exchange end 43%, moved P<->E during the exchange 23%; floor cells (the least exchange of a layer) 359 on P cpus mean 832 us, 577 on E cpus mean 888 us
+## rep=4 n=4 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 load_before=20 free_gb=19.7 no-wsl 2026-11-20T17:47:43.1717595+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 floor_us_per_layer=661 skew_us_per_layer=363 pass_p50_ms=345.7 pass_mean_ms=349.5 compute_ms=298.2 exchange_ms=50.3 exchange_us_per_layer=968
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=97.2 moe=157.0 attention=18.7
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 placement: node thread on P cpus at the layer's start 0% / exchange start 0% / exchange end 0%, moved P<->E during the exchange 0%; floor cells (the least exchange of a layer) 0 on P cpus mean 0 us, 936 on E cpus mean 661 us
+## rep=5 n=2 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f32 load_before=16 free_gb=19.7 no-wsl 2026-11-20T17:47:54.7003187+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=2 rows=1 floor_us_per_layer=124 skew_us_per_layer=1066 pass_p50_ms=225.4 pass_mean_ms=184.1 compute_ms=87.5 exchange_ms=96.6 exchange_us_per_layer=1858
+hybrid_ring procs_d2_e2_f32 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=15.8 moe=64.8 attention=3.2
+hybrid_ring procs_d2_e2_f32 n=2 rows=1 placement: node thread on P cpus at the layer's start 100% / exchange start 100% / exchange end 100%, moved P<->E during the exchange 0%; floor cells (the least exchange of a layer) 936 on P cpus mean 124 us, 0 on E cpus mean 0 us
+## rep=5 n=2 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 load_before=12 free_gb=19.4 no-wsl 2026-11-20T17:48:01.9681907+01:00
+hybrid_ring check_procs n=2 rows=1 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=2 rows=1 floor_us_per_layer=61 skew_us_per_layer=53 pass_p50_ms=43.9 pass_mean_ms=44.5 compute_ms=39.4 exchange_ms=5.1 exchange_us_per_layer=98
+hybrid_ring procs_d2_e2_f16 n=2 rows=1 node0_compute_ms_by_layer_kind mamba=11.0 moe=23.2 attention=2.2
+hybrid_ring procs_d2_e2_f16 n=2 rows=1 placement: node thread on P cpus at the layer's start 100% / exchange start 100% / exchange end 100%, moved P<->E during the exchange 0%; floor cells (the least exchange of a layer) 936 on P cpus mean 61 us, 0 on E cpus mean 0 us
+## rep=5 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f32 load_before=8 free_gb=19.6 no-wsl 2026-11-20T17:48:06.4972361+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=2 rows=6 floor_us_per_layer=206 skew_us_per_layer=406 pass_p50_ms=181.9 pass_mean_ms=183.0 compute_ms=144.0 exchange_ms=38.7 exchange_us_per_layer=744
+hybrid_ring procs_d2_e2_f32 n=2 rows=6 node0_compute_ms_by_layer_kind mamba=50.3 moe=71.6 attention=11.9
+hybrid_ring procs_d2_e2_f32 n=2 rows=6 placement: node thread on P cpus at the layer's start 100% / exchange start 100% / exchange end 100%, moved P<->E during the exchange 0%; floor cells (the least exchange of a layer) 936 on P cpus mean 206 us, 0 on E cpus mean 0 us
+## rep=5 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 load_before=14 free_gb=19.7 no-wsl 2026-11-20T17:48:13.6580399+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=2 rows=6 floor_us_per_layer=112 skew_us_per_layer=444 pass_p50_ms=178.9 pass_mean_ms=180.7 compute_ms=152.3 exchange_ms=28.2 exchange_us_per_layer=542
+hybrid_ring procs_d2_e2_f16 n=2 rows=6 node0_compute_ms_by_layer_kind mamba=50.9 moe=78.0 attention=13.6
+hybrid_ring procs_d2_e2_f16 n=2 rows=6 placement: node thread on P cpus at the layer's start 100% / exchange start 100% / exchange end 100%, moved P<->E during the exchange 0%; floor cells (the least exchange of a layer) 936 on P cpus mean 112 us, 0 on E cpus mean 0 us
+## rep=5 n=4 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f32 load_before=7 free_gb=19.7 no-wsl 2026-11-20T17:48:20.7683368+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 floor_us_per_layer=279 skew_us_per_layer=88 pass_p50_ms=85.2 pass_mean_ms=84.4 compute_ms=65.3 exchange_ms=18.9 exchange_us_per_layer=364
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=19.5 moe=36.6 attention=3.9
+hybrid_ring procs_d2_e2_f32 n=4 rows=1 placement: node thread on P cpus at the layer's start 50% / exchange start 42% / exchange end 50%, moved P<->E during the exchange 10%; floor cells (the least exchange of a layer) 366 on P cpus mean 248 us, 570 on E cpus mean 300 us
+## rep=5 n=4 rows=1 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 load_before=26 free_gb=19.7 no-wsl 2026-11-20T17:48:26.6127074+01:00
+hybrid_ring check_procs n=4 rows=1 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 floor_us_per_layer=338 skew_us_per_layer=345 pass_p50_ms=122.8 pass_mean_ms=127.2 compute_ms=80.0 exchange_ms=47.0 exchange_us_per_layer=904
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 node0_compute_ms_by_layer_kind mamba=24.3 moe=44.4 attention=4.9
+hybrid_ring procs_d2_e2_f16 n=4 rows=1 placement: node thread on P cpus at the layer's start 52% / exchange start 53% / exchange end 52%, moved P<->E during the exchange 9%; floor cells (the least exchange of a layer) 396 on P cpus mean 302 us, 540 on E cpus mean 365 us
+## rep=5 n=4 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f32 load_before=24 free_gb=19.6 no-wsl 2026-11-20T17:48:33.8926180+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=2 expert_threads=2 wire=f32 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 floor_us_per_layer=989 skew_us_per_layer=423 pass_p50_ms=316.0 pass_mean_ms=345.8 compute_ms=230.5 exchange_ms=114.6 exchange_us_per_layer=2204
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=80.9 moe=113.0 attention=16.0
+hybrid_ring procs_d2_e2_f32 n=4 rows=6 placement: node thread on P cpus at the layer's start 44% / exchange start 28% / exchange end 44%, moved P<->E during the exchange 23%; floor cells (the least exchange of a layer) 379 on P cpus mean 1009 us, 557 on E cpus mean 976 us
+## rep=5 n=4 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 load_before=36 free_gb=19.5 no-wsl 2026-11-20T17:48:45.7111439+01:00
+hybrid_ring check_procs n=4 rows=6 dense_threads=2 expert_threads=2 wire=f16 passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 floor_us_per_layer=552 skew_us_per_layer=407 pass_p50_ms=285.4 pass_mean_ms=288.0 compute_ms=237.0 exchange_ms=50.3 exchange_us_per_layer=968
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 node0_compute_ms_by_layer_kind mamba=83.2 moe=116.4 attention=16.1
+hybrid_ring procs_d2_e2_f16 n=4 rows=6 placement: node thread on P cpus at the layer's start 46% / exchange start 31% / exchange end 47%, moved P<->E during the exchange 19%; floor cells (the least exchange of a layer) 251 on P cpus mean 470 us, 685 on E cpus mean 582 us
+
+SUMMARY (final version; medians of five interleaved runs; 4 bytes -> 2 bytes)
+  2 nodes, 1 row:   floor 82 -> 65 us (51-124 against 50-71), exchange 10 -> 8.7 ms: inside the noise; the fixed cost of a datagram dominates, 5 KB against 10 KB matter little.
+  2 nodes, 6 rows:  floor 248 -> 128 us (-48%), exchange 50 -> 28 ms (-43%), pass 198 -> 190 ms (-4%).
+  4 nodes, 1 row:   floor 312 -> 308 us, exchange 23 -> 24 ms: no change.
+  4 nodes, 6 rows:  floor 989 -> 597 us (-40%), exchange 97 -> 50 ms (-48%), pass 360 -> 320 ms (-11%).
+  So the FP16 wire halves the exchange of a pass of several rows (the bytes-bound case, drafts) and changes nothing at one row on the loopback, where a step costs a datagram, not bytes. Over a real wire the bytes weigh more (10.75 KB a row is 86 us a step at 1 GbE, 43 us in FP16: DERIVED, not measured).
+OBSERVATION: one of the 68 FP16 runs of the day (none of 66 with 4 bytes) ended with "the peer of a datagram link did not answer" on both nodes (the link's 5 s give-up), at a machine load of 27 percent; the other 67 completed, among them 20 repeats of the same configuration. Cause found afterwards (PERF-195): the bench named its run directory by the parent's process id, which Windows reuses within minutes, and stale port files of an earlier run made the nodes connect to stale ports (the counters of both nodes read sent 1, delivered 0, retransmitted 22); fixed, the link is not at fault.
+NOT MEASURED: a real network, 16 nodes, the quality on the real Nemotron (PERF-193 measured a hybrid MoE of 7B; the check on the Nemotron's outliers is for the cloud launch), the speed of the conversion on CPUs without F16C (the scalar path is tested for the same bits and is slower).

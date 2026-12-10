@@ -1,0 +1,78 @@
+== qwen36-users-ring-compare.py over the sixteen nodes' results
+16 nodes
+nodes disagree: none
+u1-chat-a      1 user      67.0 tok/s (drafts as the application chooses)
+u1-code-a      1 user      53.1 tok/s (drafts as the application chooses)
+u2-rows-a      2 users  together   58.1 tok/s, each  29.1 | pass  35.7 ms mixer   9.1 experts   8.1 exchange  13.1 head  1.2 | cores 2.28 | flight [False, True, True] | users 0,1 as alone [True, True]
+u2-p1-a        2 users  together   47.4 tok/s, each  23.7 | pass  43.5 ms mixer   7.7 experts   5.9 exchange  25.7 head  1.2 | cores 1.68 | flight [False, True, True] | users 0,1 as alone [True, True]
+u4-rows-a      4 users  together   80.7 tok/s, each  20.2 | pass  51.4 ms mixer  15.0 experts  15.7 exchange  11.2 head  1.6 | cores 2.30 | flight [False, True, True] | users 0,1 as alone [True, True]
+u4-p2-a        4 users  together   61.7 tok/s, each  15.4 | pass  66.7 ms mixer  15.9 experts  16.0 exchange  27.0 head  1.6 | cores 2.26 | flight [False, True, True] | users 0,1 as alone [True, True]
+u4-p1-a        4 users  together   55.3 tok/s, each  13.8 | pass  74.3 ms mixer  11.7 experts  15.1 exchange  38.8 head  1.6 | cores 1.52 | flight [False, True, True] | users 0,1 as alone [True, True]
+u8-rows-a      8 users  together  106.1 tok/s, each  13.3 | pass  78.9 ms mixer  22.8 experts  23.5 exchange  18.7 head  2.9 | cores 2.35 | flight [False, True, True] | users 0,1 as alone [True, True]
+u8-p2-a        8 users  together   81.2 tok/s, each  10.2 | pass 101.8 ms mixer  22.7 experts  26.8 exchange  36.3 head  2.8 | cores 2.16 | flight [False, True, True] | users 0,1 as alone [True, True]
+u8-p1-a        8 users  together   66.3 tok/s, each   8.3 | pass 124.2 ms mixer  18.5 experts  18.6 exchange  74.1 head  2.8 | cores 1.43 | flight [False, True, True] | users 0,1 as alone [True, True]
+u8-p1-b        8 users  together   64.8 tok/s, each   8.1 | pass 127.0 ms mixer  18.9 experts  19.3 exchange  75.8 head  2.8 | cores 1.42 | flight [False, True, True] | users 0,1 as alone [True, True]
+u8-p2-b        8 users  together   81.0 tok/s, each  10.1 | pass 102.0 ms mixer  23.4 experts  26.6 exchange  36.1 head  2.8 | cores 2.17 | flight [False, True, True] | users 0,1 as alone [True, True]
+u8-rows-b      8 users  together  104.1 tok/s, each  13.0 | pass  80.2 ms mixer  22.7 experts  24.2 exchange  18.7 head  2.9 | cores 2.33 | flight [False, True, True] | users 0,1 as alone [True, True]
+u4-p1-b        4 users  together   58.0 tok/s, each  14.5 | pass  70.9 ms mixer  11.3 experts  12.6 exchange  38.2 head  1.6 | cores 1.51 | flight [False, True, True] | users 0,1 as alone [True, True]
+u4-p2-b        4 users  together   61.3 tok/s, each  15.3 | pass  67.2 ms mixer  15.6 experts  15.5 exchange  27.6 head  1.6 | cores 2.23 | flight [False, True, True] | users 0,1 as alone [True, True]
+u4-rows-b      4 users  together   82.5 tok/s, each  20.6 | pass  50.4 ms mixer  14.4 experts  12.7 exchange  13.0 head  1.6 | cores 2.25 | flight [False, True, True] | users 0,1 as alone [True, True]
+u2-p1-b        2 users  together   48.9 tok/s, each  24.5 | pass  42.2 ms mixer   6.6 experts   5.5 exchange  25.9 head  1.2 | cores 1.68 | flight [False, True, True] | users 0,1 as alone [True, True]
+u2-rows-b      2 users  together   61.1 tok/s, each  30.6 | pass  34.0 ms mixer   8.7 experts   6.3 exchange  13.8 head  1.2 | cores 2.30 | flight [False, True, True] | users 0,1 as alone [True, True]
+u1-chat-b      1 user      69.8 tok/s (drafts as the application chooses)
+
+all sixteen nodes (ms a pass): experts and mixer, least / middle / most; nodes whose experts take over 1.2 times the middle
+u2-rows-a      experts   6.5 /   8.1 /   8.3  mixer   8.7 /   9.0 /   9.3  slow nodes none
+u2-p1-a        experts   5.5 /   5.9 /   6.1  mixer   6.6 /   7.2 /   7.8  slow nodes none
+u4-rows-a      experts  12.3 /  15.7 /  17.0  mixer  14.5 /  15.2 /  15.9  slow nodes none
+u4-p2-a        experts  15.1 /  16.0 /  21.1  mixer  15.5 /  16.0 /  17.0  slow nodes [6]
+u4-p1-a        experts  12.6 /  15.6 /  16.0  mixer  10.8 /  11.7 /  11.8  slow nodes none
+u8-rows-a      experts  23.5 /  25.0 /  25.9  mixer  22.6 /  23.6 /  24.1  slow nodes none
+u8-p2-a        experts  26.3 /  26.8 /  28.6  mixer  21.4 /  22.1 /  23.8  slow nodes none
+u8-p1-a        experts  18.2 /  21.3 /  23.0  mixer  18.4 /  18.8 /  19.8  slow nodes none
+u8-p1-b        experts  18.5 /  22.9 /  23.9  mixer  18.6 /  19.0 /  19.5  slow nodes none
+u8-p2-b        experts  26.6 /  27.9 /  29.3  mixer  22.9 /  23.4 /  24.5  slow nodes none
+u8-rows-b      experts  23.4 /  24.9 /  27.1  mixer  22.3 /  23.4 /  23.9  slow nodes none
+u4-p1-b        experts  12.5 /  12.7 /  13.2  mixer  10.6 /  11.2 /  11.6  slow nodes none
+u4-p2-b        experts  15.1 /  15.3 /  15.7  mixer  15.2 /  15.6 /  16.0  slow nodes none
+u4-rows-b      experts  12.2 /  12.8 /  13.2  mixer  14.3 /  14.7 /  14.9  slow nodes none
+u2-p1-b        experts   5.4 /   5.5 /   5.7  mixer   6.5 /   6.6 /   6.7  slow nodes none
+u2-rows-b      experts   6.2 /   6.5 /   6.8  mixer   8.5 /   8.7 /   8.8  slow nodes none
+
+mean of the two runs of each way:
+  2 users, a row a part   together   59.6 tok/s, each  29.8  (58.1, 61.1)
+  2 users, in 1 part(s)   together   48.2 tok/s, each  24.1  (47.4, 48.9)
+  4 users, a row a part   together   81.6 tok/s, each  20.4  (80.7, 82.5)
+  4 users, in 2 part(s)   together   61.5 tok/s, each  15.4  (61.7, 61.3)
+  4 users, in 1 part(s)   together   56.7 tok/s, each  14.2  (55.3, 58.0)
+  8 users, a row a part   together  105.1 tok/s, each  13.1  (106.1, 104.1)
+  8 users, in 2 part(s)   together   81.1 tok/s, each  10.1  (81.2, 81.0)
+  8 users, in 1 part(s)   together   65.6 tok/s, each   8.2  (66.3, 64.8)
+
+== per scenario, node 0 (resent: all sixteen nodes' packets sent again)
+16 results
+node 0: 2816 MiB resident, share read in 27 s
+warm-up                   75.3 tok/s (p50 51.2 ms)  prompt    33 at   126 tok/s  per pass: mixer 12.0 experts 12.2 exchange 11.7 head 1.4  resent 9084  agree
+    head True, tokens a round 3.44, rounds by drafts 1: 2 rounds 29.2 ms 4 tokens, 2: 1 rounds 42.5 ms 3 tokens, 3: 6 rounds 52.4 ms 24 tokens, cores 2.38 writing / 1.49 reading
+u1-chat-a                 67.0 tok/s (p50 52.6 ms)  prompt    33 at    82 tok/s  per pass: mixer 15.5 experts 13.7 exchange 10.3 head 1.5  resent 156479  agree
+    head True, tokens a round 3.34, rounds by drafts 1: 5 rounds 35.1 ms 9 tokens, 2: 3 rounds 44.0 ms 8 tokens, 3: 30 rounds 52.6 ms 110 tokens, cores 2.39 writing / 1.29 reading
+u1-code-a                 53.1 tok/s (p50 55.2 ms)  prompt   300 at   144 tok/s  per pass: mixer 11.8 experts 12.9 exchange 13.1 head 1.3  resent 280163  agree
+    head True, tokens a round 2.54, rounds by drafts 0: 15 rounds 28.2 ms 15 tokens, 1: 3 rounds 37.1 ms 4 tokens, 2: 8 rounds 48.0 ms 18 tokens, 3: 24 rounds 56.6 ms 90 tokens, cores 2.22 writing / 2.03 reading
+u2-rows-a                 58.1 tok/s (p50 34.4 ms)  prompt   333 at   134 tok/s  per pass: mixer 9.1 experts 8.1 exchange 13.1 head 1.2  resent 434573  agree
+u2-p1-a                   47.4 tok/s (p50 42.2 ms)  prompt   333 at   134 tok/s  per pass: mixer 7.7 experts 5.9 exchange 25.7 head 1.2  resent 260231  agree
+u4-rows-a                 80.7 tok/s (p50 49.6 ms)  prompt  1133 at   147 tok/s  per pass: mixer 15.0 experts 15.7 exchange 11.2 head 1.6  resent 1186420  agree
+u4-p2-a                   61.7 tok/s (p50 64.8 ms)  prompt  1133 at   147 tok/s  per pass: mixer 15.9 experts 16.0 exchange 27.0 head 1.6  resent 816849  agree
+u4-p1-a                   55.3 tok/s (p50 72.3 ms)  prompt  1133 at   147 tok/s  per pass: mixer 11.7 experts 15.1 exchange 38.8 head 1.6  resent 559411  agree
+u8-rows-a                106.1 tok/s (p50 75.4 ms)  prompt  1933 at   150 tok/s  per pass: mixer 22.8 experts 23.5 exchange 18.7 head 2.9  resent 1809118  agree
+u8-p2-a                   81.2 tok/s (p50 98.5 ms)  prompt  1933 at   150 tok/s  per pass: mixer 22.7 experts 26.8 exchange 36.3 head 2.8  resent 1393514  agree
+u8-p1-a                   66.3 tok/s (p50 120.6 ms)  prompt  1933 at   150 tok/s  per pass: mixer 18.5 experts 18.6 exchange 74.1 head 2.8  resent 727048  agree
+u8-p1-b                   64.8 tok/s (p50 123.4 ms)  prompt  1933 at   150 tok/s  per pass: mixer 18.9 experts 19.3 exchange 75.8 head 2.8  resent 720722  agree
+u8-p2-b                   81.0 tok/s (p50 98.7 ms)  prompt  1933 at   150 tok/s  per pass: mixer 23.4 experts 26.6 exchange 36.1 head 2.8  resent 1421803  agree
+u8-rows-b                104.1 tok/s (p50 76.8 ms)  prompt  1933 at   151 tok/s  per pass: mixer 22.7 experts 24.2 exchange 18.7 head 2.9  resent 1815526  agree
+u4-p1-b                   58.0 tok/s (p50 68.9 ms)  prompt  1133 at   147 tok/s  per pass: mixer 11.3 experts 12.6 exchange 38.2 head 1.6  resent 586648  agree
+u4-p2-b                   61.3 tok/s (p50 65.3 ms)  prompt  1133 at   147 tok/s  per pass: mixer 15.6 experts 15.5 exchange 27.6 head 1.6  resent 854494  agree
+u4-rows-b                 82.5 tok/s (p50 48.5 ms)  prompt  1133 at   147 tok/s  per pass: mixer 14.4 experts 12.7 exchange 13.0 head 1.6  resent 1356678  agree
+u2-p1-b                   48.9 tok/s (p50 40.9 ms)  prompt   333 at   134 tok/s  per pass: mixer 6.6 experts 5.5 exchange 25.9 head 1.2  resent 243102  agree
+u2-rows-b                 61.1 tok/s (p50 32.7 ms)  prompt   333 at   135 tok/s  per pass: mixer 8.7 experts 6.3 exchange 13.8 head 1.2  resent 414544  agree
+u1-chat-b                 69.8 tok/s (p50 49.9 ms)  prompt    33 at    81 tok/s  per pass: mixer 14.2 experts 10.9 exchange 12.3 head 1.5  resent 196180  agree
+    head True, tokens a round 3.34, rounds by drafts 1: 5 rounds 35.3 ms 9 tokens, 2: 3 rounds 43.8 ms 8 tokens, 3: 30 rounds 50.0 ms 110 tokens, cores 2.34 writing / 1.32 reading

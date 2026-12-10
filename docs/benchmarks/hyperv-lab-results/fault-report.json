@@ -1,0 +1,127 @@
+﻿{
+    "run":  "fault-671db232",
+    "physical_lan":  false,
+    "cases":  [
+                  {
+                      "accepted_tcp":  {
+                                           "value":  true,
+                                           "PSComputerName":  "MeshMoE-W11-4fd2d0db-A",
+                                           "RunspaceId":  "5f4c1853-43b5-4043-825e-f7d8ce07ff38",
+                                           "PSShowComputerName":  true
+                                       },
+                      "server":  0,
+                      "stderr_file":  "fault-671db232-0-tls-no-response.stderr",
+                      "requester":  {
+                                        "elapsed_ms":  1255.8435,
+                                        "exit_code":  2,
+                                        "watchdog_killed":  false,
+                                        "stdout_bytes":  0,
+                                        "application_error":  true,
+                                        "PSComputerName":  "MeshMoE-W11-4fd2d0db-B",
+                                        "RunspaceId":  "cba072bd-0ade-4eda-bc8f-3c062ea78a1e",
+                                        "PSShowComputerName":  true
+                                    },
+                      "kind":  "tls-no-response"
+                  },
+                  {
+                      "accepted_tcp":  {
+                                           "value":  true,
+                                           "PSComputerName":  "MeshMoE-W11-4fd2d0db-A",
+                                           "RunspaceId":  "5f4c1853-43b5-4043-825e-f7d8ce07ff38",
+                                           "PSShowComputerName":  true
+                                       },
+                      "server":  0,
+                      "stderr_file":  "fault-671db232-0-tls-disconnect.stderr",
+                      "requester":  {
+                                        "elapsed_ms":  167.60490000000001,
+                                        "exit_code":  2,
+                                        "watchdog_killed":  false,
+                                        "stdout_bytes":  0,
+                                        "application_error":  true,
+                                        "PSComputerName":  "MeshMoE-W11-4fd2d0db-B",
+                                        "RunspaceId":  "cba072bd-0ade-4eda-bc8f-3c062ea78a1e",
+                                        "PSShowComputerName":  true
+                                    },
+                      "kind":  "tls-disconnect"
+                  },
+                  {
+                      "accepted_tcp":  null,
+                      "server":  0,
+                      "stderr_file":  "fault-671db232-0-quic-no-response.stderr",
+                      "requester":  {
+                                        "elapsed_ms":  1198.0132,
+                                        "exit_code":  2,
+                                        "watchdog_killed":  false,
+                                        "stdout_bytes":  0,
+                                        "application_error":  true,
+                                        "PSComputerName":  "MeshMoE-W11-4fd2d0db-B",
+                                        "RunspaceId":  "cba072bd-0ade-4eda-bc8f-3c062ea78a1e",
+                                        "PSShowComputerName":  true
+                                    },
+                      "kind":  "quic-no-response"
+                  },
+                  {
+                      "accepted_tcp":  {
+                                           "value":  true,
+                                           "PSComputerName":  "MeshMoE-W11-4fd2d0db-B",
+                                           "RunspaceId":  "cba072bd-0ade-4eda-bc8f-3c062ea78a1e",
+                                           "PSShowComputerName":  true
+                                       },
+                      "server":  1,
+                      "stderr_file":  "fault-671db232-1-tls-no-response.stderr",
+                      "requester":  {
+                                        "elapsed_ms":  1420.1028000000001,
+                                        "exit_code":  2,
+                                        "watchdog_killed":  false,
+                                        "stdout_bytes":  0,
+                                        "application_error":  true,
+                                        "PSComputerName":  "MeshMoE-W11-4fd2d0db-A",
+                                        "RunspaceId":  "5f4c1853-43b5-4043-825e-f7d8ce07ff38",
+                                        "PSShowComputerName":  true
+                                    },
+                      "kind":  "tls-no-response"
+                  },
+                  {
+                      "accepted_tcp":  {
+                                           "value":  true,
+                                           "PSComputerName":  "MeshMoE-W11-4fd2d0db-B",
+                                           "RunspaceId":  "cba072bd-0ade-4eda-bc8f-3c062ea78a1e",
+                                           "PSShowComputerName":  true
+                                       },
+                      "server":  1,
+                      "stderr_file":  "fault-671db232-1-tls-disconnect.stderr",
+                      "requester":  {
+                                        "elapsed_ms":  119.7181,
+                                        "exit_code":  2,
+                                        "watchdog_killed":  false,
+                                        "stdout_bytes":  0,
+                                        "application_error":  true,
+                                        "PSComputerName":  "MeshMoE-W11-4fd2d0db-A",
+                                        "RunspaceId":  "5f4c1853-43b5-4043-825e-f7d8ce07ff38",
+                                        "PSShowComputerName":  true
+                                    },
+                      "kind":  "tls-disconnect"
+                  },
+                  {
+                      "accepted_tcp":  null,
+                      "server":  1,
+                      "stderr_file":  "fault-671db232-1-quic-no-response.stderr",
+                      "requester":  {
+                                        "elapsed_ms":  1141.1287,
+                                        "exit_code":  2,
+                                        "watchdog_killed":  false,
+                                        "stdout_bytes":  0,
+                                        "application_error":  true,
+                                        "PSComputerName":  "MeshMoE-W11-4fd2d0db-A",
+                                        "RunspaceId":  "5f4c1853-43b5-4043-825e-f7d8ce07ff38",
+                                        "PSShowComputerName":  true
+                                    },
+                      "kind":  "quic-no-response"
+                  }
+              ],
+    "failed":  false,
+    "error":  null,
+    "boundary":  "Guest requester process wall time; not pure transport",
+    "rpc_timeout_seconds":  1,
+    "process_watchdog_seconds":  10
+}

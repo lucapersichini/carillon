@@ -1,0 +1,79 @@
+nodes with a result: 16 of 16
+
+the step alone, microseconds: a swap of a message of the size shown with the partner at index distance 1 and 8 (median over the nodes of each node's p50; the runs of the configuration in the order of the experiment)
+config card                               |   2772 bytes d1 / d8 |   5376 bytes d1 / d8
+vpcf   0 Mbit/s mtu 1500 switch False     |  38 and 22 / 37 and 26 |  37 and 26 / 36 and 28
+vpcq   0 Mbit/s mtu 1500 switch False     |  32 and 22 / 35 and 26 |  33 and 26 / 34 and 29
+g1f    1000 Mbit/s mtu 1500 switch False  |  45 and 46 / 46 and 45 |  67 and 67 / 68 and 67
+g1q    1000 Mbit/s mtu 1500 switch False  |  45 and 46 / 45 and 46 |  67 and 67 / 67 and 67
+swf    1000 Mbit/s mtu 1500 switch True   |  57 and 57 / 57 and 57 |  79 and 79 / 79 and 79
+swq    1000 Mbit/s mtu 1500 switch True   |  57 and 57 / 57 and 56 |  79 and 79 / 79 and 79
+
+the tokens of the passes: the nodes must agree; every configuration must give the tokens of the first one of its prompt and wire; "as FP16" is how many tokens of the continuation are those of the FP16 wire before the first that differs
+pass               wire agree  as first  as FP16
+chatsky-vpcf-1     f16  yes    ref       -
+code-vpcf-1        f16  yes    ref       -
+chatsky-vpcq-1     q8   yes    ref       27 of 128
+code-vpcq-1        q8   yes    ref       7 of 128
+chatsky-g1f-1      f16  yes    yes       -
+code-g1f-1         f16  yes    yes       -
+chatsky-g1q-1      q8   yes    yes       27 of 128
+code-g1q-1         q8   yes    yes       7 of 128
+chatsky-swf-1      f16  yes    yes       -
+code-swf-1         f16  yes    yes       -
+chatsky-swq-1      q8   yes    yes       27 of 128
+code-swq-1         q8   yes    yes       7 of 128
+chatsky-swq-2      q8   yes    yes       27 of 128
+chatsky-swf-2      f16  yes    yes       -
+chatsky-g1q-2      q8   yes    yes       27 of 128
+chatsky-g1f-2      f16  yes    yes       -
+chatsky-vpcq-2     q8   yes    yes       27 of 128
+chatsky-vpcf-2     f16  yes    yes       -
+
+the passes (mean over the nodes): tokens a second, the pass, the exchange and the compute of a pass, ms; the datagrams sent again over those sent (all links of a node)
+  chatsky-vpcf-1     f16   54.2 tok/s  pass   18.4  exchange    9.4  compute    7.6   sent again 2120.9 of 58336.0
+  code-vpcf-1        f16   63.5 tok/s  pass   15.7  exchange    7.0  compute    7.2   sent again 3183.2 of 94320.0
+  chatsky-vpcq-1     q8    64.4 tok/s  pass   15.5  exchange    6.6  compute    7.4   sent again  932.5 of 29632.0
+  code-vpcq-1        q8    67.3 tok/s  pass   14.9  exchange    6.2  compute    7.1   sent again 2446.4 of 48144.0
+  chatsky-g1f-1      f16   43.6 tok/s  pass   22.9  exchange   15.0  compute    6.4   sent again 3871.6 of 134256.0
+  code-g1f-1         f16   42.1 tok/s  pass   23.7  exchange   15.3  compute    6.9   sent again 8567.8 of 339968.0
+  chatsky-g1q-1      q8    51.4 tok/s  pass   19.5  exchange   11.0  compute    6.9   sent again 2653.9 of 67904.0
+  code-g1q-1         q8    51.3 tok/s  pass   19.5  exchange   10.7  compute    7.3   sent again 2615.4 of 173984.0
+  chatsky-swf-1      f16   39.3 tok/s  pass   25.4  exchange   17.6  compute    6.2   sent again 5089.6 of 134256.0
+  code-swf-1         f16   37.6 tok/s  pass   26.6  exchange   18.6  compute    6.4   sent again 14163.8 of 339968.0
+  chatsky-swq-1      q8    44.9 tok/s  pass   22.2  exchange   13.6  compute    7.1   sent again 5459.5 of 67904.0
+  code-swq-1         q8    44.1 tok/s  pass   22.7  exchange   13.5  compute    7.7   sent again 5713.6 of 173984.0
+  chatsky-swq-2      q8    45.5 tok/s  pass   22.0  exchange   13.7  compute    6.7   sent again 5049.0 of 67904.0
+  chatsky-swf-2      f16   37.3 tok/s  pass   26.8  exchange   18.1  compute    7.1   sent again 5763.6 of 134256.0
+  chatsky-g1q-2      q8    52.0 tok/s  pass   19.2  exchange   10.9  compute    6.9   sent again 2849.5 of 67904.0
+  chatsky-g1f-2      f16   41.2 tok/s  pass   24.3  exchange   15.5  compute    7.2   sent again 4893.3 of 134256.0
+  chatsky-vpcq-2     q8    67.7 tok/s  pass   14.8  exchange    6.0  compute    7.2   sent again  901.4 of 29632.0
+  chatsky-vpcf-2     f16   64.1 tok/s  pass   15.6  exchange    7.2  compute    6.9   sent again 1949.6 of 58336.0
+
+the configurations (mean of their chat passes): tokens a second and the exchange of a pass, ms
+  vpcf    59.2 tok/s  exchange    8.3 ms  (54.2, 64.1)
+  vpcq    66.1 tok/s  exchange    6.3 ms  (64.4, 67.7)
+  g1f     42.4 tok/s  exchange   15.2 ms  (43.6, 41.2)
+  g1q     51.7 tok/s  exchange   10.9 ms  (51.4, 52.0)
+  swf     38.3 tok/s  exchange   17.9 ms  (39.3, 37.3)
+  swq     45.2 tok/s  exchange   13.6 ms  (44.9, 45.5)
+
+the swaps of the passes by their place in the butterfly (one row, 2,688 values): the median of the nodes' p50, microseconds, step 0 to 3
+  chatsky-vpcf-1         44     39     38     39
+  code-vpcf-1            30     29     28     28
+  chatsky-vpcq-1         26     27     27     25
+  code-vpcq-1            27     25     23     25
+  chatsky-g1f-1          69     68     67     69
+  code-g1f-1             70     68     68     69
+  chatsky-g1q-1          48     48     45     47
+  code-g1q-1             47     46     47     45
+  chatsky-swf-1          80     80     82     79
+  code-swf-1             79     82     82     81
+  chatsky-swq-1          58     60     62     58
+  code-swq-1             60     60     57     58
+  chatsky-swq-2          59     60     61     59
+  chatsky-swf-2          81     80     82     80
+  chatsky-g1q-2          48     46     45     46
+  chatsky-g1f-2          70     69     68     68
+  chatsky-vpcq-2         24     24     23     21
+  chatsky-vpcf-2         32     30     29     28

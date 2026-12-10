@@ -1,0 +1,9 @@
+[workspace]
+resolver = "2"
+members = ["crates/mesh-engine", "apps/mesh-cli", "crates/mesh-protocol", "apps/mesh-peer", "crates/mesh-storage", "crates/mesh-discovery", "crates/mesh-scheduler", "crates/mesh-model"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.98"

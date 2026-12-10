@@ -1,0 +1,232 @@
+# One node with the integer products on the VNNI kernel and on the AVX2 one (PERF-336). Windows 11 laptop, 13th-generation Intel mobile processor, two performance cores (affinity mask 5), 2 threads, stand-in of the real widths (8 layers, 16 experts, random weights), sums rounded to the 4-bit wire, nothing sent.
+# PART 1: the six alternating pairs (qwen36-avx2-cost-local.sh).
+== check that the switch acts: one read on the plain loops
+rep 0: 512 tokens in 39.50 s alone; mixer 16734 ms, experts 22470 ms, exchange 252 ms, total 39502 ms
+== pair 1 read kernel=vnni
+rep 0: 2048 tokens in 5.74 s alone; mixer 2292 ms, experts 1880 ms, exchange 1390 ms, total 5740 ms
+rep 1: 2048 tokens in 4.10 s alone; mixer 1808 ms, experts 1118 ms, exchange 1037 ms, total 4099 ms
+rep 2: 2048 tokens in 3.55 s alone; mixer 1327 ms, experts 1099 ms, exchange 961 ms, total 3548 ms
+rep 3: 2048 tokens in 2.41 s alone; mixer 918 ms, experts 708 ms, exchange 683 ms, total 2410 ms
+== pair 1 sweep kernel=vnni
+passes of   1 row(s): 3.438 ms a row; mixer 1.854, experts 1.253, sums' work 0.310
+passes of   2 row(s): 3.071 ms a row; mixer 1.561, experts 1.190, sums' work 0.302
+passes of   4 row(s): 2.210 ms a row; mixer 1.059, experts 0.840, sums' work 0.289
+passes of   8 row(s): 2.019 ms a row; mixer 0.932, experts 0.733, sums' work 0.334
+passes of  16 row(s): 1.612 ms a row; mixer 0.677, experts 0.583, sums' work 0.333
+passes of  32 row(s): 1.555 ms a row; mixer 0.622, experts 0.585, sums' work 0.327
+passes of 128 row(s): 2.035 ms a row; mixer 0.737, experts 0.697, sums' work 0.519
+passes of 512 row(s): 2.090 ms a row; mixer 0.789, experts 0.676, sums' work 0.534
+== pair 1 read kernel=avx2
+rep 0: 2048 tokens in 6.07 s alone; mixer 2550 ms, experts 1956 ms, exchange 1349 ms, total 6069 ms
+rep 1: 2048 tokens in 5.89 s alone; mixer 2520 ms, experts 1837 ms, exchange 1332 ms, total 5889 ms
+rep 2: 2048 tokens in 5.50 s alone; mixer 2409 ms, experts 1600 ms, exchange 1286 ms, total 5497 ms
+rep 3: 2048 tokens in 5.92 s alone; mixer 2548 ms, experts 1737 ms, exchange 1404 ms, total 5913 ms
+== pair 1 sweep kernel=avx2
+passes of   1 row(s): 4.301 ms a row; mixer 2.419, experts 1.515, sums' work 0.345
+passes of   2 row(s): 2.004 ms a row; mixer 1.060, experts 0.792, sums' work 0.142
+passes of   4 row(s): 2.120 ms a row; mixer 1.006, experts 0.768, sums' work 0.324
+passes of   8 row(s): 2.072 ms a row; mixer 0.983, experts 0.725, sums' work 0.342
+passes of  16 row(s): 2.068 ms a row; mixer 0.929, experts 0.789, sums' work 0.330
+passes of  32 row(s): 1.960 ms a row; mixer 0.852, experts 0.739, sums' work 0.347
+passes of 128 row(s): 2.187 ms a row; mixer 0.886, experts 0.731, sums' work 0.487
+passes of 512 row(s): 2.530 ms a row; mixer 0.997, experts 0.853, sums' work 0.583
+== pair 2 read kernel=avx2
+rep 0: 2048 tokens in 5.35 s alone; mixer 2262 ms, experts 1619 ms, exchange 1261 ms, total 5349 ms
+rep 1: 2048 tokens in 5.78 s alone; mixer 2632 ms, experts 1739 ms, exchange 1218 ms, total 5773 ms
+rep 2: 2048 tokens in 5.30 s alone; mixer 2303 ms, experts 1619 ms, exchange 1198 ms, total 5295 ms
+rep 3: 2048 tokens in 5.26 s alone; mixer 2240 ms, experts 1543 ms, exchange 1271 ms, total 5255 ms
+== pair 2 sweep kernel=avx2
+passes of   1 row(s): 3.219 ms a row; mixer 1.824, experts 1.131, sums' work 0.250
+passes of   2 row(s): 3.173 ms a row; mixer 1.615, experts 1.220, sums' work 0.320
+passes of   4 row(s): 2.560 ms a row; mixer 1.232, experts 0.947, sums' work 0.357
+passes of   8 row(s): 1.932 ms a row; mixer 0.920, experts 0.680, sums' work 0.314
+passes of  16 row(s): 1.818 ms a row; mixer 0.776, experts 0.691, sums' work 0.332
+passes of  32 row(s): 1.812 ms a row; mixer 0.788, experts 0.666, sums' work 0.337
+passes of 128 row(s): 1.941 ms a row; mixer 0.765, experts 0.666, sums' work 0.437
+passes of 512 row(s): 2.103 ms a row; mixer 0.856, experts 0.680, sums' work 0.486
+== pair 2 read kernel=vnni
+rep 0: 2048 tokens in 4.30 s alone; mixer 1641 ms, experts 1338 ms, exchange 1141 ms, total 4296 ms
+rep 1: 2048 tokens in 4.20 s alone; mixer 1674 ms, experts 1233 ms, exchange 1126 ms, total 4199 ms
+rep 2: 2048 tokens in 4.16 s alone; mixer 1612 ms, experts 1250 ms, exchange 1129 ms, total 4159 ms
+rep 3: 2048 tokens in 4.43 s alone; mixer 1748 ms, experts 1286 ms, exchange 1207 ms, total 4428 ms
+== pair 2 sweep kernel=vnni
+passes of   1 row(s): 3.554 ms a row; mixer 1.941, experts 1.253, sums' work 0.339
+passes of   2 row(s): 2.588 ms a row; mixer 1.287, experts 0.964, sums' work 0.320
+passes of   4 row(s): 2.175 ms a row; mixer 1.023, experts 0.797, sums' work 0.333
+passes of   8 row(s): 1.906 ms a row; mixer 0.891, experts 0.652, sums' work 0.344
+passes of  16 row(s): 1.639 ms a row; mixer 0.683, experts 0.596, sums' work 0.340
+passes of  32 row(s): 1.773 ms a row; mixer 0.720, experts 0.701, sums' work 0.323
+passes of 128 row(s): 1.958 ms a row; mixer 0.700, experts 0.657, sums' work 0.508
+passes of 512 row(s): 2.275 ms a row; mixer 0.845, experts 0.753, sums' work 0.576
+== pair 3 read kernel=vnni
+rep 0: 2048 tokens in 4.78 s alone; mixer 1807 ms, experts 1600 ms, exchange 1163 ms, total 4772 ms
+rep 1: 2048 tokens in 5.14 s alone; mixer 2343 ms, experts 1526 ms, exchange 1102 ms, total 5137 ms
+rep 2: 2048 tokens in 4.04 s alone; mixer 1650 ms, experts 1254 ms, exchange 987 ms, total 4041 ms
+rep 3: 2048 tokens in 4.26 s alone; mixer 1864 ms, experts 1194 ms, exchange 1045 ms, total 4261 ms
+== pair 3 sweep kernel=vnni
+passes of   1 row(s): 2.829 ms a row; mixer 1.661, experts 0.962, sums' work 0.193
+passes of   2 row(s): 3.644 ms a row; mixer 1.874, experts 1.409, sums' work 0.342
+passes of   4 row(s): 2.234 ms a row; mixer 1.042, experts 0.836, sums' work 0.336
+passes of   8 row(s): 2.410 ms a row; mixer 1.165, experts 0.859, sums' work 0.362
+passes of  16 row(s): 2.123 ms a row; mixer 0.954, experts 0.808, sums' work 0.334
+passes of  32 row(s): 1.687 ms a row; mixer 0.698, experts 0.631, sums' work 0.337
+passes of 128 row(s): 1.599 ms a row; mixer 0.606, experts 0.550, sums' work 0.382
+passes of 512 row(s): 1.872 ms a row; mixer 0.730, experts 0.610, sums' work 0.457
+== pair 3 read kernel=avx2
+rep 0: 2048 tokens in 3.78 s alone; mixer 1620 ms, experts 1197 ms, exchange 827 ms, total 3776 ms
+rep 1: 2048 tokens in 5.37 s alone; mixer 2387 ms, experts 1639 ms, exchange 1153 ms, total 5368 ms
+rep 2: 2048 tokens in 5.19 s alone; mixer 2318 ms, experts 1694 ms, exchange 1019 ms, total 5190 ms
+rep 3: 2048 tokens in 6.24 s alone; mixer 2785 ms, experts 1976 ms, exchange 1291 ms, total 6242 ms
+== pair 3 sweep kernel=avx2
+passes of   1 row(s): 2.105 ms a row; mixer 1.162, experts 0.747, sums' work 0.185
+passes of   2 row(s): 3.110 ms a row; mixer 1.604, experts 1.162, sums' work 0.321
+passes of   4 row(s): 3.164 ms a row; mixer 1.610, experts 1.182, sums' work 0.345
+passes of   8 row(s): 3.007 ms a row; mixer 1.460, experts 1.107, sums' work 0.409
+passes of  16 row(s): 2.029 ms a row; mixer 0.913, experts 0.729, sums' work 0.364
+passes of  32 row(s): 2.203 ms a row; mixer 0.965, experts 0.834, sums' work 0.375
+passes of 128 row(s): 1.786 ms a row; mixer 0.783, experts 0.607, sums' work 0.338
+passes of 512 row(s): 2.331 ms a row; mixer 0.970, experts 0.753, sums' work 0.534
+== pair 4 read kernel=avx2
+rep 0: 2048 tokens in 5.96 s alone; mixer 2688 ms, experts 1893 ms, exchange 1198 ms, total 5962 ms
+rep 1: 2048 tokens in 3.74 s alone; mixer 1833 ms, experts 1078 ms, exchange 722 ms, total 3736 ms
+rep 2: 2048 tokens in 2.41 s alone; mixer 1059 ms, experts 703 ms, exchange 563 ms, total 2408 ms
+rep 3: 2048 tokens in 3.29 s alone; mixer 1349 ms, experts 1019 ms, exchange 779 ms, total 3284 ms
+== pair 4 sweep kernel=avx2
+passes of   1 row(s): 2.159 ms a row; mixer 1.192, experts 0.763, sums' work 0.193
+passes of   2 row(s): 1.499 ms a row; mixer 0.733, experts 0.571, sums' work 0.185
+passes of   4 row(s): 1.353 ms a row; mixer 0.675, experts 0.510, sums' work 0.158
+passes of   8 row(s): 1.369 ms a row; mixer 0.667, experts 0.516, sums' work 0.173
+passes of  16 row(s): 1.420 ms a row; mixer 0.681, experts 0.524, sums' work 0.197
+passes of  32 row(s): 2.227 ms a row; mixer 1.070, experts 0.823, sums' work 0.307
+passes of 128 row(s): 2.507 ms a row; mixer 1.086, experts 0.903, sums' work 0.437
+passes of 512 row(s): 2.566 ms a row; mixer 1.019, experts 0.859, sums' work 0.598
+== pair 4 read kernel=vnni
+rep 0: 2048 tokens in 5.46 s alone; mixer 2208 ms, experts 1718 ms, exchange 1281 ms, total 5456 ms
+rep 1: 2048 tokens in 5.50 s alone; mixer 2263 ms, experts 1697 ms, exchange 1336 ms, total 5496 ms
+rep 2: 2048 tokens in 5.59 s alone; mixer 2423 ms, experts 1624 ms, exchange 1320 ms, total 5582 ms
+rep 3: 2048 tokens in 5.63 s alone; mixer 2314 ms, experts 1770 ms, exchange 1346 ms, total 5631 ms
+== pair 4 sweep kernel=vnni
+passes of   1 row(s): 5.552 ms a row; mixer 3.258, experts 1.963, sums' work 0.310
+passes of   2 row(s): 4.171 ms a row; mixer 2.206, experts 1.616, sums' work 0.328
+passes of   4 row(s): 2.968 ms a row; mixer 1.468, experts 1.167, sums' work 0.306
+passes of   8 row(s): 2.074 ms a row; mixer 0.988, experts 0.764, sums' work 0.303
+passes of  16 row(s): 1.389 ms a row; mixer 0.636, experts 0.545, sums' work 0.187
+passes of  32 row(s): 1.366 ms a row; mixer 0.591, experts 0.532, sums' work 0.220
+passes of 128 row(s): 1.860 ms a row; mixer 0.706, experts 0.673, sums' work 0.398
+passes of 512 row(s): 1.875 ms a row; mixer 0.707, experts 0.580, sums' work 0.502
+== pair 5 read kernel=vnni
+rep 0: 2048 tokens in 4.66 s alone; mixer 1962 ms, experts 1362 ms, exchange 1137 ms, total 4662 ms
+rep 1: 2048 tokens in 4.13 s alone; mixer 1693 ms, experts 1169 ms, exchange 1082 ms, total 4126 ms
+rep 2: 2048 tokens in 4.32 s alone; mixer 1746 ms, experts 1306 ms, exchange 1076 ms, total 4315 ms
+rep 3: 2048 tokens in 4.04 s alone; mixer 1632 ms, experts 1128 ms, exchange 1090 ms, total 4033 ms
+== pair 5 sweep kernel=vnni
+passes of   1 row(s): 3.190 ms a row; mixer 1.766, experts 1.133, sums' work 0.274
+passes of   2 row(s): 2.776 ms a row; mixer 1.431, experts 1.059, sums' work 0.268
+passes of   4 row(s): 2.185 ms a row; mixer 1.069, experts 0.832, sums' work 0.265
+passes of   8 row(s): 1.859 ms a row; mixer 0.883, experts 0.671, sums' work 0.286
+passes of  16 row(s): 1.581 ms a row; mixer 0.685, experts 0.592, sums' work 0.284
+passes of  32 row(s): 1.279 ms a row; mixer 0.534, experts 0.479, sums' work 0.250
+passes of 128 row(s): 1.711 ms a row; mixer 0.656, experts 0.601, sums' work 0.384
+passes of 512 row(s): 1.854 ms a row; mixer 0.685, experts 0.589, sums' work 0.482
+== pair 5 read kernel=avx2
+rep 0: 2048 tokens in 4.45 s alone; mixer 1872 ms, experts 1328 ms, exchange 1064 ms, total 4447 ms
+rep 1: 2048 tokens in 4.78 s alone; mixer 2115 ms, experts 1324 ms, exchange 1121 ms, total 4780 ms
+rep 2: 2048 tokens in 4.52 s alone; mixer 1874 ms, experts 1376 ms, exchange 1088 ms, total 4517 ms
+rep 3: 2048 tokens in 4.80 s alone; mixer 2014 ms, experts 1459 ms, exchange 1112 ms, total 4793 ms
+== pair 5 sweep kernel=avx2
+passes of   1 row(s): 3.616 ms a row; mixer 2.149, experts 1.231, sums' work 0.222
+passes of   2 row(s): 3.168 ms a row; mixer 1.629, experts 1.210, sums' work 0.311
+passes of   4 row(s): 2.156 ms a row; mixer 1.024, experts 0.810, sums' work 0.302
+passes of   8 row(s): 1.824 ms a row; mixer 0.851, experts 0.649, sums' work 0.307
+passes of  16 row(s): 1.850 ms a row; mixer 0.823, experts 0.688, sums' work 0.318
+passes of  32 row(s): 2.087 ms a row; mixer 0.921, experts 0.782, sums' work 0.356
+passes of 128 row(s): 2.229 ms a row; mixer 0.916, experts 0.800, sums' work 0.436
+passes of 512 row(s): 2.458 ms a row; mixer 1.037, experts 0.750, sums' work 0.570
+== pair 6 read kernel=avx2
+rep 0: 2048 tokens in 5.56 s alone; mixer 2413 ms, experts 1734 ms, exchange 1220 ms, total 5560 ms
+rep 1: 2048 tokens in 5.63 s alone; mixer 2353 ms, experts 1805 ms, exchange 1277 ms, total 5630 ms
+rep 2: 2048 tokens in 5.46 s alone; mixer 2353 ms, experts 1675 ms, exchange 1224 ms, total 5454 ms
+rep 3: 2048 tokens in 5.36 s alone; mixer 2362 ms, experts 1557 ms, exchange 1243 ms, total 5358 ms
+== pair 6 sweep kernel=avx2
+passes of   1 row(s): 4.154 ms a row; mixer 2.379, experts 1.444, sums' work 0.312
+passes of   2 row(s): 3.051 ms a row; mixer 1.561, experts 1.169, sums' work 0.304
+passes of   4 row(s): 2.322 ms a row; mixer 1.134, experts 0.858, sums' work 0.311
+passes of   8 row(s): 2.066 ms a row; mixer 0.995, experts 0.732, sums' work 0.318
+passes of  16 row(s): 1.883 ms a row; mixer 0.818, experts 0.704, sums' work 0.340
+passes of  32 row(s): 1.866 ms a row; mixer 0.810, experts 0.704, sums' work 0.327
+passes of 128 row(s): 2.043 ms a row; mixer 0.835, experts 0.700, sums' work 0.431
+passes of 512 row(s): 2.155 ms a row; mixer 0.895, experts 0.665, sums' work 0.511
+== pair 6 read kernel=vnni
+rep 0: 2048 tokens in 5.13 s alone; mixer 2050 ms, experts 1611 ms, exchange 1257 ms, total 5123 ms
+rep 1: 2048 tokens in 4.56 s alone; mixer 1724 ms, experts 1427 ms, exchange 1210 ms, total 4557 ms
+rep 2: 2048 tokens in 4.72 s alone; mixer 1879 ms, experts 1398 ms, exchange 1235 ms, total 4711 ms
+rep 3: 2048 tokens in 4.63 s alone; mixer 1870 ms, experts 1358 ms, exchange 1202 ms, total 4624 ms
+== pair 6 sweep kernel=vnni
+passes of   1 row(s): 3.666 ms a row; mixer 2.044, experts 1.259, sums' work 0.336
+passes of   2 row(s): 2.874 ms a row; mixer 1.473, experts 1.077, sums' work 0.307
+passes of   4 row(s): 2.278 ms a row; mixer 1.094, experts 0.843, sums' work 0.320
+passes of   8 row(s): 1.920 ms a row; mixer 0.902, experts 0.667, sums' work 0.331
+passes of  16 row(s): 1.637 ms a row; mixer 0.701, experts 0.594, sums' work 0.321
+passes of  32 row(s): 1.641 ms a row; mixer 0.679, experts 0.615, sums' work 0.319
+passes of 128 row(s): 1.834 ms a row; mixer 0.662, experts 0.638, sums' work 0.456
+passes of 512 row(s): 2.005 ms a row; mixer 0.752, experts 0.637, sums' work 0.531
+done
+
+# PART 2: an earlier unpaired attempt of the same day (four runs: vnni, avx2, avx2, vnni; reads of 4 repetitions and a sweep of 1024 tokens), kept as run: too noisy to read.
+== read kernel=vnni
+rep 0: 2048 tokens in 4.14 s alone; mixer 1642 ms, experts 1283 ms, exchange 1043 ms, total 4132 ms
+rep 1: 2048 tokens in 4.13 s alone; mixer 1625 ms, experts 1255 ms, exchange 1079 ms, total 4122 ms
+rep 2: 2048 tokens in 4.59 s alone; mixer 1865 ms, experts 1386 ms, exchange 1158 ms, total 4587 ms
+rep 3: 2048 tokens in 4.14 s alone; mixer 1622 ms, experts 1271 ms, exchange 1078 ms, total 4136 ms
+== sweep kernel=vnni
+passes of   1 row(s): 2.453 ms a row; mixer 1.329, experts 0.893, sums' work 0.218
+passes of   2 row(s): 2.713 ms a row; mixer 1.330, experts 1.044, sums' work 0.322
+passes of   4 row(s): 2.216 ms a row; mixer 1.039, experts 0.814, sums' work 0.342
+passes of   8 row(s): 1.942 ms a row; mixer 0.895, experts 0.673, sums' work 0.354
+passes of  16 row(s): 1.420 ms a row; mixer 0.669, experts 0.529, sums' work 0.200
+passes of  32 row(s): 1.089 ms a row; mixer 0.468, experts 0.410, sums' work 0.192
+passes of 128 row(s): 0.942 ms a row; mixer 0.364, experts 0.328, sums' work 0.210
+passes of 512 row(s): 0.918 ms a row; mixer 0.351, experts 0.319, sums' work 0.210
+== read kernel=avx2
+rep 0: 2048 tokens in 3.21 s alone; mixer 1436 ms, experts 911 ms, exchange 742 ms, total 3205 ms
+rep 1: 2048 tokens in 2.66 s alone; mixer 1189 ms, experts 748 ms, exchange 634 ms, total 2662 ms
+rep 2: 2048 tokens in 2.99 s alone; mixer 1386 ms, experts 838 ms, exchange 666 ms, total 2991 ms
+rep 3: 2048 tokens in 2.55 s alone; mixer 1154 ms, experts 758 ms, exchange 550 ms, total 2552 ms
+== sweep kernel=avx2
+passes of   1 row(s): 3.373 ms a row; mixer 1.849, experts 1.226, sums' work 0.281
+passes of   2 row(s): 2.728 ms a row; mixer 1.326, experts 1.060, sums' work 0.322
+passes of   4 row(s): 1.348 ms a row; mixer 0.667, experts 0.504, sums' work 0.166
+passes of   8 row(s): 1.307 ms a row; mixer 0.658, experts 0.472, sums' work 0.166
+passes of  16 row(s): 1.028 ms a row; mixer 0.487, experts 0.377, sums' work 0.152
+passes of  32 row(s): 1.249 ms a row; mixer 0.582, experts 0.461, sums' work 0.189
+passes of 128 row(s): 1.390 ms a row; mixer 0.560, experts 0.499, sums' work 0.273
+passes of 512 row(s): 1.594 ms a row; mixer 0.525, experts 0.649, sums' work 0.361
+== read kernel=avx2
+rep 0: 2048 tokens in 4.77 s alone; mixer 2093 ms, experts 1678 ms, exchange 861 ms, total 4763 ms
+rep 1: 2048 tokens in 8.20 s alone; mixer 4078 ms, experts 2458 ms, exchange 1458 ms, total 8199 ms
+rep 2: 2048 tokens in 4.12 s alone; mixer 1927 ms, experts 1170 ms, exchange 877 ms, total 4115 ms
+rep 3: 2048 tokens in 3.23 s alone; mixer 1350 ms, experts 987 ms, exchange 782 ms, total 3233 ms
+== sweep kernel=avx2
+passes of   1 row(s): 1.965 ms a row; mixer 1.095, experts 0.691, sums' work 0.169
+passes of   2 row(s): 1.794 ms a row; mixer 0.884, experts 0.676, sums' work 0.221
+passes of   4 row(s): 1.362 ms a row; mixer 0.668, experts 0.511, sums' work 0.171
+passes of   8 row(s): 1.349 ms a row; mixer 0.648, experts 0.514, sums' work 0.174
+passes of  16 row(s): 1.148 ms a row; mixer 0.542, experts 0.418, sums' work 0.175
+passes of  32 row(s): 1.064 ms a row; mixer 0.488, experts 0.391, sums' work 0.171
+passes of 128 row(s): 1.220 ms a row; mixer 0.516, experts 0.422, sums' work 0.234
+passes of 512 row(s): 1.217 ms a row; mixer 0.518, experts 0.382, sums' work 0.264
+== read kernel=vnni
+rep 0: 2048 tokens in 2.45 s alone; mixer 965 ms, experts 740 ms, exchange 645 ms, total 2449 ms
+rep 1: 2048 tokens in 2.49 s alone; mixer 1009 ms, experts 739 ms, exchange 636 ms, total 2485 ms
+rep 2: 2048 tokens in 2.58 s alone; mixer 1030 ms, experts 716 ms, exchange 729 ms, total 2582 ms
+rep 3: 2048 tokens in 2.45 s alone; mixer 1011 ms, experts 697 ms, exchange 644 ms, total 2448 ms
+== sweep kernel=vnni
+passes of   1 row(s): 2.054 ms a row; mixer 1.132, experts 0.732, sums' work 0.178
+passes of   2 row(s): 1.451 ms a row; mixer 0.728, experts 0.552, sums' work 0.162
+passes of   4 row(s): 1.168 ms a row; mixer 0.564, experts 0.424, sums' work 0.169
+passes of   8 row(s): 1.221 ms a row; mixer 0.582, experts 0.452, sums' work 0.176
+passes of  16 row(s): 1.183 ms a row; mixer 0.551, experts 0.445, sums' work 0.172
+passes of  32 row(s): 1.024 ms a row; mixer 0.441, experts 0.377, sums' work 0.188
+passes of 128 row(s): 1.118 ms a row; mixer 0.433, experts 0.413, sums' work 0.225
+passes of 512 row(s): 1.239 ms a row; mixer 0.491, experts 0.379, sums' work 0.315
+done

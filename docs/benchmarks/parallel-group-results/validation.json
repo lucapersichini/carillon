@@ -1,0 +1,53 @@
+{
+  "checks": [
+    {
+      "exit_code": 0,
+      "check": "fmt",
+      "seconds": 1.9900203
+    },
+    {
+      "exit_code": 0,
+      "check": "build",
+      "seconds": 3.3795213
+    },
+    {
+      "exit_code": 0,
+      "check": "tests",
+      "seconds": 57.9393704
+    },
+    {
+      "exit_code": 0,
+      "check": "clippy",
+      "seconds": 3.8313533
+    },
+    {
+      "exit_code": 0,
+      "check": "peer-tests",
+      "seconds": 13.294473
+    },
+    {
+      "exit_code": 0,
+      "check": "model-tests",
+      "seconds": 9.4058748
+    },
+    {
+      "exit_code": 0,
+      "check": "lane-tests",
+      "seconds": 8.7124577
+    },
+    {
+      "exit_code": 0,
+      "check": "feature-clippy",
+      "seconds": 6.1293921
+    }
+  ],
+  "passed_counts": {
+    "tests": 283,
+    "peer-tests": 105,
+    "model-tests": 41,
+    "lane-tests": 3
+  },
+  "counts_overlap": true,
+  "benchmark_powershell_parsing": "passed",
+  "no_numerical_trial_overlapped_own_cargo": true
+}

@@ -1,0 +1,242 @@
+{
+ "schema": "mesh-libc16-results-v1",
+ "date": "2026-11-03",
+ "adr": "0094",
+ "binaries_built_from": "the Rust code of c8e5d4b (byte for byte the files of PERF-133)",
+ "topology": "sixteen non-interruptible 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD EPYC, Linux), every expert on two owners, rows from the first 8 owners, profile on; settings musl, glibc, musl again with the owners and the session peer on the same libc; one user, 8 generations of 32 tokens, three repetitions on nodes 0, 1, 2",
+ "prediction_before_the_run": {
+  "all_nine_runs_equal_to_the_earlier_hashes_probability": 0.95,
+  "glibc_over_musl_mean": 1.11,
+  "range": [
+   1.07,
+   1.15
+  ],
+  "worst_repetition_not_below": 1.06,
+  "decode_step_ms": {
+   "glibc": 19.4,
+   "glibc_range": [
+    18.9,
+    20.0
+   ],
+   "musl": 21.4,
+   "musl_range": [
+    21.0,
+    22.0
+   ]
+  }
+ },
+ "launch": {
+  "minutes_launch_to_cleanup": 31.0,
+  "minutes_role_to_cleanup": 32.0,
+  "compute_disks_endpoints_upper_bound_usd": 2.71,
+  "credit_gate": {
+   "remaining_usd": 99.96,
+   "unposted_usd": 71.79,
+   "envelope_usd": 13.53
+  }
+ },
+ "cleanup": {
+  "supervisor_record": "verified-deleted",
+  "separate_read": "no instance, volume, endpoint or stack; temporary role absent"
+ },
+ "result": {
+  "rule": {
+   "min_gain": 1.03,
+   "no_repetition_below": 1.0
+  },
+  "perf_132": {
+   "tokens_per_second": {
+    "musl": [
+     41.35,
+     40.95,
+     41.85
+    ],
+    "gnu": [
+     46.95,
+     45.48,
+     46.16
+    ],
+    "musl-again": [
+     41.35,
+     41.08,
+     41.74
+    ]
+   },
+   "gnu_over_musl": {
+    "by_repetition": [
+     1.1355,
+     1.109,
+     1.1045
+    ],
+    "mean": 1.1163
+   },
+   "decode_step_ms": {
+    "musl": 21.443,
+    "gnu": 19.355,
+    "saved": 2.089
+   },
+   "prompt_step_ms_per_generation": {
+    "musl": 107.38,
+    "gnu": 92.52
+   }
+  },
+  "tokens_per_second": {
+   "musl": [
+    42.55,
+    41.21,
+    43.37
+   ],
+   "gnu": [
+    48.25,
+    46.11,
+    48.67
+   ],
+   "musl-again": [
+    42.45,
+    41.34,
+    43.39
+   ]
+  },
+  "gnu_over_musl": {
+   "by_repetition": [
+    1.1353,
+    1.1172,
+    1.122
+   ],
+   "mean": 1.1248
+  },
+  "drift_between_the_two_musl_runs": [
+   0.9976,
+   1.0031,
+   1.0005
+  ],
+  "logits_equal_to_earlier_runs_everywhere": true,
+  "binaries_that_ran_were_the_ones_asked": true,
+  "decode_step_ms": {
+   "musl": 20.91,
+   "gnu": 18.733,
+   "saved": 2.177
+  },
+  "decode_phases_ms": {
+   "experts": {
+    "musl": 9.341,
+    "gnu": 8.404
+   },
+   "qkv": {
+    "musl": 4.963,
+    "gnu": 4.2
+   },
+   "out_projection": {
+    "musl": 2.793,
+    "gnu": 2.728
+   },
+   "head": {
+    "musl": 1.33,
+    "gnu": 1.073
+   },
+   "attend": {
+    "musl": 0.79,
+    "gnu": 0.767
+   },
+   "route": {
+    "musl": 0.505,
+    "gnu": 0.483
+   },
+   "observe": {
+    "musl": 0.341,
+    "gnu": 0.222
+   },
+   "qk_norm_rope": {
+    "musl": 0.229,
+    "gnu": 0.205
+   },
+   "residual_post_norm": {
+    "musl": 0.134,
+    "gnu": 0.197
+   },
+   "combine": {
+    "musl": 0.146,
+    "gnu": 0.166
+   },
+   "input_norm": {
+    "musl": 0.094,
+    "gnu": 0.102
+   },
+   "argmax": {
+    "musl": 0.027,
+    "gnu": 0.027
+   },
+   "embed": {
+    "musl": 0.003,
+    "gnu": 0.004
+   }
+  },
+  "prompt_step_ms_per_generation": {
+   "musl": 105.97,
+   "gnu": 90.59
+  },
+  "prompt_phases_ms_per_generation": {
+   "experts": {
+    "musl": 48.74,
+    "gnu": 42.16
+   },
+   "qkv": {
+    "musl": 34.93,
+    "gnu": 32.21
+   },
+   "out_projection": {
+    "musl": 8.42,
+    "gnu": 7.63
+   },
+   "route": {
+    "musl": 1.56,
+    "gnu": 1.45
+   },
+   "head": {
+    "musl": 1.41,
+    "gnu": 1.11
+   },
+   "qk_norm_rope": {
+    "musl": 0.94,
+    "gnu": 0.84
+   },
+   "combine": {
+    "musl": 0.89,
+    "gnu": 0.82
+   },
+   "attend": {
+    "musl": 0.89,
+    "gnu": 0.76
+   },
+   "residual_post_norm": {
+    "musl": 0.83,
+    "gnu": 0.75
+   },
+   "observe": {
+    "musl": 1.36,
+    "gnu": 0.66
+   },
+   "input_norm": {
+    "musl": 0.47,
+    "gnu": 0.44
+   },
+   "argmax": {
+    "musl": 0.03,
+    "gnu": 0.03
+   },
+   "embed": {
+    "musl": 0.03,
+    "gnu": 0.01
+   }
+  },
+  "lane_wait_us_per_request_of_the_rows": {
+   "musl": 197.1,
+   "gnu": 169.4
+  },
+  "verdict": {
+   "adopted": true,
+   "exact": true,
+   "text": "the glibc build is made the default build for the nodes"
+  }
+ }
+}

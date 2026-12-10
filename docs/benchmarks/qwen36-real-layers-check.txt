@@ -1,0 +1,66 @@
+Two layers of the REAL Qwen3.6-35B-A3B weights against transformers' own code (roadmap R6, ADR 0103). 2026-12-06, one Windows laptop (31.7 GB of memory, no GPU), one run of each, nothing repeated.
+Harness: docs/benchmarks/qwen36-real-layers-reference.py (reference, float32, CPU: torch 2.15.0, transformers 5.24.1)
+Test:    crates/mesh-model/tests/qwen36_real_layers.rs   (the Rust model, release build, MESH_QWEN36_REAL_LAYERS = the folder the harness wrote)
+Source:  public repository Qwen/Qwen3.6-35B-A3B, revision 345d467b117d1fd5eda9b879a5988de9ae5f47a7, byte ranges only
+
+== what was read from the network (the owner's limit for the download: 2,000,000,000 bytes) ==
+weight index (model.safetensors.index.json)                98,383 bytes
+shard headers (shards 1, 2, 3 and 26 of 26)                (with the index) 149,063 bytes in all
+embedding and output-head rows (reduced vocabulary of 4,096) 33.7 MB
+tensors of layers 0 and 3 other than the experts, final norm  136,668,544 bytes
+the experts the prompt is routed to: 96 of 256 in layer 0, 66 of 256 in layer 3
+  = 162 x 6,291,456 bytes                                   1,019,215,872 bytes
+all network reads together (343 reads, including the aborted attempts below)  1,189,927,879 bytes
+Unread: the other 38 layers, the draft head, the vision tower, the other 160 and 190 experts of the two layers.
+Rate, one run each, nothing controlled: eight reads at once about 2.6 MB/s (layer 0: 528 MB in 202 s) and 2.5 MB/s (layer 3: 415 MB in 167 s). A first attempt with one read at a time ran at
+about 0.2 MB/s over a two-minute window and was stopped; it is not a clean measure. The first attempt of the reference script also re-read the rows of the reduced vocabulary one by one (about 8,000 reads of 4 KB
+were planned; 57 ran, 233,472 bytes, before it was stopped): a fault of the script, corrected before the run below; those reads are in the 343.
+
+== the prompt ==
+16 tokens of "def fibonacci(n):\n    if n < 2:\n        return n\n    return fibonacci(n - 1) + ..." (the first 16 token ids: 727 73111 1393 1590 198 262 413 307 361 220 17 25 198 285 460 307), 14 different;
+the folder's vocabulary is these 14 and the real ids 0, 1, 2 ... up to 4,096 in all (the real embedding and head rows of those ids).
+First 12 tokens read at once, then 4 one at a time (the reference's cached read).
+
+== the reference run (qwen36-real-layers-reference.py) ==
+state dict loaded strictly: <All keys matched successfully>
+pass 1 (0 s): experts asked [96, 62], still to fetch [96, 62], network bytes 246209479
+pass 2 (202 s): experts asked [96, 66], still to fetch [0, 66], network bytes 774691783
+pass 3 (369 s): experts asked [96, 66], still to fetch [0, 0], network bytes 1189927879
+experts asked per layer [96, 66] of 256; cached against whole read: largest logit gap 1.0e-05; largest logit 10.22
+folder written: {'config.json': 2049, 'model.safetensors': 3391457232, 'reference.safetensors': 1117404}
+read back: missing (not the vision tower) [], unexpected [], mismatched []; logits gap 0.0e+00
+(pass 1 asks of layer 1 are with zero experts in layer 0 and are not the final ones; the passes end when every expert asked for is present)
+
+== the Rust model against it (cargo test --release, 3 tests, 46.6 s together, the folder loaded three times) ==
+each real layer on the reference's own input:   (relative = gap / the larger of 1 and the tensor's largest value)
+  embeddings                                   gap 0.00e0  largest value      1.00  relative 0.00e0
+  layer 0 (Linear) mixer                       gap 5.36e-7  largest value      1.00  relative 5.36e-7
+  layer 0 after                                gap 7.45e-7  largest value      1.00  relative 7.45e-7
+  layer 0 experts' weights                     gap 6.11e-7  largest value      1.00  relative 6.11e-7
+  layer 1 (Full) mixer                         gap 4.77e-7  largest value      1.00  relative 4.77e-7
+  layer 1 after                                gap 2.09e-6  largest value      1.23  relative 1.70e-6
+  layer 1 experts' weights                     gap 5.51e-7  largest value      1.00  relative 5.51e-7
+  final norm                                   gap 9.54e-6  largest value     19.47  relative 4.90e-7
+  logits                                       gap 6.68e-6  largest value     10.22  relative 6.53e-7
+  (the experts every row took, 16 rows x 8 in each layer, are the reference's, in its order: asserted equal)
+reading in pieces (1, 7, 4, then one at a time; 1 and 4 threads) gives the bits of the whole read; against the reference's cached read of positions 12..16: gap 2.62e-5 (largest logit 10.22), relative 2.57e-6
+each real layer on our own stream:
+  embeddings                                   gap 0.00e0  largest value      1.00  relative 0.00e0
+  layer 0 (Linear) mixer                       gap 5.36e-7  largest value      1.00  relative 5.36e-7
+  layer 0 after                                gap 7.45e-7  largest value      1.00  relative 7.45e-7
+  layer 0 experts' weights                     gap 6.11e-7  largest value      1.00  relative 6.11e-7
+  layer 1 (Full) mixer                         gap 2.38e-6  largest value      1.00  relative 2.38e-6
+  layer 1 after                                gap 2.26e-6  largest value      1.23  relative 1.85e-6
+  layer 1 experts' weights                     gap 7.90e-7  largest value      1.00  relative 7.90e-7
+  final norm                                   gap 3.81e-5  largest value     19.47  relative 1.96e-6
+  logits                                       gap 3.11e-5  largest value     10.22  relative 3.05e-6
+Bounds written in the test before the first run: a layer on the reference's input within 1e-4 relative, the whole model 1e-3 on the streams, 2e-3 on the logits; the experts equal. All held, by two orders of magnitude or more.
+
+== controls: the same weights and reference, one number of the config changed (hard links to the same files); the test must fail ==
+partial_rotary_factor 0.25 -> 0.5:  FAILED, "the experts of layer 1" differ from the reference's (the full attention's output, and with it the routing, changed)
+rms_norm_eps 1e-6 -> 1e-2:          FAILED, "the experts of layer 0" differ from the reference's
+(they fail on the experts' choice before the gaps are printed; so the gaps' own sensitivity to a smaller change was not measured)
+
+== what this does not show ==
+Only layers 0 and 3 of 40, 16 positions: less than one 64-token chunk of the delta rule (the chunk boundary is covered by the tiny random model only), no long context (rope at large positions), no large hidden values
+(the largest after two layers is 1.23; the deep layers' large values were not seen), 96 and 66 of the 256 experts of the two layers, no draft head, no vision, no integer or 4-bit variants (float32 exact path only).

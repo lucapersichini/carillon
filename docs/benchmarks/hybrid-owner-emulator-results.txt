@@ -1,0 +1,84 @@
+Synthetic hybrid owner emulator (PERF-176): the owner's work for one pass of a synthetic Nemotron-3-Nano-geometry model, engine kernels, made-up weights.
+Laptop with hybrid cores, release build, ONE logical CPU (process pinned to CPU 0 at high priority; unpinned runs migrated between cores and differed by up to 3x), 10 rounds of the configurations in turns, best of the rounds kept.
+Command: cargo test --release -p mesh-engine --lib -- hybrid_owner_emulator --ignored --nocapture (run from the test binary with the process pinned).
+Columns: context positions, rows of the pass, configuration, ms of the owner's pass, ratio to the first line of the group (the reference: dense experts, 64 positions), neurons read of those the experts have.
+
+input mean for the fraction of zero neurons asked: [(0.5, 0.010075988), (0.84, 0.1353055), (0.95, 0.24305755)]
+layers: 23 Mamba-2, 23 MoE, 6 attention; the owner holds 8 experts of 19 MB a MoE layer
+    2048     1 |         reference: dense, 64 positions |     104.9     1.00x   (neurons read 100.0%)
+    2048     1 |      dense experts, rows one at a time |     109.2     0.96x   (neurons read 100.0%)
+    2048     1 |       + rows together in the attention |     105.5     0.99x   (neurons read 100.0%)
+    2048     1 |     + zero neurons skipped (50% zeros) |      88.6     1.18x   (neurons read  47.1%)
+    2048     1 |     + zero neurons skipped (84% zeros) |      70.7     1.48x   (neurons read  16.2%)
+    2048     1 |     + zero neurons skipped (95% zeros) |      67.9     1.54x   (neurons read   6.7%)
+    2048     1 | + positions split among 8 owners (84%) |      71.8     1.46x   (neurons read  16.2%)
+    2048     6 |         reference: dense, 64 positions |     310.2     1.00x   (neurons read 100.0%)
+    2048     6 |      dense experts, rows one at a time |     319.0     0.97x   (neurons read 100.0%)
+    2048     6 |       + rows together in the attention |     310.0     1.00x   (neurons read 100.0%)
+    2048     6 |     + zero neurons skipped (50% zeros) |     264.5     1.17x   (neurons read  52.1%)
+    2048     6 |     + zero neurons skipped (84% zeros) |     226.4     1.37x   (neurons read  18.9%)
+    2048     6 |     + zero neurons skipped (95% zeros) |     211.7     1.47x   (neurons read   7.6%)
+    2048     6 | + positions split among 8 owners (84%) |     215.6     1.44x   (neurons read  18.9%)
+   32768     1 |         reference: dense, 64 positions |      93.9     1.00x   (neurons read 100.0%)
+   32768     1 |      dense experts, rows one at a time |     114.7     0.82x   (neurons read 100.0%)
+   32768     1 |       + rows together in the attention |     117.5     0.80x   (neurons read 100.0%)
+   32768     1 |     + zero neurons skipped (50% zeros) |      99.1     0.95x   (neurons read  47.1%)
+   32768     1 |     + zero neurons skipped (84% zeros) |      86.3     1.09x   (neurons read  16.2%)
+   32768     1 |     + zero neurons skipped (95% zeros) |      83.3     1.13x   (neurons read   6.7%)
+   32768     1 | + positions split among 8 owners (84%) |      66.5     1.41x   (neurons read  16.2%)
+   32768     6 |         reference: dense, 64 positions |     282.0     1.00x   (neurons read 100.0%)
+   32768     6 |      dense experts, rows one at a time |     409.6     0.69x   (neurons read 100.0%)
+   32768     6 |       + rows together in the attention |     379.7     0.74x   (neurons read 100.0%)
+   32768     6 |     + zero neurons skipped (50% zeros) |     330.8     0.85x   (neurons read  52.1%)
+   32768     6 |     + zero neurons skipped (84% zeros) |     301.5     0.94x   (neurons read  18.9%)
+   32768     6 |     + zero neurons skipped (95% zeros) |     288.4     0.98x   (neurons read   7.6%)
+   32768     6 | + positions split among 8 owners (84%) |     212.2     1.33x   (neurons read  18.9%)
+
+Second round (2026-11-18): the wait after every layer (1 ms), the prefetch in the wait, 3 copies of the experts with balanced assignment, prompt chunks. Same method (one pinned CPU, configurations in turns); the laptop was in a slower state than in the first round, about 15 percent of noise a figure.
+the busiest owner's distinct experts in a MoE layer (mean of 4000 draws, 6 experts a row, 16 owners):
+  rows     1 copy   2 copies   3 copies
+     1       1.66       1.11       1.01
+     6       4.29       3.10       2.93
+    16       6.68       5.34       5.03
+    64       8.00       8.44       8.18
+   128       8.00       8.97       8.88
+ context  rows |  configuration (each adds to the one before) | ms a pass     vs S0   neurons
+    2048     1 |      reference: dense, 64 positions, no wait |     142.3     1.22x    100.0%
+    2048     1 |  S0 dense, rows one at a time, with the wait |     173.3     1.00x    100.0%
+    2048     1 |          S1 + rows together in the attention |     175.2     0.99x    100.0%
+    2048     1 |         S2 + zero neurons skipped (84% zero) |     127.6     1.36x     16.2%
+    2048     1 |          S3 + positions split among 8 owners |     140.1     1.24x     16.2%
+    2048     1 | S4 + prefetch of the next dense shard in the wait |     145.7     1.19x     16.2%
+    2048     1 |       S5 + 3 copies of the experts, balanced |     115.0     1.51x     16.2%
+    2048     6 |      reference: dense, 64 positions, no wait |     382.0     1.05x    100.0%
+    2048     6 |  S0 dense, rows one at a time, with the wait |     400.4     1.00x    100.0%
+    2048     6 |          S1 + rows together in the attention |     401.7     1.00x    100.0%
+    2048     6 |         S2 + zero neurons skipped (84% zero) |     494.8     0.81x     18.9%
+    2048     6 |          S3 + positions split among 8 owners |     353.6     1.13x     18.9%
+    2048     6 | S4 + prefetch of the next dense shard in the wait |     398.0     1.01x     18.9%
+    2048     6 |       S5 + 3 copies of the experts, balanced |     251.2     1.59x     19.4%
+   32768     1 |      reference: dense, 64 positions, no wait |     201.0     1.51x    100.0%
+   32768     1 |  S0 dense, rows one at a time, with the wait |     304.0     1.00x    100.0%
+   32768     1 |          S1 + rows together in the attention |     314.5     0.97x    100.0%
+   32768     1 |         S2 + zero neurons skipped (84% zero) |     248.8     1.22x     16.2%
+   32768     1 |          S3 + positions split among 8 owners |     216.0     1.41x     16.2%
+   32768     1 | S4 + prefetch of the next dense shard in the wait |     218.5     1.39x     16.2%
+   32768     1 |       S5 + 3 copies of the experts, balanced |     169.2     1.80x     16.2%
+   32768     6 |      reference: dense, 64 positions, no wait |     680.1     1.44x    100.0%
+   32768     6 |  S0 dense, rows one at a time, with the wait |     980.2     1.00x    100.0%
+   32768     6 |          S1 + rows together in the attention |     920.4     1.06x    100.0%
+   32768     6 |         S2 + zero neurons skipped (84% zero) |     734.3     1.33x     18.9%
+   32768     6 |          S3 + positions split among 8 owners |     581.0     1.69x     18.9%
+   32768     6 | S4 + prefetch of the next dense shard in the wait |     549.5     1.78x     18.9%
+   32768     6 |       S5 + 3 copies of the experts, balanced |     466.3     2.10x     19.4%
+prompt chunks at 2,048 positions (rows of a chunk go through one pass; ms a row = the pass's time over its rows, the wait included):
+ context  rows |                                configuration |  ms a row  vs dense
+    2048    16 |                                dense, 1 copy |    103.48     1.00x
+    2048    16 |    rows together, zero neurons skipped (84%) |     80.85     1.28x
+    2048    16 |          + 3 copies of the experts, balanced |     66.50     1.56x
+    2048    64 |                                dense, 1 copy |     59.28     1.00x
+    2048    64 |    rows together, zero neurons skipped (84%) |     40.06     1.48x
+    2048    64 |          + 3 copies of the experts, balanced |     38.71     1.53x
+    2048   128 |                                dense, 1 copy |     53.20     1.00x
+    2048   128 |    rows together, zero neurons skipped (84%) |     40.50     1.31x
+    2048   128 |          + 3 copies of the experts, balanced |     31.34     1.70x

@@ -1,0 +1,43 @@
+[   16.4 s] files of 16 nodes: 3.24 GB, in the folder of pc-0
+[   19.8 s] their SHA-256 made here with Python, for what the supervisor's seals are compared with
+1. the first start of a folder with no seals
+[   23.0 s] pc-0 holds all 16 files 2.2 s after its start: the first check of 3.24 GB, files in the system's cache
+  ok   every file was said sealed, once
+  ok   every seal is the SHA-256 and the length of its file, as Python made them
+  ok   verified.json remembers the 16 files
+   first check: 2.2 s for 3.24 GB (start to all held; includes the supervisor's own start)
+2. a start again
+  ok   no file was sealed or read again (nothing said of sealing)
+   start again, from verified.json: 0.5 s to hold all 16
+3. verified.json removed
+  ok   the files were found as their seals say, with no word of sealing and none set aside
+   re-reading all 16 files: 2.1 s (1.53 GB/s, start included, files in the cache)
+4. a byte changed in files 3 and 12 (their time of change put back), the second PC started
+  ok   a start takes by their length and time what verified.json remembers: the damage is not seen at once (this is the limit, said)
+[   69.7 s] the first PC set aside file(s) [12]
+  ok   the second PC said that a file is damaged on the first PC and did not take it
+  ok   the first PC said which file is damaged and set it aside
+  ok   the file set aside has no seal and is no longer held
+  ok   what the second PC holds is the original, byte for byte (by SHA-256), and each file has its seal
+  ok   the damaged file nobody asked for is still held (found only by the next full reading)
+[   71.2 s] second PC holds 5 files; first PC: file(s) [12] set aside, file(s) [3] damaged and still held
+5. the files mended by hand, a ring of the two
+  ok   the files put back by hand were sealed as they are (trust on first use), and are the originals
+  ok   a ring of the two stands
+6. the daily re-reading and a ring that is asked
+6a. last read 21 hours ago, the ring is not asked
+  ok   the damage was not found in the first 20 s of a ring (the ring has to be quiet for a while first)
+  ok   the damage was found once the ring had been quiet
+[  190.4 s] 6a: the damage of file 8 was found 65 s after the ring stood
+  ok   (file 8 is the original again)
+6b. last read 21 hours ago, the ring is asked without a pause for 100 s
+  ok   the damage was NOT found during 100 s of asking (46 whole answers of 16 tokens)
+  FAIL the damage was found once the asking had stopped: the damage is found after the asking stopped: not within 240 s
+  ok   (file 8 is the original again)
+6c. last read 3 minutes 20 s short of 24 hours ago, the ring is asked without a pause
+  ok   the damage was NOT found before the day was out (79 whole answers by then)
+  FAIL the damage was found after the day was out, with the ring being asked: the damage is found after the day is out, the ring still asked: not within 120 s
+  ok   the ring kept answering with all its tokens (132 whole answers up to the finding, 140 at the end, 0 wrong)
+  ok   (file 8 is the original again)
+
+21 of 23 checks passed

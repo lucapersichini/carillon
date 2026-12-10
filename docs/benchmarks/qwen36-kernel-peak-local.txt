@@ -1,0 +1,51 @@
+PERF-326, 2026-12-03 evening: the integer kernel against the core's ceiling, one laptop (Intel Core i7-1355U: two fast cores, eight slow ones; AVX-VNNI). Programs: crates/mesh-engine/examples/int-pass-bench.rs
+(1,024 input rows at one node's shapes) and the micro-benchmark qwen36-kernel-mix-peak.rs.txt (a crate of its own, no dependencies). The threads bound to cores with "start /affinity". Other work ran at times.
+
+-- the micro-benchmark, on a fast core, then on a slow core --
+nothing but the multiply-adds: 257 G a second; the kernel's own instructions around them, all in the nearest cache: 102 G a second; rearranged: 129 G a second
+nothing but the multiply-adds: 58 G a second; the kernel's own instructions around them, all in the nearest cache: 33 G a second; rearranged: 39 G a second
+
+-- int-pass-bench, threads bound to the two fast cores --
+kernel vnni (vnni)
+linear qkv+z (768 x 2048, 6 bits), 1 thread(s): best 16.37 ms, median 16.73 ms for 1024 rows: 16.0 us a row, 98 G mult-add/s at best (rounding the inputs: 2.16 ms, once)
+linear qkv+z (768 x 2048, 6 bits), 2 thread(s): best 11.94 ms, median 16.31 ms for 1024 rows: 11.7 us a row, 135 G mult-add/s at best (rounding the inputs: 2.16 ms, once)
+linear out (2048 x 256, 6 bits), 1 thread(s): best 7.33 ms, median 8.64 ms for 1024 rows: 7.2 us a row, 73 G mult-add/s at best (rounding the inputs: 0.45 ms, once)
+linear out (2048 x 256, 6 bits), 2 thread(s): best 7.53 ms, median 7.73 ms for 1024 rows: 7.4 us a row, 71 G mult-add/s at best (rounding the inputs: 0.45 ms, once)
+full attention q (512 x 2048, 6 bits), 1 thread(s): best 11.02 ms, median 11.07 ms for 1024 rows: 10.8 us a row, 97 G mult-add/s at best (rounding the inputs: 1.86 ms, once)
+full attention q (512 x 2048, 6 bits), 2 thread(s): best 6.89 ms, median 7.35 ms for 1024 rows: 6.7 us a row, 156 G mult-add/s at best (rounding the inputs: 1.86 ms, once)
+expert slice gate_up (128 x 2048, 4 bits), 1 thread(s): best 2.56 ms, median 2.75 ms for 1024 rows: 2.5 us a row, 105 G mult-add/s at best (rounding the inputs: 2.04 ms, once)
+expert slice gate_up (128 x 2048, 4 bits), 2 thread(s): best 1.70 ms, median 1.82 ms for 1024 rows: 1.7 us a row, 158 G mult-add/s at best (rounding the inputs: 2.04 ms, once)
+
+-- int-pass-bench, bound to two slow cores --
+kernel vnni (vnni)
+linear qkv+z (768 x 2048, 6 bits), 1 thread(s): best 48.13 ms, median 50.15 ms for 1024 rows: 47.0 us a row, 33 G mult-add/s at best (rounding the inputs: 3.86 ms, once)
+linear qkv+z (768 x 2048, 6 bits), 2 thread(s): best 26.81 ms, median 29.35 ms for 1024 rows: 26.2 us a row, 60 G mult-add/s at best (rounding the inputs: 3.86 ms, once)
+linear out (2048 x 256, 6 bits), 1 thread(s): best 19.53 ms, median 21.55 ms for 1024 rows: 19.1 us a row, 27 G mult-add/s at best (rounding the inputs: 0.68 ms, once)
+linear out (2048 x 256, 6 bits), 2 thread(s): best 16.85 ms, median 18.67 ms for 1024 rows: 16.5 us a row, 32 G mult-add/s at best (rounding the inputs: 0.68 ms, once)
+full attention q (512 x 2048, 6 bits), 1 thread(s): best 36.04 ms, median 37.39 ms for 1024 rows: 35.2 us a row, 30 G mult-add/s at best (rounding the inputs: 4.05 ms, once)
+full attention q (512 x 2048, 6 bits), 2 thread(s): best 22.93 ms, median 25.84 ms for 1024 rows: 22.4 us a row, 47 G mult-add/s at best (rounding the inputs: 4.05 ms, once)
+expert slice gate_up (128 x 2048, 4 bits), 1 thread(s): best 9.75 ms, median 10.14 ms for 1024 rows: 9.5 us a row, 28 G mult-add/s at best (rounding the inputs: 4.77 ms, once)
+expert slice gate_up (128 x 2048, 4 bits), 2 thread(s): best 5.94 ms, median 6.95 ms for 1024 rows: 5.8 us a row, 45 G mult-add/s at best (rounding the inputs: 4.77 ms, once)
+
+-- int-pass-bench, bound to nothing (a console in the foreground) --
+kernel vnni (vnni)
+linear qkv+z (768 x 2048, 6 bits), 1 thread(s): best 18.11 ms, median 20.22 ms for 1024 rows: 17.7 us a row, 89 G mult-add/s at best (rounding the inputs: 2.37 ms, once)
+linear qkv+z (768 x 2048, 6 bits), 2 thread(s): best 11.44 ms, median 11.89 ms for 1024 rows: 11.2 us a row, 141 G mult-add/s at best (rounding the inputs: 2.37 ms, once)
+linear out (2048 x 256, 6 bits), 1 thread(s): best 8.22 ms, median 8.31 ms for 1024 rows: 8.0 us a row, 65 G mult-add/s at best (rounding the inputs: 0.48 ms, once)
+linear out (2048 x 256, 6 bits), 2 thread(s): best 8.23 ms, median 8.98 ms for 1024 rows: 8.0 us a row, 65 G mult-add/s at best (rounding the inputs: 0.48 ms, once)
+full attention q (512 x 2048, 6 bits), 1 thread(s): best 11.90 ms, median 12.28 ms for 1024 rows: 11.6 us a row, 90 G mult-add/s at best (rounding the inputs: 2.40 ms, once)
+full attention q (512 x 2048, 6 bits), 2 thread(s): best 7.56 ms, median 10.98 ms for 1024 rows: 7.4 us a row, 142 G mult-add/s at best (rounding the inputs: 2.40 ms, once)
+expert slice gate_up (128 x 2048, 4 bits), 1 thread(s): best 3.14 ms, median 3.44 ms for 1024 rows: 3.1 us a row, 85 G mult-add/s at best (rounding the inputs: 3.23 ms, once)
+expert slice gate_up (128 x 2048, 4 bits), 2 thread(s): best 2.04 ms, median 2.59 ms for 1024 rows: 2.0 us a row, 131 G mult-add/s at best (rounding the inputs: 3.23 ms, once)
+
+-- earlier the same evening (the first readings, kept): fast core, micro-benchmark with today's mix 105 to 120 against 261 to 300 bare, rearranged 128 to 129; int-pass-bench linear qkv+z 1 thread 107 to 115 (fast cores),
+38 (slow cores), 108 to 114 (unbound); a first version of the micro-benchmark read 6 G because it made floats from the code bytes (denormals): its numbers are not used --
+
+-- the micro-benchmark with the fourth way (signed weights from memory, four inputs): five runs on a fast core, then one on a slow core; the laptop busy with other work --
+nothing but the multiply-adds: 185 G a second; the kernel's own instructions around them, all in the nearest cache: 78 G a second; rearranged: 83 G a second; signed weights from memory, four inputs: 106 G a second
+nothing but the multiply-adds: 191 G a second; the kernel's own instructions around them, all in the nearest cache: 77 G a second; rearranged: 84 G a second; signed weights from memory, four inputs: 120 G a second
+nothing but the multiply-adds: 191 G a second; the kernel's own instructions around them, all in the nearest cache: 77 G a second; rearranged: 86 G a second; signed weights from memory, four inputs: 121 G a second
+nothing but the multiply-adds: 172 G a second; the kernel's own instructions around them, all in the nearest cache: 71 G a second; rearranged: 80 G a second; signed weights from memory, four inputs: 100 G a second
+nothing but the multiply-adds: 195 G a second; the kernel's own instructions around them, all in the nearest cache: 77 G a second; rearranged: 86 G a second; signed weights from memory, four inputs: 115 G a second
+nothing but the multiply-adds: 37 G a second; the kernel's own instructions around them, all in the nearest cache: 20 G a second; rearranged: 24 G a second; signed weights from memory, four inputs: 25 G a second
+-- nine earlier runs of the same, fast core, the laptop busier still: today's mix 63, 71, 62, 60, 64, 73, 69, 68, 84; rearranged 69, 64, 83, 82, 80, 80, 86, 92, 87; signed weights 83, 85, 96, 106, 81, 103, 95, 103, 107 --

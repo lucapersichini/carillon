@@ -1,0 +1,70 @@
+nodes with a result: 16 of 16
+
+the step alone, microseconds: a swap of a message of the size shown with the partner at index distance 1 and 8 (median over the nodes of each node's p50; the runs of the configuration in the order of the experiment)
+config  card                         |   2688 bytes d1 / d8 |   5376 bytes d1 / d8 |  10752 bytes d1 / d8
+vpc     0 Mbit/s mtu 1500 switch False |  31 and 23 / 31 and 22 |  38 and 26 / 38 and 26 |  31 and 30 / 30 and 30
+g1      1000 Mbit/s mtu 1500 switch False |  45 and 45 / 46 and 48 |  68 and 68 / 69 and 69 | 144 and 142 / 147 and 145
+g1sw    1000 Mbit/s mtu 1500 switch True |  56 and 56 / 56 and 57 |  81 and 80 / 80 and 80 | 171 and 164 / 170 and 165
+g1one   1000 Mbit/s mtu 1500 switch False |  48 and 47 / 48 and 47 |  83 and 83 / 82 and 83 | 117 and 117 / 117 and 116
+g1two   1000 Mbit/s mtu 1500 switch False |  47 and 47 / 47 and 47 |  70 and 69 / 69 and 70 | 115 and 115 / 115 and 115
+g10     10000 Mbit/s mtu 1500 switch False |  31 and 30 / 31 and 31 |  33 and 33 / 33 and 33 | 100 and 91 / 101 and 102
+
+the tokens of the passes: the nodes must agree, and every configuration must give the tokens of the first one of its prompt (the card changes no token)
+chatsky-vpc-1        yes    ref
+code-vpc-1           yes    ref
+chatsky-g1-1         yes    yes
+code-g1-1            yes    yes
+chatsky-g1sw-1       yes    yes
+code-g1sw-1          yes    yes
+chatsky-g1one-1      yes    yes
+code-g1one-1         yes    yes
+chatsky-g1two-1      yes    yes
+code-g1two-1         yes    yes
+chatsky-g10-1        yes    yes
+code-g10-1           yes    yes
+chatsky-g10-2        yes    yes
+chatsky-g1two-2      yes    yes
+chatsky-g1one-2      yes    yes
+chatsky-g1sw-2       yes    yes
+chatsky-g1-2         yes    yes
+chatsky-vpc-2        yes    yes
+
+the passes (mean over the nodes): tokens a second, the pass, the exchange and the compute of a pass, ms; the datagrams sent again over those sent (all links of a node)
+  chatsky-vpc-1       53.2 tok/s  pass   18.8  exchange    9.7  compute    7.5   sent again 2158.4 of 58336.0
+  code-vpc-1          62.4 tok/s  pass   16.0  exchange    7.4  compute    7.2   sent again 3603.4 of 94320.0
+  chatsky-g1-1        42.9 tok/s  pass   23.3  exchange   15.3  compute    6.3   sent again 4016.6 of 134256.0
+  code-g1-1           41.4 tok/s  pass   24.2  exchange   15.9  compute    6.6   sent again 9783.1 of 339968.0
+  chatsky-g1sw-1      37.9 tok/s  pass   26.4  exchange   18.5  compute    6.2   sent again 6601.5 of 134256.0
+  code-g1sw-1         36.5 tok/s  pass   27.4  exchange   18.9  compute    6.9   sent again 10459.0 of 339968.0
+  chatsky-g1one-1     36.4 tok/s  pass   27.5  exchange   18.6  compute    7.3   sent again 2619.4 of 31920.0
+  code-g1one-1        38.0 tok/s  pass   26.3  exchange   17.5  compute    7.2   sent again 4865.9 of 67904.0
+  chatsky-g1two-1     41.0 tok/s  pass   24.4  exchange   16.0  compute    6.7   sent again 3687.9 of 68320.0
+  code-g1two-1        41.1 tok/s  pass   24.4  exchange   15.8  compute    6.8   sent again 7700.8 of 178144.0
+  chatsky-g10-1       56.0 tok/s  pass   17.9  exchange    9.2  compute    7.1   sent again 4975.4 of 134256.0
+  code-g10-1          55.6 tok/s  pass   18.0  exchange    9.4  compute    7.0   sent again 4333.4 of 339968.0
+  chatsky-g10-2       55.3 tok/s  pass   18.1  exchange    9.4  compute    7.0   sent again 3848.4 of 134256.0
+  chatsky-g1two-2     40.1 tok/s  pass   25.0  exchange   16.4  compute    7.0   sent again 4797.8 of 68320.0
+  chatsky-g1one-2     35.5 tok/s  pass   28.2  exchange   19.6  compute    7.0   sent again 3156.6 of 31920.0
+  chatsky-g1sw-2      36.2 tok/s  pass   27.6  exchange   18.9  compute    7.1   sent again 7454.1 of 134256.0
+  chatsky-g1-2        40.8 tok/s  pass   24.5  exchange   15.8  compute    7.1   sent again 4605.2 of 134256.0
+  chatsky-vpc-2       62.9 tok/s  pass   15.9  exchange    7.5  compute    6.8   sent again 2001.8 of 58336.0
+
+the swaps of the passes by their place in the butterfly (one row, 2,688 values): the median of the nodes' p50, microseconds, step 0 to 3
+  chatsky-vpc-1          45     40     40     39
+  code-vpc-1             33     30     29     29
+  chatsky-g1-1           69     71     70     71
+  code-g1-1              71     71     70     70
+  chatsky-g1sw-1         82     82     82     82
+  code-g1sw-1            83     84     86     82
+  chatsky-g1one-1        86     83     83     81
+  code-g1one-1           77     77     76     75
+  chatsky-g1two-1        71     71     71     69
+  code-g1two-1           72     70     72     71
+  chatsky-g10-1          40     38     38     37
+  code-g10-1             39     38     37     36
+  chatsky-g10-2          39     38     37     36
+  chatsky-g1two-2        69     71     70     71
+  chatsky-g1one-2        91     87     87     84
+  chatsky-g1sw-2         83     82     82     82
+  chatsky-g1-2           71     70     70     70
+  chatsky-vpc-2          32     32     32     31

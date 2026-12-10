@@ -1,0 +1,133 @@
+nodes with a result: 16 of 16
+
+scenario                 agree plain=   tok/s tok/pass  pass ms |   comp   exch | sent/ps  retr% dup/ps ack/ps
+chatsky-t300-plain-1       yes    ref    56.0     1.00     17.8 |    8.1    8.3 |     249   5.95   13.4   13.4
+chatsky-t1000-plain-1      yes    yes    62.8     1.00     15.9 |    7.7    6.8 |     249   4.84   12.0   12.0
+chatsky-t3000-plain-1      yes    yes    57.6     1.00     17.4 |    8.1    7.8 |     249   2.79    7.0    7.0
+chatsky-t3000-plain-2      yes    yes    57.4     1.00     17.4 |    7.8    8.2 |     249   2.78    6.9    6.9
+chatsky-t1000-plain-2      yes    yes    61.9     1.00     16.2 |    7.9    6.9 |     249   4.81   12.0   12.0
+chatsky-t300-plain-2       yes    yes    56.7     1.00     17.6 |    8.2    8.0 |     249   5.27   13.1   13.1
+chatsky-t300-mtp1-1        yes    yes    61.1     1.90     31.0 |   13.7   11.2 |     518   7.19   37.1   37.1
+chatsky-t1000-mtp1-1       yes    yes    59.4     1.90     31.9 |   14.3   11.5 |     518   5.39   27.9   27.9
+chatsky-t3000-mtp1-1       yes    yes    62.1     1.90     30.5 |   13.6   11.0 |     518   2.58   13.4   13.4
+chatsky-t3000-mtp1-2       yes    yes    61.9     1.90     30.6 |   13.7   11.0 |     518   2.56   13.3   13.3
+chatsky-t1000-mtp1-2       yes    yes    60.1     1.90     31.6 |   14.2   11.1 |     518   5.42   28.0   28.0
+chatsky-t300-mtp1-2        yes    yes    62.8     1.90     30.2 |   13.2   10.9 |     518   6.77   35.0   35.0
+chatsky-t300-mtp4-1        yes    yes    56.3     3.63     64.5 |   29.3   16.6 |    1046   4.85   50.8   50.8
+chatsky-t1000-mtp4-1       yes    yes    56.6     3.63     64.1 |   29.2   16.6 |    1046   4.62   48.3   48.3
+chatsky-t3000-mtp4-1       yes    yes    55.6     3.63     65.3 |   29.9   16.9 |    1046   3.46   35.9   35.9
+chatsky-t3000-mtp4-2       yes    yes    56.2     3.63     64.5 |   29.2   16.8 |    1046   3.18   33.4   33.4
+chatsky-t1000-mtp4-2       yes    yes    55.9     3.63     64.9 |   29.4   17.2 |    1046   4.58   47.9   47.9
+chatsky-t300-mtp4-2        yes    yes    56.3     3.63     64.5 |   29.1   17.1 |    1046   4.60   48.1   48.1
+code-t300-plain-1          yes    ref    54.2     1.00     18.4 |    8.2    8.8 |     530   4.06   18.8   18.8
+code-t1000-plain-1         yes    yes    56.6     1.00     17.7 |    7.5    8.7 |     530   2.95   14.7   14.7
+code-t3000-plain-1         yes    yes    57.1     1.00     17.5 |    7.4    8.7 |     530   1.28    6.8    6.8
+code-t3000-plain-2         yes    yes    56.8     1.00     17.6 |    7.5    8.7 |     530   1.29    6.8    6.8
+code-t1000-plain-2         yes    yes    56.6     1.00     17.7 |    7.4    8.8 |     530   3.25   15.9   15.9
+code-t300-plain-2          yes    yes    57.0     1.00     17.5 |    7.4    8.7 |     530   4.07   18.9   18.9
+code-t300-mtp1-1           yes    yes    64.5     1.84     28.5 |   12.6   10.0 |    1059   4.83   45.7   45.7
+code-t1000-mtp1-1          yes    yes    64.2     1.84     28.7 |   12.8   10.0 |    1059   3.67   36.8   36.8
+code-t3000-mtp1-1          yes    yes    64.8     1.84     28.4 |   12.7    9.9 |    1059   1.35   14.0   14.0
+code-t3000-mtp1-2          yes    yes    64.8     1.84     28.4 |   12.5   10.0 |    1059   1.38   14.2   14.2
+code-t1000-mtp1-2          yes    yes    64.8     1.84     28.4 |   12.7    9.8 |    1059   3.53   35.5   35.5
+code-t300-mtp1-2           yes    yes    64.7     1.84     28.4 |   12.7    9.9 |    1059   5.02   47.3   47.3
+
+per cell, the mean of the two runs of each timeout (microseconds): pass ms / exchange ms / retransmitted percent / tokens a second; the change of 1000 and 3000 against 300
+  chatsky  plain   t300  17.7 /   8.1 /  5.61% /  56.4  t1000  16.0 /   6.8 /  4.82% /  62.3  t3000  17.4 /   8.0 /  2.78% /  57.5   | pass -1.7 -0.3 ms, tokens a second +10.6 +2.0 percent
+  chatsky  mtp1    t300  30.6 /  11.0 /  6.98% /  62.0  t1000  31.7 /  11.3 /  5.41% /  59.7  t3000  30.6 /  11.0 /  2.57% /  62.0   | pass +1.1 -0.0 ms, tokens a second -3.6 +0.0 percent
+  chatsky  mtp4    t300  64.5 /  16.9 /  4.72% /  56.3  t1000  64.5 /  16.9 /  4.60% /  56.3  t3000  64.9 /  16.9 /  3.32% /  55.9   | pass +0.0 +0.4 ms, tokens a second -0.0 -0.6 percent
+  code     plain   t300  18.0 /   8.7 /  4.07% /  55.6  t1000  17.7 /   8.8 /  3.10% /  56.6  t3000  17.6 /   8.7 /  1.28% /  56.9   | pass -0.3 -0.4 ms, tokens a second +1.8 +2.4 percent
+  code     mtp1    t300  28.5 /   9.9 /  4.92% /  64.6  t1000  28.5 /   9.9 /  3.60% /  64.5  t3000  28.4 /   9.9 /  1.37% /  64.8   | pass +0.1 -0.1 ms, tokens a second -0.2 +0.3 percent
+
+the spread inside a pair (the two runs of the same timeout) is the noise to compare the change with.
+  chatsky  mtp1   t1000  pass  31.9 and  31.6 ms   retransmitted  5.39 and  5.42 percent
+  chatsky  mtp1   t300   pass  31.0 and  30.2 ms   retransmitted  7.19 and  6.77 percent
+  chatsky  mtp1   t3000  pass  30.5 and  30.6 ms   retransmitted  2.58 and  2.56 percent
+  chatsky  mtp4   t1000  pass  64.1 and  64.9 ms   retransmitted  4.62 and  4.58 percent
+  chatsky  mtp4   t300   pass  64.5 and  64.5 ms   retransmitted  4.85 and  4.60 percent
+  chatsky  mtp4   t3000  pass  65.3 and  64.5 ms   retransmitted  3.46 and  3.18 percent
+  chatsky  plain  t1000  pass  15.9 and  16.2 ms   retransmitted  4.84 and  4.81 percent
+  chatsky  plain  t300   pass  17.8 and  17.6 ms   retransmitted  5.95 and  5.27 percent
+  chatsky  plain  t3000  pass  17.4 and  17.4 ms   retransmitted  2.79 and  2.78 percent
+  code     mtp1   t1000  pass  28.7 and  28.4 ms   retransmitted  3.67 and  3.53 percent
+  code     mtp1   t300   pass  28.5 and  28.4 ms   retransmitted  4.83 and  5.02 percent
+  code     mtp1   t3000  pass  28.4 and  28.4 ms   retransmitted  1.35 and  1.38 percent
+  code     plain  t1000  pass  17.7 and  17.7 ms   retransmitted  2.95 and  3.25 percent
+  code     plain  t300   pass  18.4 and  17.5 ms   retransmitted  4.06 and  4.07 percent
+  code     plain  t3000  pass  17.5 and  17.6 ms   retransmitted  1.28 and  1.29 percent
+
+the exchange step alone (microseconds, the median over the nodes of each node's p10 / p50 / p90 / mean of a swap, both sides sending at once)
+ping-sizes-up      datagram 8192, timeout 300 us, datagrams sent a node 55112, sent again 107.4 (0.195 percent)
+    distance  1      64 bytes   p10   6.0  p50  19.1  p90  32.4  mean  19.5
+    distance  1    1344 bytes   p10   6.7  p50  20.3  p90  33.9  mean  20.6
+    distance  1    2688 bytes   p10   7.4  p50  22.0  p90  36.1  mean  22.4
+    distance  1    4096 bytes   p10   8.1  p50  23.8  p90  40.6  mean  24.3
+    distance  1    5376 bytes   p10  17.5  p50  30.0  p90  45.2  mean  30.6
+    distance  1    6144 bytes   p10   8.8  p50  25.5  p90  41.7  mean  25.8
+    distance  1    8192 bytes   p10  21.9  p50  39.9  p90  57.4  mean  40.6
+    distance  1   10752 bytes   p10  26.5  p50  35.0  p90  43.8  mean  35.4
+    distance  8      64 bytes   p10   5.9  p50  19.0  p90  31.6  mean  19.2
+    distance  8    1344 bytes   p10   6.6  p50  20.4  p90  33.7  mean  20.6
+    distance  8    2688 bytes   p10   7.4  p50  21.8  p90  35.5  mean  22.0
+    distance  8    4096 bytes   p10   8.1  p50  23.5  p90  38.1  mean  23.6
+    distance  8    5376 bytes   p10  17.1  p50  29.7  p90  44.1  mean  30.1
+    distance  8    6144 bytes   p10   8.9  p50  25.3  p90  41.4  mean  25.6
+    distance  8    8192 bytes   p10  19.3  p50  36.7  p90  59.2  mean  37.7
+    distance  8   10752 bytes   p10  31.8  p50  39.2  p90  48.6  mean  39.8
+ping-sizes-down    datagram 8192, timeout 300 us, datagrams sent a node 55112, sent again 36.7 (0.067 percent)
+    distance  1   10752 bytes   p10  25.9  p50  34.0  p90  43.0  mean  34.7
+    distance  1    8192 bytes   p10  21.6  p50  40.0  p90  58.7  mean  40.6
+    distance  1    6144 bytes   p10   8.8  p50  25.1  p90  41.4  mean  25.6
+    distance  1    5376 bytes   p10  17.2  p50  30.1  p90  45.2  mean  30.7
+    distance  1    4096 bytes   p10   8.0  p50  24.0  p90  41.2  mean  24.6
+    distance  1    2688 bytes   p10   7.3  p50  21.8  p90  36.3  mean  22.2
+    distance  1    1344 bytes   p10   6.7  p50  20.3  p90  33.9  mean  20.8
+    distance  1      64 bytes   p10   5.9  p50  19.1  p90  32.0  mean  19.4
+    distance  8   10752 bytes   p10  24.9  p50  33.6  p90  42.4  mean  34.2
+    distance  8    8192 bytes   p10  21.1  p50  39.1  p90  56.9  mean  39.6
+    distance  8    6144 bytes   p10   8.8  p50  25.1  p90  41.1  mean  25.5
+    distance  8    5376 bytes   p10  16.8  p50  29.2  p90  43.4  mean  29.7
+    distance  8    4096 bytes   p10   8.0  p50  23.4  p90  38.2  mean  23.6
+    distance  8    2688 bytes   p10   7.2  p50  21.5  p90  35.7  mean  21.8
+    distance  8    1344 bytes   p10   6.6  p50  20.4  p90  33.8  mean  20.5
+    distance  8      64 bytes   p10   5.9  p50  19.0  p90  31.8  mean  19.2
+ping-split-2688    datagram 2688, timeout 300 us, datagrams sent a node 43143, sent again 44.0 (0.102 percent)
+    distance  1    2688 bytes   p10   7.3  p50  21.9  p90  36.0  mean  22.4
+    distance  1    5376 bytes   p10  16.5  p50  25.6  p90  35.9  mean  25.9
+    distance  1   10752 bytes   p10  28.5  p50  33.9  p90  40.8  mean  34.4
+    distance  8    2688 bytes   p10   7.3  p50  21.7  p90  35.8  mean  22.0
+    distance  8    5376 bytes   p10  17.1  p50  25.3  p90  35.1  mean  25.8
+    distance  8   10752 bytes   p10  28.4  p50  33.3  p90  40.3  mean  34.0
+ping-split-1344    datagram 1344, timeout 300 us, datagrams sent a node 31359, sent again 74.8 (0.238 percent)
+    distance  1    1344 bytes   p10   6.7  p50  20.7  p90  33.9  mean  21.0
+    distance  1    5376 bytes   p10  25.8  p50  31.3  p90  38.6  mean  32.0
+    distance  8    1344 bytes   p10   6.6  p50  20.1  p90  34.1  mean  20.6
+    distance  8    5376 bytes   p10  25.8  p50  31.0  p90  38.3  mean  31.7
+ping-t300-1        datagram 8192, timeout 300 us, datagrams sent a node 40612, sent again 42.2 (0.104 percent)
+    distance  1      64 bytes   p10   5.9  p50  19.1  p90  32.1  mean  19.4
+    distance  1    5376 bytes   p10  17.1  p50  30.6  p90  45.8  mean  31.0
+    distance  1   10752 bytes   p10  26.0  p50  34.3  p90  43.8  mean  35.0
+    distance  8      64 bytes   p10   5.9  p50  18.7  p90  31.5  mean  19.1
+    distance  8    5376 bytes   p10  17.0  p50  29.3  p90  43.5  mean  29.7
+    distance  8   10752 bytes   p10  30.3  p50  38.5  p90  47.4  mean  39.3
+ping-t3000-1       datagram 8192, timeout 3000 us, datagrams sent a node 40612, sent again 13.9 (0.034 percent)
+    distance  1      64 bytes   p10   6.0  p50  19.0  p90  31.6  mean  19.3
+    distance  1    5376 bytes   p10  17.5  p50  30.5  p90  45.6  mean  31.4
+    distance  1   10752 bytes   p10  26.1  p50  34.8  p90  43.9  mean  35.4
+    distance  8      64 bytes   p10   5.9  p50  18.8  p90  31.6  mean  19.1
+    distance  8    5376 bytes   p10  17.1  p50  30.9  p90  44.6  mean  31.8
+    distance  8   10752 bytes   p10  30.3  p50  39.0  p90  48.1  mean  39.7
+ping-t3000-2       datagram 8192, timeout 3000 us, datagrams sent a node 40612, sent again 12.8 (0.031 percent)
+    distance  1      64 bytes   p10   6.0  p50  19.1  p90  32.0  mean  19.4
+    distance  1    5376 bytes   p10  17.3  p50  30.8  p90  45.0  mean  31.4
+    distance  1   10752 bytes   p10  25.9  p50  34.7  p90  44.2  mean  35.3
+    distance  8      64 bytes   p10   5.9  p50  18.8  p90  31.4  mean  19.1
+    distance  8    5376 bytes   p10  17.0  p50  29.3  p90  44.1  mean  29.8
+    distance  8   10752 bytes   p10  31.2  p50  39.4  p90  49.1  mean  39.9
+ping-t300-2        datagram 8192, timeout 300 us, datagrams sent a node 40612, sent again 31.2 (0.077 percent)
+    distance  1      64 bytes   p10   5.9  p50  18.9  p90  31.7  mean  19.3
+    distance  1    5376 bytes   p10  17.2  p50  30.3  p90  44.6  mean  30.8
+    distance  1   10752 bytes   p10  25.9  p50  34.3  p90  44.1  mean  34.8
+    distance  8      64 bytes   p10   5.9  p50  18.8  p90  31.8  mean  19.2
+    distance  8    5376 bytes   p10  17.0  p50  29.3  p90  43.8  mean  29.7
+    distance  8   10752 bytes   p10  29.9  p50  38.8  p90  49.3  mean  39.5

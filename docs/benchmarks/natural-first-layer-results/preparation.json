@@ -1,0 +1,93 @@
+{
+  "summary": {
+    "seconds": 88.2788264999981,
+    "tokens": [
+      5,
+      8
+    ],
+    "unique_experts": 12,
+    "download_bytes": 149418380,
+    "download_seconds": 86.45817179998994
+  },
+  "model": "allenai/OLMoE-1B-7B-0924",
+  "revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5",
+  "torch": "2.12.0+cpu",
+  "tokenizers": "0.22.1",
+  "torch_threads": 1,
+  "source_dtype": "BF16",
+  "execution_dtype": "F32",
+  "tokenizer_sha256": "a094266ac6c4982efba277bc251349a5a6d6ad37efb39a2a90f53d8be2a40a40",
+  "embedding_ids": [
+    15,
+    34,
+    310,
+    476,
+    510,
+    789,
+    1355,
+    3894,
+    4217,
+    4382,
+    4797,
+    8467
+  ],
+  "artifacts": {
+    "embeddings": {
+      "file": "embeddings.safetensors",
+      "sha256": "7626c84b1960ac5a053ebe7270a995b4618ccf495dac519e7d7838551ce36b5b",
+      "bytes": 49376,
+      "names": [
+        "selected_embeddings"
+      ]
+    },
+    "attention": {
+      "file": "attention.safetensors",
+      "sha256": "04460a95b208a210e2cb5ca3bf69d476ec5b5e5858e0264b556033279425c9fd",
+      "bytes": 33555016,
+      "names": [
+        "model.layers.0.self_attn.q_proj.weight",
+        "model.layers.0.self_attn.k_proj.weight",
+        "model.layers.0.self_attn.v_proj.weight",
+        "model.layers.0.self_attn.o_proj.weight"
+      ]
+    },
+    "norms": {
+      "file": "norms.safetensors",
+      "sha256": "b5143c2e288ce517ca82d02d0bfcbd00cb43c9f8402893a55f3fc6fc866bc3f4",
+      "bytes": 16928,
+      "names": [
+        "model.layers.0.input_layernorm.weight",
+        "model.layers.0.post_attention_layernorm.weight",
+        "model.layers.0.self_attn.q_norm.weight",
+        "model.layers.0.self_attn.k_norm.weight"
+      ]
+    }
+  },
+  "samples": [
+    {
+      "name": "text-a",
+      "tokens": [
+        510,
+        8467,
+        310,
+        4797,
+        15
+      ],
+      "reference_seconds": 0.1212481000002299
+    },
+    {
+      "name": "text-b",
+      "tokens": [
+        34,
+        1355,
+        4382,
+        476,
+        3894,
+        4217,
+        789,
+        15
+      ],
+      "reference_seconds": 0.03967799999736599
+    }
+  ]
+}

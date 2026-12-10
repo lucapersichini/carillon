@@ -1,0 +1,39 @@
+# PERF-342: qwen36-node-read STAND_IN --drafted K --reps 10 --threads 2 --wire-int4 [--net 130], one Windows laptop, two performance cores (affinity mask 5), the stand-in of the real widths (8 layers, random draft
+# head), drafts forced. With --net 130 every message leaves through a modelled 1 Gbit/s card and arrives 130 us later (a model, not a network); without it the sums are answered with zeros at once. Best of 10 per way
+# (middle in brackets). "heads in turn": one writer's draft head after the other's; "drafting": as the program writes now (lanes, the heads a step at a time together).
+== forced drafts 2 --net 130
+2 conversations, a token each           : a round  11.60 ms (middle  12.25): layers   1.61 (0.80 a row of 2.0), draft heads  0.00 (middle  0.00), 246 KB sent
+2 conversations, drafting, no lanes     : a round  17.95 ms (middle  19.60): layers   6.18 (1.03 a row of 6.0), draft heads  4.95 (middle  4.96), 807 KB sent
+2 conversations, drafting, heads in turn: a round  17.98 ms (middle  18.45): layers   4.32 (0.72 a row of 6.0), draft heads  7.64 (middle  7.68), 799 KB sent
+2 conversations, drafting               : a round  15.25 ms (middle  15.54): layers   4.31 (0.72 a row of 6.0), draft heads  4.67 (middle  4.75), 799 KB sent
+3 conversations, a token each           : a round  17.28 ms (middle  18.89): layers   2.80 (0.93 a row of 3.0), draft heads  0.00 (middle  0.00), 369 KB sent
+3 conversations, drafting, no lanes     : a round  26.19 ms (middle  28.05): layers  13.68 (1.52 a row of 9.0), draft heads  5.71 (middle  6.21), 1199 KB sent
+3 conversations, drafting, heads in turn: a round  24.68 ms (middle  28.63): layers   6.21 (0.69 a row of 9.0), draft heads 11.17 (middle 12.50), 1199 KB sent
+3 conversations, drafting               : a round  20.13 ms (middle  22.78): layers   6.90 (0.77 a row of 9.0), draft heads  5.90 (middle  6.69), 1199 KB sent
+== forced drafts 1 --net 130
+2 conversations, a token each           : a round  11.77 ms (middle  17.39): layers   1.84 (0.92 a row of 2.0), draft heads  0.00 (middle  0.00), 246 KB sent
+2 conversations, drafting, no lanes     : a round  15.42 ms (middle  16.74): layers   6.96 (1.74 a row of 4.0), draft heads  2.79 (middle  2.69), 527 KB sent
+2 conversations, drafting, heads in turn: a round  13.76 ms (middle  14.62): layers   3.34 (0.84 a row of 4.0), draft heads  3.95 (middle  4.31), 522 KB sent
+2 conversations, drafting               : a round  12.70 ms (middle  13.21): layers   3.80 (0.95 a row of 4.0), draft heads  2.56 (middle  2.62), 522 KB sent
+3 conversations, a token each           : a round  17.75 ms (middle  18.66): layers   3.99 (1.33 a row of 3.0), draft heads  0.00 (middle  0.00), 369 KB sent
+3 conversations, drafting, no lanes     : a round  18.30 ms (middle  18.65): layers   9.22 (1.54 a row of 6.0), draft heads  3.08 (middle  3.36), 784 KB sent
+3 conversations, drafting, heads in turn: a round  17.40 ms (middle  18.24): layers   5.04 (0.84 a row of 6.0), draft heads  5.93 (middle  6.24), 784 KB sent
+3 conversations, drafting               : a round  14.91 ms (middle  15.89): layers   5.16 (0.86 a row of 6.0), draft heads  3.12 (middle  3.14), 784 KB sent
+== forced drafts 2
+2 conversations, a token each           : a round   3.29 ms (middle   3.46): layers   2.13 (1.07 a row of 2.0), draft heads  0.00 (middle  0.00)
+2 conversations, drafting, no lanes     : a round  13.49 ms (middle  14.04): layers   7.57 (1.26 a row of 6.0), draft heads  2.32 (middle  2.36)
+2 conversations, drafting, heads in turn: a round  11.78 ms (middle  12.00): layers   5.67 (0.94 a row of 6.0), draft heads  3.07 (middle  3.16)
+2 conversations, drafting               : a round  10.74 ms (middle  11.22): layers   5.55 (0.93 a row of 6.0), draft heads  2.28 (middle  2.49)
+3 conversations, a token each           : a round   4.52 ms (middle   4.66): layers   2.99 (1.00 a row of 3.0), draft heads  0.00 (middle  0.00)
+3 conversations, drafting, no lanes     : a round  19.08 ms (middle  19.64): layers  11.35 (1.26 a row of 9.0), draft heads  3.16 (middle  3.28)
+3 conversations, drafting, heads in turn: a round  16.60 ms (middle  17.07): layers   7.99 (0.89 a row of 9.0), draft heads  4.39 (middle  4.54)
+3 conversations, drafting               : a round  15.20 ms (middle  15.92): layers   8.07 (0.90 a row of 9.0), draft heads  3.20 (middle  3.22)
+== forced drafts 1
+2 conversations, a token each           : a round   3.30 ms (middle   3.59): layers   2.21 (1.10 a row of 2.0), draft heads  0.00 (middle  0.00)
+2 conversations, drafting, no lanes     : a round   9.17 ms (middle   9.80): layers   5.07 (1.27 a row of 4.0), draft heads  1.21 (middle  1.19)
+2 conversations, drafting, heads in turn: a round   7.97 ms (middle   8.32): layers   4.02 (1.00 a row of 4.0), draft heads  1.61 (middle  1.59)
+2 conversations, drafting               : a round   7.47 ms (middle   7.91): layers   4.01 (1.00 a row of 4.0), draft heads  1.21 (middle  1.31)
+3 conversations, a token each           : a round   4.65 ms (middle   5.15): layers   2.99 (1.00 a row of 3.0), draft heads  0.00 (middle  0.00)
+3 conversations, drafting, no lanes     : a round  13.15 ms (middle  13.64): layers   8.24 (1.37 a row of 6.0), draft heads  1.76 (middle  1.59)
+3 conversations, drafting, heads in turn: a round  10.79 ms (middle  11.36): layers   5.49 (0.91 a row of 6.0), draft heads  2.25 (middle  2.40)
+3 conversations, drafting               : a round  10.48 ms (middle  11.13): layers   5.67 (0.94 a row of 6.0), draft heads  1.67 (middle  1.76)

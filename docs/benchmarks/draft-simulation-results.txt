@@ -1,0 +1,42 @@
+Token drafters on real greedy continuations, in tokens a second of the stack of ADR 0101 (2026-11-19, PERF-185).
+Why: 70 tokens a second for one user needs several tokens a pass, and the stack's number was computed from a per-position acceptance p assumed or taken from PERF-165 (4.23 tokens a pass on code, which "repeats one template"). This measures what a draft that costs nothing (a lookup in the text so far) really gives, on realistic continuations, in the stack's own costs.
+How: docs/benchmarks/draft-generate.py (Qwen3-0.6B, float32, greedy: 192 new tokens after the first 640 tokens of ten repository files from a marker on: 4 Rust and Python sources, 2 JSON files, 2 tables, one structured ADR section, one prose ADR section) wrote draft-simulation-drafts.json (the prompts and the continuations as token ids); docs/benchmarks/draft-simulate.py replays them: at every position a pass sends the last token and k drafted tokens (k + 1 rows), the model confirms the longest prefix of the drafts equal to its own continuation and adds one token, the pass costs `stacked_pass_ms(k + 1)` of hybrid-70-budget.py (16 PCs, butterfly, the lean path measured in PERF-183, AES-128, overlap of compute and exchange; the second table also with the 2-byte wire); at most 8 rows. Drafters, all exact (a wrong draft only costs rows): `no draft`; `repo_today` (the repository's RepetitionDrafter, n from 4 down to 1, the latest occurrence, always 5 drafts when anything matches); `repo_long` (the same with n up to 32 and 7 drafts; the same as `longest_best`: the earlier position with the longest match, 7 drafts); `rule_k` (longest_best with the number of drafts set by the match length: 7 from 8 tokens, 5 from 5, 3 from 3, 2 from 2, none below); `cost_aware` (longest_best with the number of drafts that maximizes the expected tokens a millisecond, from the acceptance of the OTHER nine prompts: leave-one-out); `oracle_k` (exactly the number of drafts that will be confirmed: the ceiling of any rule for the number of drafts with this source of guesses).
+MEASURED / DERIVED: the continuations are measured (Qwen3-0.6B); the tokens a second are derived (the stack's pass times, no wire, a free draft, PC software only).
+RESULTS, tokens a second overall (kinds: code 4 prompts, data 2, table 2, doc 1, prose 1): exact stack: no draft 26.1; repo_today 25.2 (a LOSS: code 21.1 and table 20.8 against 26.1, a win only on data and text that loops); repo_long 22.6; rule_k 32.1; cost_aware 35.8 (code 31.6, table 31.3); oracle_k 43.8 (code 38.9). With the 2-byte wire: no draft 26.1; repo_today 34.8; repo_long 32.4; rule_k 40.7; cost_aware 43.6 (code 36.9, table 36.5); oracle_k 53.6 (code 44.7). Tokens a pass of the source: 2.78 at best (its ceiling), 2.06 to 2.5 as the drafters use it; per-position acceptance when it proposes 0.35 (repo_today), 0.67 (cost_aware, exact) against 0.86 of PERF-165's code.
+READING: (1) in this stack a row is not cheap (about 14 ms a token for each further row on the exchange, 5 for the owner), so a draft that always sends 5 or 7 guesses LOSES to no draft on code and tables in the exact stack: the number of drafts must follow the cost and the confidence (cost-aware 35.8 against 26.1: 37 percent more than no draft, 42 percent more than today's drafter); (2) the source of guesses, a lookup in the text so far, supplies at most 2.78 tokens a pass on this set: whatever rule decides the number of drafts the stack ends at 43.8 exact and 53.6 with the 2-byte wire: 70 is out of reach for this source of guesses; (3) the 70 of ADR 0101 needed a per-position acceptance of 0.95; this source gives 0.67 where it proposes, and PERF-165's 0.86 on code was one repeated template.
+CAVEAT, read it: the target is a 0.6B model, not the Nemotron. A small model's greedy decoding often loops: the share of 8-token windows of the continuation that already occurred is 87 percent in the prose prompt, 75 in the structured ADR one, 95 in the JSON lines, 56 in two of the code and data prompts, and only 4 to 26 percent in the other code and table prompts; the 'prose' and 'doc' columns are therefore inflated by loops and say nothing about real prose; the code and table columns are closer to the point. Ten prompts of 192 tokens, one model, no repeat. A larger model loops less and may copy more faithfully in code. A real deployment's prompts (templates, system prompts, records) and a lookup over earlier requests (a persistent suffix index) could raise the source's ceiling: not simulated, no data.
+======== SIMULATION OUTPUT ========
+prompts: rust_expert (code), rust_speculation (code), rust_bench (code), python_budget (code), json_census (data), json_lines (data), md_index (table), txt_table (table), adr_structured (doc), prose_adr (prose)
+
+=== exact stack: tokens a second (the draft is free; PC software only, no wire) by text kind, then overall ===
+drafter                            code     data      doc    prose    table   overall | tok/pass   rows   p-hat
+no draft                           26.1     26.1     26.1     26.1     26.1      26.1 |   1.00   1.00   0.000
+repo_today (n<=4, 5 drafts)        21.1     35.5     35.2     36.7     20.8      25.2 |   2.50   5.26   0.352
+repo_long (n<=32, 7 drafts)        18.1     37.9     33.1     34.8     18.1      22.6 |   2.78   6.79   0.308
+longest_best (7 drafts)            18.1     37.9     33.1     34.8     18.1      22.6 |   2.78   6.79   0.308
+rule_k (by match length)           28.5     42.3     41.6     47.7     25.3      32.1 |   2.27   3.32   0.547
+cost_aware (leave-one-out)         31.6     44.2     45.0     47.7     31.3      35.8 |   2.06   2.58   0.674
+oracle_k (ceiling)                 38.9     52.3     49.6     50.9     42.3      43.8 |   2.78   2.78   1.000
+
+=== with 2-byte wire: tokens a second (the draft is free; PC software only, no wire) by text kind, then overall ===
+drafter                            code     data      doc    prose    table   overall | tok/pass   rows   p-hat
+no draft                           26.1     26.1     26.1     26.1     26.1      26.1 |   1.00   1.00   0.000
+repo_today (n<=4, 5 drafts)        28.7     50.0     49.1     51.4     29.4      34.8 |   2.50   5.26   0.352
+repo_long (n<=32, 7 drafts)        25.6     55.5     47.8     50.7     26.6      32.4 |   2.78   6.79   0.308
+longest_best (7 drafts)            25.6     55.5     47.8     50.7     26.6      32.4 |   2.78   6.79   0.308
+rule_k (by match length)           33.9     58.7     55.0     64.4     33.4      40.7 |   2.27   3.32   0.547
+cost_aware (leave-one-out)         36.9     59.8     59.1     64.3     36.5      43.6 |   2.29   3.13   0.604
+oracle_k (ceiling)                 44.7     72.0     65.6     68.7     50.6      53.6 |   2.78   2.78   1.000
+
+
+======== HOW REPETITIVE EACH CONTINUATION IS (share of its 8-token windows already seen in the prompt or earlier in the continuation) ========
+rust_expert        code   repeated 8-grams in the continuation:  11.9%   preview: ' down) are read in the order of the up rows, and the down rows are rea'
+rust_speculation   code   repeated 8-grams in the continuation:  20.0%   preview: ' keeps the longest\\n/// prediction that it could have made, and the fir'
+rust_bench         code   repeated 8-grams in the continuation:  55.7%   preview: '_t{tokens}"),\\n                    Kind::LayerMesh,\\n                   '
+python_budget      code   repeated 8-grams in the continuation:   4.3%   preview: ' 1\\n        owner = owner * (16.0 / lanes) / bandwidth\\n    return sync '
+json_census        data   repeated 8-grams in the continuation:  55.7%   preview: ',\\n   "first": [\\n    "backbone.layers.0.conv1d",\\n    "backbone.layers.1'
+json_lines         data   repeated 8-grams in the continuation:  95.1%   preview: '":3000,"min":123.4,"p10":150.1,"p50":177.1,"p90":218.9,"p99":261.5,"me'
+md_index           table  repeated 8-grams in the continuation:  26.5%   preview: '.048 / 32,768 positions, 1.04 / 1.22, 0.67 / 0.92, 0.65 / 0.89, 0.68 /'
+txt_table          table  repeated 8-grams in the continuation:  15.1%   preview: '3 (worst node 2421.5) |  0.58 |  0.49\\n      8      7 |    4325.3 |    '
+adr_structured     doc    repeated 8-grams in the continuation:  75.1%   preview: '1.7 ms. The total time for a pass is 12 + 4 + 26 + 1.7 + 1.7 = 45 ms. '
+prose_adr          prose  repeated 8-grams in the continuation:  87.0%   preview: '0 MB/s), and the ceiling is the number of tokens per synchronisation. '

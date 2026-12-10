@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-24",
+  "scope": "repository maintenance, not inference",
+  "private": true,
+  "initial_branches_verified": 41,
+  "initial_remote_audit": {
+    "commits": 90,
+    "json_blobs_valid": 125,
+    "matching_objects": 0
+  },
+  "local_checks": [
+    "format",
+    "workspace build",
+    "workspace tests",
+    "all-target Clippy"
+  ],
+  "local_check_durations_seconds": null,
+  "integration_ci": {
+    "run_id": 40129132867,
+    "head": "d770f82de04e2efc55ea5c6bb64bf7cd55b75121",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "windows-etw",
+        "conclusion": "success",
+        "seconds": 282.0
+      },
+      {
+        "name": "windows-lab-evidence",
+        "conclusion": "success",
+        "seconds": 14.0
+      },
+      {
+        "name": "check",
+        "conclusion": "success",
+        "seconds": 179.0
+      }
+    ],
+    "windows_etw_test_step_seconds": 109.0,
+    "windows_etw_test_harness_seconds": 2.69,
+    "windows_etw_tests_passed": 98,
+    "workspace_tests_passed": 247,
+    "windows_etw_cargo_reported_build_seconds": 106
+  },
+  "limits": [
+    "Job walls overlap; do not sum as elapsed critical path.",
+    "New hosted repository cache state and runner load are uncontrolled.",
+    "Local toolchain recovery and approval interruption durations were not measured.",
+    "Deletion verified for ordinary repository access, not platform backups or independent clones.",
+    "Private-plan branch protection unavailable; PR convention is not server-enforced."
+  ],
+  "retired_repository_deletion": {
+    "performed_by": "repository owner",
+    "verified_date": "2026-10-24",
+    "authenticated_api_status": 404,
+    "new_repository_identity_and_private_visibility_verified": true,
+    "platform_backup_erasure_verified": false
+  }
+}

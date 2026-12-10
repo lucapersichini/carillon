@@ -1,0 +1,1720 @@
+{
+  "utc": "2026-10-22T06:41:19.3371001Z",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+  "ram_bytes": 34029125632,
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "rust": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "backend": "reference-rust-f32",
+  "quantization": "none",
+  "transport": "tls13-mtls",
+  "persistent": true,
+  "network": "two processes on one Windows host; TCP loopback",
+  "page_cache": "uncontrolled; first invocation has empty application RAM caches",
+  "iterations": 20,
+  "storage_inventory": [
+    {
+      "FriendlyName": "NVMe 2400A NVMe Micron 512GB",
+      "MediaType": "SSD",
+      "BusType": "NVMe"
+    },
+    {
+      "FriendlyName": "KIOXIA-E XCERIA SATA SSD",
+      "MediaType": "SSD",
+      "BusType": "USB"
+    }
+  ],
+  "measurements": [
+    {
+      "input_size": 32,
+      "hidden_size": 128,
+      "experts": 16,
+      "top_k": 2,
+      "seed": 42,
+      "remote_experts": 2,
+      "cache_budget_mib": 1.0,
+      "expert_payload_bytes": 33408,
+      "local_reference_us": 10.1,
+      "ram_cache_cold_us": 10220.699999999999,
+      "warm_mean_us": 831.8157894736842,
+      "max_abs_error": 0.0,
+      "session_final": {
+        "connections": 1,
+        "requests": 60,
+        "reused_requests": 59,
+        "failures": 0
+      },
+      "client_final": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "server_final": {
+        "hits": 38,
+        "misses": 2,
+        "loads": 2,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 66852,
+        "resident_bytes": 66816,
+        "peak_payload_bytes": 66816
+      },
+      "runs": [
+        {
+          "command": "run-distributed",
+          "iteration": 0,
+          "transport": "tls13-mtls",
+          "elapsed_us": 10220.699999999999,
+          "remote_experts": 2,
+          "discovery_us": 4229.9,
+          "execution_us": 5985.9,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 3,
+            "reused_requests": 2,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 1,
+          "transport": "tls13-mtls",
+          "elapsed_us": 2560.7999999999997,
+          "remote_experts": 2,
+          "discovery_us": 84.3,
+          "execution_us": 2473.7000000000003,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 6,
+            "reused_requests": 5,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 2,
+          "transport": "tls13-mtls",
+          "elapsed_us": 2567.7,
+          "remote_experts": 2,
+          "discovery_us": 96.89999999999999,
+          "execution_us": 2468.9,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 9,
+            "reused_requests": 8,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 3,
+          "transport": "tls13-mtls",
+          "elapsed_us": 1772.3999999999999,
+          "remote_experts": 2,
+          "discovery_us": 140,
+          "execution_us": 1630.6000000000001,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 12,
+            "reused_requests": 11,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 4,
+          "transport": "tls13-mtls",
+          "elapsed_us": 770.8,
+          "remote_experts": 2,
+          "discovery_us": 195.60000000000002,
+          "execution_us": 573.4,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 15,
+            "reused_requests": 14,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 5,
+          "transport": "tls13-mtls",
+          "elapsed_us": 502.5,
+          "remote_experts": 2,
+          "discovery_us": 102.30000000000001,
+          "execution_us": 398.59999999999997,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 18,
+            "reused_requests": 17,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 6,
+          "transport": "tls13-mtls",
+          "elapsed_us": 487.9,
+          "remote_experts": 2,
+          "discovery_us": 120.7,
+          "execution_us": 365.4,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 21,
+            "reused_requests": 20,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 7,
+          "transport": "tls13-mtls",
+          "elapsed_us": 335.6,
+          "remote_experts": 2,
+          "discovery_us": 58.400000000000006,
+          "execution_us": 276,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 24,
+            "reused_requests": 23,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 8,
+          "transport": "tls13-mtls",
+          "elapsed_us": 322.29999999999995,
+          "remote_experts": 2,
+          "discovery_us": 91.19999999999999,
+          "execution_us": 230,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 27,
+            "reused_requests": 26,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 9,
+          "transport": "tls13-mtls",
+          "elapsed_us": 771.8,
+          "remote_experts": 2,
+          "discovery_us": 40.599999999999994,
+          "execution_us": 730.4,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 30,
+            "reused_requests": 29,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 10,
+          "transport": "tls13-mtls",
+          "elapsed_us": 345.7,
+          "remote_experts": 2,
+          "discovery_us": 44.1,
+          "execution_us": 300.9,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 33,
+            "reused_requests": 32,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 11,
+          "transport": "tls13-mtls",
+          "elapsed_us": 349.8,
+          "remote_experts": 2,
+          "discovery_us": 38.699999999999996,
+          "execution_us": 310.40000000000003,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 36,
+            "reused_requests": 35,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 12,
+          "transport": "tls13-mtls",
+          "elapsed_us": 833.4,
+          "remote_experts": 2,
+          "discovery_us": 38.4,
+          "execution_us": 794,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 39,
+            "reused_requests": 38,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 13,
+          "transport": "tls13-mtls",
+          "elapsed_us": 982,
+          "remote_experts": 2,
+          "discovery_us": 176.3,
+          "execution_us": 803.2,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 42,
+            "reused_requests": 41,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 14,
+          "transport": "tls13-mtls",
+          "elapsed_us": 1098.8,
+          "remote_experts": 2,
+          "discovery_us": 146.60000000000002,
+          "execution_us": 950.0999999999999,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 45,
+            "reused_requests": 44,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 15,
+          "transport": "tls13-mtls",
+          "elapsed_us": 692.6,
+          "remote_experts": 2,
+          "discovery_us": 167.4,
+          "execution_us": 522.9,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 48,
+            "reused_requests": 47,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 16,
+          "transport": "tls13-mtls",
+          "elapsed_us": 523.8000000000001,
+          "remote_experts": 2,
+          "discovery_us": 98.4,
+          "execution_us": 423.4,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 51,
+            "reused_requests": 50,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 17,
+          "transport": "tls13-mtls",
+          "elapsed_us": 312.7,
+          "remote_experts": 2,
+          "discovery_us": 39.3,
+          "execution_us": 272.8,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 54,
+            "reused_requests": 53,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 18,
+          "transport": "tls13-mtls",
+          "elapsed_us": 307.5,
+          "remote_experts": 2,
+          "discovery_us": 38.5,
+          "execution_us": 268.2,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 57,
+            "reused_requests": 56,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 19,
+          "transport": "tls13-mtls",
+          "elapsed_us": 266.40000000000003,
+          "remote_experts": 2,
+          "discovery_us": 40.3,
+          "execution_us": 225.3,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 60,
+            "reused_requests": 59,
+            "failures": 0
+          }
+        }
+      ]
+    },
+    {
+      "input_size": 128,
+      "hidden_size": 512,
+      "experts": 16,
+      "top_k": 2,
+      "seed": 42,
+      "remote_experts": 2,
+      "cache_budget_mib": 2.0,
+      "expert_payload_bytes": 526848,
+      "local_reference_us": 206,
+      "ram_cache_cold_us": 8814.4,
+      "warm_mean_us": 689.1578947368422,
+      "max_abs_error": 0.0,
+      "session_final": {
+        "connections": 1,
+        "requests": 60,
+        "reused_requests": 59,
+        "failures": 0
+      },
+      "client_final": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "server_final": {
+        "hits": 38,
+        "misses": 2,
+        "loads": 2,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 1053732,
+        "resident_bytes": 1053696,
+        "peak_payload_bytes": 1053696
+      },
+      "runs": [
+        {
+          "command": "run-distributed",
+          "iteration": 0,
+          "transport": "tls13-mtls",
+          "elapsed_us": 8814.4,
+          "remote_experts": 2,
+          "discovery_us": 3545.8,
+          "execution_us": 5263.2,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 3,
+            "reused_requests": 2,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 1,
+          "transport": "tls13-mtls",
+          "elapsed_us": 2256.1,
+          "remote_experts": 2,
+          "discovery_us": 97.10000000000001,
+          "execution_us": 2155.9,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 6,
+            "reused_requests": 5,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 2,
+          "transport": "tls13-mtls",
+          "elapsed_us": 2263.2,
+          "remote_experts": 2,
+          "discovery_us": 147.60000000000002,
+          "execution_us": 2112.6,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 9,
+            "reused_requests": 8,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 3,
+          "transport": "tls13-mtls",
+          "elapsed_us": 1349.1,
+          "remote_experts": 2,
+          "discovery_us": 60.6,
+          "execution_us": 1286.4,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 12,
+            "reused_requests": 11,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 4,
+          "transport": "tls13-mtls",
+          "elapsed_us": 449.1,
+          "remote_experts": 2,
+          "discovery_us": 70.8,
+          "execution_us": 376.7,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 15,
+            "reused_requests": 14,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 5,
+          "transport": "tls13-mtls",
+          "elapsed_us": 396.5,
+          "remote_experts": 2,
+          "discovery_us": 50.4,
+          "execution_us": 344.7,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 18,
+            "reused_requests": 17,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 6,
+          "transport": "tls13-mtls",
+          "elapsed_us": 409.1,
+          "remote_experts": 2,
+          "discovery_us": 72.39999999999999,
+          "execution_us": 335.2,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 21,
+            "reused_requests": 20,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 7,
+          "transport": "tls13-mtls",
+          "elapsed_us": 552.7,
+          "remote_experts": 2,
+          "discovery_us": 75.2,
+          "execution_us": 476.1,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 24,
+            "reused_requests": 23,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 8,
+          "transport": "tls13-mtls",
+          "elapsed_us": 501.6,
+          "remote_experts": 2,
+          "discovery_us": 73.5,
+          "execution_us": 426.5,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 27,
+            "reused_requests": 26,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 9,
+          "transport": "tls13-mtls",
+          "elapsed_us": 531.6999999999999,
+          "remote_experts": 2,
+          "discovery_us": 95.3,
+          "execution_us": 434.5,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 30,
+            "reused_requests": 29,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 10,
+          "transport": "tls13-mtls",
+          "elapsed_us": 468.6,
+          "remote_experts": 2,
+          "discovery_us": 61.9,
+          "execution_us": 405.2,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 33,
+            "reused_requests": 32,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 11,
+          "transport": "tls13-mtls",
+          "elapsed_us": 381.5,
+          "remote_experts": 2,
+          "discovery_us": 50.800000000000004,
+          "execution_us": 329.5,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 36,
+            "reused_requests": 35,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 12,
+          "transport": "tls13-mtls",
+          "elapsed_us": 412.90000000000003,
+          "remote_experts": 2,
+          "discovery_us": 71.4,
+          "execution_us": 340.29999999999995,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 39,
+            "reused_requests": 38,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 13,
+          "transport": "tls13-mtls",
+          "elapsed_us": 421.2,
+          "remote_experts": 2,
+          "discovery_us": 53.8,
+          "execution_us": 366.1,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 42,
+            "reused_requests": 41,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 14,
+          "transport": "tls13-mtls",
+          "elapsed_us": 400.7,
+          "remote_experts": 2,
+          "discovery_us": 71.5,
+          "execution_us": 327.8,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 45,
+            "reused_requests": 44,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 15,
+          "transport": "tls13-mtls",
+          "elapsed_us": 413.6,
+          "remote_experts": 2,
+          "discovery_us": 70.8,
+          "execution_us": 341.5,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 48,
+            "reused_requests": 47,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 16,
+          "transport": "tls13-mtls",
+          "elapsed_us": 574.3000000000001,
+          "remote_experts": 2,
+          "discovery_us": 51.1,
+          "execution_us": 521.5,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 51,
+            "reused_requests": 50,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 17,
+          "transport": "tls13-mtls",
+          "elapsed_us": 407.2,
+          "remote_experts": 2,
+          "discovery_us": 55.6,
+          "execution_us": 350,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 54,
+            "reused_requests": 53,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 18,
+          "transport": "tls13-mtls",
+          "elapsed_us": 427.9,
+          "remote_experts": 2,
+          "discovery_us": 73.80000000000001,
+          "execution_us": 352.6,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 57,
+            "reused_requests": 56,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 19,
+          "transport": "tls13-mtls",
+          "elapsed_us": 477,
+          "remote_experts": 2,
+          "discovery_us": 62.8,
+          "execution_us": 412.5,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          },
+          "session": {
+            "connections": 1,
+            "requests": 60,
+            "reused_requests": 59,
+            "failures": 0
+          }
+        }
+      ]
+    },
+    {
+      "input_size": 512,
+      "hidden_size": 2048,
+      "experts": 16,
+      "top_k": 2,
+      "seed": 42,
+      "remote_experts": 1,
+      "cache_budget_mib": 17.0,
+      "expert_payload_bytes": 8398848,
+      "local_reference_us": 2740.1,
+      "ram_cache_cold_us": 50563.799999999996,
+      "warm_mean_us": 3218.168421052632,
+      "max_abs_error": 0.0,
+      "session_final": {
+        "connections": 1,
+        "requests": 40,
+        "reused_requests": 39,
+        "failures": 0
+      },
+      "client_final": {
+        "hits": 19,
+        "misses": 1,
+        "loads": 1,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 8398866,
+        "resident_bytes": 8398848,
+        "peak_payload_bytes": 8398848
+      },
+      "server_final": {
+        "hits": 19,
+        "misses": 1,
+        "loads": 1,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 8398866,
+        "resident_bytes": 8398848,
+        "peak_payload_bytes": 8398848
+      },
+      "runs": [
+        {
+          "command": "run-distributed",
+          "iteration": 0,
+          "transport": "tls13-mtls",
+          "elapsed_us": 50563.799999999996,
+          "remote_experts": 1,
+          "discovery_us": 3118.9,
+          "execution_us": 47436.2,
+          "cache": {
+            "hits": 0,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          },
+          "session": {
+            "connections": 1,
+            "requests": 2,
+            "reused_requests": 1,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 1,
+          "transport": "tls13-mtls",
+          "elapsed_us": 11747.300000000001,
+          "remote_experts": 1,
+          "discovery_us": 213.7,
+          "execution_us": 11524.400000000001,
+          "cache": {
+            "hits": 1,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          },
+          "session": {
+            "connections": 1,
+            "requests": 4,
+            "reused_requests": 3,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 2,
+          "transport": "tls13-mtls",
+          "elapsed_us": 3622.5,
+          "remote_experts": 1,
+          "discovery_us": 137.2,
+          "execution_us": 3478.2,
+          "cache": {
+            "hits": 2,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          },
+          "session": {
+            "connections": 1,
+            "requests": 6,
+            "reused_requests": 5,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 3,
+          "transport": "tls13-mtls",
+          "elapsed_us": 2987.3,
+          "remote_experts": 1,
+          "discovery_us": 140.9,
+          "execution_us": 2841,
+          "cache": {
+            "hits": 3,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          },
+          "session": {
+            "connections": 1,
+            "requests": 8,
+            "reused_requests": 7,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 4,
+          "transport": "tls13-mtls",
+          "elapsed_us": 3014,
+          "remote_experts": 1,
+          "discovery_us": 97.89999999999999,
+          "execution_us": 2909.6,
+          "cache": {
+            "hits": 4,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          },
+          "session": {
+            "connections": 1,
+            "requests": 10,
+            "reused_requests": 9,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 5,
+          "transport": "tls13-mtls",
+          "elapsed_us": 3204.1,
+          "remote_experts": 1,
+          "discovery_us": 255.7,
+          "execution_us": 2942.9,
+          "cache": {
+            "hits": 5,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          },
+          "session": {
+            "connections": 1,
+            "requests": 12,
+            "reused_requests": 11,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 6,
+          "transport": "tls13-mtls",
+          "elapsed_us": 3185.6,
+          "remote_experts": 1,
+          "discovery_us": 102.10000000000001,
+          "execution_us": 3076.9,
+          "cache": {
+            "hits": 6,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          },
+          "session": {
+            "connections": 1,
+            "requests": 14,
+            "reused_requests": 13,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 7,
+          "transport": "tls13-mtls",
+          "elapsed_us": 2543.7,
+          "remote_experts": 1,
+          "discovery_us": 89.6,
+          "execution_us": 2448.3,
+          "cache": {
+            "hits": 7,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          },
+          "session": {
+            "connections": 1,
+            "requests": 16,
+            "reused_requests": 15,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 8,
+          "transport": "tls13-mtls",
+          "elapsed_us": 2283.7000000000003,
+          "remote_experts": 1,
+          "discovery_us": 116.3,
+          "execution_us": 2160.5,
+          "cache": {
+            "hits": 8,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          },
+          "session": {
+            "connections": 1,
+            "requests": 18,
+            "reused_requests": 17,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 9,
+          "transport": "tls13-mtls",
+          "elapsed_us": 2391.9,
+          "remote_experts": 1,
+          "discovery_us": 93.2,
+          "execution_us": 2292.7,
+          "cache": {
+            "hits": 9,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          },
+          "session": {
+            "connections": 1,
+            "requests": 20,
+            "reused_requests": 19,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 10,
+          "transport": "tls13-mtls",
+          "elapsed_us": 2945.3,
+          "remote_experts": 1,
+          "discovery_us": 241.6,
+          "execution_us": 2693.5,
+          "cache": {
+            "hits": 10,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          },
+          "session": {
+            "connections": 1,
+            "requests": 22,
+            "reused_requests": 21,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 11,
+          "transport": "tls13-mtls",
+          "elapsed_us": 2407,
+          "remote_experts": 1,
+          "discovery_us": 111.60000000000001,
+          "execution_us": 2288.9,
+          "cache": {
+            "hits": 11,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          },
+          "session": {
+            "connections": 1,
+            "requests": 24,
+            "reused_requests": 23,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 12,
+          "transport": "tls13-mtls",
+          "elapsed_us": 2424.1000000000004,
+          "remote_experts": 1,
+          "discovery_us": 93.7,
+          "execution_us": 2324.2,
+          "cache": {
+            "hits": 12,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          },
+          "session": {
+            "connections": 1,
+            "requests": 26,
+            "reused_requests": 25,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 13,
+          "transport": "tls13-mtls",
+          "elapsed_us": 3058.1,
+          "remote_experts": 1,
+          "discovery_us": 178.8,
+          "execution_us": 2872.7000000000003,
+          "cache": {
+            "hits": 13,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          },
+          "session": {
+            "connections": 1,
+            "requests": 28,
+            "reused_requests": 27,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 14,
+          "transport": "tls13-mtls",
+          "elapsed_us": 2386.3,
+          "remote_experts": 1,
+          "discovery_us": 113.6,
+          "execution_us": 2265.8,
+          "cache": {
+            "hits": 14,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          },
+          "session": {
+            "connections": 1,
+            "requests": 30,
+            "reused_requests": 29,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 15,
+          "transport": "tls13-mtls",
+          "elapsed_us": 2275,
+          "remote_experts": 1,
+          "discovery_us": 84.7,
+          "execution_us": 2185.1000000000004,
+          "cache": {
+            "hits": 15,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          },
+          "session": {
+            "connections": 1,
+            "requests": 32,
+            "reused_requests": 31,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 16,
+          "transport": "tls13-mtls",
+          "elapsed_us": 2653.2999999999997,
+          "remote_experts": 1,
+          "discovery_us": 69.4,
+          "execution_us": 2578.2999999999997,
+          "cache": {
+            "hits": 16,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          },
+          "session": {
+            "connections": 1,
+            "requests": 34,
+            "reused_requests": 33,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 17,
+          "transport": "tls13-mtls",
+          "elapsed_us": 2365.7999999999997,
+          "remote_experts": 1,
+          "discovery_us": 98.2,
+          "execution_us": 2262,
+          "cache": {
+            "hits": 17,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          },
+          "session": {
+            "connections": 1,
+            "requests": 36,
+            "reused_requests": 35,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 18,
+          "transport": "tls13-mtls",
+          "elapsed_us": 2271.1,
+          "remote_experts": 1,
+          "discovery_us": 88.5,
+          "execution_us": 2177,
+          "cache": {
+            "hits": 18,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          },
+          "session": {
+            "connections": 1,
+            "requests": 38,
+            "reused_requests": 37,
+            "failures": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 19,
+          "transport": "tls13-mtls",
+          "elapsed_us": 3379.1,
+          "remote_experts": 1,
+          "discovery_us": 102.7,
+          "execution_us": 3269.7999999999997,
+          "cache": {
+            "hits": 19,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          },
+          "session": {
+            "connections": 1,
+            "requests": 40,
+            "reused_requests": 39,
+            "failures": 0
+          }
+        }
+      ]
+    }
+  ]
+}

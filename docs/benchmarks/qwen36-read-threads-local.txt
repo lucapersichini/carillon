@@ -1,0 +1,52 @@
+PERF-325, 2026-12-03 evening: one node's share reading a prompt, one laptop (cores of two kinds, other work at times). Program: cargo run --release -p mesh-model --example qwen36-node-read -- STANDIN
+--tokens 4096 --reps 3 --threads N --wire-int4 (node 0 of 16 of a stand-in of 8 layers at the real widths, no network: the exchange answers zeros; integer kernel, 8-bit cache, no draft head; passes of 1,024).
+Three rounds, in each: one thread; two threads; two programs of one thread each AT THE SAME TIME (a and b).
+
+-- round 1, one thread --
+rep 0: 4096 tokens in 3.73 s alone; mixer 1599 ms, experts 1286 ms, exchange 734 ms, total 3724 ms
+rep 1: 4096 tokens in 3.78 s alone; mixer 1629 ms, experts 1296 ms, exchange 743 ms, total 3775 ms
+rep 2: 4096 tokens in 3.95 s alone; mixer 1713 ms, experts 1359 ms, exchange 765 ms, total 3947 ms
+-- round 1, two threads --
+rep 0: 4096 tokens in 3.02 s alone; mixer 1277 ms, experts 883 ms, exchange 746 ms, total 3017 ms
+rep 1: 4096 tokens in 3.10 s alone; mixer 1313 ms, experts 891 ms, exchange 774 ms, total 3095 ms
+rep 2: 4096 tokens in 3.06 s alone; mixer 1316 ms, experts 879 ms, exchange 752 ms, total 3061 ms
+-- round 1, one thread, a (with b) --
+rep 0: 4096 tokens in 4.94 s alone; mixer 2152 ms, experts 1668 ms, exchange 963 ms, total 4933 ms
+rep 1: 4096 tokens in 4.89 s alone; mixer 2155 ms, experts 1647 ms, exchange 937 ms, total 4883 ms
+rep 2: 4096 tokens in 4.97 s alone; mixer 2183 ms, experts 1680 ms, exchange 955 ms, total 4963 ms
+-- round 1, one thread, b (with a) --
+rep 0: 4096 tokens in 4.93 s alone; mixer 2115 ms, experts 1692 ms, exchange 972 ms, total 4922 ms
+rep 1: 4096 tokens in 4.88 s alone; mixer 2145 ms, experts 1657 ms, exchange 929 ms, total 4876 ms
+rep 2: 4096 tokens in 4.96 s alone; mixer 2182 ms, experts 1718 ms, exchange 914 ms, total 4962 ms
+-- round 2, one thread --
+rep 0: 4096 tokens in 4.35 s alone; mixer 1955 ms, experts 1485 ms, exchange 799 ms, total 4351 ms
+rep 1: 4096 tokens in 4.38 s alone; mixer 1979 ms, experts 1486 ms, exchange 803 ms, total 4381 ms
+rep 2: 4096 tokens in 4.40 s alone; mixer 1963 ms, experts 1512 ms, exchange 809 ms, total 4396 ms
+-- round 2, two threads --
+rep 0: 4096 tokens in 3.92 s alone; mixer 1747 ms, experts 1099 ms, exchange 941 ms, total 3921 ms
+rep 1: 4096 tokens in 4.11 s alone; mixer 1838 ms, experts 1144 ms, exchange 985 ms, total 4108 ms
+rep 2: 4096 tokens in 3.67 s alone; mixer 1625 ms, experts 1047 ms, exchange 874 ms, total 3670 ms
+-- round 2, one thread, a (with b) --
+rep 0: 4096 tokens in 5.96 s alone; mixer 2666 ms, experts 1972 ms, exchange 1163 ms, total 5962 ms
+rep 1: 4096 tokens in 6.59 s alone; mixer 3112 ms, experts 2049 ms, exchange 1260 ms, total 6584 ms
+rep 2: 4096 tokens in 6.16 s alone; mixer 2742 ms, experts 2052 ms, exchange 1197 ms, total 6161 ms
+-- round 2, one thread, b (with a) --
+rep 0: 4096 tokens in 5.91 s alone; mixer 2660 ms, experts 1963 ms, exchange 1119 ms, total 5903 ms
+rep 1: 4096 tokens in 6.30 s alone; mixer 2863 ms, experts 2120 ms, exchange 1158 ms, total 6301 ms
+rep 2: 4096 tokens in 6.22 s alone; mixer 2802 ms, experts 2062 ms, exchange 1186 ms, total 6215 ms
+-- round 3, one thread --
+rep 0: 4096 tokens in 6.01 s alone; mixer 2653 ms, experts 2030 ms, exchange 1168 ms, total 6012 ms
+rep 1: 4096 tokens in 5.51 s alone; mixer 2463 ms, experts 1843 ms, exchange 1044 ms, total 5505 ms
+rep 2: 4096 tokens in 5.23 s alone; mixer 2361 ms, experts 1778 ms, exchange 962 ms, total 5232 ms
+-- round 3, two threads --
+rep 0: 4096 tokens in 3.76 s alone; mixer 1652 ms, experts 1080 ms, exchange 903 ms, total 3758 ms
+rep 1: 4096 tokens in 3.65 s alone; mixer 1596 ms, experts 1037 ms, exchange 899 ms, total 3651 ms
+rep 2: 4096 tokens in 3.79 s alone; mixer 1648 ms, experts 1071 ms, exchange 945 ms, total 3791 ms
+-- round 3, one thread, a (with b) --
+rep 0: 4096 tokens in 6.25 s alone; mixer 2831 ms, experts 2098 ms, exchange 1161 ms, total 6248 ms
+rep 1: 4096 tokens in 7.09 s alone; mixer 3203 ms, experts 2380 ms, exchange 1329 ms, total 7091 ms
+rep 2: 4096 tokens in 6.43 s alone; mixer 2891 ms, experts 2181 ms, exchange 1181 ms, total 6423 ms
+-- round 3, one thread, b (with a) --
+rep 0: 4096 tokens in 6.28 s alone; mixer 2837 ms, experts 2085 ms, exchange 1188 ms, total 6279 ms
+rep 1: 4096 tokens in 7.29 s alone; mixer 3386 ms, experts 2378 ms, exchange 1346 ms, total 7291 ms
+rep 2: 4096 tokens in 6.34 s alone; mixer 2858 ms, experts 2146 ms, exchange 1161 ms, total 6340 ms

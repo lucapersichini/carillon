@@ -1,0 +1,89 @@
+{
+  "execution_dtype": "F32",
+  "fault": {
+    "calls_per_layer": [
+      24,
+      1
+    ],
+    "explicit_retry_wall_ms": 1980.9478000000001,
+    "positions_after_error": [
+      0,
+      0
+    ],
+    "positions_after_retry": [
+      3,
+      3
+    ],
+    "retry_comparison": {
+      "max_abs_error": 2.86102294921875e-06,
+      "values": 6144
+    },
+    "wall_ms": 986.9985999999999
+  },
+  "initialization_ms": 155.4315,
+  "modes": [
+    {
+      "cache_initialization_ms": 0.0,
+      "cache_payload_bytes": 0,
+      "calls_per_layer": [
+        24,
+        24
+      ],
+      "comparison": {
+        "max_abs_error": 2.86102294921875e-06,
+        "values": 6144
+      },
+      "layer_positions": null,
+      "mode": "full",
+      "provider_execution_ms": 245.5468,
+      "provider_load_ms": 1430.1605000000002,
+      "wall_ms": 1803.6779,
+      "workspace_bound_bytes": 526616
+    },
+    {
+      "cache_initialization_ms": 0.08059999999999999,
+      "cache_payload_bytes": 98304,
+      "calls_per_layer": [
+        24,
+        24
+      ],
+      "comparison": {
+        "max_abs_error": 2.86102294921875e-06,
+        "values": 6144
+      },
+      "layer_positions": [
+        3,
+        3
+      ],
+      "mode": "tokenwise",
+      "provider_execution_ms": 228.88249999999996,
+      "provider_load_ms": 1376.5253000000002,
+      "wall_ms": 1743.7958,
+      "workspace_bound_bytes": 198936
+    },
+    {
+      "cache_initialization_ms": 0.037,
+      "cache_payload_bytes": 98304,
+      "calls_per_layer": [
+        24,
+        24
+      ],
+      "comparison": {
+        "max_abs_error": 2.86102294921875e-06,
+        "values": 6144
+      },
+      "layer_positions": [
+        3,
+        3
+      ],
+      "mode": "mixed",
+      "provider_execution_ms": 254.77099999999996,
+      "provider_load_ms": 1436.4907999999998,
+      "wall_ms": 1830.9250000000002,
+      "workspace_bound_bytes": 362768
+    }
+  ],
+  "schema": "decoder-stack-check-v1",
+  "scope": "first two distinct pretrained decoder layers, three supplied tokens; no generation",
+  "source_dtype": "BF16"
+}

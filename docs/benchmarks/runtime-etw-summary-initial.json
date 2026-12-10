@@ -1,0 +1,645 @@
+{
+  "harness_wall_ms": 37084.1309,
+  "builds": [
+    {
+      "kind": "baseline",
+      "exit_code": 0,
+      "wall_ms": 12202.0059,
+      "log": "   Compiling mesh-peer v0.1.0 (C:\\Users\\developer\\mesh-moe\\apps\\mesh-peer)\r\n    Finished `release` profile [optimized] target(s) in 12.05s\r\n"
+    },
+    {
+      "kind": "feature",
+      "exit_code": 0,
+      "wall_ms": 13717.003,
+      "log": "   Compiling mesh-peer v0.1.0 (C:\\Users\\developer\\mesh-moe\\apps\\mesh-peer)\r\n    Finished `release` profile [optimized] target(s) in 13.54s\r\n"
+    }
+  ],
+  "verified_error_replies": 36,
+  "captures": [
+    {
+      "trial": 0,
+      "mode": "active-1",
+      "matched_execute_rpc": {
+        "p95_us": 167.5,
+        "count": 100,
+        "max_us": 203.9,
+        "mean_us": 128.09100000000004,
+        "p50_us": 122.10000000000001
+      },
+      "etl_bytes": 131072,
+      "verified_requests": 105,
+      "expert_execution": {
+        "p95_us": 26.8,
+        "count": 103,
+        "max_us": 77.1,
+        "mean_us": 23.64757281553399,
+        "p50_us": 22.6
+      },
+      "unattributed_rpc": {
+        "p95_us": 130.39999999999998,
+        "count": 100,
+        "max_us": 170.7,
+        "mean_us": 103.12199999999999,
+        "p50_us": 97.5
+      },
+      "events_lost": 0,
+      "request_handler": {
+        "p95_us": 30.9,
+        "count": 105,
+        "max_us": 78.5,
+        "mean_us": 24.700952380952366,
+        "p50_us": 23.8
+      },
+      "verified_experts": 103,
+      "decoder_warning": true,
+      "matched_execute_handler": {
+        "p95_us": 28.1,
+        "count": 100,
+        "max_us": 78.5,
+        "mean_us": 24.96899999999999,
+        "p50_us": 23.8
+      },
+      "buffers_lost": 0
+    },
+    {
+      "trial": 0,
+      "mode": "active-8",
+      "matched_execute_rpc": {
+        "p95_us": 166.2,
+        "count": 13,
+        "max_us": 166.2,
+        "mean_us": 104.3923076923077,
+        "p50_us": 97.7
+      },
+      "etl_bytes": 131072,
+      "verified_requests": 16,
+      "expert_execution": {
+        "p95_us": 40.1,
+        "count": 15,
+        "max_us": 40.1,
+        "mean_us": 19.55333333333333,
+        "p50_us": 18.1
+      },
+      "unattributed_rpc": {
+        "p95_us": 123.49999999999999,
+        "count": 13,
+        "max_us": 123.49999999999999,
+        "mean_us": 83.35384615384615,
+        "p50_us": 78.7
+      },
+      "events_lost": 0,
+      "request_handler": {
+        "p95_us": 58.0,
+        "count": 16,
+        "max_us": 58.0,
+        "mean_us": 21.1125,
+        "p50_us": 19.2
+      },
+      "verified_experts": 15,
+      "decoder_warning": true,
+      "matched_execute_handler": {
+        "p95_us": 42.7,
+        "count": 13,
+        "max_us": 42.7,
+        "mean_us": 21.03846153846154,
+        "p50_us": 19.2
+      },
+      "buffers_lost": 0
+    },
+    {
+      "trial": 0,
+      "mode": "active-16",
+      "matched_execute_rpc": {
+        "p95_us": 148.0,
+        "count": 7,
+        "max_us": 148.0,
+        "mean_us": 125.47142857142856,
+        "p50_us": 126.2
+      },
+      "etl_bytes": 131072,
+      "verified_requests": 10,
+      "expert_execution": {
+        "p95_us": 43.7,
+        "count": 9,
+        "max_us": 43.7,
+        "mean_us": 26.93333333333333,
+        "p50_us": 26.3
+      },
+      "unattributed_rpc": {
+        "p95_us": 119.6,
+        "count": 7,
+        "max_us": 119.6,
+        "mean_us": 97.41428571428571,
+        "p50_us": 95.0
+      },
+      "events_lost": 0,
+      "request_handler": {
+        "p95_us": 82.4,
+        "count": 10,
+        "max_us": 82.4,
+        "mean_us": 28.189999999999998,
+        "p50_us": 20.4
+      },
+      "verified_experts": 9,
+      "decoder_warning": true,
+      "matched_execute_handler": {
+        "p95_us": 37.9,
+        "count": 7,
+        "max_us": 37.9,
+        "mean_us": 28.057142857142857,
+        "p50_us": 28.4
+      },
+      "buffers_lost": 0
+    },
+    {
+      "trial": 1,
+      "mode": "active-1",
+      "matched_execute_rpc": {
+        "p95_us": 144.3,
+        "count": 100,
+        "max_us": 268.70000000000005,
+        "mean_us": 128.77600000000007,
+        "p50_us": 125.10000000000001
+      },
+      "etl_bytes": 131072,
+      "verified_requests": 105,
+      "expert_execution": {
+        "p95_us": 34.4,
+        "count": 103,
+        "max_us": 42.9,
+        "mean_us": 22.670873786407768,
+        "p50_us": 20.0
+      },
+      "unattributed_rpc": {
+        "p95_us": 122.0,
+        "count": 100,
+        "max_us": 241.20000000000005,
+        "mean_us": 104.899,
+        "p50_us": 103.9
+      },
+      "events_lost": 0,
+      "request_handler": {
+        "p95_us": 35.6,
+        "count": 105,
+        "max_us": 79.0,
+        "mean_us": 23.77428571428572,
+        "p50_us": 21.3
+      },
+      "verified_experts": 103,
+      "decoder_warning": true,
+      "matched_execute_handler": {
+        "p95_us": 35.5,
+        "count": 100,
+        "max_us": 44.1,
+        "mean_us": 23.877000000000002,
+        "p50_us": 21.3
+      },
+      "buffers_lost": 0
+    },
+    {
+      "trial": 1,
+      "mode": "active-8",
+      "matched_execute_rpc": {
+        "p95_us": 174.0,
+        "count": 13,
+        "max_us": 174.0,
+        "mean_us": 129.93846153846152,
+        "p50_us": 125.30000000000001
+      },
+      "etl_bytes": 131072,
+      "verified_requests": 16,
+      "expert_execution": {
+        "p95_us": 35.8,
+        "count": 15,
+        "max_us": 35.8,
+        "mean_us": 22.953333333333333,
+        "p50_us": 20.2
+      },
+      "unattributed_rpc": {
+        "p95_us": 139.2,
+        "count": 13,
+        "max_us": 139.2,
+        "mean_us": 104.9923076923077,
+        "p50_us": 104.0
+      },
+      "events_lost": 0,
+      "request_handler": {
+        "p95_us": 66.0,
+        "count": 16,
+        "max_us": 66.0,
+        "mean_us": 24.624999999999996,
+        "p50_us": 21.0
+      },
+      "verified_experts": 15,
+      "decoder_warning": true,
+      "matched_execute_handler": {
+        "p95_us": 37.8,
+        "count": 13,
+        "max_us": 37.8,
+        "mean_us": 24.94615384615384,
+        "p50_us": 21.4
+      },
+      "buffers_lost": 0
+    },
+    {
+      "trial": 1,
+      "mode": "active-16",
+      "matched_execute_rpc": {
+        "p95_us": 155.3,
+        "count": 7,
+        "max_us": 155.3,
+        "mean_us": 131.15714285714284,
+        "p50_us": 133.6
+      },
+      "etl_bytes": 131072,
+      "verified_requests": 10,
+      "expert_execution": {
+        "p95_us": 33.7,
+        "count": 9,
+        "max_us": 33.7,
+        "mean_us": 23.333333333333332,
+        "p50_us": 19.3
+      },
+      "unattributed_rpc": {
+        "p95_us": 119.50000000000001,
+        "count": 7,
+        "max_us": 119.50000000000001,
+        "mean_us": 103.87142857142858,
+        "p50_us": 105.10000000000001
+      },
+      "events_lost": 0,
+      "request_handler": {
+        "p95_us": 57.7,
+        "count": 10,
+        "max_us": 57.7,
+        "mean_us": 25.259999999999998,
+        "p50_us": 21.3
+      },
+      "verified_experts": 9,
+      "decoder_warning": true,
+      "matched_execute_handler": {
+        "p95_us": 36.7,
+        "count": 7,
+        "max_us": 36.7,
+        "mean_us": 27.285714285714285,
+        "p50_us": 22.9
+      },
+      "buffers_lost": 0
+    },
+    {
+      "trial": 2,
+      "mode": "active-1",
+      "matched_execute_rpc": {
+        "p95_us": 162.10000000000002,
+        "count": 100,
+        "max_us": 183.79999999999998,
+        "mean_us": 121.91799999999999,
+        "p50_us": 117.1
+      },
+      "etl_bytes": 131072,
+      "verified_requests": 105,
+      "expert_execution": {
+        "p95_us": 35.9,
+        "count": 103,
+        "max_us": 80.6,
+        "mean_us": 25.356310679611656,
+        "p50_us": 20.9
+      },
+      "unattributed_rpc": {
+        "p95_us": 114.5,
+        "count": 100,
+        "max_us": 161.4,
+        "mean_us": 95.194,
+        "p50_us": 94.5
+      },
+      "events_lost": 0,
+      "request_handler": {
+        "p95_us": 37.4,
+        "count": 105,
+        "max_us": 82.3,
+        "mean_us": 26.20380952380952,
+        "p50_us": 22.0
+      },
+      "verified_experts": 103,
+      "decoder_warning": true,
+      "matched_execute_handler": {
+        "p95_us": 37.1,
+        "count": 100,
+        "max_us": 82.3,
+        "mean_us": 26.723999999999993,
+        "p50_us": 22.0
+      },
+      "buffers_lost": 0
+    },
+    {
+      "trial": 2,
+      "mode": "active-8",
+      "matched_execute_rpc": {
+        "p95_us": 170.29999999999998,
+        "count": 13,
+        "max_us": 170.29999999999998,
+        "mean_us": 132.1076923076923,
+        "p50_us": 125.49999999999999
+      },
+      "etl_bytes": 131072,
+      "verified_requests": 16,
+      "expert_execution": {
+        "p95_us": 36.2,
+        "count": 15,
+        "max_us": 36.2,
+        "mean_us": 23.77333333333333,
+        "p50_us": 19.6
+      },
+      "unattributed_rpc": {
+        "p95_us": 136.89999999999998,
+        "count": 13,
+        "max_us": 136.89999999999998,
+        "mean_us": 105.83076923076925,
+        "p50_us": 103.79999999999998
+      },
+      "events_lost": 0,
+      "request_handler": {
+        "p95_us": 56.7,
+        "count": 16,
+        "max_us": 56.7,
+        "mean_us": 25.125,
+        "p50_us": 21.2
+      },
+      "verified_experts": 15,
+      "decoder_warning": true,
+      "matched_execute_handler": {
+        "p95_us": 39.3,
+        "count": 13,
+        "max_us": 39.3,
+        "mean_us": 26.27692307692308,
+        "p50_us": 21.7
+      },
+      "buffers_lost": 0
+    },
+    {
+      "trial": 2,
+      "mode": "active-16",
+      "matched_execute_rpc": {
+        "p95_us": 169.0,
+        "count": 7,
+        "max_us": 169.0,
+        "mean_us": 140.75714285714287,
+        "p50_us": 139.70000000000002
+      },
+      "etl_bytes": 131072,
+      "verified_requests": 10,
+      "expert_execution": {
+        "p95_us": 46.5,
+        "count": 9,
+        "max_us": 46.5,
+        "mean_us": 26.12222222222222,
+        "p50_us": 20.7
+      },
+      "unattributed_rpc": {
+        "p95_us": 119.8,
+        "count": 7,
+        "max_us": 119.8,
+        "mean_us": 110.89999999999999,
+        "p50_us": 110.5
+      },
+      "events_lost": 0,
+      "request_handler": {
+        "p95_us": 74.7,
+        "count": 10,
+        "max_us": 74.7,
+        "mean_us": 28.8,
+        "p50_us": 22.3
+      },
+      "verified_experts": 9,
+      "decoder_warning": true,
+      "matched_execute_handler": {
+        "p95_us": 49.2,
+        "count": 7,
+        "max_us": 49.2,
+        "mean_us": 29.857142857142858,
+        "p50_us": 22.5
+      },
+      "buffers_lost": 0
+    }
+  ],
+  "groups": [
+    {
+      "mode": "baseline",
+      "rpc": {
+        "p95_us": 214.9,
+        "count": 100,
+        "max_us": 322.9,
+        "mean_us": 153.22699999999995,
+        "p50_us": 147.0
+      },
+      "client_wall_ms": 184.5984,
+      "trial": 0
+    },
+    {
+      "mode": "feature-off",
+      "rpc": {
+        "p95_us": 137.0,
+        "count": 100,
+        "max_us": 230.5,
+        "mean_us": 113.01700000000001,
+        "p50_us": 108.4
+      },
+      "client_wall_ms": 93.1823,
+      "trial": 0
+    },
+    {
+      "mode": "registered",
+      "rpc": {
+        "p95_us": 136.5,
+        "count": 100,
+        "max_us": 182.0,
+        "mean_us": 116.14099999999993,
+        "p50_us": 114.0
+      },
+      "client_wall_ms": 91.9273,
+      "trial": 0
+    },
+    {
+      "mode": "active-1",
+      "rpc": {
+        "p95_us": 167.5,
+        "count": 100,
+        "max_us": 203.9,
+        "mean_us": 128.09100000000004,
+        "p50_us": 122.10000000000001
+      },
+      "client_wall_ms": 104.0742,
+      "trial": 0
+    },
+    {
+      "mode": "active-8",
+      "rpc": {
+        "p95_us": 113.7,
+        "count": 100,
+        "max_us": 167.70000000000002,
+        "mean_us": 99.70299999999997,
+        "p50_us": 95.69999999999999
+      },
+      "client_wall_ms": 105.0123,
+      "trial": 0
+    },
+    {
+      "mode": "active-16",
+      "rpc": {
+        "p95_us": 155.1,
+        "count": 100,
+        "max_us": 224.7,
+        "mean_us": 117.03299999999999,
+        "p50_us": 112.8
+      },
+      "client_wall_ms": 101.1562,
+      "trial": 0
+    },
+    {
+      "mode": "baseline",
+      "rpc": {
+        "p95_us": 133.20000000000002,
+        "count": 100,
+        "max_us": 231.79999999999998,
+        "mean_us": 120.83800000000002,
+        "p50_us": 120.60000000000001
+      },
+      "client_wall_ms": 97.253,
+      "trial": 1
+    },
+    {
+      "mode": "feature-off",
+      "rpc": {
+        "p95_us": 166.5,
+        "count": 100,
+        "max_us": 275.3,
+        "mean_us": 131.44799999999998,
+        "p50_us": 125.69999999999999
+      },
+      "client_wall_ms": 100.6346,
+      "trial": 1
+    },
+    {
+      "mode": "registered",
+      "rpc": {
+        "p95_us": 147.3,
+        "count": 100,
+        "max_us": 220.5,
+        "mean_us": 133.132,
+        "p50_us": 130.2
+      },
+      "client_wall_ms": 99.6239,
+      "trial": 1
+    },
+    {
+      "mode": "active-1",
+      "rpc": {
+        "p95_us": 144.3,
+        "count": 100,
+        "max_us": 268.70000000000005,
+        "mean_us": 128.77600000000007,
+        "p50_us": 125.10000000000001
+      },
+      "client_wall_ms": 95.834,
+      "trial": 1
+    },
+    {
+      "mode": "active-8",
+      "rpc": {
+        "p95_us": 155.1,
+        "count": 100,
+        "max_us": 392.2,
+        "mean_us": 130.30900000000003,
+        "p50_us": 124.9
+      },
+      "client_wall_ms": 93.5426,
+      "trial": 1
+    },
+    {
+      "mode": "active-16",
+      "rpc": {
+        "p95_us": 142.4,
+        "count": 100,
+        "max_us": 2023.3,
+        "mean_us": 137.35499999999993,
+        "p50_us": 113.1
+      },
+      "client_wall_ms": 103.6777,
+      "trial": 1
+    },
+    {
+      "mode": "baseline",
+      "rpc": {
+        "p95_us": 182.0,
+        "count": 100,
+        "max_us": 478.20000000000005,
+        "mean_us": 135.29700000000008,
+        "p50_us": 121.5
+      },
+      "client_wall_ms": 100.9375,
+      "trial": 2
+    },
+    {
+      "mode": "feature-off",
+      "rpc": {
+        "p95_us": 224.79999999999998,
+        "count": 100,
+        "max_us": 678.6999999999999,
+        "mean_us": 171.933,
+        "p50_us": 156.2
+      },
+      "client_wall_ms": 119.9297,
+      "trial": 2
+    },
+    {
+      "mode": "registered",
+      "rpc": {
+        "p95_us": 128.5,
+        "count": 100,
+        "max_us": 167.6,
+        "mean_us": 105.37400000000004,
+        "p50_us": 102.2
+      },
+      "client_wall_ms": 86.0109,
+      "trial": 2
+    },
+    {
+      "mode": "active-1",
+      "rpc": {
+        "p95_us": 162.10000000000002,
+        "count": 100,
+        "max_us": 183.79999999999998,
+        "mean_us": 121.91799999999999,
+        "p50_us": 117.1
+      },
+      "client_wall_ms": 92.9106,
+      "trial": 2
+    },
+    {
+      "mode": "active-8",
+      "rpc": {
+        "p95_us": 156.9,
+        "count": 100,
+        "max_us": 1054.6,
+        "mean_us": 136.69799999999995,
+        "p50_us": 123.5
+      },
+      "client_wall_ms": 97.8077,
+      "trial": 2
+    },
+    {
+      "mode": "active-16",
+      "rpc": {
+        "p95_us": 154.79999999999998,
+        "count": 100,
+        "max_us": 215.79999999999998,
+        "mean_us": 132.398,
+        "p50_us": 128.70000000000002
+      },
+      "client_wall_ms": 98.0154,
+      "trial": 2
+    }
+  ],
+  "verified_expert_outputs": 1836,
+  "limitations": "One matched loopback TCP session per pair of processes, one affinity bit/BelowNormal. Sampled handler durations include expert ETW write, exclude decode/encode/network and RequestCompleted write. Residual RPC is unattributed, not pure wire latency. Timings noisy; INFO stderr is enabled for baseline/feature-off, WARN for registered/active. No TLS/QUIC/LAN/real-model timing claim."
+}

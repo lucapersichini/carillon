@@ -1,0 +1,811 @@
+{
+  "utc": "2026-10-22T22:33:19.3509973Z",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+  "ram_bytes": 34029125632,
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "rust": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "profile": "release",
+  "backend": "reference-rust-f32",
+  "quantization": "none",
+  "network": "loopback TCP/Noise DHT and one-shot mutual TLS inference; root A, unified providers B/C, fresh requester E",
+  "trust_order": "B then C",
+  "provider_ttl_seconds": 120,
+  "requester_ttl_seconds": 10,
+  "experts": 16,
+  "top_k": 2,
+  "input_size": 8,
+  "hidden_size": 16,
+  "seed": 42,
+  "iterations": 5,
+  "local_reference_us": 13.8,
+  "cache_budget_mib": 1,
+  "page_cache": "uncontrolled; node preflight reads offered weights and clears decoded payload",
+  "initial_lookup": {
+    "command": "dht-lookup",
+    "expert": 0,
+    "provider_count": 2,
+    "claims": [
+      {
+        "node_id": "12D3KooWEZ2xj6x5ndEMcxWyfGZUAyFYhRMY8mvtZUjiJ8UwDc71",
+        "tls_id": "59cdc8368616d8abb253717eaee310f7147066fe2f962e1a6cf658cf77839995",
+        "inference_address": "127.0.0.1:51604",
+        "expires_at": 1792708491
+      },
+      {
+        "node_id": "12D3KooWJdQLMtTxLBq6uaiSxTGNEpr1bLH4C9UeakTx3L4Vfxae",
+        "tls_id": "56b8f6d4b5aa3bd3f9c07348beadca69e67ad2717d2e2c2c2e89a3b70a224a90",
+        "inference_address": "127.0.0.1:51606",
+        "expires_at": 1792708491
+      }
+    ],
+    "lookup_us": 37472.3,
+    "lookup_phases": {
+      "setup_us": 4941,
+      "providers_us": 27688.600000000002,
+      "bindings_us": 3979.7000000000003,
+      "shutdown_us": 431.7,
+      "first_provider_us": 4894,
+      "provider_tail_us": 22713.1,
+      "provider_requests": 3,
+      "provider_successes": 3,
+      "provider_failures": 0,
+      "provider_pending": 0,
+      "provider_terminal_event": true,
+      "provider_cap": false,
+      "binding_attempts": [
+        {
+          "elapsed_us": 2332.1000000000004,
+          "success": true
+        },
+        {
+          "elapsed_us": 1645.1000000000001,
+          "success": true
+        }
+      ]
+    },
+    "binding_failures": 0,
+    "binding_lookup_truncated": false,
+    "stats": {
+      "queries": 3,
+      "query_errors": 0,
+      "publications": 0,
+      "rejected_records": 0,
+      "connections": 3
+    }
+  },
+  "both_live": [
+    {
+      "command": "dht-infer",
+      "iteration": 1,
+      "health_cache": true,
+      "lookup_reused": false,
+      "provider": "12D3KooWEZ2xj6x5ndEMcxWyfGZUAyFYhRMY8mvtZUjiJ8UwDc71",
+      "lookup_us": 20722.1,
+      "lookup_phases": {
+        "setup_us": 4954.2,
+        "providers_us": 10934.599999999999,
+        "bindings_us": 3679.2999999999997,
+        "shutdown_us": 604.5,
+        "first_provider_us": 5449.200000000001,
+        "provider_tail_us": 5381.999999999998,
+        "provider_requests": 3,
+        "provider_successes": 3,
+        "provider_failures": 0,
+        "provider_pending": 0,
+        "provider_terminal_event": true,
+        "provider_cap": false,
+        "binding_attempts": [
+          {
+            "elapsed_us": 1692.8,
+            "success": true
+          },
+          {
+            "elapsed_us": 1983.4,
+            "success": true
+          }
+        ]
+      },
+      "inference_us": 48761.7,
+      "binding_failures": 0,
+      "binding_lookup_truncated": false,
+      "selection": {
+        "candidates": 2,
+        "untrusted": 0,
+        "expired": 0,
+        "duplicate_endpoints": 0,
+        "invalid_endpoints": 0,
+        "probe_attempts": 1,
+        "probe_failures": 0,
+        "incompatible": 0,
+        "cooldown_skips": 0,
+        "probe_us": 20087.2,
+        "selection_us": 20099
+      },
+      "remote_experts": 2,
+      "cache": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "output": [
+        -0.06668447,
+        -0.058249854,
+        0.04880894,
+        0.04680996,
+        0.05035112,
+        0.025947172,
+        0.00012818631,
+        -0.02094329
+      ],
+      "max_abs_error": 0.0
+    },
+    {
+      "command": "dht-infer",
+      "iteration": 1,
+      "health_cache": true,
+      "lookup_reused": false,
+      "provider": "12D3KooWEZ2xj6x5ndEMcxWyfGZUAyFYhRMY8mvtZUjiJ8UwDc71",
+      "lookup_us": 24155.699999999997,
+      "lookup_phases": {
+        "setup_us": 6158.900000000001,
+        "providers_us": 12665.5,
+        "bindings_us": 3845.5,
+        "shutdown_us": 915.6999999999999,
+        "first_provider_us": 5696.599999999999,
+        "provider_tail_us": 6850.400000000001,
+        "provider_requests": 3,
+        "provider_successes": 3,
+        "provider_failures": 0,
+        "provider_pending": 0,
+        "provider_terminal_event": true,
+        "provider_cap": false,
+        "binding_attempts": [
+          {
+            "elapsed_us": 1857.1,
+            "success": true
+          },
+          {
+            "elapsed_us": 1986.3,
+            "success": true
+          }
+        ]
+      },
+      "inference_us": 46229.399999999994,
+      "binding_failures": 0,
+      "binding_lookup_truncated": false,
+      "selection": {
+        "candidates": 2,
+        "untrusted": 0,
+        "expired": 0,
+        "duplicate_endpoints": 0,
+        "invalid_endpoints": 0,
+        "probe_attempts": 1,
+        "probe_failures": 0,
+        "incompatible": 0,
+        "cooldown_skips": 0,
+        "probe_us": 14365.8,
+        "selection_us": 14379
+      },
+      "remote_experts": 2,
+      "cache": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "output": [
+        -0.06668447,
+        -0.058249854,
+        0.04880894,
+        0.04680996,
+        0.05035112,
+        0.025947172,
+        0.00012818631,
+        -0.02094329
+      ],
+      "max_abs_error": 0.0
+    },
+    {
+      "command": "dht-infer",
+      "iteration": 1,
+      "health_cache": true,
+      "lookup_reused": false,
+      "provider": "12D3KooWEZ2xj6x5ndEMcxWyfGZUAyFYhRMY8mvtZUjiJ8UwDc71",
+      "lookup_us": 23779,
+      "lookup_phases": {
+        "setup_us": 6261.5,
+        "providers_us": 12413.4,
+        "bindings_us": 3929.4000000000005,
+        "shutdown_us": 658,
+        "first_provider_us": 5779.4,
+        "provider_tail_us": 6512.1,
+        "provider_requests": 3,
+        "provider_successes": 3,
+        "provider_failures": 0,
+        "provider_pending": 0,
+        "provider_terminal_event": true,
+        "provider_cap": false,
+        "binding_attempts": [
+          {
+            "elapsed_us": 2134.3,
+            "success": true
+          },
+          {
+            "elapsed_us": 1793.1,
+            "success": true
+          }
+        ]
+      },
+      "inference_us": 49275.399999999994,
+      "binding_failures": 0,
+      "binding_lookup_truncated": false,
+      "selection": {
+        "candidates": 2,
+        "untrusted": 0,
+        "expired": 0,
+        "duplicate_endpoints": 0,
+        "invalid_endpoints": 0,
+        "probe_attempts": 1,
+        "probe_failures": 0,
+        "incompatible": 0,
+        "cooldown_skips": 0,
+        "probe_us": 19078.399999999998,
+        "selection_us": 19090.699999999997
+      },
+      "remote_experts": 2,
+      "cache": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "output": [
+        -0.06668447,
+        -0.058249854,
+        0.04880894,
+        0.04680996,
+        0.05035112,
+        0.025947172,
+        0.00012818631,
+        -0.02094329
+      ],
+      "max_abs_error": 0.0
+    },
+    {
+      "command": "dht-infer",
+      "iteration": 1,
+      "health_cache": true,
+      "lookup_reused": false,
+      "provider": "12D3KooWEZ2xj6x5ndEMcxWyfGZUAyFYhRMY8mvtZUjiJ8UwDc71",
+      "lookup_us": 28926.2,
+      "lookup_phases": {
+        "setup_us": 6100.5,
+        "providers_us": 15285.9,
+        "bindings_us": 5539.2,
+        "shutdown_us": 1230.4,
+        "first_provider_us": 5707.7,
+        "provider_tail_us": 9481.400000000001,
+        "provider_requests": 3,
+        "provider_successes": 3,
+        "provider_failures": 0,
+        "provider_pending": 0,
+        "provider_terminal_event": true,
+        "provider_cap": false,
+        "binding_attempts": [
+          {
+            "elapsed_us": 3175.7999999999997,
+            "success": true
+          },
+          {
+            "elapsed_us": 2360.9,
+            "success": true
+          }
+        ]
+      },
+      "inference_us": 52090.4,
+      "binding_failures": 0,
+      "binding_lookup_truncated": false,
+      "selection": {
+        "candidates": 2,
+        "untrusted": 0,
+        "expired": 0,
+        "duplicate_endpoints": 0,
+        "invalid_endpoints": 0,
+        "probe_attempts": 1,
+        "probe_failures": 0,
+        "incompatible": 0,
+        "cooldown_skips": 0,
+        "probe_us": 6586.9,
+        "selection_us": 6601.1
+      },
+      "remote_experts": 2,
+      "cache": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "output": [
+        -0.06668447,
+        -0.058249854,
+        0.04880894,
+        0.04680996,
+        0.05035112,
+        0.025947172,
+        0.00012818631,
+        -0.02094329
+      ],
+      "max_abs_error": 0.0
+    },
+    {
+      "command": "dht-infer",
+      "iteration": 1,
+      "health_cache": true,
+      "lookup_reused": false,
+      "provider": "12D3KooWEZ2xj6x5ndEMcxWyfGZUAyFYhRMY8mvtZUjiJ8UwDc71",
+      "lookup_us": 53279,
+      "lookup_phases": {
+        "setup_us": 11850,
+        "providers_us": 29191.7,
+        "bindings_us": 9683.6,
+        "shutdown_us": 1421.9,
+        "first_provider_us": 7779.3,
+        "provider_tail_us": 21243.399999999998,
+        "provider_requests": 3,
+        "provider_successes": 3,
+        "provider_failures": 0,
+        "provider_pending": 0,
+        "provider_terminal_event": true,
+        "provider_cap": false,
+        "binding_attempts": [
+          {
+            "elapsed_us": 6855.5,
+            "success": true
+          },
+          {
+            "elapsed_us": 2824.1,
+            "success": true
+          }
+        ]
+      },
+      "inference_us": 50637,
+      "binding_failures": 0,
+      "binding_lookup_truncated": false,
+      "selection": {
+        "candidates": 2,
+        "untrusted": 0,
+        "expired": 0,
+        "duplicate_endpoints": 0,
+        "invalid_endpoints": 0,
+        "probe_attempts": 1,
+        "probe_failures": 0,
+        "incompatible": 0,
+        "cooldown_skips": 0,
+        "probe_us": 17401.8,
+        "selection_us": 17420.3
+      },
+      "remote_experts": 2,
+      "cache": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "output": [
+        -0.06668447,
+        -0.058249854,
+        0.04880894,
+        0.04680996,
+        0.05035112,
+        0.025947172,
+        0.00012818631,
+        -0.02094329
+      ],
+      "max_abs_error": 0.0
+    }
+  ],
+  "preferred_unavailable": [
+    {
+      "command": "dht-infer",
+      "iteration": 1,
+      "health_cache": true,
+      "lookup_reused": false,
+      "provider": "12D3KooWJdQLMtTxLBq6uaiSxTGNEpr1bLH4C9UeakTx3L4Vfxae",
+      "lookup_us": 2056980.3000000003,
+      "lookup_phases": {
+        "setup_us": 7181.400000000001,
+        "providers_us": 2041385.7000000002,
+        "bindings_us": 7016.900000000001,
+        "shutdown_us": 844.4,
+        "first_provider_us": 9364.300000000001,
+        "provider_tail_us": 2031859.7000000002,
+        "provider_requests": 3,
+        "provider_successes": 2,
+        "provider_failures": 1,
+        "provider_pending": 0,
+        "provider_terminal_event": true,
+        "provider_cap": false,
+        "binding_attempts": [
+          {
+            "elapsed_us": 4876.2,
+            "success": true
+          },
+          {
+            "elapsed_us": 2138.5,
+            "success": true
+          }
+        ]
+      },
+      "inference_us": 2077128.4,
+      "binding_failures": 0,
+      "binding_lookup_truncated": false,
+      "selection": {
+        "candidates": 2,
+        "untrusted": 0,
+        "expired": 0,
+        "duplicate_endpoints": 0,
+        "invalid_endpoints": 0,
+        "probe_attempts": 2,
+        "probe_failures": 1,
+        "incompatible": 0,
+        "cooldown_skips": 0,
+        "probe_us": 2031562.0999999996,
+        "selection_us": 2031644.5
+      },
+      "remote_experts": 2,
+      "cache": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "output": [
+        -0.06668447,
+        -0.058249854,
+        0.04880894,
+        0.04680996,
+        0.05035112,
+        0.025947172,
+        0.00012818631,
+        -0.02094329
+      ],
+      "max_abs_error": 0.0
+    },
+    {
+      "command": "dht-infer",
+      "iteration": 1,
+      "health_cache": true,
+      "lookup_reused": false,
+      "provider": "12D3KooWJdQLMtTxLBq6uaiSxTGNEpr1bLH4C9UeakTx3L4Vfxae",
+      "lookup_us": 2034426.7999999998,
+      "lookup_phases": {
+        "setup_us": 5197.4,
+        "providers_us": 2026577.2000000002,
+        "bindings_us": 1844.6000000000001,
+        "shutdown_us": 402.9,
+        "first_provider_us": 5355.7,
+        "provider_tail_us": 2021122.6,
+        "provider_requests": 3,
+        "provider_successes": 2,
+        "provider_failures": 1,
+        "provider_pending": 0,
+        "provider_terminal_event": true,
+        "provider_cap": false,
+        "binding_attempts": [
+          {
+            "elapsed_us": 873.8,
+            "success": true
+          },
+          {
+            "elapsed_us": 969.5,
+            "success": true
+          }
+        ]
+      },
+      "inference_us": 2082639.5,
+      "binding_failures": 0,
+      "binding_lookup_truncated": false,
+      "selection": {
+        "candidates": 2,
+        "untrusted": 0,
+        "expired": 0,
+        "duplicate_endpoints": 0,
+        "invalid_endpoints": 0,
+        "probe_attempts": 2,
+        "probe_failures": 1,
+        "incompatible": 0,
+        "cooldown_skips": 0,
+        "probe_us": 2032136.2,
+        "selection_us": 2032275.7999999998
+      },
+      "remote_experts": 2,
+      "cache": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "output": [
+        -0.06668447,
+        -0.058249854,
+        0.04880894,
+        0.04680996,
+        0.05035112,
+        0.025947172,
+        0.00012818631,
+        -0.02094329
+      ],
+      "max_abs_error": 0.0
+    },
+    {
+      "command": "dht-infer",
+      "iteration": 1,
+      "health_cache": true,
+      "lookup_reused": false,
+      "provider": "12D3KooWJdQLMtTxLBq6uaiSxTGNEpr1bLH4C9UeakTx3L4Vfxae",
+      "lookup_us": 2053171.2999999998,
+      "lookup_phases": {
+        "setup_us": 9583.8,
+        "providers_us": 2037771.1,
+        "bindings_us": 4448.299999999999,
+        "shutdown_us": 888.9,
+        "first_provider_us": 8686.1,
+        "provider_tail_us": 2028847.2000000002,
+        "provider_requests": 3,
+        "provider_successes": 2,
+        "provider_failures": 1,
+        "provider_pending": 0,
+        "provider_terminal_event": true,
+        "provider_cap": false,
+        "binding_attempts": [
+          {
+            "elapsed_us": 2517.4,
+            "success": true
+          },
+          {
+            "elapsed_us": 1928.9,
+            "success": true
+          }
+        ]
+      },
+      "inference_us": 2053989.8,
+      "binding_failures": 0,
+      "binding_lookup_truncated": false,
+      "selection": {
+        "candidates": 2,
+        "untrusted": 0,
+        "expired": 0,
+        "duplicate_endpoints": 0,
+        "invalid_endpoints": 0,
+        "probe_attempts": 2,
+        "probe_failures": 1,
+        "incompatible": 0,
+        "cooldown_skips": 0,
+        "probe_us": 2021772.3,
+        "selection_us": 2021832.4000000001
+      },
+      "remote_experts": 2,
+      "cache": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "output": [
+        -0.06668447,
+        -0.058249854,
+        0.04880894,
+        0.04680996,
+        0.05035112,
+        0.025947172,
+        0.00012818631,
+        -0.02094329
+      ],
+      "max_abs_error": 0.0
+    },
+    {
+      "command": "dht-infer",
+      "iteration": 1,
+      "health_cache": true,
+      "lookup_reused": false,
+      "provider": "12D3KooWJdQLMtTxLBq6uaiSxTGNEpr1bLH4C9UeakTx3L4Vfxae",
+      "lookup_us": 2081691.9000000001,
+      "lookup_phases": {
+        "setup_us": 8431.599999999999,
+        "providers_us": 2069625.9000000001,
+        "bindings_us": 2633.7999999999997,
+        "shutdown_us": 432.5,
+        "first_provider_us": 8667.599999999999,
+        "provider_tail_us": 2060819.4999999998,
+        "provider_requests": 3,
+        "provider_successes": 2,
+        "provider_failures": 1,
+        "provider_pending": 0,
+        "provider_terminal_event": true,
+        "provider_cap": false,
+        "binding_attempts": [
+          {
+            "elapsed_us": 1158.6000000000001,
+            "success": true
+          },
+          {
+            "elapsed_us": 1474,
+            "success": true
+          }
+        ]
+      },
+      "inference_us": 2061921.2999999998,
+      "binding_failures": 0,
+      "binding_lookup_truncated": false,
+      "selection": {
+        "candidates": 2,
+        "untrusted": 0,
+        "expired": 0,
+        "duplicate_endpoints": 0,
+        "invalid_endpoints": 0,
+        "probe_attempts": 2,
+        "probe_failures": 1,
+        "incompatible": 0,
+        "cooldown_skips": 0,
+        "probe_us": 2028610.2999999998,
+        "selection_us": 2028703.6
+      },
+      "remote_experts": 2,
+      "cache": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "output": [
+        -0.06668447,
+        -0.058249854,
+        0.04880894,
+        0.04680996,
+        0.05035112,
+        0.025947172,
+        0.00012818631,
+        -0.02094329
+      ],
+      "max_abs_error": 0.0
+    },
+    {
+      "command": "dht-infer",
+      "iteration": 1,
+      "health_cache": true,
+      "lookup_reused": false,
+      "provider": "12D3KooWJdQLMtTxLBq6uaiSxTGNEpr1bLH4C9UeakTx3L4Vfxae",
+      "lookup_us": 2065960.9,
+      "lookup_phases": {
+        "setup_us": 7275.2,
+        "providers_us": 2056798.4,
+        "bindings_us": 1349.9,
+        "shutdown_us": 359.6,
+        "first_provider_us": 8360.9,
+        "provider_tail_us": 2048292.8,
+        "provider_requests": 3,
+        "provider_successes": 2,
+        "provider_failures": 1,
+        "provider_pending": 0,
+        "provider_terminal_event": true,
+        "provider_cap": false,
+        "binding_attempts": [
+          {
+            "elapsed_us": 782.6,
+            "success": true
+          },
+          {
+            "elapsed_us": 566.4,
+            "success": true
+          }
+        ]
+      },
+      "inference_us": 2062215.6,
+      "binding_failures": 0,
+      "binding_lookup_truncated": false,
+      "selection": {
+        "candidates": 2,
+        "untrusted": 0,
+        "expired": 0,
+        "duplicate_endpoints": 0,
+        "invalid_endpoints": 0,
+        "probe_attempts": 2,
+        "probe_failures": 1,
+        "incompatible": 0,
+        "cooldown_skips": 0,
+        "probe_us": 2030964.3,
+        "selection_us": 2031056.9
+      },
+      "remote_experts": 2,
+      "cache": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "output": [
+        -0.06668447,
+        -0.058249854,
+        0.04880894,
+        0.04680996,
+        0.05035112,
+        0.025947172,
+        0.00012818631,
+        -0.02094329
+      ],
+      "max_abs_error": 0.0
+    }
+  ],
+  "all_unavailable_ms": 6168.4579,
+  "all_unavailable_exit": 2,
+  "control_traffic_bytes": null,
+  "rss_bytes": null,
+  "storage_inventory": [
+    {
+      "FriendlyName": "NVMe 2400A NVMe Micron 512GB",
+      "MediaType": "SSD",
+      "BusType": "NVMe"
+    },
+    {
+      "FriendlyName": "KIOXIA-E XCERIA SATA SSD",
+      "MediaType": "SSD",
+      "BusType": "USB"
+    }
+  ],
+  "source_head": "5f9ab5fb3f01352b46370c629a42108fdae0998c",
+  "source_dirty": true,
+  "peer_binary_sha256": "58c03ce916c61502b2b9f11ca2c915694d54fc17e1538f38cf5ee12cbecd88a0",
+  "cargo_lock_sha256": "8c148e48ed96333bf067bbae6cd4d62086827f73529ab87d6cff9b68d2460a31",
+  "all_unavailable_stderr": "2026-10-22T22:33:13.241077Z  INFO local_peer_id=12D3KooWDd6L8BpWCy9dpN5RPLa5y2rUZeYfQtsvwtuacBubW7Px\r\n2026-10-22T22:33:15.315137Z  INFO DHT lookup completed lookup_us=2074798.4000000001 lookup_phases={\"setup_us\":7308.6,\"providers_us\":2056927.5,\"bindings_us\":9006.5,\"shutdown_us\":895.8,\"first_provider_us\":6872.4,\"provider_tail_us\":2049947.3000000003,\"provider_requests\":3,\"provider_successes\":1,\"provider_failures\":2,\"provider_pending\":0,\"provider_terminal_event\":true,\"provider_cap\":false,\"binding_attempts\":[{\"elapsed_us\":5642.7,\"success\":true},{\"elapsed_us\":3358.9,\"success\":true}]}\r\n2026-10-22T22:33:17.328768Z  WARN replica Describe failed peer=12D3KooWEZ2xj6x5ndEMcxWyfGZUAyFYhRMY8mvtZUjiJ8UwDc71 address=127.0.0.1:51604 error=connection timed out probe_us=2013459.8 cooldown_cached=true\r\n2026-10-22T22:33:19.340476Z  WARN replica Describe failed peer=12D3KooWJdQLMtTxLBq6uaiSxTGNEpr1bLH4C9UeakTx3L4Vfxae address=127.0.0.1:51606 error=connection timed out probe_us=2011523.5999999999 cooldown_cached=true\r\nmesh-peer: no live provider matches explicit TLS trust and compatible expert metadata\r\n"
+}

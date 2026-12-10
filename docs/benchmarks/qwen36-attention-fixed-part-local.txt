@@ -1,0 +1,33 @@
+PERF-271, the part of a split attention that does not grow with the context, and a first look at skipping blocks of context. 2026-11-29, one laptop (i7-1355U, Windows 11), rustc 1.98.1, release.
+
+A. `time_split_attention` with 64 positions (almost no context), int8 cache, split among 8, ms a token (scaled to ten layers); two readings each.
+                                                        1 thread       2 threads
+1 layer repeated (its weights stay in the CPU's caches)  4.70  4.78     4.03  3.62
+10 layers of different weights                           6.77  6.75     6.10  5.54
+
+B. `time_integer_products` (one row), billions of multiply-adds a second: the same matrix again and again (cached), and eight matrices in turn (read from memory).
+                    bits  threads   same    eight in turn
+512 x 2048 (queries)   6     1      60.2        29.6
+512 x 2048             6     2      71.4        46.9
+512 x 2048             4     1      63.4        62.4
+512 x 2048             4     2      88.7        82.0
+2048 x 256 (output)    6     1      57.0        30.3
+2048 x 256             6     2      51.4        44.6
+2048 x 256             4     1      66.6        61.9
+2048 x 256             4     2      67.0        67.7
+(at 6 bits a weight takes a byte, at 4 bits half)
+Second reading, with the test as kept in the code (same order of rows): same / eight in turn
+512 x 2048: 6 bits 58.7/30.3 (1 thread), 84.6/52.8 (2); 4 bits 53.4/40.0 (1), 73.6/66.2 (2)
+2048 x 256: 6 bits 63.9/42.8 (1), 72.1/55.8 (2); 4 bits 65.0/56.8 (1), 73.2/65.8 (2)
+
+C. qwen36-attention-bound-check.py (numpy, random vectors of 256 values, 512 blocks of 64; NOT the real model):
+independent keys:
+  the largest score of a block: median 2.1, of all blocks 3.9; the box bound: median 26.6; the ball bound: median 16.1
+  blocks provably irrelevant (bound 11.1 under the best score): truly 0%, by the box 0%, by the ball 0%
+  of the 10 truly best blocks, 2 are among the 51 the box ranks first
+  of the 10 truly best blocks, 0 are among the 51 the ball ranks first
+keys bunched in each block (spread 0.3 of the centres):
+  the largest score of a block: median 0.7, of all blocks 3.4; the box bound: median 8.5; the ball bound: median 5.0
+  blocks provably irrelevant (bound 11.1 under the best score): truly 0%, by the box 0%, by the ball 0%
+  of the 10 truly best blocks, 10 are among the 51 the box ranks first
+  of the 10 truly best blocks, 10 are among the 51 the ball ranks first

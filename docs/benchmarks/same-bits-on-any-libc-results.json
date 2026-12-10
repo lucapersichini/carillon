@@ -1,0 +1,93 @@
+{
+ "schema": "mesh-libm4-results-v1",
+ "date": "2026-11-03",
+ "kit_revision": "c8e5d4b",
+ "binaries_built_from": "c8e5d4b",
+ "topology": "four non-interruptible 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD EPYC 9R14, Linux, glibc 2.34), a ring of four owners with every expert on two (512 experts each, cache 5120 MiB, 12 GiB), one user, three prompts of 32 steps; glibc then musl, the owners and the session peer on the same libc in each",
+ "change": {
+  "what": "the rotary embedding takes its sine and cosine from libm::sincosf (libm crate 0.2.16, no default features)",
+  "tests": "sixteen angles with the bits musl gives, six whole positions through the rotation and its reference"
+ },
+ "prediction_before_the_run": {
+  "all_six_runs_equal_to_the_earlier_hashes_probability": 0.95
+ },
+ "launches": [
+  {
+   "minutes_launch_to_cleanup": 19.4,
+   "compute_disks_endpoints_upper_bound_usd": 0.43,
+   "outcome": "failed: the first owner ended in under two seconds; cache budget 2400 MiB for 512 experts (needs 6144); the cause was ours"
+  },
+  {
+   "minutes_launch_to_cleanup": 23.7,
+   "compute_disks_endpoints_upper_bound_usd": 0.52,
+   "outcome": "measured"
+  }
+ ],
+ "total_upper_bound_usd": 0.95,
+ "runs": [
+  {
+   "setting": "gnu",
+   "libc": "gnu",
+   "rep": 0,
+   "steps": 32,
+   "equal_steps": 32,
+   "first_difference": null,
+   "tokens_per_second": 37.43
+  },
+  {
+   "setting": "gnu",
+   "libc": "gnu",
+   "rep": 1,
+   "steps": 32,
+   "equal_steps": 32,
+   "first_difference": null,
+   "tokens_per_second": 35.47
+  },
+  {
+   "setting": "gnu",
+   "libc": "gnu",
+   "rep": 2,
+   "steps": 32,
+   "equal_steps": 32,
+   "first_difference": null,
+   "tokens_per_second": 36.7
+  },
+  {
+   "setting": "musl",
+   "libc": "musl",
+   "rep": 0,
+   "steps": 32,
+   "equal_steps": 32,
+   "first_difference": null,
+   "tokens_per_second": 31.96
+  },
+  {
+   "setting": "musl",
+   "libc": "musl",
+   "rep": 1,
+   "steps": 32,
+   "equal_steps": 32,
+   "first_difference": null,
+   "tokens_per_second": 31.0
+  },
+  {
+   "setting": "musl",
+   "libc": "musl",
+   "rep": 2,
+   "steps": 32,
+   "equal_steps": 32,
+   "first_difference": null,
+   "tokens_per_second": 31.0
+  }
+ ],
+ "runs_with_the_earlier_logits_at_every_step": {
+  "gnu": 3,
+  "musl": 3
+ },
+ "of_each": 3,
+ "binaries_that_ran_were_the_ones_asked": true,
+ "verdict": {
+  "adopted": true,
+  "text": "all six runs have the logits of the earlier campaigns bit for bit: the glibc build gives the bits the project has kept"
+ }
+}

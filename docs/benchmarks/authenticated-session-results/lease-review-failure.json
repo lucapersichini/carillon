@@ -1,0 +1,8 @@
+{
+  "error": "stale-position assertion failed after context expired during authenticated queue wait",
+  "wall_measured": false,
+  "scope": "additional real-model review run, original lease protection followed by late-arrival guard",
+  "fix": "pause idle accounting only for admitted queue wait, preserve remaining allowance, expire late arrivals",
+  "lease_seconds_before": 5,
+  "lease_seconds_after": 5
+}

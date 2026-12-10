@@ -1,0 +1,334 @@
+{
+ "rounds": [
+  {
+   "setting": "base",
+   "one_by_one": true,
+   "round": 0,
+   "kind": "code",
+   "target_tokens": 2000,
+   "K": 0,
+   "users": 1,
+   "steps": 128,
+   "first_token_s": 68.0,
+   "first_token_s_worst": 68.0,
+   "decode_tps_each": 15.5,
+   "decode_tps_total": 15.5,
+   "per_user": [
+    {
+     "node": 0,
+     "prompt_tokens": 2071,
+     "first_token_s": 68.0,
+     "decode_tps": 15.5,
+     "wall_s": 76.2,
+     "step_ms_median": 63.5,
+     "tokens_per_pass": null,
+     "confirmed_share": null
+    }
+   ]
+  },
+  {
+   "setting": "base",
+   "one_by_one": false,
+   "round": 1,
+   "kind": "code",
+   "target_tokens": 2000,
+   "K": 0,
+   "users": 1,
+   "steps": 128,
+   "first_token_s": 41.6,
+   "first_token_s_worst": 41.6,
+   "decode_tps_each": 15.7,
+   "decode_tps_total": 15.7,
+   "per_user": [
+    {
+     "node": 0,
+     "prompt_tokens": 2071,
+     "first_token_s": 41.6,
+     "decode_tps": 15.7,
+     "wall_s": 49.7,
+     "step_ms_median": 63.3,
+     "tokens_per_pass": null,
+     "confirmed_share": null
+    }
+   ]
+  },
+  {
+   "setting": "base",
+   "one_by_one": false,
+   "round": 2,
+   "kind": "code",
+   "target_tokens": 2000,
+   "K": 5,
+   "users": 1,
+   "steps": 128,
+   "first_token_s": 41.9,
+   "first_token_s_worst": 41.9,
+   "decode_tps_each": 23.5,
+   "decode_tps_total": 23.5,
+   "per_user": [
+    {
+     "node": 0,
+     "prompt_tokens": 2071,
+     "first_token_s": 41.9,
+     "decode_tps": 23.5,
+     "wall_s": 47.3,
+     "step_ms_median": 0.5,
+     "tokens_per_pass": 4.23,
+     "confirmed_share": 0.683
+    }
+   ]
+  },
+  {
+   "setting": "base",
+   "one_by_one": false,
+   "round": 3,
+   "kind": "code",
+   "target_tokens": 2000,
+   "K": 0,
+   "users": 8,
+   "steps": 64,
+   "first_token_s": 95.7,
+   "first_token_s_worst": 96.3,
+   "decode_tps_each": 6.0,
+   "decode_tps_total": 47.6,
+   "per_user": [
+    {
+     "node": 0,
+     "prompt_tokens": 2071,
+     "first_token_s": 95.2,
+     "decode_tps": 6.0,
+     "wall_s": 105.7,
+     "step_ms_median": 160.0,
+     "tokens_per_pass": null,
+     "confirmed_share": null
+    },
+    {
+     "node": 1,
+     "prompt_tokens": 2071,
+     "first_token_s": 96.3,
+     "decode_tps": 6.0,
+     "wall_s": 106.7,
+     "step_ms_median": 164.1,
+     "tokens_per_pass": null,
+     "confirmed_share": null
+    },
+    {
+     "node": 2,
+     "prompt_tokens": 2071,
+     "first_token_s": 95.8,
+     "decode_tps": 5.9,
+     "wall_s": 106.4,
+     "step_ms_median": 163.2,
+     "tokens_per_pass": null,
+     "confirmed_share": null
+    },
+    {
+     "node": 3,
+     "prompt_tokens": 2071,
+     "first_token_s": 95.9,
+     "decode_tps": 5.9,
+     "wall_s": 106.5,
+     "step_ms_median": 163.4,
+     "tokens_per_pass": null,
+     "confirmed_share": null
+    },
+    {
+     "node": 4,
+     "prompt_tokens": 2071,
+     "first_token_s": 96.0,
+     "decode_tps": 6.0,
+     "wall_s": 106.6,
+     "step_ms_median": 161.9,
+     "tokens_per_pass": null,
+     "confirmed_share": null
+    },
+    {
+     "node": 5,
+     "prompt_tokens": 2071,
+     "first_token_s": 95.5,
+     "decode_tps": 6.0,
+     "wall_s": 106.1,
+     "step_ms_median": 164.0,
+     "tokens_per_pass": null,
+     "confirmed_share": null
+    },
+    {
+     "node": 6,
+     "prompt_tokens": 2071,
+     "first_token_s": 95.6,
+     "decode_tps": 5.9,
+     "wall_s": 106.3,
+     "step_ms_median": 164.5,
+     "tokens_per_pass": null,
+     "confirmed_share": null
+    },
+    {
+     "node": 7,
+     "prompt_tokens": 2071,
+     "first_token_s": 95.6,
+     "decode_tps": 5.9,
+     "wall_s": 106.2,
+     "step_ms_median": 164.5,
+     "tokens_per_pass": null,
+     "confirmed_share": null
+    }
+   ]
+  },
+  {
+   "setting": "huge-pages",
+   "one_by_one": false,
+   "round": 4,
+   "kind": "code",
+   "target_tokens": 2000,
+   "K": 0,
+   "users": 1,
+   "steps": 128,
+   "first_token_s": 41.5,
+   "first_token_s_worst": 41.5,
+   "decode_tps_each": 15.7,
+   "decode_tps_total": 15.7,
+   "per_user": [
+    {
+     "node": 0,
+     "prompt_tokens": 2071,
+     "first_token_s": 41.5,
+     "decode_tps": 15.7,
+     "wall_s": 49.6,
+     "step_ms_median": 63.0,
+     "tokens_per_pass": null,
+     "confirmed_share": null
+    }
+   ]
+  }
+ ],
+ "exactness": {
+  "code2000": {
+   "text_equals_the_plain_round": true
+  }
+ },
+ "owners": {
+  "base": {
+   "anonymous_gib": [
+    6.03,
+    6.51
+   ],
+   "cgroup_peak_gib_max": 11.61,
+   "attention_calls_per_owner": [
+    106464,
+    106464
+   ],
+   "rows_per_call": 10.69,
+   "owner_arithmetic_us_per_call_mean": 2511.1,
+   "huge_pages": {
+    "requested": [
+     "False"
+    ],
+    "setting": [
+     "always [madvise] never"
+    ],
+    "anon_huge_mib": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "huge-pages": {
+   "anonymous_gib": [
+    5.45,
+    5.66
+   ],
+   "cgroup_peak_gib_max": 5.7,
+   "attention_calls_per_owner": [
+    12336,
+    12336
+   ],
+   "rows_per_call": 8.55,
+   "owner_arithmetic_us_per_call_mean": 1117.2,
+   "huge_pages": {
+    "requested": [
+     "True"
+    ],
+    "setting": [
+     "[always] madvise never"
+    ],
+    "anon_huge_mib": [
+     270.0,
+     362.0
+    ]
+   }
+  }
+ },
+ "verdict": {
+  "prefill_first_token_s_one_row_at_a_time": 68.0,
+  "prefill_first_token_s_together": 41.6,
+  "prefill_speedup": 1.635,
+  "prefill_same_text": true,
+  "prefill_same_logits_hash": true,
+  "decode_tps_control_over_new": [
+   15.5,
+   15.7
+  ],
+  "code2000_now_against_PERF165": {
+   "first_token_s": [
+    41.6,
+    68.9
+   ],
+   "decode_tps": [
+    15.7,
+    15.7
+   ],
+   "step_ms_median": [
+    63.3,
+    62.4
+   ]
+  },
+  "code2000_logits_hash_equal_to_PERF165": true,
+  "k5_code2000_now_against_PERF165": {
+   "first_token_s": [
+    41.9,
+    42.5
+   ],
+   "decode_tps": [
+    23.5,
+    23.2
+   ],
+   "tokens_per_pass": [
+    4.23,
+    4.23
+   ]
+  },
+  "k5_text_equals_plain": true,
+  "eight_users_code2000_now_against_PERF165": {
+   "first_token_s": [
+    95.7,
+    173.1
+   ],
+   "each": [
+    6.0,
+    6.1
+   ],
+   "total": [
+    47.6,
+    49.1
+   ],
+   "step_ms_median": [
+    160.0,
+    163.0
+   ]
+  },
+  "huge_pages_code2000": {
+   "decode_tps": [
+    15.7,
+    15.7
+   ],
+   "step_ms_median": [
+    63.0,
+    63.3
+   ],
+   "decode_ratio": 1.0,
+   "same_text": true
+  }
+ },
+ "problems": []
+}
+no problems

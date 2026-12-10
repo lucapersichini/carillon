@@ -1,0 +1,154 @@
+{
+  "untrusted": {
+    "scope": "untrusted TLS rejected",
+    "status": "passed"
+  },
+  "schema": "authenticated-session-trial-v1",
+  "probe": {
+    "scope": "probe",
+    "status": "passed"
+  },
+  "scope": "one Windows host; two authenticated control clients and shared CPU model, fixed two-step trace",
+  "generation_wall_ms": 40563.2835,
+  "abandoned": {
+    "scope": "abandon",
+    "status": "passed"
+  },
+  "sampled_combined_peak_working_set_bytes": 2431848448,
+  "resident_sample_interval_ms": 100,
+  "clients": [
+    {
+      "cancelled": true,
+      "predictions": 2,
+      "replay_rejected": true,
+      "status": "passed",
+      "wall_ms": 40473.3083,
+      "wrong_position_rejected": true
+    },
+    {
+      "cancelled": true,
+      "predictions": 2,
+      "replay_rejected": true,
+      "status": "passed",
+      "wall_ms": 40478.456,
+      "wrong_position_rejected": true
+    }
+  ],
+  "idle_wait_ms": 6055.2014,
+  "queue_timing_scope": "after authenticated decode until serial backend dispatch",
+  "capacity": {
+    "scope": "capacity",
+    "status": "passed"
+  },
+  "server": {
+    "cache": {
+      "hits": 0,
+      "misses": 512,
+      "resident_bytes": 880803840
+    },
+    "dense_admission_bytes": 1494761472,
+    "events": [
+      {
+        "comparison": {
+          "hidden": {
+            "max_abs_error": 3.24249267578125e-05,
+            "values": 2048
+          },
+          "logits": {
+            "absolute_tolerance": 0.0001,
+            "max_abs_error": 5.435943603515625e-05,
+            "original_component_tolerance_violations": 27,
+            "relative_tolerance": 0.0002,
+            "values": 50304
+          }
+        },
+        "expert_execution_ms": 1519.8686000000002,
+        "next_token_id": 806,
+        "position": 0,
+        "provider_prepare_ms": 7938.910999999996,
+        "session_ordinal": 1,
+        "wall_ms": 10143.8003
+      },
+      {
+        "comparison": {
+          "hidden": {
+            "max_abs_error": 3.24249267578125e-05,
+            "values": 2048
+          },
+          "logits": {
+            "absolute_tolerance": 0.0001,
+            "max_abs_error": 5.435943603515625e-05,
+            "original_component_tolerance_violations": 27,
+            "relative_tolerance": 0.0002,
+            "values": 50304
+          }
+        },
+        "expert_execution_ms": 1717.9246999999998,
+        "next_token_id": 806,
+        "position": 0,
+        "provider_prepare_ms": 7653.3705,
+        "session_ordinal": 2,
+        "wall_ms": 10136.8555
+      },
+      {
+        "comparison": {
+          "hidden": {
+            "max_abs_error": 1.9073486328125e-06,
+            "values": 2048
+          },
+          "logits": {
+            "absolute_tolerance": 0.0001,
+            "max_abs_error": 2.765655517578125e-05,
+            "original_component_tolerance_violations": 0,
+            "relative_tolerance": 0.0002,
+            "values": 50304
+          }
+        },
+        "expert_execution_ms": 1687.4824999999994,
+        "next_token_id": 2181,
+        "position": 1,
+        "provider_prepare_ms": 7576.896399999998,
+        "session_ordinal": 1,
+        "wall_ms": 10021.282299999999
+      },
+      {
+        "comparison": {
+          "hidden": {
+            "max_abs_error": 1.9073486328125e-06,
+            "values": 2048
+          },
+          "logits": {
+            "absolute_tolerance": 0.0001,
+            "max_abs_error": 2.765655517578125e-05,
+            "original_component_tolerance_violations": 0,
+            "relative_tolerance": 0.0002,
+            "values": 50304
+          }
+        },
+        "expert_execution_ms": 1638.8122000000005,
+        "next_token_id": 2181,
+        "position": 1,
+        "provider_prepare_ms": 7737.768899999998,
+        "session_ordinal": 2,
+        "wall_ms": 10126.616
+      }
+    ],
+    "final_kv_bytes": 0,
+    "final_sessions": 0,
+    "model_initialization_ms": 3654.9028999999996,
+    "schema": "session-service-check-v1",
+    "scope": "fixed two-step local CPU model served over loopback pinned TLS, no remote expert workers",
+    "stats": {
+      "abandoned": 0,
+      "accepted": 20,
+      "busy": 0,
+      "expired": 1,
+      "max_queue_wait_ms": 10139.1875,
+      "processed": 17,
+      "rejected": 0,
+      "replayed": 2,
+      "tls_failures": 1
+    }
+  },
+  "kernel_preemption": false
+}

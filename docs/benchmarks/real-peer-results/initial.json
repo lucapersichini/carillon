@@ -1,0 +1,59 @@
+{
+  "scope": "two localhost processes, complementary actual weight files, mTLS persistent v2",
+  "reports": [
+    {
+      "server": "even",
+      "client": "odd",
+      "process_seconds": 0.6292008000000351,
+      "result": {
+        "connections": 1,
+        "requests": 10,
+        "reused_requests": 9,
+        "samples": [
+          {
+            "max_abs_error": 3.91155481338501e-08,
+            "output_elements": 2048,
+            "remote_experts": 3,
+            "sample": "pattern",
+            "wall_ms": 326.2862
+          },
+          {
+            "max_abs_error": 9.458744898438454e-11,
+            "output_elements": 2048,
+            "remote_experts": 6,
+            "sample": "small",
+            "wall_ms": 243.6118
+          }
+        ],
+        "status": "passed"
+      }
+    },
+    {
+      "server": "odd",
+      "client": "even",
+      "process_seconds": 0.5671020999998291,
+      "result": {
+        "connections": 1,
+        "requests": 8,
+        "reused_requests": 7,
+        "samples": [
+          {
+            "max_abs_error": 3.91155481338501e-08,
+            "output_elements": 2048,
+            "remote_experts": 5,
+            "sample": "pattern",
+            "wall_ms": 279.9468
+          },
+          {
+            "max_abs_error": 9.458744898438454e-11,
+            "output_elements": 2048,
+            "remote_experts": 2,
+            "sample": "small",
+            "wall_ms": 240.55
+          }
+        ],
+        "status": "passed"
+      }
+    }
+  ]
+}

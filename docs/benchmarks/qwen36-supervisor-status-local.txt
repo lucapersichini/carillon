@@ -1,0 +1,63 @@
+[    7.9 s] files of 16 nodes: 2.18 GB, in the folder of pc-0
+[   10.7 s] a ring of 4 started by hand writes 48 tokens, first [947, 175937, 142636, 154819, 109822, 234408]
+[   12.7 s] a ring of 2 started by hand writes 48 tokens, first [947, 175937, 142636, 154819, 109822, 234408]
+[   13.7 s] 4 supervisors started; only pc-0 holds files
+[   71.1 s] a ring of 4 stands: after 57.4 s
+[   71.1 s]   files held: pc-0 all 16; pc-1 [8, 9, 10, 11, 12, 13, 14, 15]; pc-2 [0, 1, 2, 3, 4, 5, 6, 7]; pc-3 [8, 9, 10, 11, 12, 13, 14, 15]
+[   71.2 s]   files copied: 24
+[   72.0 s]   first ring: 48 tokens, the same as the ring of 4 started by hand; node processes on this PC: 4
+[   76.5 s] first ring: every node of the ring says its status: after 4.5 s
+[   76.5 s]   first ring: status of pc-0: {'drafts': 0, 'drafts_taken': 0, 'links_resent': 35, 'links_sent': 1248, 'memory_mb': 156}; memory of the ring's PCs [155, 156, 156, 156] MB
+[   76.6 s] pc-3 is lost (its supervisor killed) while the ring writes
+[   86.6 s]   the program that was asking was told after 10.0 s, with 5 tokens: the ring ended before the answer was complete; ask again on a new connection: a ring is formed on the PCs that are there
+[   93.9 s]   asked again at once: 48 tokens, the same as the ring of 2 started by hand; node processes on this PC: 2
+[   93.9 s] asked again at once: every node of the ring says its status: after 0.0 s
+[   93.9 s]   asked again at once: status of pc-0: {'drafts': 0, 'drafts_taken': 0, 'links_resent': 0, 'links_sent': 3, 'memory_mb': 171}; memory of the ring's PCs [171, 171] MB
+[   93.9 s]   the next request was answered 17.3 s after the loss
+[   94.0 s] a ring of 2 stands without pc-3: after 0.0 s
+[   94.0 s]   the last line of pc-3's own node: qwen-ring-node: node 2: the program that started this node has ended
+[   94.7 s]   without pc-3: 48 tokens, the same as the ring of 2 started by hand; node processes on this PC: 2
+[   98.9 s] without pc-3: every node of the ring says its status: after 4.2 s
+[   98.9 s]   without pc-3: status of pc-0: {'drafts': 0, 'drafts_taken': 0, 'links_resent': 74, 'links_sent': 949, 'memory_mb': 174}; memory of the ring's PCs [174, 174] MB
+[   98.9 s]   files copied since the start: 24
+[   99.0 s]   a connection asks the ring of 2 and is kept open: {"ok":true,"positions":0}
+[   99.0 s] pc-3 comes back
+[  113.5 s] a ring of 4 stands: after 14.5 s
+[  113.5 s]   that connection, with nothing asked when the ring grew: closed without a word
+[  114.6 s]   pc-3 back: 48 tokens, the same as the ring of 4 started by hand; node processes on this PC: 4
+[  118.1 s] pc-3 back: every node of the ring says its status: after 3.4 s
+[  118.1 s]   pc-3 back: status of pc-0: {'drafts': 0, 'drafts_taken': 0, 'links_resent': 98, 'links_sent': 1248, 'memory_mb': 156}; memory of the ring's PCs [155, 155, 156, 156] MB
+[  118.3 s] pc-1 and pc-3, which hold the same files ([8, 9, 10, 11, 12, 13, 14, 15]), are lost; the ring is asked at once
+[  128.3 s]   told 10.0 s after the loss: the ring ended before the answer was complete; ask again on a new connection: a ring is formed on the PCs that are there
+[  177.9 s]   answered 59.6 s after the loss by a ring of 2, the same tokens as one started by hand; times told there was no ring: 0; files copied by then: 8
+[  177.9 s] a ring of 2 stands without pc-1, pc-3: after 0.0 s
+[  177.9 s]   files copied since the loss: 8
+[  178.6 s]   without both of a pair: 48 tokens, the same as the ring of 2 started by hand; node processes on this PC: 2
+[  184.2 s] without both of a pair: every node of the ring says its status: after 5.6 s
+[  184.2 s]   without both of a pair: status of pc-0: {'drafts': 0, 'drafts_taken': 0, 'links_resent': 118, 'links_sent': 950, 'memory_mb': 174}; memory of the ring's PCs [174, 174] MB
+[  184.4 s] pc-1 and pc-3 come back
+[  193.3 s] a ring of 4 stands: after 8.9 s
+[  194.0 s]   the pair back: 48 tokens, the same as the ring of 4 started by hand; node processes on this PC: 4
+[  198.4 s] the pair back: every node of the ring says its status: after 4.4 s
+[  198.4 s]   the pair back: status of pc-0: {'drafts': 0, 'drafts_taken': 0, 'links_resent': 98, 'links_sent': 1251, 'memory_mb': 156}; memory of the ring's PCs [155, 155, 156, 156] MB
+[  198.4 s] pc-0, the one people ask from, is lost
+[  212.7 s]   node processes on this PC 14 s later: 0 (nobody could ask a ring without it)
+[  212.8 s] pc-0 comes back
+[  220.4 s] a ring of 4 stands: after 7.6 s
+[  221.1 s]   pc-0 back: 48 tokens, the same as the ring of 4 started by hand; node processes on this PC: 4
+[  226.2 s] pc-0 back: every node of the ring says its status: after 5.1 s
+[  226.2 s]   pc-0 back: status of pc-0: {'drafts': 0, 'drafts_taken': 0, 'links_resent': 71, 'links_sent': 1251, 'memory_mb': 155}; memory of the ring's PCs [155, 155, 155, 156] MB
+[  228.5 s] all supervisors killed; node processes left: 0
+  pc-1:     14.1 s  node-01-of-16.bundle not copied from 127.0.0.1:47600: An existing connection was forcibly closed by the remote host. (os error 10054)
+  pc-1:     27.7 s  node-02-of-16.bundle not copied from 127.0.0.1:47600: No connection could be made because the target machine actively refused it. (os error 10061)
+  pc-2:     54.7 s  this PC decides: a ring of 4 can be formed
+  pc-2:     73.1 s  this PC decides: the node of PC pc-0 ended: qwen-ring-node: node 0: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer")) links ["LinkStats { sent: 655, delivered: 655, retransmitted: 19, duplicat
+  pc-2:     77.3 s  this PC decides: a ring of 2 can be formed
+  pc-2:     96.2 s  this PC decides: a ring of 4 can replace the ring of 2 while nobody asks
+  pc-2:    114.8 s  this PC decides: the node of PC pc-2 ended: qwen-ring-node: node 1: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer")) links ["LinkStats { sent: 481, delivered: 481, retransmitted: 103, duplica
+  pc-2:    161.9 s  this PC decides: a ring of 2 can be formed
+  pc-2:    176.7 s  this PC decides: a ring of 4 can replace the ring of 2 while nobody asks
+  pc-2:    194.2 s  this PC decides: the node of PC pc-2 ended: qwen-ring-node: node 1: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer")) links ["LinkStats { sent: 480, delivered: 479, retransmitted: 190, duplica
+  pc-2:    204.3 s  this PC decides: a ring of 4 can be formed
+  pc-2:    119.9 s  no ring can be formed with what the PCs hold: pc-2 is given files [8, 9, 10, 11, 12, 13, 14, 15] first
+[  228.6 s] every ring wrote what a ring of its size started by hand writes

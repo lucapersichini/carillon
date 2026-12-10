@@ -1,0 +1,37 @@
+PERF-307, on the laptop (one node alone, no network; the laptop's speed drifts: compare the head with the mixers of the same run).
+
+== the exact programs of the slow (97c908c) and fast (e10c0b0) launches in turns, one node alone with the stand-in, drafts forced
+{"turn": 0, "program": "old", "start": "drafted-q8", "draft": 8.9, "mixer": 12.5, "experts": 6.3, "total": 19.1, "rounds": 30}
+{"turn": 1, "program": "new", "start": "drafted-q8", "draft": 10.4, "mixer": 14.7, "experts": 7.4, "total": 22.4, "rounds": 30}
+{"turn": 2, "program": "new", "start": "plain-int4", "draft": 10.2, "mixer": 14.1, "experts": 7.0, "total": 21.5, "rounds": 30}
+{"turn": 3, "program": "old", "start": "plain-int4", "draft": 10.0, "mixer": 14.0, "experts": 6.9, "total": 21.4, "rounds": 30}
+{"turn": 4, "program": "old", "start": "plain-int4", "draft": 10.7, "mixer": 14.8, "experts": 7.3, "total": 22.5, "rounds": 30}
+{"turn": 5, "program": "new", "start": "plain-int4", "draft": 15.6, "mixer": 21.4, "experts": 9.5, "total": 31.5, "rounds": 30}
+{"turn": 6, "program": "new", "start": "drafted-q8", "draft": 14.2, "mixer": 19.4, "experts": 9.8, "total": 29.8, "rounds": 30}
+{"turn": 7, "program": "old", "start": "drafted-q8", "draft": 14.3, "mixer": 19.3, "experts": 9.8, "total": 29.8, "rounds": 30}
+old drafted-q8 draft head ms a pass [8.9, 14.3] mixer [12.5, 19.3] experts [6.3, 9.8]
+old plain-int4 draft head ms a pass [10.0, 10.7] mixer [14.0, 14.8] experts [6.9, 7.3]
+new drafted-q8 draft head ms a pass [10.4, 14.2] mixer [14.7, 19.4] experts [7.4, 9.8]
+new plain-int4 draft head ms a pass [10.2, 15.6] mixer [14.1, 21.4] experts [7.0, 9.5]
+
+== one process: drafted chats, a long read with the draft head, chats, another long read, chats (both programs)
+== ring-97c908c
+chat-start-1       draft head  13.8 ms  mixer  20.5 ms  ratio 0.67  experts 10.8
+chat-start-2       draft head  14.9 ms  mixer  20.8 ms  ratio 0.72  experts 10.4
+chat-start-3       draft head  15.8 ms  mixer  21.4 ms  ratio 0.73  experts 10.5
+chat-afterread-1   draft head  15.6 ms  mixer  20.6 ms  ratio 0.75  experts 10.7
+chat-afterread-2   draft head  15.3 ms  mixer  20.3 ms  ratio 0.75  experts 10.6
+chat-afterread-3   draft head  15.6 ms  mixer  21.9 ms  ratio 0.71  experts 11.8
+chat-afterread2-1  draft head  15.1 ms  mixer  21.0 ms  ratio 0.72  experts 11.9
+chat-afterread2-2  draft head  16.0 ms  mixer  20.6 ms  ratio 0.77  experts 11.2
+chat-afterread2-3  draft head  17.0 ms  mixer  21.9 ms  ratio 0.78  experts 12.1
+== ring-e10c0b0
+chat-start-1       draft head  17.0 ms  mixer  23.2 ms  ratio 0.73  experts 11.5
+chat-start-2       draft head  15.1 ms  mixer  22.0 ms  ratio 0.68  experts 10.9
+chat-start-3       draft head  14.6 ms  mixer  20.7 ms  ratio 0.71  experts 10.2
+chat-afterread-1   draft head  17.6 ms  mixer  23.9 ms  ratio 0.74  experts 12.8
+chat-afterread-2   draft head  17.4 ms  mixer  23.0 ms  ratio 0.76  experts 11.9
+chat-afterread-3   draft head  18.6 ms  mixer  25.0 ms  ratio 0.74  experts 13.4
+chat-afterread2-1  draft head  16.3 ms  mixer  21.7 ms  ratio 0.75  experts 11.7
+chat-afterread2-2  draft head  16.8 ms  mixer  21.4 ms  ratio 0.79  experts 11.3
+chat-afterread2-3  draft head  18.9 ms  mixer  23.8 ms  ratio 0.79  experts 13.3

@@ -1,0 +1,177 @@
+{
+ "schema": "mesh-attention-output-rows-results-v1",
+ "date": "2026-11-02",
+ "kit_revision": "3ca42ec",
+ "binaries_built_from": "3ca42ec",
+ "topology": "sixteen non-interruptible 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD EPYC 9R14, four cores, DDR5), an owner and a possible session peer on each; four CPUs and four expert threads in each owner; the experts of the checkpoint cut by id modulo 16, every expert on two owners (128 a node), the query, key and value rows from the first 8 owners",
+ "method": {
+  "settings": "the attention output projection on the session peer (control, run twice), held by and asked from the first 8 and the first 2 owners; the owners restart between settings (MESH_LAB_OUT_OWNERS)",
+  "speed": "one user, 8 generations of 32 tokens, three repetitions on nodes 0, 1 and 2 with prompts 0, 1 and 2; compared inside the campaign, repetition by repetition, with the mean of the two control runs",
+  "rule": {
+   "min_gain": 1.02,
+   "no_repetition_below": 1.0,
+   "exact_logits": true
+  }
+ },
+ "minutes_launch_to_cleanup": 30.2,
+ "launches": 1,
+ "compute_disks_endpoints_upper_bound_usd": 2.64,
+ "perf124_best_tokens_per_second": [
+  37.9,
+  36.73,
+  38.11
+ ],
+ "control_tokens_per_second": [
+  37.33,
+  36.56,
+  38.54
+ ],
+ "settings": {
+  "out-local": {
+   "out_owners": 0,
+   "tokens_per_second_by_repetition": [
+    37.28,
+    36.48,
+    38.47
+   ],
+   "logits_equal_to_earlier_runs_by_repetition": [
+    true,
+    true,
+    true
+   ],
+   "over_the_control": {
+    "by_repetition": [
+     0.9987,
+     0.9976,
+     0.9983
+    ],
+    "mean": 0.9982
+   },
+   "first_repetition_where_the_time_goes": {
+    "ms_per_token": 26.83,
+    "dispatch_ms": 10.8,
+    "busiest_owner_experts": 1.156,
+    "qkv_ms": 4.76,
+    "out_ms": 0.0,
+    "head_ms": 1.25,
+    "everything_else_ms": 10.01
+   }
+  },
+  "out-8": {
+   "out_owners": 8,
+   "tokens_per_second_by_repetition": [
+    36.84,
+    35.92,
+    37.67
+   ],
+   "logits_equal_to_earlier_runs_by_repetition": [
+    true,
+    true,
+    true
+   ],
+   "over_the_control": {
+    "by_repetition": [
+     0.987,
+     0.9823,
+     0.9775
+    ],
+    "mean": 0.9823
+   },
+   "first_repetition_where_the_time_goes": {
+    "ms_per_token": 27.14,
+    "dispatch_ms": 10.65,
+    "busiest_owner_experts": 1.156,
+    "qkv_ms": 4.73,
+    "out_ms": 3.29,
+    "head_ms": 1.26,
+    "everything_else_ms": 7.22
+   }
+  },
+  "out-2": {
+   "out_owners": 2,
+   "tokens_per_second_by_repetition": [
+    36.7,
+    35.94,
+    37.81
+   ],
+   "logits_equal_to_earlier_runs_by_repetition": [
+    true,
+    true,
+    true
+   ],
+   "over_the_control": {
+    "by_repetition": [
+     0.9833,
+     0.983,
+     0.981
+    ],
+    "mean": 0.9824
+   },
+   "first_repetition_where_the_time_goes": {
+    "ms_per_token": 27.24,
+    "dispatch_ms": 10.77,
+    "busiest_owner_experts": 1.156,
+    "qkv_ms": 4.8,
+    "out_ms": 3.18,
+    "head_ms": 1.25,
+    "everything_else_ms": 7.24
+   }
+  },
+  "out-local-again": {
+   "out_owners": 0,
+   "tokens_per_second_by_repetition": [
+    37.38,
+    36.65,
+    38.61
+   ],
+   "logits_equal_to_earlier_runs_by_repetition": [
+    true,
+    true,
+    true
+   ],
+   "over_the_control": {
+    "by_repetition": [
+     1.0013,
+     1.0024,
+     1.0017
+    ],
+    "mean": 1.0018
+   },
+   "first_repetition_where_the_time_goes": {
+    "ms_per_token": 26.75,
+    "dispatch_ms": 10.82,
+    "busiest_owner_experts": 1.156,
+    "qkv_ms": 4.72,
+    "out_ms": 0.0,
+    "head_ms": 1.24,
+    "everything_else_ms": 9.97
+   }
+  }
+ },
+ "logits_equal_to_earlier_runs_everywhere": true,
+ "verdict": {
+  "out_8": {
+   "over_control": [
+    0.987,
+    0.9823,
+    0.9775
+   ],
+   "mean": 0.9823
+  },
+  "out_2": {
+   "over_control": [
+    0.9833,
+    0.983,
+    0.981
+   ],
+   "mean": 0.9824
+  },
+  "drift_between_the_two_controls": [
+   1.0027,
+   1.0047,
+   1.0034
+  ],
+  "adopted": null,
+  "text": "closed: the attention output rows from the owners do not beat the matrix on the session peer by the margin fixed beforehand"
+ }
+}

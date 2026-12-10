@@ -1,0 +1,1163 @@
+{
+  "schema": "meshmoe-cloud-real-v1",
+  "date": "2026-10-26",
+  "model": "allenai/OLMoE-1B-7B-0924",
+  "revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5",
+  "acceptance_status": "passed-recovery-verified-deleted",
+  "scope": "fixed two-step full-depth trace plus deliberate rejected append/replay; not arbitrary-prompt chat or real single-token multi-provider aggregation",
+  "records": [
+    {
+      "cohort": "first",
+      "provider_ordinal": 1,
+      "native_numerical_result": "passed",
+      "wrapper_result": "failed-expected-ordinary-only-count",
+      "artifact_sha256": "441820e6b8c6115c4ad0f802770e6bbf56f5b88d68674ddf03d7aa75df850ffb",
+      "native": {
+        "describe_ms": 1.2787359999999999,
+        "private_lab": true,
+        "remote_calls": 170,
+        "remote_invocation_ms": 6610.790848000001,
+        "report": {
+          "cache": {
+            "evictions": 179,
+            "hits": 0,
+            "misses": 214,
+            "peak_resident_bytes": 880803840,
+            "resident_bytes": 880803840
+          },
+          "cache_payload_bytes": 524288,
+          "dense_weight_payload_bytes": 1494761472,
+          "generated_ids": [
+            510,
+            806,
+            2181
+          ],
+          "initialization_ms": 1902.995925,
+          "rss_measured": false,
+          "runs": [
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 6.175041198730469e-05,
+                "original_component_tolerance_violations": 38,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 487.66247400000015,
+              "head_ms": 117.334826,
+              "hidden_comparison": {
+                "max_abs_error": 2.384185791015625e-05,
+                "values": 2048
+              },
+              "input_token": 510,
+              "layer_positions": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "next_token_id": 806,
+              "position": 0,
+              "provider_prepare_ms": 2043.2948440000007,
+              "rejected_wall_ms": null,
+              "wall_ms": 5291.505040999999
+            },
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 2.574920654296875e-05,
+                "original_component_tolerance_violations": 0,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 527.125696,
+              "head_ms": 117.911698,
+              "hidden_comparison": {
+                "max_abs_error": 2.384185791015625e-06,
+                "values": 2048
+              },
+              "input_token": 806,
+              "layer_positions": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "next_token_id": 2181,
+              "position": 1,
+              "provider_prepare_ms": 2215.338793,
+              "rejected_wall_ms": 5179.579175,
+              "wall_ms": 5314.790245
+            }
+          ],
+          "schema": "full-generation-check-v1",
+          "scope": "two full-depth CPU greedy predictions; one feedback token, position-one causal attention; no arbitrary prompt",
+          "stack_workspace_bytes": 1591424
+        },
+        "schema": "full-model-peer-check-v1",
+        "scope": "fixed-trace authenticated expert laboratory; no physical LAN or capacity scaling claim",
+        "setup_ms": 11.646066,
+        "transport": "tls",
+        "wall_ms": 17774.563363999998
+      }
+    },
+    {
+      "cohort": "recovery",
+      "provider_ordinal": 1,
+      "native_numerical_result": "passed",
+      "wrapper_result": "passed",
+      "artifact_sha256": "c3a62f4da1061e18dd73cc99f7eb121d203af125a79f13cf619d86675a75df850ffb",
+      "outer_process_ms": 17829.264189000016,
+      "native": {
+        "describe_ms": 2.6965090000000003,
+        "private_lab": true,
+        "remote_calls": 170,
+        "remote_invocation_ms": 6576.956942999997,
+        "report": {
+          "cache": {
+            "evictions": 179,
+            "hits": 0,
+            "misses": 214,
+            "peak_resident_bytes": 880803840,
+            "resident_bytes": 880803840
+          },
+          "cache_payload_bytes": 524288,
+          "dense_weight_payload_bytes": 1494761472,
+          "generated_ids": [
+            510,
+            806,
+            2181
+          ],
+          "initialization_ms": 1901.8129990000002,
+          "rss_measured": false,
+          "runs": [
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 6.175041198730469e-05,
+                "original_component_tolerance_violations": 38,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 490.9317219999999,
+              "head_ms": 118.132214,
+              "hidden_comparison": {
+                "max_abs_error": 2.384185791015625e-05,
+                "values": 2048
+              },
+              "input_token": 510,
+              "layer_positions": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "next_token_id": 806,
+              "position": 0,
+              "provider_prepare_ms": 2069.4377700000005,
+              "rejected_wall_ms": null,
+              "wall_ms": 5311.718123000001
+            },
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 2.574920654296875e-05,
+                "original_component_tolerance_violations": 0,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 528.482574,
+              "head_ms": 118.23553000000001,
+              "hidden_comparison": {
+                "max_abs_error": 2.384185791015625e-06,
+                "values": 2048
+              },
+              "input_token": 806,
+              "layer_positions": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "next_token_id": 2181,
+              "position": 1,
+              "provider_prepare_ms": 2227.9523180000006,
+              "rejected_wall_ms": 5192.460028,
+              "wall_ms": 5321.882111
+            }
+          ],
+          "schema": "full-generation-check-v1",
+          "scope": "two full-depth CPU greedy predictions; one feedback token, position-one causal attention; no arbitrary prompt",
+          "stack_workspace_bytes": 1591424
+        },
+        "schema": "full-model-peer-check-v1",
+        "scope": "fixed-trace authenticated expert laboratory; no physical LAN or capacity scaling claim",
+        "setup_ms": 11.553664999999999,
+        "transport": "tls",
+        "wall_ms": 17812.373464
+      }
+    },
+    {
+      "cohort": "recovery",
+      "provider_ordinal": 2,
+      "native_numerical_result": "passed",
+      "wrapper_result": "passed",
+      "artifact_sha256": "c3a62f4da1061e18dd73cc99f7eb121d203af125a79f13cf619d86675a75df850ffb",
+      "outer_process_ms": 17961.345405999964,
+      "native": {
+        "describe_ms": 2.816805,
+        "private_lab": true,
+        "remote_calls": 170,
+        "remote_invocation_ms": 6744.716634999998,
+        "report": {
+          "cache": {
+            "evictions": 179,
+            "hits": 0,
+            "misses": 214,
+            "peak_resident_bytes": 880803840,
+            "resident_bytes": 880803840
+          },
+          "cache_payload_bytes": 524288,
+          "dense_weight_payload_bytes": 1494761472,
+          "generated_ids": [
+            510,
+            806,
+            2181
+          ],
+          "initialization_ms": 1911.681428,
+          "rss_measured": false,
+          "runs": [
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 6.175041198730469e-05,
+                "original_component_tolerance_violations": 38,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 489.73899599999993,
+              "head_ms": 118.035561,
+              "hidden_comparison": {
+                "max_abs_error": 2.384185791015625e-05,
+                "values": 2048
+              },
+              "input_token": 510,
+              "layer_positions": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "next_token_id": 806,
+              "position": 0,
+              "provider_prepare_ms": 2046.6039090000006,
+              "rejected_wall_ms": null,
+              "wall_ms": 5344.602565
+            },
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 2.574920654296875e-05,
+                "original_component_tolerance_violations": 0,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 529.3016250000002,
+              "head_ms": 118.22858,
+              "hidden_comparison": {
+                "max_abs_error": 2.384185791015625e-06,
+                "values": 2048
+              },
+              "input_token": 806,
+              "layer_positions": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "next_token_id": 2181,
+              "position": 1,
+              "provider_prepare_ms": 2217.2898729999993,
+              "rejected_wall_ms": 5240.31718,
+              "wall_ms": 5363.217272
+            }
+          ],
+          "schema": "full-generation-check-v1",
+          "scope": "two full-depth CPU greedy predictions; one feedback token, position-one causal attention; no arbitrary prompt",
+          "stack_workspace_bytes": 1591424
+        },
+        "schema": "full-model-peer-check-v1",
+        "scope": "fixed-trace authenticated expert laboratory; no physical LAN or capacity scaling claim",
+        "setup_ms": 11.364119,
+        "transport": "tls",
+        "wall_ms": 17944.354223000002
+      }
+    },
+    {
+      "cohort": "recovery",
+      "provider_ordinal": 1,
+      "native_numerical_result": "passed",
+      "wrapper_result": "passed",
+      "artifact_sha256": "c3a62f4da1061e18dd73cc99f7eb121d203af125a79f13cf619d86675a75df850ffb",
+      "outer_process_ms": 17497.910530000012,
+      "native": {
+        "describe_ms": 1.149865,
+        "private_lab": true,
+        "remote_calls": 170,
+        "remote_invocation_ms": 6374.904663,
+        "report": {
+          "cache": {
+            "evictions": 179,
+            "hits": 0,
+            "misses": 214,
+            "peak_resident_bytes": 880803840,
+            "resident_bytes": 880803840
+          },
+          "cache_payload_bytes": 524288,
+          "dense_weight_payload_bytes": 1494761472,
+          "generated_ids": [
+            510,
+            806,
+            2181
+          ],
+          "initialization_ms": 1881.178073,
+          "rss_measured": false,
+          "runs": [
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 6.175041198730469e-05,
+                "original_component_tolerance_violations": 38,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 488.5237670000001,
+              "head_ms": 118.775179,
+              "hidden_comparison": {
+                "max_abs_error": 2.384185791015625e-05,
+                "values": 2048
+              },
+              "input_token": 510,
+              "layer_positions": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "next_token_id": 806,
+              "position": 0,
+              "provider_prepare_ms": 2034.4293360000008,
+              "rejected_wall_ms": null,
+              "wall_ms": 5204.702297
+            },
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 2.574920654296875e-05,
+                "original_component_tolerance_violations": 0,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 524.577696,
+              "head_ms": 117.68820000000001,
+              "hidden_comparison": {
+                "max_abs_error": 2.384185791015625e-06,
+                "values": 2048
+              },
+              "input_token": 806,
+              "layer_positions": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "next_token_id": 2181,
+              "position": 1,
+              "provider_prepare_ms": 2193.597531,
+              "rejected_wall_ms": 5101.634061999999,
+              "wall_ms": 5211.837828
+            }
+          ],
+          "schema": "full-generation-check-v1",
+          "scope": "two full-depth CPU greedy predictions; one feedback token, position-one causal attention; no arbitrary prompt",
+          "stack_workspace_bytes": 1591424
+        },
+        "schema": "full-model-peer-check-v1",
+        "scope": "fixed-trace authenticated expert laboratory; no physical LAN or capacity scaling claim",
+        "setup_ms": 11.535693,
+        "transport": "persistent",
+        "wall_ms": 17482.628785
+      }
+    },
+    {
+      "cohort": "recovery",
+      "provider_ordinal": 2,
+      "native_numerical_result": "passed",
+      "wrapper_result": "passed",
+      "artifact_sha256": "c3a62f4da1061e18dd73cc99f7eb121d203af125a79f13cf619d86675a75df850ffb",
+      "outer_process_ms": 17621.408541999925,
+      "native": {
+        "describe_ms": 1.158583,
+        "private_lab": true,
+        "remote_calls": 170,
+        "remote_invocation_ms": 6515.317272000004,
+        "report": {
+          "cache": {
+            "evictions": 179,
+            "hits": 0,
+            "misses": 214,
+            "peak_resident_bytes": 880803840,
+            "resident_bytes": 880803840
+          },
+          "cache_payload_bytes": 524288,
+          "dense_weight_payload_bytes": 1494761472,
+          "generated_ids": [
+            510,
+            806,
+            2181
+          ],
+          "initialization_ms": 1871.070129,
+          "rss_measured": false,
+          "runs": [
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 6.175041198730469e-05,
+                "original_component_tolerance_violations": 38,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 488.3577329999999,
+              "head_ms": 117.719439,
+              "hidden_comparison": {
+                "max_abs_error": 2.384185791015625e-05,
+                "values": 2048
+              },
+              "input_token": 510,
+              "layer_positions": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "next_token_id": 806,
+              "position": 0,
+              "provider_prepare_ms": 2032.2178739999997,
+              "rejected_wall_ms": null,
+              "wall_ms": 5273.7375520000005
+            },
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 2.574920654296875e-05,
+                "original_component_tolerance_violations": 0,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 524.732755,
+              "head_ms": 118.196557,
+              "hidden_comparison": {
+                "max_abs_error": 2.384185791015625e-06,
+                "values": 2048
+              },
+              "input_token": 806,
+              "layer_positions": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "next_token_id": 2181,
+              "position": 1,
+              "provider_prepare_ms": 2193.444059,
+              "rejected_wall_ms": 5138.809344,
+              "wall_ms": 5239.276195
+            }
+          ],
+          "schema": "full-generation-check-v1",
+          "scope": "two full-depth CPU greedy predictions; one feedback token, position-one causal attention; no arbitrary prompt",
+          "stack_workspace_bytes": 1591424
+        },
+        "schema": "full-model-peer-check-v1",
+        "scope": "fixed-trace authenticated expert laboratory; no physical LAN or capacity scaling claim",
+        "setup_ms": 11.374029,
+        "transport": "persistent",
+        "wall_ms": 17606.327813
+      }
+    },
+    {
+      "cohort": "recovery",
+      "provider_ordinal": 1,
+      "native_numerical_result": "passed",
+      "wrapper_result": "passed",
+      "artifact_sha256": "c3a62f4da1061e18dd73cc99f7eb121d203af125a79f13cf619d86675a75df850ffb",
+      "outer_process_ms": 17716.481043000043,
+      "native": {
+        "describe_ms": 1.749354,
+        "private_lab": true,
+        "remote_calls": 170,
+        "remote_invocation_ms": 6434.058138,
+        "report": {
+          "cache": {
+            "evictions": 179,
+            "hits": 0,
+            "misses": 214,
+            "peak_resident_bytes": 880803840,
+            "resident_bytes": 880803840
+          },
+          "cache_payload_bytes": 524288,
+          "dense_weight_payload_bytes": 1494761472,
+          "generated_ids": [
+            510,
+            806,
+            2181
+          ],
+          "initialization_ms": 1914.515384,
+          "rss_measured": false,
+          "runs": [
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 6.175041198730469e-05,
+                "original_component_tolerance_violations": 38,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 491.09982200000013,
+              "head_ms": 118.230965,
+              "hidden_comparison": {
+                "max_abs_error": 2.384185791015625e-05,
+                "values": 2048
+              },
+              "input_token": 510,
+              "layer_positions": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "next_token_id": 806,
+              "position": 0,
+              "provider_prepare_ms": 2062.6037569999994,
+              "rejected_wall_ms": null,
+              "wall_ms": 5255.486298
+            },
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 2.574920654296875e-05,
+                "original_component_tolerance_violations": 0,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 529.6439230000001,
+              "head_ms": 118.4346,
+              "hidden_comparison": {
+                "max_abs_error": 2.384185791015625e-06,
+                "values": 2048
+              },
+              "input_token": 806,
+              "layer_positions": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "next_token_id": 2181,
+              "position": 1,
+              "provider_prepare_ms": 2241.0841999999993,
+              "rejected_wall_ms": 5153.6885,
+              "wall_ms": 5292.032573
+            }
+          ],
+          "schema": "full-generation-check-v1",
+          "scope": "two full-depth CPU greedy predictions; one feedback token, position-one causal attention; no arbitrary prompt",
+          "stack_workspace_bytes": 1591424
+        },
+        "schema": "full-model-peer-check-v1",
+        "scope": "fixed-trace authenticated expert laboratory; no physical LAN or capacity scaling claim",
+        "setup_ms": 11.772149,
+        "transport": "quic",
+        "wall_ms": 17700.191554
+      }
+    },
+    {
+      "cohort": "recovery",
+      "provider_ordinal": 2,
+      "native_numerical_result": "passed",
+      "wrapper_result": "passed",
+      "artifact_sha256": "c3a62f4da1061e18dd73cc99f7eb121d203af125a79f13cf619d86675a75df850ffb",
+      "outer_process_ms": 17840.335764999963,
+      "native": {
+        "describe_ms": 1.781691,
+        "private_lab": true,
+        "remote_calls": 170,
+        "remote_invocation_ms": 6501.191598000001,
+        "report": {
+          "cache": {
+            "evictions": 179,
+            "hits": 0,
+            "misses": 214,
+            "peak_resident_bytes": 880803840,
+            "resident_bytes": 880803840
+          },
+          "cache_payload_bytes": 524288,
+          "dense_weight_payload_bytes": 1494761472,
+          "generated_ids": [
+            510,
+            806,
+            2181
+          ],
+          "initialization_ms": 1932.845809,
+          "rss_measured": false,
+          "runs": [
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 6.175041198730469e-05,
+                "original_component_tolerance_violations": 38,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 491.843812,
+              "head_ms": 118.76783,
+              "hidden_comparison": {
+                "max_abs_error": 2.384185791015625e-05,
+                "values": 2048
+              },
+              "input_token": 510,
+              "layer_positions": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "next_token_id": 806,
+              "position": 0,
+              "provider_prepare_ms": 2079.181418,
+              "rejected_wall_ms": null,
+              "wall_ms": 5337.024442999999
+            },
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 2.574920654296875e-05,
+                "original_component_tolerance_violations": 0,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 530.1307940000002,
+              "head_ms": 118.251897,
+              "hidden_comparison": {
+                "max_abs_error": 2.384185791015625e-06,
+                "values": 2048
+              },
+              "input_token": 806,
+              "layer_positions": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "next_token_id": 2181,
+              "position": 1,
+              "provider_prepare_ms": 2240.461238,
+              "rejected_wall_ms": 5187.902688,
+              "wall_ms": 5281.21238
+            }
+          ],
+          "schema": "full-generation-check-v1",
+          "scope": "two full-depth CPU greedy predictions; one feedback token, position-one causal attention; no arbitrary prompt",
+          "stack_workspace_bytes": 1591424
+        },
+        "schema": "full-model-peer-check-v1",
+        "scope": "fixed-trace authenticated expert laboratory; no physical LAN or capacity scaling claim",
+        "setup_ms": 11.615248,
+        "transport": "quic",
+        "wall_ms": 17824.271861
+      }
+    }
+  ],
+  "successful_recovery_pairs": 6,
+  "successful_recovery_predictions": 12,
+  "successful_recovery_remote_calls_including_replays": 1020,
+  "native_binary_comparison": [
+    {
+      "binary": "mesh-cli",
+      "identical": true,
+      "original_sha256": "6d3ecfccb5d29ebf76ed91bff60bc67d321aa50ed79f20b5a178102ab6fb7c0a",
+      "recovery_sha256": "6d3ecfccb5d29ebf76ed91bff60bc67d321aa50ed79f20b5a178102ab6fb7c0a"
+    },
+    {
+      "binary": "mesh-peer",
+      "identical": true,
+      "original_sha256": "0a1464a0c3ce9e691858c93ca276770703b0d2137422ad5c68eb2666b9738f1f",
+      "recovery_sha256": "0a1464a0c3ce9e691858c93ca276770703b0d2137422ad5c68eb2666b9738f1f"
+    },
+    {
+      "binary": "full-model-peer",
+      "identical": true,
+      "original_sha256": "d5d4663bb46356af7c37146191fcdfe0f5217007dd9f2e2a3a9461be2b965a23",
+      "recovery_sha256": "d5d4663bb46356af7c37146191fcdfe0f5217007dd9f2e2a3a9461be2b965a23"
+    }
+  ],
+  "recovery_artifact_source_commit": "f82a15666745d14e00c9aaf6858a2093fdd000c1",
+  "recovery_pr_head": "9ab18d9dfedbab06505e680492a5952be2a1dfde",
+  "staging": {
+    "status": "uploaded",
+    "index_sha256": "6b88af4a5af0252ac46faab220bef8d0f6366bc4b416648dabaac245a2cc2a0f",
+    "files": 281,
+    "upload_workers": 4,
+    "wall_seconds": 82.620936969,
+    "source_mode": "preloaded-sdk-copy-private-recovery",
+    "bytes": 3582102720,
+    "sdk_version": "1.43.118",
+    "operator_process_seconds": 92.75062090000029,
+    "whole_supervisor_phase_seconds": 97.65055690000008
+  },
+  "recovery_native_cases": [
+    {
+      "mode": "tls",
+      "provider": 1,
+      "wall_ms": 17812.373464,
+      "remote_invocation_ms": 6576.956942999997,
+      "logit_max_errors": [
+        6.175041198730469e-05,
+        2.574920654296875e-05
+      ],
+      "local_cache": {
+        "evictions": 179,
+        "hits": 0,
+        "misses": 214,
+        "peak_resident_bytes": 880803840,
+        "resident_bytes": 880803840
+      }
+    },
+    {
+      "mode": "tls",
+      "provider": 2,
+      "wall_ms": 17944.354223000002,
+      "remote_invocation_ms": 6744.716634999998,
+      "logit_max_errors": [
+        6.175041198730469e-05,
+        2.574920654296875e-05
+      ],
+      "local_cache": {
+        "evictions": 179,
+        "hits": 0,
+        "misses": 214,
+        "peak_resident_bytes": 880803840,
+        "resident_bytes": 880803840
+      }
+    },
+    {
+      "mode": "persistent",
+      "provider": 1,
+      "wall_ms": 17482.628785,
+      "remote_invocation_ms": 6374.904663,
+      "logit_max_errors": [
+        6.175041198730469e-05,
+        2.574920654296875e-05
+      ],
+      "local_cache": {
+        "evictions": 179,
+        "hits": 0,
+        "misses": 214,
+        "peak_resident_bytes": 880803840,
+        "resident_bytes": 880803840
+      }
+    },
+    {
+      "mode": "persistent",
+      "provider": 2,
+      "wall_ms": 17606.327813,
+      "remote_invocation_ms": 6515.317272000004,
+      "logit_max_errors": [
+        6.175041198730469e-05,
+        2.574920654296875e-05
+      ],
+      "local_cache": {
+        "evictions": 179,
+        "hits": 0,
+        "misses": 214,
+        "peak_resident_bytes": 880803840,
+        "resident_bytes": 880803840
+      }
+    },
+    {
+      "mode": "quic",
+      "provider": 1,
+      "wall_ms": 17700.191554,
+      "remote_invocation_ms": 6434.058138,
+      "logit_max_errors": [
+        6.175041198730469e-05,
+        2.574920654296875e-05
+      ],
+      "local_cache": {
+        "evictions": 179,
+        "hits": 0,
+        "misses": 214,
+        "peak_resident_bytes": 880803840,
+        "resident_bytes": 880803840
+      }
+    },
+    {
+      "mode": "quic",
+      "provider": 2,
+      "wall_ms": 17824.271861,
+      "remote_invocation_ms": 6501.191598000001,
+      "logit_max_errors": [
+        6.175041198730469e-05,
+        2.574920654296875e-05
+      ],
+      "local_cache": {
+        "evictions": 179,
+        "hits": 0,
+        "misses": 214,
+        "peak_resident_bytes": 880803840,
+        "resident_bytes": 880803840
+      }
+    }
+  ],
+  "recovery_worker_cgroup_snapshots": [
+    {
+      "provider_ordinal": 1,
+      "memory_current_bytes": 438792192,
+      "memory_peak_bytes": 451825664
+    },
+    {
+      "provider_ordinal": 1,
+      "memory_current_bytes": 438734848,
+      "memory_peak_bytes": 451538944
+    },
+    {
+      "provider_ordinal": 1,
+      "memory_current_bytes": 438571008,
+      "memory_peak_bytes": 452128768
+    },
+    {
+      "provider_ordinal": 2,
+      "memory_current_bytes": 438751232,
+      "memory_peak_bytes": 451813376
+    },
+    {
+      "provider_ordinal": 2,
+      "memory_current_bytes": 438550528,
+      "memory_peak_bytes": 451559424
+    },
+    {
+      "provider_ordinal": 2,
+      "memory_current_bytes": 438861824,
+      "memory_peak_bytes": 452190208
+    }
+  ],
+  "recovery_hardware": [
+    {
+      "ordinal": 0,
+      "platform": "Linux-6.18.56-125.164.amzn2023.x86_64-x86_64-with-glibc2.34",
+      "cpu": "Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz",
+      "memtotal_kib": 32314708
+    },
+    {
+      "ordinal": 1,
+      "platform": "Linux-6.18.56-125.164.amzn2023.x86_64-x86_64-with-glibc2.34",
+      "cpu": "Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz",
+      "memtotal_kib": 32314704
+    },
+    {
+      "ordinal": 2,
+      "platform": "Linux-6.18.56-125.164.amzn2023.x86_64-x86_64-with-glibc2.34",
+      "cpu": "Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz",
+      "memtotal_kib": 32314704
+    }
+  ],
+  "cleanup": {
+    "first_stack": {
+      "status": "verified-deleted",
+      "owned_volumes": 0,
+      "active_instances": 0,
+      "scope": "stack template resource deletion plus tagged compute/storage checks; not a billing statement"
+    },
+    "recovery_stack": {
+      "status": "verified-deleted",
+      "owned_volumes": 0,
+      "active_instances": 0,
+      "scope": "stack template resource deletion plus tagged compute/storage checks; not a billing statement"
+    },
+    "source_bucket": {
+      "status": "verified-source-deleted",
+      "deleted_objects": 283,
+      "temporary_policies_removed": [
+        "MeshMoEPilotTemporaryLogMetadata",
+        "MeshMoEPilotCleanupInvocation"
+      ],
+      "setup_service_roles_preserved": true
+    },
+    "project_inventory_after_cleanup": {
+      "active_instances": 0,
+      "volumes": 0,
+      "vpcs": 0,
+      "scope": "fresh Project-tag inventory in the test region, in addition to exact stack-resource deletion and source bucket HEAD 404"
+    }
+  },
+  "phase_timings": [
+    {
+      "phase": "launching",
+      "wall_seconds": 7.551692699999876,
+      "recorded_at": "2026-10-26T16:56:01.501299+00:00"
+    },
+    {
+      "phase": "waiting-for-stack",
+      "wall_seconds": 7.5528432999999495,
+      "recorded_at": "2026-10-26T16:56:01.502449+00:00"
+    },
+    {
+      "phase": "waiting-for-remote-command service",
+      "wall_seconds": 209.5540135000001,
+      "recorded_at": "2026-10-26T16:59:23.504458+00:00"
+    },
+    {
+      "phase": "staging-runtime",
+      "wall_seconds": 360.72578169999997,
+      "recorded_at": "2026-10-26T17:01:54.676710+00:00"
+    },
+    {
+      "phase": "runtime-ready",
+      "wall_seconds": 407.85634740000023,
+      "recorded_at": "2026-10-26T17:02:41.807410+00:00"
+    },
+    {
+      "phase": "synthetic-already-verified-in-prior-cohort",
+      "wall_seconds": 407.8575136999998,
+      "recorded_at": "2026-10-26T17:02:41.808575+00:00"
+    },
+    {
+      "phase": "staging-weights-sdk-private-recovery",
+      "wall_seconds": 407.85902929999975,
+      "recorded_at": "2026-10-26T17:02:41.810095+00:00"
+    },
+    {
+      "phase": "weights-ready",
+      "wall_seconds": 505.50958619999983,
+      "recorded_at": "2026-10-26T17:04:19.460863+00:00"
+    },
+    {
+      "phase": "real-running",
+      "wall_seconds": 505.5108449999998,
+      "recorded_at": "2026-10-26T17:04:19.462126+00:00"
+    },
+    {
+      "phase": "real-passed",
+      "wall_seconds": 966.8065923000004,
+      "recorded_at": "2026-10-26T17:12:00.758775+00:00"
+    },
+    {
+      "phase": "collecting",
+      "wall_seconds": 969.2381513,
+      "recorded_at": "2026-10-26T17:12:03.190337+00:00"
+    },
+    {
+      "phase": "collected",
+      "wall_seconds": 989.6620431000001,
+      "recorded_at": "2026-10-26T17:12:23.614266+00:00"
+    },
+    {
+      "phase": "deleting-stack",
+      "wall_seconds": 989.6634862000001,
+      "recorded_at": "2026-10-26T17:12:23.615709+00:00"
+    },
+    {
+      "phase": "verified-deleted",
+      "wall_seconds": 1217.0200708000002,
+      "recorded_at": "2026-10-26T17:16:10.972662+00:00"
+    }
+  ],
+  "billing": {
+    "available": false,
+    "error_kind": "DataUnavailableException",
+    "gross_budget_eur": 15,
+    "actual_credit_application": "unverified"
+  }
+}

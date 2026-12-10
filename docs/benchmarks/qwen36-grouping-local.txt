@@ -1,0 +1,30 @@
+PERF-313, one Windows laptop with another heavy job running (the speeds drift; compare within a run).
+
+== one node alone (sums answered with zeros), conversations written together: computing a row (mixer + experts), ms, best of 5, the ways in turn
+2 conversations in  2 part(s): computing 3.713 ms a row (mixer 2.202, experts 1.511)
+ 2 conversations in  1 part(s): computing 3.020 ms a row (mixer 1.715, experts 1.305)
+ 4 conversations in  4 part(s): computing 2.973 ms a row (mixer 1.734, experts 1.239)
+ 4 conversations in  2 part(s): computing 2.489 ms a row (mixer 1.382, experts 1.106)
+ 4 conversations in  1 part(s): computing 2.270 ms a row (mixer 1.287, experts 0.984)
+ 8 conversations in  8 part(s): computing 3.235 ms a row (mixer 1.890, experts 1.345)
+ 8 conversations in  2 part(s): computing 2.461 ms a row (mixer 1.372, experts 1.088)
+ 8 conversations in  1 part(s): computing 2.159 ms a row (mixer 1.241, experts 0.919)
+16 conversations in 16 part(s): computing 3.195 ms a row (mixer 1.885, experts 1.310)
+16 conversations in  2 part(s): computing 2.179 ms a row (mixer 1.246, experts 0.933)
+16 conversations in  1 part(s): computing 2.307 ms a row (mixer 1.331, experts 0.976)
+
+== two node processes, stand-in, 4-bit wire, emulated 1 Gbit/s with 1000 us delay: 4 conversations of 32 tokens together, one run each
+one row a part: 5470 ms; two parts: 4927 ms; one part: 5160 ms; the same tokens
+
+== one row alone, before (126f7fb build of 21:13) and after the change to the row step, alternated five times, one node: mixer + experts ms a row
+before 1    1 row(s): 4.586 ms a row; mixer 2.284, experts 1.654, sums' work 0.621 
+after 1    1 row(s): 4.548 ms a row; mixer 2.325, experts 1.569, sums' work 0.628 
+before 2    1 row(s): 4.424 ms a row; mixer 2.286, experts 1.527, sums' work 0.586 
+after 2    1 row(s): 4.456 ms a row; mixer 2.276, experts 1.518, sums' work 0.636 
+before 3    1 row(s): 4.399 ms a row; mixer 2.243, experts 1.525, sums' work 0.605 
+after 3    1 row(s): 5.225 ms a row; mixer 2.674, experts 1.829, sums' work 0.692 
+before 4    1 row(s): 5.035 ms a row; mixer 2.612, experts 1.727, sums' work 0.666 
+after 4    1 row(s): 5.110 ms a row; mixer 2.603, experts 1.752, sums' work 0.726 
+before 5    1 row(s): 4.956 ms a row; mixer 2.570, experts 1.710, sums' work 0.646 
+after 5    1 row(s): 4.422 ms a row; mixer 2.263, experts 1.509, sums' work 0.624
+before mixer/experts mean 1.473, mixer+experts mean 4.028; after 1.486, 4.064

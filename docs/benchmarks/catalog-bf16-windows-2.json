@@ -1,0 +1,2962 @@
+{
+  "kernel": "avx2-fma",
+  "os": "windows",
+  "pass": true,
+  "records": [
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 7,
+        "hits": 0,
+        "load_attempts": 8,
+        "load_failures": 0,
+        "misses": 8,
+        "peak_resident_bytes": 98304,
+        "resident_bytes": 98304
+      },
+      "cache_budget_bytes": 98304,
+      "calls": [
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 1,
+            "hits": 0,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.6007106751203537e-10,
+          "max_tolerance_ratio": 0.00001592951635133672,
+          "pass": true,
+          "request": 0,
+          "wall_ms": 0.5027
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 3,
+            "hits": 0,
+            "load_attempts": 4,
+            "load_failures": 0,
+            "misses": 4,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.0186340659856796e-10,
+          "max_tolerance_ratio": 0.000010138612864896153,
+          "pass": true,
+          "request": 1,
+          "wall_ms": 0.6597999999999999
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 5,
+            "hits": 0,
+            "load_attempts": 6,
+            "load_failures": 0,
+            "misses": 6,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.4551915228366852e-10,
+          "max_tolerance_ratio": 0.000014474484588274122,
+          "pass": true,
+          "request": 2,
+          "wall_ms": 0.6374
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 7,
+            "hits": 0,
+            "load_attempts": 8,
+            "load_failures": 0,
+            "misses": 8,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.7462298274040222e-10,
+          "max_tolerance_ratio": 0.000017365047244762207,
+          "pass": true,
+          "request": 3,
+          "wall_ms": 0.7579
+        }
+      ],
+      "catalog_open_ms": 0.3748,
+      "fixture_generation_ms": 3.4837000000000002,
+      "hidden": 64,
+      "input": 128,
+      "method": "faer",
+      "pass": true,
+      "profile": {
+        "cache_access": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 2506400
+        },
+        "compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 38300
+        },
+        "decode": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 406600
+        },
+        "sha256": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 228600
+        },
+        "source_read": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 1644500
+        },
+        "structure": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 44200
+        }
+      },
+      "resident_expert_bytes": 98304,
+      "round": 0
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 0,
+        "hits": 6,
+        "load_attempts": 2,
+        "load_failures": 0,
+        "misses": 2,
+        "peak_resident_bytes": 98304,
+        "resident_bytes": 98304
+      },
+      "cache_budget_bytes": 98304,
+      "calls": [
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 0,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 2.0372681319713593e-10,
+          "max_tolerance_ratio": 0.00002027361698181977,
+          "pass": true,
+          "request": 0,
+          "wall_ms": 0.4723
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 2,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.6007106751203537e-10,
+          "max_tolerance_ratio": 0.000015932105930551097,
+          "pass": true,
+          "request": 1,
+          "wall_ms": 0.0081
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 4,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.5279510989785194e-10,
+          "max_tolerance_ratio": 0.00001527233781456227,
+          "pass": true,
+          "request": 2,
+          "wall_ms": 0.0059
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 6,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.7462298274040222e-10,
+          "max_tolerance_ratio": 0.000017365047244762207,
+          "pass": true,
+          "request": 3,
+          "wall_ms": 0.005699999999999999
+        }
+      ],
+      "catalog_open_ms": 0.4152,
+      "fixture_generation_ms": 3.4837000000000002,
+      "hidden": 64,
+      "input": 128,
+      "method": "bf16",
+      "pass": true,
+      "profile": {
+        "cache_access": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 462500
+        },
+        "compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 21100
+        },
+        "decode": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 57200
+        },
+        "sha256": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 43600
+        },
+        "source_read": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 336300
+        },
+        "structure": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 9800
+        }
+      },
+      "resident_expert_bytes": 49152,
+      "round": 0
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 0,
+        "hits": 6,
+        "load_attempts": 2,
+        "load_failures": 0,
+        "misses": 2,
+        "peak_resident_bytes": 98304,
+        "resident_bytes": 98304
+      },
+      "cache_budget_bytes": 98304,
+      "calls": [
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 0,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 2.0372681319713593e-10,
+          "max_tolerance_ratio": 0.00002027361698181977,
+          "pass": true,
+          "request": 0,
+          "wall_ms": 0.4131
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 2,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.6007106751203537e-10,
+          "max_tolerance_ratio": 0.000015932105930551097,
+          "pass": true,
+          "request": 1,
+          "wall_ms": 0.008199999999999999
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 4,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.5279510989785194e-10,
+          "max_tolerance_ratio": 0.00001527233781456227,
+          "pass": true,
+          "request": 2,
+          "wall_ms": 0.006
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 6,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.7462298274040222e-10,
+          "max_tolerance_ratio": 0.000017365047244762207,
+          "pass": true,
+          "request": 3,
+          "wall_ms": 0.0059
+        }
+      ],
+      "catalog_open_ms": 0.42269999999999996,
+      "fixture_generation_ms": 3.4837000000000002,
+      "hidden": 64,
+      "input": 128,
+      "method": "bf16",
+      "pass": true,
+      "profile": {
+        "cache_access": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 404400
+        },
+        "compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 21200
+        },
+        "decode": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 46900
+        },
+        "sha256": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 43800
+        },
+        "source_read": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 291200
+        },
+        "structure": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 9000
+        }
+      },
+      "resident_expert_bytes": 49152,
+      "round": 1
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 7,
+        "hits": 0,
+        "load_attempts": 8,
+        "load_failures": 0,
+        "misses": 8,
+        "peak_resident_bytes": 98304,
+        "resident_bytes": 98304
+      },
+      "cache_budget_bytes": 98304,
+      "calls": [
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 1,
+            "hits": 0,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.6007106751203537e-10,
+          "max_tolerance_ratio": 0.00001592951635133672,
+          "pass": true,
+          "request": 0,
+          "wall_ms": 0.5121
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 3,
+            "hits": 0,
+            "load_attempts": 4,
+            "load_failures": 0,
+            "misses": 4,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.0186340659856796e-10,
+          "max_tolerance_ratio": 0.000010138612864896153,
+          "pass": true,
+          "request": 1,
+          "wall_ms": 0.47619999999999996
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 5,
+            "hits": 0,
+            "load_attempts": 6,
+            "load_failures": 0,
+            "misses": 6,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.4551915228366852e-10,
+          "max_tolerance_ratio": 0.000014474484588274122,
+          "pass": true,
+          "request": 2,
+          "wall_ms": 0.4729
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 7,
+            "hits": 0,
+            "load_attempts": 8,
+            "load_failures": 0,
+            "misses": 8,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.7462298274040222e-10,
+          "max_tolerance_ratio": 0.000017365047244762207,
+          "pass": true,
+          "request": 3,
+          "wall_ms": 0.4396
+        }
+      ],
+      "catalog_open_ms": 0.377,
+      "fixture_generation_ms": 3.4837000000000002,
+      "hidden": 64,
+      "input": 128,
+      "method": "faer",
+      "pass": true,
+      "profile": {
+        "cache_access": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 1861600
+        },
+        "compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 27400
+        },
+        "decode": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 329500
+        },
+        "sha256": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 175200
+        },
+        "source_read": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 1203200
+        },
+        "structure": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 37400
+        }
+      },
+      "resident_expert_bytes": 98304,
+      "round": 1
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 7,
+        "hits": 0,
+        "load_attempts": 8,
+        "load_failures": 0,
+        "misses": 8,
+        "peak_resident_bytes": 98304,
+        "resident_bytes": 98304
+      },
+      "cache_budget_bytes": 98304,
+      "calls": [
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 1,
+            "hits": 0,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.6007106751203537e-10,
+          "max_tolerance_ratio": 0.00001592951635133672,
+          "pass": true,
+          "request": 0,
+          "wall_ms": 0.4931
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 3,
+            "hits": 0,
+            "load_attempts": 4,
+            "load_failures": 0,
+            "misses": 4,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.0186340659856796e-10,
+          "max_tolerance_ratio": 0.000010138612864896153,
+          "pass": true,
+          "request": 1,
+          "wall_ms": 0.4259
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 5,
+            "hits": 0,
+            "load_attempts": 6,
+            "load_failures": 0,
+            "misses": 6,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.4551915228366852e-10,
+          "max_tolerance_ratio": 0.000014474484588274122,
+          "pass": true,
+          "request": 2,
+          "wall_ms": 0.4776
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 7,
+            "hits": 0,
+            "load_attempts": 8,
+            "load_failures": 0,
+            "misses": 8,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.7462298274040222e-10,
+          "max_tolerance_ratio": 0.000017365047244762207,
+          "pass": true,
+          "request": 3,
+          "wall_ms": 0.44089999999999996
+        }
+      ],
+      "catalog_open_ms": 0.3319,
+      "fixture_generation_ms": 3.4837000000000002,
+      "hidden": 64,
+      "input": 128,
+      "method": "faer",
+      "pass": true,
+      "profile": {
+        "cache_access": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 1803000
+        },
+        "compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 24000
+        },
+        "decode": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 327000
+        },
+        "sha256": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 209800
+        },
+        "source_read": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 1119200
+        },
+        "structure": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 36100
+        }
+      },
+      "resident_expert_bytes": 98304,
+      "round": 2
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 0,
+        "hits": 6,
+        "load_attempts": 2,
+        "load_failures": 0,
+        "misses": 2,
+        "peak_resident_bytes": 98304,
+        "resident_bytes": 98304
+      },
+      "cache_budget_bytes": 98304,
+      "calls": [
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 0,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 2.0372681319713593e-10,
+          "max_tolerance_ratio": 0.00002027361698181977,
+          "pass": true,
+          "request": 0,
+          "wall_ms": 0.3826
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 2,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.6007106751203537e-10,
+          "max_tolerance_ratio": 0.000015932105930551097,
+          "pass": true,
+          "request": 1,
+          "wall_ms": 0.0079
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 4,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.5279510989785194e-10,
+          "max_tolerance_ratio": 0.00001527233781456227,
+          "pass": true,
+          "request": 2,
+          "wall_ms": 0.0058000000000000005
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 6,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.7462298274040222e-10,
+          "max_tolerance_ratio": 0.000017365047244762207,
+          "pass": true,
+          "request": 3,
+          "wall_ms": 0.0056
+        }
+      ],
+      "catalog_open_ms": 0.3244,
+      "fixture_generation_ms": 3.4837000000000002,
+      "hidden": 64,
+      "input": 128,
+      "method": "bf16",
+      "pass": true,
+      "profile": {
+        "cache_access": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 373600
+        },
+        "compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 20900
+        },
+        "decode": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 49100
+        },
+        "sha256": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 43700
+        },
+        "source_read": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 258200
+        },
+        "structure": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 9000
+        }
+      },
+      "resident_expert_bytes": 49152,
+      "round": 2
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 0,
+        "hits": 6,
+        "load_attempts": 2,
+        "load_failures": 0,
+        "misses": 2,
+        "peak_resident_bytes": 196608,
+        "resident_bytes": 196608
+      },
+      "cache_budget_bytes": 196608,
+      "calls": [
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 0,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 196608,
+            "resident_bytes": 196608
+          },
+          "max_abs": 1.6007106751203537e-10,
+          "max_tolerance_ratio": 0.00001592951635133672,
+          "pass": true,
+          "request": 0,
+          "wall_ms": 0.4611
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 2,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 196608,
+            "resident_bytes": 196608
+          },
+          "max_abs": 1.0186340659856796e-10,
+          "max_tolerance_ratio": 0.000010138612864896153,
+          "pass": true,
+          "request": 1,
+          "wall_ms": 0.0083
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 4,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 196608,
+            "resident_bytes": 196608
+          },
+          "max_abs": 1.4551915228366852e-10,
+          "max_tolerance_ratio": 0.000014474484588274122,
+          "pass": true,
+          "request": 2,
+          "wall_ms": 0.0053
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 6,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 196608,
+            "resident_bytes": 196608
+          },
+          "max_abs": 1.7462298274040222e-10,
+          "max_tolerance_ratio": 0.000017365047244762207,
+          "pass": true,
+          "request": 3,
+          "wall_ms": 0.006
+        }
+      ],
+      "catalog_open_ms": 0.3364,
+      "fixture_generation_ms": 3.4837000000000002,
+      "hidden": 64,
+      "input": 128,
+      "method": "faer",
+      "pass": true,
+      "profile": {
+        "cache_access": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 453400
+        },
+        "compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 20500
+        },
+        "decode": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 80600
+        },
+        "sha256": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 43700
+        },
+        "source_read": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 306400
+        },
+        "structure": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 8800
+        }
+      },
+      "resident_expert_bytes": 98304,
+      "round": 0
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 0,
+        "hits": 6,
+        "load_attempts": 2,
+        "load_failures": 0,
+        "misses": 2,
+        "peak_resident_bytes": 98304,
+        "resident_bytes": 98304
+      },
+      "cache_budget_bytes": 196608,
+      "calls": [
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 0,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 2.0372681319713593e-10,
+          "max_tolerance_ratio": 0.00002027361698181977,
+          "pass": true,
+          "request": 0,
+          "wall_ms": 0.4401
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 2,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.6007106751203537e-10,
+          "max_tolerance_ratio": 0.000015932105930551097,
+          "pass": true,
+          "request": 1,
+          "wall_ms": 0.0081
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 4,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.5279510989785194e-10,
+          "max_tolerance_ratio": 0.00001527233781456227,
+          "pass": true,
+          "request": 2,
+          "wall_ms": 0.005699999999999999
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 6,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.7462298274040222e-10,
+          "max_tolerance_ratio": 0.000017365047244762207,
+          "pass": true,
+          "request": 3,
+          "wall_ms": 0.005699999999999999
+        }
+      ],
+      "catalog_open_ms": 0.3436,
+      "fixture_generation_ms": 3.4837000000000002,
+      "hidden": 64,
+      "input": 128,
+      "method": "bf16",
+      "pass": true,
+      "profile": {
+        "cache_access": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 431600
+        },
+        "compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 20900
+        },
+        "decode": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 47800
+        },
+        "sha256": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 43800
+        },
+        "source_read": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 315500
+        },
+        "structure": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 9400
+        }
+      },
+      "resident_expert_bytes": 49152,
+      "round": 0
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 0,
+        "hits": 6,
+        "load_attempts": 2,
+        "load_failures": 0,
+        "misses": 2,
+        "peak_resident_bytes": 98304,
+        "resident_bytes": 98304
+      },
+      "cache_budget_bytes": 196608,
+      "calls": [
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 0,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 2.0372681319713593e-10,
+          "max_tolerance_ratio": 0.00002027361698181977,
+          "pass": true,
+          "request": 0,
+          "wall_ms": 0.3987
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 2,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.6007106751203537e-10,
+          "max_tolerance_ratio": 0.000015932105930551097,
+          "pass": true,
+          "request": 1,
+          "wall_ms": 0.007700000000000001
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 4,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.5279510989785194e-10,
+          "max_tolerance_ratio": 0.00001527233781456227,
+          "pass": true,
+          "request": 2,
+          "wall_ms": 0.0058000000000000005
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 6,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.7462298274040222e-10,
+          "max_tolerance_ratio": 0.000017365047244762207,
+          "pass": true,
+          "request": 3,
+          "wall_ms": 0.0058000000000000005
+        }
+      ],
+      "catalog_open_ms": 0.3846,
+      "fixture_generation_ms": 3.4837000000000002,
+      "hidden": 64,
+      "input": 128,
+      "method": "bf16",
+      "pass": true,
+      "profile": {
+        "cache_access": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 390000
+        },
+        "compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 21000
+        },
+        "decode": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 47900
+        },
+        "sha256": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 43700
+        },
+        "source_read": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 274700
+        },
+        "structure": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 9400
+        }
+      },
+      "resident_expert_bytes": 49152,
+      "round": 1
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 0,
+        "hits": 6,
+        "load_attempts": 2,
+        "load_failures": 0,
+        "misses": 2,
+        "peak_resident_bytes": 196608,
+        "resident_bytes": 196608
+      },
+      "cache_budget_bytes": 196608,
+      "calls": [
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 0,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 196608,
+            "resident_bytes": 196608
+          },
+          "max_abs": 1.6007106751203537e-10,
+          "max_tolerance_ratio": 0.00001592951635133672,
+          "pass": true,
+          "request": 0,
+          "wall_ms": 0.4396
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 2,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 196608,
+            "resident_bytes": 196608
+          },
+          "max_abs": 1.0186340659856796e-10,
+          "max_tolerance_ratio": 0.000010138612864896153,
+          "pass": true,
+          "request": 1,
+          "wall_ms": 0.008199999999999999
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 4,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 196608,
+            "resident_bytes": 196608
+          },
+          "max_abs": 1.4551915228366852e-10,
+          "max_tolerance_ratio": 0.000014474484588274122,
+          "pass": true,
+          "request": 2,
+          "wall_ms": 0.0058000000000000005
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 6,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 196608,
+            "resident_bytes": 196608
+          },
+          "max_abs": 1.7462298274040222e-10,
+          "max_tolerance_ratio": 0.000017365047244762207,
+          "pass": true,
+          "request": 3,
+          "wall_ms": 0.0056
+        }
+      ],
+      "catalog_open_ms": 0.3338,
+      "fixture_generation_ms": 3.4837000000000002,
+      "hidden": 64,
+      "input": 128,
+      "method": "faer",
+      "pass": true,
+      "profile": {
+        "cache_access": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 430800
+        },
+        "compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 21400
+        },
+        "decode": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 90700
+        },
+        "sha256": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 43800
+        },
+        "source_read": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 271900
+        },
+        "structure": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 9400
+        }
+      },
+      "resident_expert_bytes": 98304,
+      "round": 1
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 0,
+        "hits": 6,
+        "load_attempts": 2,
+        "load_failures": 0,
+        "misses": 2,
+        "peak_resident_bytes": 196608,
+        "resident_bytes": 196608
+      },
+      "cache_budget_bytes": 196608,
+      "calls": [
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 0,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 196608,
+            "resident_bytes": 196608
+          },
+          "max_abs": 1.6007106751203537e-10,
+          "max_tolerance_ratio": 0.00001592951635133672,
+          "pass": true,
+          "request": 0,
+          "wall_ms": 0.4389
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 2,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 196608,
+            "resident_bytes": 196608
+          },
+          "max_abs": 1.0186340659856796e-10,
+          "max_tolerance_ratio": 0.000010138612864896153,
+          "pass": true,
+          "request": 1,
+          "wall_ms": 0.008
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 4,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 196608,
+            "resident_bytes": 196608
+          },
+          "max_abs": 1.4551915228366852e-10,
+          "max_tolerance_ratio": 0.000014474484588274122,
+          "pass": true,
+          "request": 2,
+          "wall_ms": 0.0054
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 6,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 196608,
+            "resident_bytes": 196608
+          },
+          "max_abs": 1.7462298274040222e-10,
+          "max_tolerance_ratio": 0.000017365047244762207,
+          "pass": true,
+          "request": 3,
+          "wall_ms": 0.0063
+        }
+      ],
+      "catalog_open_ms": 0.32039999999999996,
+      "fixture_generation_ms": 3.4837000000000002,
+      "hidden": 64,
+      "input": 128,
+      "method": "faer",
+      "pass": true,
+      "profile": {
+        "cache_access": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 431200
+        },
+        "compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 20800
+        },
+        "decode": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 86300
+        },
+        "sha256": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 43700
+        },
+        "source_read": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 275800
+        },
+        "structure": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 9200
+        }
+      },
+      "resident_expert_bytes": 98304,
+      "round": 2
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 0,
+        "hits": 6,
+        "load_attempts": 2,
+        "load_failures": 0,
+        "misses": 2,
+        "peak_resident_bytes": 98304,
+        "resident_bytes": 98304
+      },
+      "cache_budget_bytes": 196608,
+      "calls": [
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 0,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 2.0372681319713593e-10,
+          "max_tolerance_ratio": 0.00002027361698181977,
+          "pass": true,
+          "request": 0,
+          "wall_ms": 0.3883
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 2,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.6007106751203537e-10,
+          "max_tolerance_ratio": 0.000015932105930551097,
+          "pass": true,
+          "request": 1,
+          "wall_ms": 0.007700000000000001
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 4,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.5279510989785194e-10,
+          "max_tolerance_ratio": 0.00001527233781456227,
+          "pass": true,
+          "request": 2,
+          "wall_ms": 0.0056
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 6,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 98304,
+            "resident_bytes": 98304
+          },
+          "max_abs": 1.7462298274040222e-10,
+          "max_tolerance_ratio": 0.000017365047244762207,
+          "pass": true,
+          "request": 3,
+          "wall_ms": 0.0068000000000000005
+        }
+      ],
+      "catalog_open_ms": 0.3247,
+      "fixture_generation_ms": 3.4837000000000002,
+      "hidden": 64,
+      "input": 128,
+      "method": "bf16",
+      "pass": true,
+      "profile": {
+        "cache_access": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 381200
+        },
+        "compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 20600
+        },
+        "decode": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 47300
+        },
+        "sha256": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 43600
+        },
+        "source_read": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 267300
+        },
+        "structure": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 8800
+        }
+      },
+      "resident_expert_bytes": 49152,
+      "round": 2
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 7,
+        "hits": 0,
+        "load_attempts": 8,
+        "load_failures": 0,
+        "misses": 8,
+        "peak_resident_bytes": 6291456,
+        "resident_bytes": 6291456
+      },
+      "cache_budget_bytes": 6291456,
+      "calls": [
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 1,
+            "hits": 0,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.0477378964424133e-8,
+          "max_tolerance_ratio": 0.0010469885272853838,
+          "pass": true,
+          "request": 0,
+          "wall_ms": 9.3041
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 3,
+            "hits": 0,
+            "load_attempts": 4,
+            "load_failures": 0,
+            "misses": 4,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.0244548320770264e-8,
+          "max_tolerance_ratio": 0.0010088899354725829,
+          "pass": true,
+          "request": 1,
+          "wall_ms": 10.3182
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 5,
+            "hits": 0,
+            "load_attempts": 6,
+            "load_failures": 0,
+            "misses": 6,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.30385160446167e-8,
+          "max_tolerance_ratio": 0.0012437451788439113,
+          "pass": true,
+          "request": 2,
+          "wall_ms": 9.907900000000001
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 7,
+            "hits": 0,
+            "load_attempts": 8,
+            "load_failures": 0,
+            "misses": 8,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.1408701539039612e-8,
+          "max_tolerance_ratio": 0.0010695916920767162,
+          "pass": true,
+          "request": 3,
+          "wall_ms": 9.9518
+        }
+      ],
+      "catalog_open_ms": 0.8141999999999999,
+      "fixture_generation_ms": 15.724499999999999,
+      "hidden": 512,
+      "input": 1024,
+      "method": "faer",
+      "pass": true,
+      "profile": {
+        "cache_access": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 37833600
+        },
+        "compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 1606600
+        },
+        "decode": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 14207100
+        },
+        "sha256": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 10950900
+        },
+        "source_read": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 10308800
+        },
+        "structure": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 84200
+        }
+      },
+      "resident_expert_bytes": 6291456,
+      "round": 0
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 0,
+        "hits": 6,
+        "load_attempts": 2,
+        "load_failures": 0,
+        "misses": 2,
+        "peak_resident_bytes": 6291456,
+        "resident_bytes": 6291456
+      },
+      "cache_budget_bytes": 6291456,
+      "calls": [
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 0,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.0477378964424133e-8,
+          "max_tolerance_ratio": 0.0010469885272853838,
+          "pass": true,
+          "request": 0,
+          "wall_ms": 7.3396
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 2,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.1175870895385742e-8,
+          "max_tolerance_ratio": 0.0010262943067031478,
+          "pass": true,
+          "request": 1,
+          "wall_ms": 0.2482
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 4,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.3504177331924438e-8,
+          "max_tolerance_ratio": 0.0012881646495169082,
+          "pass": true,
+          "request": 2,
+          "wall_ms": 0.1912
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 6,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.1175870895385742e-8,
+          "max_tolerance_ratio": 0.0010477632901975996,
+          "pass": true,
+          "request": 3,
+          "wall_ms": 0.1391
+        }
+      ],
+      "catalog_open_ms": 0.8608,
+      "fixture_generation_ms": 15.724499999999999,
+      "hidden": 512,
+      "input": 1024,
+      "method": "bf16",
+      "pass": true,
+      "profile": {
+        "cache_access": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 7067600
+        },
+        "compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 825900
+        },
+        "decode": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 1954400
+        },
+        "sha256": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 2669900
+        },
+        "source_read": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 2238000
+        },
+        "structure": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 19700
+        }
+      },
+      "resident_expert_bytes": 3145728,
+      "round": 0
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 0,
+        "hits": 6,
+        "load_attempts": 2,
+        "load_failures": 0,
+        "misses": 2,
+        "peak_resident_bytes": 6291456,
+        "resident_bytes": 6291456
+      },
+      "cache_budget_bytes": 6291456,
+      "calls": [
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 0,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.0477378964424133e-8,
+          "max_tolerance_ratio": 0.0010469885272853838,
+          "pass": true,
+          "request": 0,
+          "wall_ms": 7.4348
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 2,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.1175870895385742e-8,
+          "max_tolerance_ratio": 0.0010262943067031478,
+          "pass": true,
+          "request": 1,
+          "wall_ms": 0.2678
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 4,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.3504177331924438e-8,
+          "max_tolerance_ratio": 0.0012881646495169082,
+          "pass": true,
+          "request": 2,
+          "wall_ms": 0.2544
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 6,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.1175870895385742e-8,
+          "max_tolerance_ratio": 0.0010477632901975996,
+          "pass": true,
+          "request": 3,
+          "wall_ms": 0.1871
+        }
+      ],
+      "catalog_open_ms": 0.6095,
+      "fixture_generation_ms": 15.724499999999999,
+      "hidden": 512,
+      "input": 1024,
+      "method": "bf16",
+      "pass": true,
+      "profile": {
+        "cache_access": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 7137900
+        },
+        "compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 982500
+        },
+        "decode": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 2024100
+        },
+        "sha256": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 2709000
+        },
+        "source_read": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 2201900
+        },
+        "structure": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 16800
+        }
+      },
+      "resident_expert_bytes": 3145728,
+      "round": 1
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 7,
+        "hits": 0,
+        "load_attempts": 8,
+        "load_failures": 0,
+        "misses": 8,
+        "peak_resident_bytes": 6291456,
+        "resident_bytes": 6291456
+      },
+      "cache_budget_bytes": 6291456,
+      "calls": [
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 1,
+            "hits": 0,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.0477378964424133e-8,
+          "max_tolerance_ratio": 0.0010469885272853838,
+          "pass": true,
+          "request": 0,
+          "wall_ms": 9.538400000000001
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 3,
+            "hits": 0,
+            "load_attempts": 4,
+            "load_failures": 0,
+            "misses": 4,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.0244548320770264e-8,
+          "max_tolerance_ratio": 0.0010088899354725829,
+          "pass": true,
+          "request": 1,
+          "wall_ms": 10.362100000000002
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 5,
+            "hits": 0,
+            "load_attempts": 6,
+            "load_failures": 0,
+            "misses": 6,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.30385160446167e-8,
+          "max_tolerance_ratio": 0.0012437451788439113,
+          "pass": true,
+          "request": 2,
+          "wall_ms": 10.3459
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 7,
+            "hits": 0,
+            "load_attempts": 8,
+            "load_failures": 0,
+            "misses": 8,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.1408701539039612e-8,
+          "max_tolerance_ratio": 0.0010695916920767162,
+          "pass": true,
+          "request": 3,
+          "wall_ms": 22.615199999999998
+        }
+      ],
+      "catalog_open_ms": 0.6204999999999999,
+      "fixture_generation_ms": 15.724499999999999,
+      "hidden": 512,
+      "input": 1024,
+      "method": "faer",
+      "pass": true,
+      "profile": {
+        "cache_access": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 51236100
+        },
+        "compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 1576600
+        },
+        "decode": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 15134600
+        },
+        "sha256": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 11043000
+        },
+        "source_read": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 22541300
+        },
+        "structure": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 92100
+        }
+      },
+      "resident_expert_bytes": 6291456,
+      "round": 1
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 7,
+        "hits": 0,
+        "load_attempts": 8,
+        "load_failures": 0,
+        "misses": 8,
+        "peak_resident_bytes": 6291456,
+        "resident_bytes": 6291456
+      },
+      "cache_budget_bytes": 6291456,
+      "calls": [
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 1,
+            "hits": 0,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.0477378964424133e-8,
+          "max_tolerance_ratio": 0.0010469885272853838,
+          "pass": true,
+          "request": 0,
+          "wall_ms": 34.1391
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 3,
+            "hits": 0,
+            "load_attempts": 4,
+            "load_failures": 0,
+            "misses": 4,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.0244548320770264e-8,
+          "max_tolerance_ratio": 0.0010088899354725829,
+          "pass": true,
+          "request": 1,
+          "wall_ms": 47.3063
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 5,
+            "hits": 0,
+            "load_attempts": 6,
+            "load_failures": 0,
+            "misses": 6,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.30385160446167e-8,
+          "max_tolerance_ratio": 0.0012437451788439113,
+          "pass": true,
+          "request": 2,
+          "wall_ms": 34.4816
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 7,
+            "hits": 0,
+            "load_attempts": 8,
+            "load_failures": 0,
+            "misses": 8,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.1408701539039612e-8,
+          "max_tolerance_ratio": 0.0010695916920767162,
+          "pass": true,
+          "request": 3,
+          "wall_ms": 34.8191
+        }
+      ],
+      "catalog_open_ms": 26.2134,
+      "fixture_generation_ms": 15.724499999999999,
+      "hidden": 512,
+      "input": 1024,
+      "method": "faer",
+      "pass": true,
+      "profile": {
+        "cache_access": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 149049600
+        },
+        "compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 1654000
+        },
+        "decode": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 27506000
+        },
+        "sha256": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 11388300
+        },
+        "source_read": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 107908400
+        },
+        "structure": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 104900
+        }
+      },
+      "resident_expert_bytes": 6291456,
+      "round": 2
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 0,
+        "hits": 6,
+        "load_attempts": 2,
+        "load_failures": 0,
+        "misses": 2,
+        "peak_resident_bytes": 6291456,
+        "resident_bytes": 6291456
+      },
+      "cache_budget_bytes": 6291456,
+      "calls": [
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 0,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.0477378964424133e-8,
+          "max_tolerance_ratio": 0.0010469885272853838,
+          "pass": true,
+          "request": 0,
+          "wall_ms": 44.576100000000004
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 2,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.1175870895385742e-8,
+          "max_tolerance_ratio": 0.0010262943067031478,
+          "pass": true,
+          "request": 1,
+          "wall_ms": 0.2997
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 4,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.3504177331924438e-8,
+          "max_tolerance_ratio": 0.0012881646495169082,
+          "pass": true,
+          "request": 2,
+          "wall_ms": 0.2623
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 6,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.1175870895385742e-8,
+          "max_tolerance_ratio": 0.0010477632901975996,
+          "pass": true,
+          "request": 3,
+          "wall_ms": 0.2122
+        }
+      ],
+      "catalog_open_ms": 38.720400000000005,
+      "fixture_generation_ms": 15.724499999999999,
+      "hidden": 512,
+      "input": 1024,
+      "method": "bf16",
+      "pass": true,
+      "profile": {
+        "cache_access": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 44257600
+        },
+        "compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 1065400
+        },
+        "decode": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 2174700
+        },
+        "sha256": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 15106600
+        },
+        "source_read": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 26758500
+        },
+        "structure": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 26300
+        }
+      },
+      "resident_expert_bytes": 3145728,
+      "round": 2
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 0,
+        "hits": 6,
+        "load_attempts": 2,
+        "load_failures": 0,
+        "misses": 2,
+        "peak_resident_bytes": 12582912,
+        "resident_bytes": 12582912
+      },
+      "cache_budget_bytes": 12582912,
+      "calls": [
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 0,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 12582912,
+            "resident_bytes": 12582912
+          },
+          "max_abs": 1.0477378964424133e-8,
+          "max_tolerance_ratio": 0.0010469885272853838,
+          "pass": true,
+          "request": 0,
+          "wall_ms": 35.3378
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 2,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 12582912,
+            "resident_bytes": 12582912
+          },
+          "max_abs": 1.0244548320770264e-8,
+          "max_tolerance_ratio": 0.0010088899354725829,
+          "pass": true,
+          "request": 1,
+          "wall_ms": 0.4373
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 4,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 12582912,
+            "resident_bytes": 12582912
+          },
+          "max_abs": 1.30385160446167e-8,
+          "max_tolerance_ratio": 0.0012437451788439113,
+          "pass": true,
+          "request": 2,
+          "wall_ms": 0.4271
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 6,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 12582912,
+            "resident_bytes": 12582912
+          },
+          "max_abs": 1.1408701539039612e-8,
+          "max_tolerance_ratio": 0.0010695916920767162,
+          "pass": true,
+          "request": 3,
+          "wall_ms": 0.36450000000000005
+        }
+      ],
+      "catalog_open_ms": 41.143,
+      "fixture_generation_ms": 15.724499999999999,
+      "hidden": 512,
+      "input": 1024,
+      "method": "faer",
+      "pass": true,
+      "profile": {
+        "cache_access": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 34935300
+        },
+        "compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 1602600
+        },
+        "decode": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 3737500
+        },
+        "sha256": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 2772100
+        },
+        "source_read": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 28175000
+        },
+        "structure": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 25100
+        }
+      },
+      "resident_expert_bytes": 6291456,
+      "round": 0
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 0,
+        "hits": 6,
+        "load_attempts": 2,
+        "load_failures": 0,
+        "misses": 2,
+        "peak_resident_bytes": 6291456,
+        "resident_bytes": 6291456
+      },
+      "cache_budget_bytes": 12582912,
+      "calls": [
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 0,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.0477378964424133e-8,
+          "max_tolerance_ratio": 0.0010469885272853838,
+          "pass": true,
+          "request": 0,
+          "wall_ms": 7.3683000000000005
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 2,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.1175870895385742e-8,
+          "max_tolerance_ratio": 0.0010262943067031478,
+          "pass": true,
+          "request": 1,
+          "wall_ms": 0.2563
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 4,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.3504177331924438e-8,
+          "max_tolerance_ratio": 0.0012881646495169082,
+          "pass": true,
+          "request": 2,
+          "wall_ms": 0.2206
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 6,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.1175870895385742e-8,
+          "max_tolerance_ratio": 0.0010477632901975996,
+          "pass": true,
+          "request": 3,
+          "wall_ms": 0.15
+        }
+      ],
+      "catalog_open_ms": 1.0611,
+      "fixture_generation_ms": 15.724499999999999,
+      "hidden": 512,
+      "input": 1024,
+      "method": "bf16",
+      "pass": true,
+      "profile": {
+        "cache_access": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 7061500
+        },
+        "compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 906800
+        },
+        "decode": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 2038700
+        },
+        "sha256": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 2721500
+        },
+        "source_read": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 2087700
+        },
+        "structure": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 18100
+        }
+      },
+      "resident_expert_bytes": 3145728,
+      "round": 0
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 0,
+        "hits": 6,
+        "load_attempts": 2,
+        "load_failures": 0,
+        "misses": 2,
+        "peak_resident_bytes": 6291456,
+        "resident_bytes": 6291456
+      },
+      "cache_budget_bytes": 12582912,
+      "calls": [
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 0,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.0477378964424133e-8,
+          "max_tolerance_ratio": 0.0010469885272853838,
+          "pass": true,
+          "request": 0,
+          "wall_ms": 7.2998
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 2,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.1175870895385742e-8,
+          "max_tolerance_ratio": 0.0010262943067031478,
+          "pass": true,
+          "request": 1,
+          "wall_ms": 0.259
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 4,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.3504177331924438e-8,
+          "max_tolerance_ratio": 0.0012881646495169082,
+          "pass": true,
+          "request": 2,
+          "wall_ms": 0.2221
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 6,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.1175870895385742e-8,
+          "max_tolerance_ratio": 0.0010477632901975996,
+          "pass": true,
+          "request": 3,
+          "wall_ms": 0.147
+        }
+      ],
+      "catalog_open_ms": 1.0843,
+      "fixture_generation_ms": 15.724499999999999,
+      "hidden": 512,
+      "input": 1024,
+      "method": "bf16",
+      "pass": true,
+      "profile": {
+        "cache_access": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 6996600
+        },
+        "compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 905800
+        },
+        "decode": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 2024400
+        },
+        "sha256": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 2653800
+        },
+        "source_read": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 2095800
+        },
+        "structure": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 17400
+        }
+      },
+      "resident_expert_bytes": 3145728,
+      "round": 1
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 0,
+        "hits": 6,
+        "load_attempts": 2,
+        "load_failures": 0,
+        "misses": 2,
+        "peak_resident_bytes": 12582912,
+        "resident_bytes": 12582912
+      },
+      "cache_budget_bytes": 12582912,
+      "calls": [
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 0,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 12582912,
+            "resident_bytes": 12582912
+          },
+          "max_abs": 1.0477378964424133e-8,
+          "max_tolerance_ratio": 0.0010469885272853838,
+          "pass": true,
+          "request": 0,
+          "wall_ms": 9.2991
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 2,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 12582912,
+            "resident_bytes": 12582912
+          },
+          "max_abs": 1.0244548320770264e-8,
+          "max_tolerance_ratio": 0.0010088899354725829,
+          "pass": true,
+          "request": 1,
+          "wall_ms": 0.425
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 4,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 12582912,
+            "resident_bytes": 12582912
+          },
+          "max_abs": 1.30385160446167e-8,
+          "max_tolerance_ratio": 0.0012437451788439113,
+          "pass": true,
+          "request": 2,
+          "wall_ms": 0.4143
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 6,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 12582912,
+            "resident_bytes": 12582912
+          },
+          "max_abs": 1.1408701539039612e-8,
+          "max_tolerance_ratio": 0.0010695916920767162,
+          "pass": true,
+          "request": 3,
+          "wall_ms": 0.3312
+        }
+      ],
+      "catalog_open_ms": 1.0801,
+      "fixture_generation_ms": 15.724499999999999,
+      "hidden": 512,
+      "input": 1024,
+      "method": "faer",
+      "pass": true,
+      "profile": {
+        "cache_access": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 8879800
+        },
+        "compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 1562400
+        },
+        "decode": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 3621500
+        },
+        "sha256": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 2783600
+        },
+        "source_read": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 2238700
+        },
+        "structure": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 20100
+        }
+      },
+      "resident_expert_bytes": 6291456,
+      "round": 1
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 0,
+        "hits": 6,
+        "load_attempts": 2,
+        "load_failures": 0,
+        "misses": 2,
+        "peak_resident_bytes": 12582912,
+        "resident_bytes": 12582912
+      },
+      "cache_budget_bytes": 12582912,
+      "calls": [
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 0,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 12582912,
+            "resident_bytes": 12582912
+          },
+          "max_abs": 1.0477378964424133e-8,
+          "max_tolerance_ratio": 0.0010469885272853838,
+          "pass": true,
+          "request": 0,
+          "wall_ms": 9.2437
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 2,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 12582912,
+            "resident_bytes": 12582912
+          },
+          "max_abs": 1.0244548320770264e-8,
+          "max_tolerance_ratio": 0.0010088899354725829,
+          "pass": true,
+          "request": 1,
+          "wall_ms": 0.5188
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 4,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 12582912,
+            "resident_bytes": 12582912
+          },
+          "max_abs": 1.30385160446167e-8,
+          "max_tolerance_ratio": 0.0012437451788439113,
+          "pass": true,
+          "request": 2,
+          "wall_ms": 0.4351
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 6,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 12582912,
+            "resident_bytes": 12582912
+          },
+          "max_abs": 1.1408701539039612e-8,
+          "max_tolerance_ratio": 0.0010695916920767162,
+          "pass": true,
+          "request": 3,
+          "wall_ms": 0.3397
+        }
+      ],
+      "catalog_open_ms": 1.5529000000000002,
+      "fixture_generation_ms": 15.724499999999999,
+      "hidden": 512,
+      "input": 1024,
+      "method": "faer",
+      "pass": true,
+      "profile": {
+        "cache_access": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 8830500
+        },
+        "compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 1678400
+        },
+        "decode": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 3659400
+        },
+        "sha256": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 2736200
+        },
+        "source_read": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 2200200
+        },
+        "structure": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 23700
+        }
+      },
+      "resident_expert_bytes": 6291456,
+      "round": 2
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 0,
+        "hits": 6,
+        "load_attempts": 2,
+        "load_failures": 0,
+        "misses": 2,
+        "peak_resident_bytes": 6291456,
+        "resident_bytes": 6291456
+      },
+      "cache_budget_bytes": 12582912,
+      "calls": [
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 0,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.0477378964424133e-8,
+          "max_tolerance_ratio": 0.0010469885272853838,
+          "pass": true,
+          "request": 0,
+          "wall_ms": 7.342300000000001
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 2,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.1175870895385742e-8,
+          "max_tolerance_ratio": 0.0010262943067031478,
+          "pass": true,
+          "request": 1,
+          "wall_ms": 0.2484
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 4,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.3504177331924438e-8,
+          "max_tolerance_ratio": 0.0012881646495169082,
+          "pass": true,
+          "request": 2,
+          "wall_ms": 0.1958
+        },
+        {
+          "cache": {
+            "admission_rejections": 0,
+            "evictions": 0,
+            "hits": 6,
+            "load_attempts": 2,
+            "load_failures": 0,
+            "misses": 2,
+            "peak_resident_bytes": 6291456,
+            "resident_bytes": 6291456
+          },
+          "max_abs": 1.1175870895385742e-8,
+          "max_tolerance_ratio": 0.0010477632901975996,
+          "pass": true,
+          "request": 3,
+          "wall_ms": 0.1449
+        }
+      ],
+      "catalog_open_ms": 1.1704,
+      "fixture_generation_ms": 15.724499999999999,
+      "hidden": 512,
+      "input": 1024,
+      "method": "bf16",
+      "pass": true,
+      "profile": {
+        "cache_access": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 7053100
+        },
+        "compute": {
+          "calls": 8,
+          "failures": 0,
+          "wall_ns": 852800
+        },
+        "decode": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 1976800
+        },
+        "sha256": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 2674000
+        },
+        "source_read": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 2172300
+        },
+        "structure": {
+          "calls": 2,
+          "failures": 0,
+          "wall_ns": 21400
+        }
+      },
+      "resident_expert_bytes": 3145728,
+      "round": 2
+    }
+  ],
+  "schema": "mesh-catalog-bf16-bench-v1",
+  "source_sha256": "51497fedcb6568b6eb45117efc2e6ebfad08f51cbaecac3a211205cd9b385b6e",
+  "wall_seconds": 0.5552347
+}

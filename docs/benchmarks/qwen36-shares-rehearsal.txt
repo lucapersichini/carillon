@@ -1,0 +1,12 @@
+PERF-322 rehearsal, Windows laptop, 4 processes over UDP with the stand-in of 8 layers, emulated 1 Gbit/s with a switch, 4-bit wire, 2 computing threads each (oversubscribed: the times mean little); script qwen36-shares-rehearsal.py.
+s1: one part, one sum after another; s2, s4, s8: that many users a row a part or two rows a part, the sums by shares in flight.
+
+u4-rows  nodes agree; datagrams  19064;   32.4 tok/s | pass  123.1 ms: mixer  41.3 experts  25.5 waiting  52.4
+u4-s1    nodes agree; datagrams  16952;   42.5 tok/s | pass   93.8 ms: mixer  23.4 experts  17.9 waiting  49.1
+u4-s2    nodes agree; datagrams  19064;   32.6 tok/s | pass  122.4 ms: mixer  24.8 experts  19.7 waiting  72.3
+u4-s4    nodes agree; datagrams  27512;   25.1 tok/s | pass  159.1 ms: mixer  39.1 experts  22.6 waiting  92.8
+u8-rows  nodes agree; datagrams  38552;   31.6 tok/s | pass  252.6 ms: mixer  88.0 experts  52.0 waiting 107.4
+u8-s2    nodes agree; datagrams  34328;   55.2 tok/s | pass  144.7 ms: mixer  36.0 experts  29.4 waiting  72.7
+u8-s4    nodes agree; datagrams  38552;   44.3 tok/s | pass  180.5 ms: mixer  50.2 experts  41.8 waiting  83.7
+u8-s8    nodes agree; datagrams  55448;   24.6 tok/s | pass  325.3 ms: mixer  82.6 experts  47.8 waiting 188.1
+ok: every way by shares of a count of users the same streams

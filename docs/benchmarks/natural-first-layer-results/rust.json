@@ -1,0 +1,75 @@
+{
+  "attention_payload_bytes": 67125248,
+  "load_ms": 85.6419,
+  "samples": [
+    {
+      "attention_workspace_bytes": 163860,
+      "name": "text-a",
+      "phases": {
+        "attention": {
+          "max_abs_error": 5.960464477539063e-08,
+          "values": 10240
+        },
+        "embedding": {
+          "max_abs_error": 0.0,
+          "values": 10240
+        },
+        "hidden": {
+          "max_abs_error": 4.5299530029296875e-06,
+          "values": 10240
+        },
+        "normalized": {
+          "max_abs_error": 2.9802322387695312e-08,
+          "values": 10240
+        },
+        "residual": {
+          "max_abs_error": 5.960464477539063e-08,
+          "values": 10240
+        }
+      },
+      "prefill_ms": 67.6337,
+      "sparse": {
+        "max_abs_error": 9.685754776000977e-08,
+        "values": 2048
+      },
+      "sparse_load_and_execute_ms": 277.2814,
+      "tokens": 5
+    },
+    {
+      "attention_workspace_bytes": 262176,
+      "name": "text-b",
+      "phases": {
+        "attention": {
+          "max_abs_error": 8.940696716308594e-08,
+          "values": 16384
+        },
+        "embedding": {
+          "max_abs_error": 0.0,
+          "values": 16384
+        },
+        "hidden": {
+          "max_abs_error": 3.6656856536865234e-06,
+          "values": 16384
+        },
+        "normalized": {
+          "max_abs_error": 2.9802322387695312e-08,
+          "values": 16384
+        },
+        "residual": {
+          "max_abs_error": 8.940696716308594e-08,
+          "values": 16384
+        }
+      },
+      "prefill_ms": 117.7969,
+      "sparse": {
+        "max_abs_error": 9.685754776000977e-08,
+        "values": 2048
+      },
+      "sparse_load_and_execute_ms": 330.0146,
+      "tokens": 8
+    }
+  ],
+  "schema": "first-layer-check-v1",
+  "tolerance_abs": 2e-05,
+  "tolerance_rel": 0.0002
+}

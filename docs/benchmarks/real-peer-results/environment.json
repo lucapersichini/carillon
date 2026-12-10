@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-24",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+  "ram_bytes": 34029125632,
+  "os": "Microsoft Windows 11 Enterprise",
+  "os_version": "10.0.26300",
+  "workspace_disk": "NVMe 2400A NVMe Micron 512GB",
+  "disk_bus": "NVMe",
+  "rust": "1.98.1 (stable installation, named toolchain directory incomplete)",
+  "network": "127.0.0.1 localhost, no physical network",
+  "backend": "mesh-engine gated F32 reference",
+  "source_precision": "BF16 promoted to F32",
+  "processes": 2,
+  "input": 2048,
+  "hidden": 1024,
+  "experts": 64,
+  "top_k": 8,
+  "source_limit_bytes": 33554432,
+  "cache_payload_bytes_per_peer": 100663296,
+  "decoded_expert_bytes": 25165824,
+  "rss_measured": false,
+  "workload": "two artificial vectors, one OLMoE FFN sublayer, no token generation"
+}

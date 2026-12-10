@@ -1,0 +1,7 @@
+PERF-312, one laptop: two node processes with the stand-in (8 layers, 16 sums a token), 4-bit wire, an emulated 1 Gbit/s card with the delay given; together = the conversations written in one pass each step; turns = one after another.
+delay 300 us
+2 conversations, 48 tokens each, same tokens both ways: together 3953 ms (24.3 tokens a second in all), in turns 5277 ms (18.2): 1.34 times
+4 conversations, 48 tokens each, same tokens both ways: together 7324 ms (26.2 tokens a second in all), in turns 10603 ms (18.1): 1.45 times
+delay 1000 us
+2 conversations, 48 tokens each, same tokens both ways: together 4180 ms (23.0 tokens a second in all), in turns 6599 ms (14.5): 1.58 times
+4 conversations, 48 tokens each, same tokens both ways: together 7642 ms (25.1 tokens a second in all), in turns 13456 ms (14.3): 1.76 times

@@ -1,0 +1,65 @@
+16 nodes
+
+warm-up              79.6 tok/s | experts median 11.9, min 11.2 max 12.8, slow nodes none | draft 7.51 total 35.7 | agree
+   fast node  9 (11.2): caller 100%@0 w1 69%@2 exch 55%@3 | beside 10% | chunk ms caller 0.007 w1 0.008, w1 pieces 22554 of 48920 | irq cpu 1 rx cpu 1
+   fast node 14 (11.5): caller 95%@0 w1 63%@3 exch 56%@2 | beside  0% | chunk ms caller 0.007 w1 0.007, w1 pieces 23772 of 48920 | irq cpu 2 rx cpu 2
+
+a-chat-free-0        66.0 tok/s | experts median 14.0, min 12.1 max 15.7, slow nodes none | draft 8.04 total 42.5 | agree
+   fast node 11 (12.1): caller 29%@1 w1 35%@1 exch 39%@0 | beside  1% | chunk ms caller 0.007 w1 0.007, w1 pieces 109754 of 219288 | irq cpu 2 rx cpu 2
+   fast node  2 (12.2): caller 44%@0 w1 61%@3 exch 39%@3 | beside  0% | chunk ms caller 0.007 w1 0.007, w1 pieces 109077 of 219288 | irq cpu 1 rx cpu 1
+
+a-chat-pin-1         63.4 tok/s | experts median 12.3, min 11.6 max 17.6, slow nodes [4, 5] | draft 8.26 total 44.3 | agree
+   slow node  4 (17.6): caller 100%@0 w1 100%@1 exch 100%@2 | beside  0% | chunk ms caller 0.009 w1 0.009, w1 pieces 104249 of 219288 | irq cpu 3 rx cpu 3
+   slow node  5 (17.4): caller 100%@0 w1 100%@1 exch 100%@2 | beside  0% | chunk ms caller 0.009 w1 0.009, w1 pieces 108891 of 219288 | irq cpu 3 rx cpu 3
+   fast node  9 (11.6): caller 100%@0 w1 100%@1 exch 100%@2 | beside  0% | chunk ms caller 0.007 w1 0.007, w1 pieces 102676 of 219288 | irq cpu 1 rx cpu 1
+   fast node  1 (11.6): caller 100%@0 w1 100%@1 exch 100%@2 | beside  0% | chunk ms caller 0.007 w1 0.007, w1 pieces 103479 of 219288 | irq cpu 3 rx cpu 3
+
+a-chat-pin-2         65.8 tok/s | experts median 13.0, min 11.8 max 14.9, slow nodes none | draft 8.11 total 42.6 | agree
+   fast node 10 (11.8): caller 100%@0 w1 100%@1 exch 100%@2 | beside  0% | chunk ms caller 0.007 w1 0.007, w1 pieces 104707 of 219288 | irq cpu 3 rx cpu 1
+   fast node 12 (11.9): caller 100%@0 w1 100%@1 exch 100%@2 | beside  0% | chunk ms caller 0.007 w1 0.007, w1 pieces 108612 of 219288 | irq cpu 3 rx cpu 3
+
+a-chat-free-3        65.5 tok/s | experts median 12.2, min 11.8 max 13.8, slow nodes none | draft 8.17 total 42.7 | agree
+   fast node  1 (11.8): caller 91%@2 w1 42%@1 exch 39%@0 | beside  5% | chunk ms caller 0.007 w1 0.007, w1 pieces 103664 of 219288 | irq cpu 3 rx cpu 3
+   fast node  9 (11.8): caller 63%@0 w1 40%@0 exch 50%@3 | beside  4% | chunk ms caller 0.007 w1 0.007, w1 pieces 105723 of 219288 | irq cpu 1 rx cpu 1
+
+a-chat-free-4        68.6 tok/s | experts median 12.2, min 11.8 max 14.0, slow nodes none | draft 7.95 total 40.7 | agree
+   fast node  9 (11.8): caller 49%@0 w1 37%@2 exch 59%@3 | beside  0% | chunk ms caller 0.007 w1 0.007, w1 pieces 106110 of 219288 | irq cpu 1 rx cpu 1
+   fast node 10 (12.0): caller 31%@0 w1 38%@0 exch 39%@0 | beside  6% | chunk ms caller 0.007 w1 0.007, w1 pieces 108368 of 219288 | irq cpu 1 rx cpu 1
+
+a-chat-pin-5         68.5 tok/s | experts median 12.3, min 11.7 max 12.6, slow nodes none | draft 8.07 total 40.6 | agree
+   fast node  1 (11.7): caller 100%@0 w1 100%@1 exch 100%@2 | beside  0% | chunk ms caller 0.007 w1 0.007, w1 pieces 103763 of 219288 | irq cpu 3 rx cpu 3
+   fast node  9 (11.8): caller 100%@0 w1 100%@1 exch 100%@2 | beside  0% | chunk ms caller 0.007 w1 0.008, w1 pieces 101544 of 219288 | irq cpu 1 rx cpu 1
+
+a-chat-pin-6         67.1 tok/s | experts median 12.2, min 11.4 max 13.3, slow nodes none | draft 8.07 total 41.6 | agree
+   fast node  9 (11.4): caller 100%@0 w1 100%@1 exch 100%@2 | beside  0% | chunk ms caller 0.007 w1 0.007, w1 pieces 102910 of 219288 | irq cpu 1 rx cpu 1
+   fast node  1 (11.8): caller 100%@0 w1 100%@1 exch 100%@2 | beside  0% | chunk ms caller 0.007 w1 0.007, w1 pieces 103945 of 219288 | irq cpu 3 rx cpu 3
+
+a-chat-free-7        67.4 tok/s | experts median 12.1, min 11.9 max 15.2, slow nodes [4, 5] | draft 7.95 total 41.5 | agree
+   slow node  4 (15.2): caller 59%@0 w1 43%@3 exch 78%@2 | beside  4% | chunk ms caller 0.008 w1 0.009, w1 pieces 104745 of 219288 | irq cpu 3 rx cpu 3
+   slow node  5 (14.9): caller 40%@1 w1 53%@0 exch 38%@3 | beside  0% | chunk ms caller 0.008 w1 0.008, w1 pieces 108078 of 219288 | irq cpu 3 rx cpu 3
+   fast node  9 (11.9): caller 60%@0 w1 61%@2 exch 36%@1 | beside 13% | chunk ms caller 0.007 w1 0.007, w1 pieces 106460 of 219288 | irq cpu 1 rx cpu 1
+   fast node  2 (11.9): caller 76%@2 w1 41%@1 exch 55%@3 | beside  7% | chunk ms caller 0.007 w1 0.007, w1 pieces 107265 of 219288 | irq cpu 1 rx cpu 1
+
+r-parts4-free-0      39.6 tok/s (prompt 156.9) | experts median 3.0, min 2.9 max 3.2, slow nodes none | draft 0.00 total 25.3 | agree
+   fast node  2 (2.9): caller 100%@3 w1 100%@2 exch - | beside  0% | chunk ms caller 0.009 w1 0.008, w1 pieces 54703 of 98784 | irq cpu 1 rx cpu 1
+   fast node 11 (2.9): caller 100%@1 w1 100%@3 exch - | beside  0% | chunk ms caller 0.009 w1 0.008, w1 pieces 54340 of 98784 | irq cpu 0 rx cpu 2
+
+r-parts4-pin-1       39.1 tok/s (prompt 156.7) | experts median 3.0, min 3.0 max 3.5, slow nodes none | draft 0.00 total 25.5 | agree
+   fast node  1 (3.0): caller 100%@0 w1 100%@1 exch - | beside  0% | chunk ms caller 0.009 w1 0.008, w1 pieces 53990 of 98784 | irq cpu 3 rx cpu 3
+   fast node 12 (3.0): caller 100%@0 w1 100%@1 exch - | beside  0% | chunk ms caller 0.009 w1 0.008, w1 pieces 54452 of 98784 | irq cpu 3 rx cpu 3
+
+r-parts4-pin-2       39.2 tok/s (prompt 158.5) | experts median 3.0, min 2.9 max 3.1, slow nodes none | draft 0.00 total 25.5 | agree
+   fast node  9 (2.9): caller 100%@0 w1 100%@1 exch - | beside  0% | chunk ms caller 0.009 w1 0.008, w1 pieces 53140 of 98784 | irq cpu 1 rx cpu 1
+   fast node 12 (3.0): caller 100%@0 w1 100%@1 exch - | beside  0% | chunk ms caller 0.009 w1 0.008, w1 pieces 54379 of 98784 | irq cpu 3 rx cpu 3
+
+r-parts4-free-3      39.3 tok/s (prompt 156.5) | experts median 3.0, min 3.0 max 3.6, slow nodes none | draft 0.00 total 25.4 | agree
+   fast node  2 (3.0): caller 87%@3 w1 87%@2 exch - | beside  0% | chunk ms caller 0.009 w1 0.008, w1 pieces 54921 of 98784 | irq cpu 1 rx cpu 1
+   fast node  6 (3.0): caller 100%@3 w1 100%@0 exch - | beside  0% | chunk ms caller 0.009 w1 0.008, w1 pieces 54209 of 98784 | irq cpu 0 rx cpu 2
+
+a-code-pin-0         64.1 tok/s | experts median 11.0, min 10.4 max 12.0, slow nodes none | draft 8.49 total 38.8 | agree
+   fast node  1 (10.4): caller 100%@0 w1 100%@1 exch 100%@2 | beside  0% | chunk ms caller 0.007 w1 0.007, w1 pieces 201518 of 419756 | irq cpu 3 rx cpu 3
+   fast node 11 (10.6): caller 100%@0 w1 100%@1 exch 100%@2 | beside  0% | chunk ms caller 0.007 w1 0.007, w1 pieces 218100 of 419756 | irq cpu 2 rx cpu 2
+
+a-code-free-1        65.3 tok/s | experts median 11.1, min 10.3 max 13.3, slow nodes none | draft 7.78 total 38.6 | agree
+   fast node 11 (10.3): caller 84%@1 w1 62%@3 exch 50%@2 | beside  1% | chunk ms caller 0.007 w1 0.007, w1 pieces 204982 of 419674 | irq cpu 2 rx cpu 2
+   fast node  1 (10.5): caller 77%@2 w1 68%@1 exch 51%@0 | beside  3% | chunk ms caller 0.007 w1 0.007, w1 pieces 205032 of 419674 | irq cpu 3 rx cpu 3

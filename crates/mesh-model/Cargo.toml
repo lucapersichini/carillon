@@ -1,0 +1,131 @@
+[package]
+name = "mesh-model"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[features]
+default = ["bf16-cpu"]
+text-tokenizer = ["dep:tokenizers"]
+parallel-cpu = ["mesh-engine/parallel-cpu"]
+faer-cpu = ["mesh-engine/faer-cpu"]
+bf16-cpu = ["mesh-engine/bf16-cpu"]
+
+[dependencies]
+mesh-engine = { path = "../mesh-engine", default-features = false }
+safetensors = "=0.6.2"
+sha2 = "=0.10.9"
+serde_json = "=1.0.151"
+tokenizers = { version = "=0.22.1", optional = true, default-features = false, features = ["fancy-regex"] }
+
+[dev-dependencies]
+ring = { version = "=0.17.14", default-features = false, features = ["std"] }
+
+[[example]]
+name = "source-buffer-bench"
+required-features = ["bf16-cpu"]
+
+[[example]]
+name = "compare-tokenizer"
+required-features = ["text-tokenizer"]
+
+[[example]]
+name = "compare-qwen3-tokenizer"
+required-features = ["text-tokenizer"]
+
+[[example]]
+name = "compare-full-prefill"
+required-features = ["text-tokenizer"]
+
+[[example]]
+name = "compare-generation"
+required-features = ["text-tokenizer"]
+
+[[example]]
+name = "shared-sessions"
+required-features = ["text-tokenizer"]
+
+[[example]]
+name = "cpu-parallel-bench"
+required-features = ["parallel-cpu"]
+
+[[example]]
+name = "cpu-faer-bench"
+required-features = ["faer-cpu"]
+
+[[example]]
+name = "exact-reuse-bench"
+required-features = ["faer-cpu"]
+
+[[example]]
+name = "block-operation-bench"
+required-features = ["faer-cpu"]
+
+[[example]]
+name = "adaptive-operation-bench"
+required-features = ["faer-cpu"]
+
+[[example]]
+name = "catalog-adaptive-bench"
+required-features = ["faer-cpu"]
+
+[[example]]
+name = "catalog-distributive-bench"
+required-features = ["faer-cpu"]
+
+[[example]]
+name = "lossless-reuse-bench"
+required-features = ["faer-cpu"]
+
+[[example]]
+name = "bf16-adapter-bench"
+required-features = ["faer-cpu", "bf16-cpu"]
+
+[[example]]
+name = "catalog-bf16-bench"
+required-features = ["faer-cpu", "bf16-cpu"]
+
+[[example]]
+name = "generation-bf16-bench"
+required-features = ["faer-cpu", "bf16-cpu"]
+
+[[example]]
+name = "split12-bench"
+required-features = ["bf16-cpu"]
+
+[[example]]
+name = "expert-pass-bench"
+required-features = ["bf16-cpu"]
+
+[[example]]
+name = "lowbit-bench"
+required-features = ["bf16-cpu"]
+
+[[example]]
+name = "quantizer-bench"
+required-features = ["bf16-cpu"]
+
+[[example]]
+name = "kernel-bench"
+required-features = ["bf16-cpu"]
+
+[[example]]
+name = "lowbit-ship"
+required-features = ["bf16-cpu"]
+
+[[example]]
+name = "select-bench"
+required-features = ["bf16-cpu"]
+
+[[example]]
+name = "spectrum-census"
+required-features = ["faer-cpu"]
+
+[[example]]
+name = "token-count"
+required-features = ["text-tokenizer"]
+
+[[example]]
+name = "nemotron-mtp-acceptance"
+required-features = ["text-tokenizer"]

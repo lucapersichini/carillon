@@ -1,0 +1,37 @@
+PERF-270, the full attention at a long context: new loops, an 8-bit cache, leaving small weights out. 2026-11-29, one laptop (i7-1355U, Windows 11), rustc 1.98.1, release. Random weights and random cache
+contents; no exchange; one node of 16 with the split attention (1 position in 8 of one key/value head, its 8 query heads), integer weights at 6 bits, the projections of the 8 heads included.
+Before: commit 857673b (a worktree with its own build folder). After: this change.
+
+A. `time_split_attention` (2 layers scaled to ten), ms a token, split among 8, the two programs alternated, three readings each; processor load before each reading 8 to 20 percent.
+   MESH_ATTENTION_POSITIONS=32768,131072,262144 MESH_ATTENTION_LAYERS=2 MESH_ATTENTION_THREADS=2 (then 4)
+
+2 threads        before f32          before BF16         after f32           after BF16          after int8
+ 32,768 positions  8.88  9.80  9.22    10.01  9.09  9.53    10.46  9.32  9.43     8.37  8.64  9.15     7.65  8.53  8.43
+131,072 positions 23.89 26.40 27.40    22.82 20.77 25.10    23.37 23.38 22.54    22.01 24.32 25.25    14.07 14.28 14.07
+262,144 positions 50.95 49.51 52.66    44.39 47.71 47.58    40.62 42.88 46.80    36.14 40.01 39.23    25.78 26.56 25.13
+
+4 threads
+ 32,768 positions 10.37 14.26  9.94    10.50  9.49 10.95    14.74  9.96 10.03     9.40 11.74  7.94     8.33  8.16  8.17
+131,072 positions 29.30 28.05 30.93    21.20 22.31 25.65    21.95 22.26 22.39    17.50 19.83 33.66    13.97 12.89 14.52
+262,144 positions 59.40 57.59 63.66    46.62 44.27 41.85    46.83 44.20 40.99    31.17 37.84 27.88    23.94 21.77 21.89
+
+The same runs' whole attention (node files that do not split; one query head over every position), 262,144 positions, 2 threads: before f32 238 247 241; after f32 249 247 248, int8 91 91 91.
+
+B. The attention alone (`time_attention_parts`: no projections, 32,768 positions of the node's own = 262,144 of context, ten layers' caches), the final code, two runs, ms.
+   parts, 1 thread:       f32 scores 24.9 26.3, softmax 1.8 1.9, values 27.3 28.4;   int8 scores 10.6 10.9, softmax 2.1 2.2, values 20.6 21.3
+   together              1 thread          2 threads         4 threads
+   f32                   58.6 61.8         34.8 36.3         31.4 33.8
+   int8                  32.3 34.5         20.4 21.1         18.6 18.0
+   int8, leave out 0.01  42.2 41.9         26.0 25.8         24.0 24.9      (random data: nothing is left out of any group; this is what the option costs when it saves nothing)
+   f32, leave out 0      (the f32 line above)
+   Before the change (857673b with the same timing added, earlier the same day, not alternated): the old three parts together, f32: 72.2 (1 thread), 52.9 (2), 54.4 (4).
+
+C. Unsuccessful: the split's queries and output columns of the 8 heads as one matrix each (2 products a layer instead of 16): at 64 positions (the part that does not grow with the context)
+   2 threads, f32: before 5.27 5.12 5.00, one matrix 5.55 5.56 5.01; int8 4.32 4.52 4.95. No gain: taken back. The time is the arithmetic (about 11 million multiply-adds a layer), not the starting of the threads.
+   At 64 positions with 1, 2, 4 threads (f32, before): 6.89 7.23 / 5.07 5.34 / 5.14 5.70.
+
+D. A first form of leaving out (every position's weights first, then one thread's dropping): 45.8 ms against 30.8 without it at 1 thread, 29.7 against 19.5 at 2, with nothing left out. Replaced by the block by
+   block form measured in B (42.2 against 32.3; 26.0 against 20.4), which also leaves whole blocks unread.
+
+E. The node program end to end: 4 processes of the tiny checkpoint over UDP, split from 20 positions, 8 tokens written; float32, BF16, int8, int8 with the 4-bit wire, int8 and float32 leaving out 0.3, int8 again:
+   every node the same tokens in every scenario, int8 the same tokens twice; leaving out kept 68 percent of the weights (the tiny model's attention is diffuse: every group of positions was still read).

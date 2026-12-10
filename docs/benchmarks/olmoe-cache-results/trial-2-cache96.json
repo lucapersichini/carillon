@@ -1,0 +1,773 @@
+{
+  "cache": {
+    "admission_rejections": 0,
+    "evictions": 60,
+    "hits": 0,
+    "load_attempts": 64,
+    "load_failures": 0,
+    "misses": 64,
+    "peak_resident_bytes": 100663296,
+    "resident_bytes": 100663296
+  },
+  "cache_mib": 96,
+  "repeats": 4,
+  "router_decoded_bytes": 524288,
+  "router_load_ms": 0.9146,
+  "router_source_bytes": 262376,
+  "samples": [
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 4,
+        "hits": 0,
+        "load_attempts": 8,
+        "load_failures": 0,
+        "misses": 8,
+        "peak_resident_bytes": 100663296,
+        "resident_bytes": 100663296
+      },
+      "calls": [
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.3584000000000005,
+          "expert": 5,
+          "load_ms": 30.7281,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.8546,
+          "expert": 7,
+          "load_ms": 28.8119,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.8926,
+          "expert": 14,
+          "load_ms": 32.2631,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.1543,
+          "expert": 16,
+          "load_ms": 29.9605,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.0669,
+          "expert": 19,
+          "load_ms": 35.0017,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 4.8508,
+          "expert": 28,
+          "load_ms": 29.7429,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.3521,
+          "expert": 31,
+          "load_ms": 30.131,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.1203,
+          "expert": 33,
+          "load_ms": 31.9078,
+          "source_bytes": 12583400
+        }
+      ],
+      "max_abs_error": 3.91155481338501e-8,
+      "max_route_abs_error": 1.2665987014770508e-7,
+      "output_elements": 2048,
+      "repeat": 0,
+      "route_ids": [
+        28,
+        33,
+        31,
+        5,
+        16,
+        14,
+        7,
+        19
+      ],
+      "sample": "pattern",
+      "wall_ms": 291.37960000000004
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 12,
+        "hits": 0,
+        "load_attempts": 16,
+        "load_failures": 0,
+        "misses": 16,
+        "peak_resident_bytes": 100663296,
+        "resident_bytes": 100663296
+      },
+      "calls": [
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 6.4007,
+          "expert": 10,
+          "load_ms": 30.5048,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 4.585299999999999,
+          "expert": 19,
+          "load_ms": 31.0892,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 4.6647,
+          "expert": 22,
+          "load_ms": 30.962699999999998,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.0243,
+          "expert": 28,
+          "load_ms": 31.142400000000002,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.4608,
+          "expert": 29,
+          "load_ms": 30.1771,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 4.2792,
+          "expert": 30,
+          "load_ms": 30.9119,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.1101,
+          "expert": 34,
+          "load_ms": 29.845,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.213500000000001,
+          "expert": 36,
+          "load_ms": 32.058299999999996,
+          "source_bytes": 12583400
+        }
+      ],
+      "max_abs_error": 9.458744898438454e-11,
+      "max_route_abs_error": 1.862645149230957e-9,
+      "output_elements": 2048,
+      "repeat": 0,
+      "route_ids": [
+        34,
+        22,
+        10,
+        19,
+        29,
+        30,
+        28,
+        36
+      ],
+      "sample": "small",
+      "wall_ms": 287.6185
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 20,
+        "hits": 0,
+        "load_attempts": 24,
+        "load_failures": 0,
+        "misses": 24,
+        "peak_resident_bytes": 100663296,
+        "resident_bytes": 100663296
+      },
+      "calls": [
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.1642,
+          "expert": 5,
+          "load_ms": 32.5663,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.8448,
+          "expert": 7,
+          "load_ms": 37.427099999999996,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.374099999999999,
+          "expert": 14,
+          "load_ms": 35.7161,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.6157,
+          "expert": 16,
+          "load_ms": 32.598299999999995,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.2624,
+          "expert": 19,
+          "load_ms": 32.6394,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.8087,
+          "expert": 28,
+          "load_ms": 35.5088,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.5506,
+          "expert": 31,
+          "load_ms": 29.4671,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.894,
+          "expert": 33,
+          "load_ms": 31.791100000000004,
+          "source_bytes": 12583400
+        }
+      ],
+      "max_abs_error": 3.91155481338501e-8,
+      "max_route_abs_error": 1.2665987014770508e-7,
+      "output_elements": 2048,
+      "repeat": 1,
+      "route_ids": [
+        28,
+        33,
+        31,
+        5,
+        16,
+        14,
+        7,
+        19
+      ],
+      "sample": "pattern",
+      "wall_ms": 312.4134
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 28,
+        "hits": 0,
+        "load_attempts": 32,
+        "load_failures": 0,
+        "misses": 32,
+        "peak_resident_bytes": 100663296,
+        "resident_bytes": 100663296
+      },
+      "calls": [
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.1257,
+          "expert": 10,
+          "load_ms": 30.333,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.1576,
+          "expert": 19,
+          "load_ms": 32.844100000000005,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.3128,
+          "expert": 22,
+          "load_ms": 32.1171,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.6305000000000005,
+          "expert": 28,
+          "load_ms": 31.256600000000002,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 4.9804,
+          "expert": 29,
+          "load_ms": 30.6496,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 4.9727,
+          "expert": 30,
+          "load_ms": 31.149199999999997,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 4.8793,
+          "expert": 34,
+          "load_ms": 34.018600000000006,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.8183,
+          "expert": 36,
+          "load_ms": 30.9511,
+          "source_bytes": 12583400
+        }
+      ],
+      "max_abs_error": 9.458744898438454e-11,
+      "max_route_abs_error": 1.862645149230957e-9,
+      "output_elements": 2048,
+      "repeat": 1,
+      "route_ids": [
+        34,
+        22,
+        10,
+        19,
+        29,
+        30,
+        28,
+        36
+      ],
+      "sample": "small",
+      "wall_ms": 295.36560000000003
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 36,
+        "hits": 0,
+        "load_attempts": 40,
+        "load_failures": 0,
+        "misses": 40,
+        "peak_resident_bytes": 100663296,
+        "resident_bytes": 100663296
+      },
+      "calls": [
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.745,
+          "expert": 5,
+          "load_ms": 29.6194,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.0503,
+          "expert": 7,
+          "load_ms": 31.0291,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 4.744800000000001,
+          "expert": 14,
+          "load_ms": 29.7602,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 4.7982,
+          "expert": 16,
+          "load_ms": 31.4855,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 4.684,
+          "expert": 19,
+          "load_ms": 31.2309,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.396599999999999,
+          "expert": 28,
+          "load_ms": 33.283500000000004,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.1992,
+          "expert": 31,
+          "load_ms": 29.3536,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 4.796,
+          "expert": 33,
+          "load_ms": 31.373600000000003,
+          "source_bytes": 12583400
+        }
+      ],
+      "max_abs_error": 3.91155481338501e-8,
+      "max_route_abs_error": 1.2665987014770508e-7,
+      "output_elements": 2048,
+      "repeat": 2,
+      "route_ids": [
+        28,
+        33,
+        31,
+        5,
+        16,
+        14,
+        7,
+        19
+      ],
+      "sample": "pattern",
+      "wall_ms": 287.71619999999996
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 44,
+        "hits": 0,
+        "load_attempts": 48,
+        "load_failures": 0,
+        "misses": 48,
+        "peak_resident_bytes": 100663296,
+        "resident_bytes": 100663296
+      },
+      "calls": [
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.0631,
+          "expert": 10,
+          "load_ms": 31.6035,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 4.940499999999999,
+          "expert": 19,
+          "load_ms": 32.7384,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.4073,
+          "expert": 22,
+          "load_ms": 31.7602,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.6839,
+          "expert": 28,
+          "load_ms": 33.0926,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.3052,
+          "expert": 29,
+          "load_ms": 33.5346,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.1846000000000005,
+          "expert": 30,
+          "load_ms": 31.9035,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.1174,
+          "expert": 34,
+          "load_ms": 30.832600000000003,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 4.8563,
+          "expert": 36,
+          "load_ms": 30.1314,
+          "source_bytes": 12583400
+        }
+      ],
+      "max_abs_error": 9.458744898438454e-11,
+      "max_route_abs_error": 1.862645149230957e-9,
+      "output_elements": 2048,
+      "repeat": 2,
+      "route_ids": [
+        34,
+        22,
+        10,
+        19,
+        29,
+        30,
+        28,
+        36
+      ],
+      "sample": "small",
+      "wall_ms": 297.3239
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 52,
+        "hits": 0,
+        "load_attempts": 56,
+        "load_failures": 0,
+        "misses": 56,
+        "peak_resident_bytes": 100663296,
+        "resident_bytes": 100663296
+      },
+      "calls": [
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.0477,
+          "expert": 5,
+          "load_ms": 31.528399999999998,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 4.953,
+          "expert": 7,
+          "load_ms": 30.7937,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 4.9357999999999995,
+          "expert": 14,
+          "load_ms": 32.497400000000006,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 4.988700000000001,
+          "expert": 16,
+          "load_ms": 30.6509,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.3632,
+          "expert": 19,
+          "load_ms": 34.2448,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.0667,
+          "expert": 28,
+          "load_ms": 30.7367,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.146999999999999,
+          "expert": 31,
+          "load_ms": 33.2123,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.3361,
+          "expert": 33,
+          "load_ms": 33.8283,
+          "source_bytes": 12583400
+        }
+      ],
+      "max_abs_error": 3.91155481338501e-8,
+      "max_route_abs_error": 1.2665987014770508e-7,
+      "output_elements": 2048,
+      "repeat": 3,
+      "route_ids": [
+        28,
+        33,
+        31,
+        5,
+        16,
+        14,
+        7,
+        19
+      ],
+      "sample": "pattern",
+      "wall_ms": 298.5027
+    },
+    {
+      "cache": {
+        "admission_rejections": 0,
+        "evictions": 60,
+        "hits": 0,
+        "load_attempts": 64,
+        "load_failures": 0,
+        "misses": 64,
+        "peak_resident_bytes": 100663296,
+        "resident_bytes": 100663296
+      },
+      "calls": [
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.1849,
+          "expert": 10,
+          "load_ms": 31.677999999999997,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.2368,
+          "expert": 19,
+          "load_ms": 33.0236,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.1349,
+          "expert": 22,
+          "load_ms": 31.467799999999997,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.9401,
+          "expert": 28,
+          "load_ms": 31.182100000000002,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.933,
+          "expert": 29,
+          "load_ms": 29.728,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 4.9523,
+          "expert": 30,
+          "load_ms": 32.7382,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 4.8481000000000005,
+          "expert": 34,
+          "load_ms": 32.5446,
+          "source_bytes": 12583400
+        },
+        {
+          "cache_hit": false,
+          "decoded_bytes": 25165824,
+          "execution_ms": 5.073,
+          "expert": 36,
+          "load_ms": 33.6283,
+          "source_bytes": 12583400
+        }
+      ],
+      "max_abs_error": 9.458744898438454e-11,
+      "max_route_abs_error": 1.862645149230957e-9,
+      "output_elements": 2048,
+      "repeat": 3,
+      "route_ids": [
+        34,
+        22,
+        10,
+        19,
+        29,
+        30,
+        28,
+        36
+      ],
+      "sample": "small",
+      "wall_ms": 298.4591
+    }
+  ],
+  "sparse_workspace_bound": 17536,
+  "status": "passed"
+}

@@ -1,0 +1,284 @@
+{
+ "alpha": 0.5,
+ "distinct_fitted": {
+  "2": 14.7,
+  "4": 25.2,
+  "8": 39.2
+ },
+ "distinct_measured": {
+  "2": 15.0,
+  "4": 25.5,
+  "8": 38.5
+ },
+ "four_nodes": {
+  "rtt": 0.08,
+  "overhead": 0.06,
+  "cv": 0.5,
+  "gamma": 0.2,
+  "local_per_layer": 1.4326171875,
+  "extra_local_per_user": 0.14375,
+  "measured": {
+   "1": 1.0,
+   "2": 0.794,
+   "3": 0.665,
+   "4": 0.575
+  },
+  "model": {
+   "1": 1.0,
+   "2": 0.876,
+   "3": 0.71,
+   "4": 0.541
+  }
+ },
+ "sixteen_nodes": {
+  "target_tokens_per_second": 47.7,
+  "rtt": 0.11,
+  "overhead": 0.06,
+  "cv": 0.5,
+  "gamma": 0.2,
+  "scenarios": {
+   "node part constant": {
+    "local_per_layer": 0.1259765625,
+    "one_user_tokens_per_second": 47.7,
+    "policies": {
+     "fifo": {
+      "1": {
+       "tokens_per_second": 47.3,
+       "vs_one_user": 1.0,
+       "busiest_owner": 0.31
+      },
+      "2": {
+       "tokens_per_second": 40.8,
+       "vs_one_user": 0.862,
+       "busiest_owner": 0.51
+      },
+      "4": {
+       "tokens_per_second": 24.9,
+       "vs_one_user": 0.527,
+       "busiest_owner": 0.7
+      },
+      "6": {
+       "tokens_per_second": 15.3,
+       "vs_one_user": 0.324,
+       "busiest_owner": 0.73
+      },
+      "8": {
+       "tokens_per_second": 11.2,
+       "vs_one_user": 0.238,
+       "busiest_owner": 0.79
+      }
+     },
+     "group": {
+      "1": {
+       "tokens_per_second": 47.3,
+       "vs_one_user": 1.0,
+       "busiest_owner": 0.31
+      },
+      "2": {
+       "tokens_per_second": 40.8,
+       "vs_one_user": 0.862,
+       "busiest_owner": 0.51
+      },
+      "4": {
+       "tokens_per_second": 25.1,
+       "vs_one_user": 0.53,
+       "busiest_owner": 0.68
+      },
+      "6": {
+       "tokens_per_second": 15.7,
+       "vs_one_user": 0.331,
+       "busiest_owner": 0.73
+      },
+      "8": {
+       "tokens_per_second": 11.1,
+       "vs_one_user": 0.235,
+       "busiest_owner": 0.76
+      }
+     },
+     "ideal": {
+      "1": {
+       "tokens_per_second": 47.3,
+       "vs_one_user": 1.0,
+       "busiest_owner": 0.31
+      },
+      "2": {
+       "tokens_per_second": 40.8,
+       "vs_one_user": 0.862,
+       "busiest_owner": 0.51
+      },
+      "4": {
+       "tokens_per_second": 24.8,
+       "vs_one_user": 0.524,
+       "busiest_owner": 0.69
+      },
+      "6": {
+       "tokens_per_second": 15.5,
+       "vs_one_user": 0.327,
+       "busiest_owner": 0.77
+      },
+      "8": {
+       "tokens_per_second": 11.6,
+       "vs_one_user": 0.244,
+       "busiest_owner": 0.82
+      }
+     }
+    }
+   },
+   "node part grows 0.144 ms a layer for each extra user": {
+    "local_per_layer": 0.1259765625,
+    "one_user_tokens_per_second": 47.7,
+    "policies": {
+     "fifo": {
+      "1": {
+       "tokens_per_second": 47.3,
+       "vs_one_user": 1.0,
+       "busiest_owner": 0.31
+      },
+      "2": {
+       "tokens_per_second": 36.2,
+       "vs_one_user": 0.765,
+       "busiest_owner": 0.44
+      },
+      "4": {
+       "tokens_per_second": 23.5,
+       "vs_one_user": 0.498,
+       "busiest_owner": 0.62
+      },
+      "6": {
+       "tokens_per_second": 15.8,
+       "vs_one_user": 0.334,
+       "busiest_owner": 0.71
+      },
+      "8": {
+       "tokens_per_second": 11.3,
+       "vs_one_user": 0.239,
+       "busiest_owner": 0.73
+      }
+     },
+     "group": {
+      "1": {
+       "tokens_per_second": 47.3,
+       "vs_one_user": 1.0,
+       "busiest_owner": 0.31
+      },
+      "2": {
+       "tokens_per_second": 36.2,
+       "vs_one_user": 0.765,
+       "busiest_owner": 0.44
+      },
+      "4": {
+       "tokens_per_second": 23.5,
+       "vs_one_user": 0.496,
+       "busiest_owner": 0.61
+      },
+      "6": {
+       "tokens_per_second": 16.2,
+       "vs_one_user": 0.343,
+       "busiest_owner": 0.72
+      },
+      "8": {
+       "tokens_per_second": 11.7,
+       "vs_one_user": 0.247,
+       "busiest_owner": 0.75
+      }
+     },
+     "ideal": {
+      "1": {
+       "tokens_per_second": 47.3,
+       "vs_one_user": 1.0,
+       "busiest_owner": 0.31
+      },
+      "2": {
+       "tokens_per_second": 36.2,
+       "vs_one_user": 0.765,
+       "busiest_owner": 0.44
+      },
+      "4": {
+       "tokens_per_second": 23.4,
+       "vs_one_user": 0.494,
+       "busiest_owner": 0.63
+      },
+      "6": {
+       "tokens_per_second": 16.2,
+       "vs_one_user": 0.343,
+       "busiest_owner": 0.7
+      },
+      "8": {
+       "tokens_per_second": 11.4,
+       "vs_one_user": 0.241,
+       "busiest_owner": 0.74
+      }
+     }
+    }
+   }
+  },
+  "fewer_bytes_per_token": {
+   "1.0": {
+    "1": {
+     "tokens_per_second": 47.3,
+     "vs_one_user": 1.0,
+     "busiest_owner": 0.31
+    },
+    "2": {
+     "tokens_per_second": 40.8,
+     "vs_one_user": 0.862,
+     "busiest_owner": 0.51
+    },
+    "4": {
+     "tokens_per_second": 24.9,
+     "vs_one_user": 0.527,
+     "busiest_owner": 0.7
+    },
+    "8": {
+     "tokens_per_second": 11.2,
+     "vs_one_user": 0.238,
+     "busiest_owner": 0.79
+    }
+   },
+   "0.5": {
+    "1": {
+     "tokens_per_second": 66.0,
+     "vs_one_user": 1.0,
+     "busiest_owner": 0.27
+    },
+    "2": {
+     "tokens_per_second": 60.5,
+     "vs_one_user": 0.916,
+     "busiest_owner": 0.47
+    },
+    "4": {
+     "tokens_per_second": 40.1,
+     "vs_one_user": 0.608,
+     "busiest_owner": 0.69
+    },
+    "8": {
+     "tokens_per_second": 17.7,
+     "vs_one_user": 0.269,
+     "busiest_owner": 0.8
+    }
+   },
+   "0.22": {
+    "1": {
+     "tokens_per_second": 84.7,
+     "vs_one_user": 1.0,
+     "busiest_owner": 0.23
+    },
+    "2": {
+     "tokens_per_second": 81.1,
+     "vs_one_user": 0.958,
+     "busiest_owner": 0.43
+    },
+    "4": {
+     "tokens_per_second": 61.7,
+     "vs_one_user": 0.729,
+     "busiest_owner": 0.69
+    },
+    "8": {
+     "tokens_per_second": 27.2,
+     "vs_one_user": 0.321,
+     "busiest_owner": 0.78
+    }
+   }
+  }
+ }
+}

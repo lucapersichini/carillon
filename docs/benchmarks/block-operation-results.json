@@ -1,0 +1,5437 @@
+{
+  "absolute_tolerance": 1e-05,
+  "cases": [
+    {
+      "block_width": 32,
+      "checked_inputs": 4,
+      "counts": {
+        "per_projection": {
+          "executed_block_dots": 768,
+          "projection_scalar_multiplications": 24576,
+          "requested_block_dots": 768,
+          "reused_block_dots": 0
+        },
+        "shared_gate_up": {
+          "executed_block_dots": 768,
+          "projection_scalar_multiplications": 24576,
+          "requested_block_dots": 768,
+          "reused_block_dots": 0
+        },
+        "storage_only": {
+          "executed_block_dots": 768,
+          "projection_scalar_multiplications": 24576,
+          "requested_block_dots": 768,
+          "reused_block_dots": 0
+        }
+      },
+      "cse_bitwise_equal_to_blocked": true,
+      "hidden": 128,
+      "input": 64,
+      "kind": "unique",
+      "logical_rows_gate_up_down": [
+        128,
+        128,
+        64
+      ],
+      "max_abs_error_by_method": [
+        0.0,
+        1.280568540096283e-09,
+        9.313225746154785e-10,
+        9.313225746154785e-10,
+        9.313225746154785e-10
+      ],
+      "medians": [
+        {
+          "max_ms": 0.0076091064453125004,
+          "method": "dense-reference",
+          "min_ms": 0.007155664062500001,
+          "per_expert_ms": 0.007519287109375
+        },
+        {
+          "max_ms": 0.0030654296875,
+          "method": "dense-faer",
+          "min_ms": 0.0025707275390625,
+          "per_expert_ms": 0.0026942626953125
+        },
+        {
+          "max_ms": 0.0113800537109375,
+          "method": "block-storage-only",
+          "min_ms": 0.009122583007812499,
+          "per_expert_ms": 0.0101646484375
+        },
+        {
+          "max_ms": 0.0113575927734375,
+          "method": "block-cse-per-projection",
+          "min_ms": 0.009411328125,
+          "per_expert_ms": 0.0097986572265625
+        },
+        {
+          "max_ms": 0.010418066406249999,
+          "method": "block-cse-shared-gate-up",
+          "min_ms": 0.009116796875,
+          "per_expert_ms": 0.0095397705078125
+        }
+      ],
+      "method_order": [
+        "dense-reference",
+        "dense-faer",
+        "block-storage-only",
+        "block-cse-per-projection",
+        "block-cse-shared-gate-up"
+      ],
+      "payload_bytes": {
+        "deduplicated_blocks": 98304,
+        "dense_weights": 98304,
+        "separate_memo_scalar_upper": 3072,
+        "separate_plan_indices_operations": 9216,
+        "shared_memo_scalar_upper": 3072,
+        "shared_plan_indices_operations": 9216
+      },
+      "samples": [
+        {
+          "iterations": 4096,
+          "method": "dense-reference",
+          "per_expert_ms": 0.0072920654296875,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 29.8683
+        },
+        {
+          "iterations": 4096,
+          "method": "dense-faer",
+          "per_expert_ms": 0.0026942626953125,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 11.0357
+        },
+        {
+          "iterations": 4096,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.0101646484375,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 41.6344
+        },
+        {
+          "iterations": 4096,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.0098799072265625,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 40.4681
+        },
+        {
+          "iterations": 4096,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.0095397705078125,
+          "round": 0,
+          "slot": 4,
+          "wall_ms": 39.0749
+        },
+        {
+          "iterations": 4096,
+          "method": "dense-faer",
+          "per_expert_ms": 0.0028954833984375,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 11.8599
+        },
+        {
+          "iterations": 4096,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.0098993408203125,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 40.5477
+        },
+        {
+          "iterations": 4096,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.00942490234375,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 38.6044
+        },
+        {
+          "iterations": 4096,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.009313037109375,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 38.1462
+        },
+        {
+          "iterations": 4096,
+          "method": "dense-reference",
+          "per_expert_ms": 0.007519287109375,
+          "round": 1,
+          "slot": 4,
+          "wall_ms": 30.799
+        },
+        {
+          "iterations": 4096,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.0113800537109375,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 46.6127
+        },
+        {
+          "iterations": 4096,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.0113575927734375,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 46.5207
+        },
+        {
+          "iterations": 4096,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.010418066406249999,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 42.672399999999996
+        },
+        {
+          "iterations": 4096,
+          "method": "dense-reference",
+          "per_expert_ms": 0.0076091064453125004,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 31.166900000000002
+        },
+        {
+          "iterations": 4096,
+          "method": "dense-faer",
+          "per_expert_ms": 0.0025707275390625,
+          "round": 2,
+          "slot": 4,
+          "wall_ms": 10.5297
+        },
+        {
+          "iterations": 4096,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.0097986572265625,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 40.1353
+        },
+        {
+          "iterations": 4096,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.009116796875,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 37.3424
+        },
+        {
+          "iterations": 4096,
+          "method": "dense-reference",
+          "per_expert_ms": 0.0075560302734375,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 30.9495
+        },
+        {
+          "iterations": 4096,
+          "method": "dense-faer",
+          "per_expert_ms": 0.0030654296875,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 12.556
+        },
+        {
+          "iterations": 4096,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.011098657226562501,
+          "round": 3,
+          "slot": 4,
+          "wall_ms": 45.460100000000004
+        },
+        {
+          "iterations": 4096,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.0100190673828125,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 41.0381
+        },
+        {
+          "iterations": 4096,
+          "method": "dense-reference",
+          "per_expert_ms": 0.007155664062500001,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 29.309600000000003
+        },
+        {
+          "iterations": 4096,
+          "method": "dense-faer",
+          "per_expert_ms": 0.0026312988281250002,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 10.777800000000001
+        },
+        {
+          "iterations": 4096,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.009122583007812499,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 37.366099999999996
+        },
+        {
+          "iterations": 4096,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.009411328125,
+          "round": 4,
+          "slot": 4,
+          "wall_ms": 38.5488
+        }
+      ],
+      "setup_ms": {
+        "native_copy": 0.032499999999999994,
+        "separate_operation_plan": 0.2062,
+        "shared_operation_plan": 0.24659999999999999
+      },
+      "unique_rows_gate_up_down": [
+        128,
+        128,
+        64
+      ],
+      "weights_sha256": "49ab9945bce283dda97b5a40d28739c4d8dd1af18e3f84c57a6b378dc7ba7f31"
+    },
+    {
+      "block_width": 64,
+      "checked_inputs": 4,
+      "counts": {
+        "per_projection": {
+          "executed_block_dots": 384,
+          "projection_scalar_multiplications": 24576,
+          "requested_block_dots": 384,
+          "reused_block_dots": 0
+        },
+        "shared_gate_up": {
+          "executed_block_dots": 384,
+          "projection_scalar_multiplications": 24576,
+          "requested_block_dots": 384,
+          "reused_block_dots": 0
+        },
+        "storage_only": {
+          "executed_block_dots": 384,
+          "projection_scalar_multiplications": 24576,
+          "requested_block_dots": 384,
+          "reused_block_dots": 0
+        }
+      },
+      "cse_bitwise_equal_to_blocked": true,
+      "hidden": 128,
+      "input": 64,
+      "kind": "unique",
+      "logical_rows_gate_up_down": [
+        128,
+        128,
+        64
+      ],
+      "max_abs_error_by_method": [
+        0.0,
+        1.280568540096283e-09,
+        1.0477378964424133e-09,
+        1.0477378964424133e-09,
+        1.0477378964424133e-09
+      ],
+      "medians": [
+        {
+          "max_ms": 0.00829794921875,
+          "method": "dense-reference",
+          "min_ms": 0.00718125,
+          "per_expert_ms": 0.007341796875000001
+        },
+        {
+          "max_ms": 0.0028679443359375,
+          "method": "dense-faer",
+          "min_ms": 0.0024314208984375,
+          "per_expert_ms": 0.002487109375
+        },
+        {
+          "max_ms": 0.00987041015625,
+          "method": "block-storage-only",
+          "min_ms": 0.008034448242187499,
+          "per_expert_ms": 0.0084389404296875
+        },
+        {
+          "max_ms": 0.009749560546875001,
+          "method": "block-cse-per-projection",
+          "min_ms": 0.007825390625,
+          "per_expert_ms": 0.008591796875
+        },
+        {
+          "max_ms": 0.009143823242187502,
+          "method": "block-cse-shared-gate-up",
+          "min_ms": 0.0077485107421875,
+          "per_expert_ms": 0.008239575195312501
+        }
+      ],
+      "method_order": [
+        "dense-reference",
+        "dense-faer",
+        "block-storage-only",
+        "block-cse-per-projection",
+        "block-cse-shared-gate-up"
+      ],
+      "payload_bytes": {
+        "deduplicated_blocks": 98304,
+        "dense_weights": 98304,
+        "separate_memo_scalar_upper": 1536,
+        "separate_plan_indices_operations": 4608,
+        "shared_memo_scalar_upper": 1536,
+        "shared_plan_indices_operations": 4608
+      },
+      "samples": [
+        {
+          "iterations": 4096,
+          "method": "dense-reference",
+          "per_expert_ms": 0.00718125,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 29.4144
+        },
+        {
+          "iterations": 4096,
+          "method": "dense-faer",
+          "per_expert_ms": 0.0024350341796875,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 9.9739
+        },
+        {
+          "iterations": 4096,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.009490209960937501,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 38.871900000000004
+        },
+        {
+          "iterations": 4096,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.009749560546875001,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 39.934200000000004
+        },
+        {
+          "iterations": 4096,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.0077485107421875,
+          "round": 0,
+          "slot": 4,
+          "wall_ms": 31.7379
+        },
+        {
+          "iterations": 4096,
+          "method": "dense-faer",
+          "per_expert_ms": 0.002487109375,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 10.1872
+        },
+        {
+          "iterations": 4096,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.0084389404296875,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 34.5659
+        },
+        {
+          "iterations": 4096,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.007825390625,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 32.0528
+        },
+        {
+          "iterations": 4096,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.0079525390625,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 32.5736
+        },
+        {
+          "iterations": 4096,
+          "method": "dense-reference",
+          "per_expert_ms": 0.0072593017578124995,
+          "round": 1,
+          "slot": 4,
+          "wall_ms": 29.734099999999998
+        },
+        {
+          "iterations": 4096,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.008034448242187499,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 32.909099999999995
+        },
+        {
+          "iterations": 4096,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.008591796875,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 35.192
+        },
+        {
+          "iterations": 4096,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.009143823242187502,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 37.453100000000006
+        },
+        {
+          "iterations": 4096,
+          "method": "dense-reference",
+          "per_expert_ms": 0.00829794921875,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 33.9884
+        },
+        {
+          "iterations": 4096,
+          "method": "dense-faer",
+          "per_expert_ms": 0.0028679443359375,
+          "round": 2,
+          "slot": 4,
+          "wall_ms": 11.7471
+        },
+        {
+          "iterations": 4096,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.0092677490234375,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 37.9607
+        },
+        {
+          "iterations": 4096,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.008403540039062499,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 34.420899999999996
+        },
+        {
+          "iterations": 4096,
+          "method": "dense-reference",
+          "per_expert_ms": 0.007341796875000001,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 30.072000000000003
+        },
+        {
+          "iterations": 4096,
+          "method": "dense-faer",
+          "per_expert_ms": 0.0024314208984375,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 9.9591
+        },
+        {
+          "iterations": 4096,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.00987041015625,
+          "round": 3,
+          "slot": 4,
+          "wall_ms": 40.4292
+        },
+        {
+          "iterations": 4096,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.008239575195312501,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 33.749300000000005
+        },
+        {
+          "iterations": 4096,
+          "method": "dense-reference",
+          "per_expert_ms": 0.00746708984375,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 30.5852
+        },
+        {
+          "iterations": 4096,
+          "method": "dense-faer",
+          "per_expert_ms": 0.0025808349609375,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 10.5711
+        },
+        {
+          "iterations": 4096,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.008215112304687501,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 33.649100000000004
+        },
+        {
+          "iterations": 4096,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.00842841796875,
+          "round": 4,
+          "slot": 4,
+          "wall_ms": 34.5228
+        }
+      ],
+      "setup_ms": {
+        "native_copy": 0.0329,
+        "separate_operation_plan": 0.1711,
+        "shared_operation_plan": 0.1632
+      },
+      "unique_rows_gate_up_down": [
+        128,
+        128,
+        64
+      ],
+      "weights_sha256": "49ab9945bce283dda97b5a40d28739c4d8dd1af18e3f84c57a6b378dc7ba7f31"
+    },
+    {
+      "block_width": 32,
+      "checked_inputs": 4,
+      "counts": {
+        "per_projection": {
+          "executed_block_dots": 64,
+          "projection_scalar_multiplications": 2048,
+          "requested_block_dots": 768,
+          "reused_block_dots": 704
+        },
+        "shared_gate_up": {
+          "executed_block_dots": 48,
+          "projection_scalar_multiplications": 1536,
+          "requested_block_dots": 768,
+          "reused_block_dots": 720
+        },
+        "storage_only": {
+          "executed_block_dots": 768,
+          "projection_scalar_multiplications": 24576,
+          "requested_block_dots": 768,
+          "reused_block_dots": 0
+        }
+      },
+      "cse_bitwise_equal_to_blocked": true,
+      "hidden": 128,
+      "input": 64,
+      "kind": "repeated-blocks",
+      "logical_rows_gate_up_down": [
+        128,
+        128,
+        64
+      ],
+      "max_abs_error_by_method": [
+        0.0,
+        1.6298145055770874e-09,
+        1.3969838619232178e-09,
+        1.3969838619232178e-09,
+        1.3969838619232178e-09
+      ],
+      "medians": [
+        {
+          "max_ms": 0.008140698374473208,
+          "method": "dense-reference",
+          "min_ms": 0.007408338350391331,
+          "per_expert_ms": 0.007521342564720047
+        },
+        {
+          "max_ms": 0.0027062311860325105,
+          "method": "dense-faer",
+          "min_ms": 0.0025087898856110775,
+          "per_expert_ms": 0.002548404575556894
+        },
+        {
+          "max_ms": 0.008822817579771223,
+          "method": "block-storage-only",
+          "min_ms": 0.007914629741119807,
+          "per_expert_ms": 0.008127363034316677
+        },
+        {
+          "max_ms": 0.0023699879590608065,
+          "method": "block-cse-per-projection",
+          "min_ms": 0.0019103853100541843,
+          "per_expert_ms": 0.0020857013847080073
+        },
+        {
+          "max_ms": 0.0024112582781456956,
+          "method": "block-cse-shared-gate-up",
+          "min_ms": 0.0019945815773630346,
+          "per_expert_ms": 0.0021524382901866347
+        }
+      ],
+      "method_order": [
+        "dense-reference",
+        "dense-faer",
+        "block-storage-only",
+        "block-cse-per-projection",
+        "block-cse-shared-gate-up"
+      ],
+      "payload_bytes": {
+        "deduplicated_blocks": 2048,
+        "dense_weights": 98304,
+        "separate_memo_scalar_upper": 256,
+        "separate_plan_indices_operations": 3584,
+        "shared_memo_scalar_upper": 192,
+        "shared_plan_indices_operations": 3456
+      },
+      "samples": [
+        {
+          "iterations": 3322,
+          "method": "dense-reference",
+          "per_expert_ms": 0.007408338350391331,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 24.610500000000002
+        },
+        {
+          "iterations": 3322,
+          "method": "dense-faer",
+          "per_expert_ms": 0.0025401866345574954,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 8.4385
+        },
+        {
+          "iterations": 3322,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.007941872366044551,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 26.3829
+        },
+        {
+          "iterations": 3322,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.00210842865743528,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 7.0042
+        },
+        {
+          "iterations": 3322,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.0022671583383503916,
+          "round": 0,
+          "slot": 4,
+          "wall_ms": 7.5315
+        },
+        {
+          "iterations": 3322,
+          "method": "dense-faer",
+          "per_expert_ms": 0.0027062311860325105,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 8.9901
+        },
+        {
+          "iterations": 3322,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.008822817579771223,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 29.3094
+        },
+        {
+          "iterations": 3322,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.0019103853100541843,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 6.3463
+        },
+        {
+          "iterations": 3322,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.0020082781456953643,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 6.6715
+        },
+        {
+          "iterations": 3322,
+          "method": "dense-reference",
+          "per_expert_ms": 0.008140698374473208,
+          "round": 1,
+          "slot": 4,
+          "wall_ms": 27.0434
+        },
+        {
+          "iterations": 3322,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.007914629741119807,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 26.2924
+        },
+        {
+          "iterations": 3322,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.0020857013847080073,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 6.9287
+        },
+        {
+          "iterations": 3322,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.0019945815773630346,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 6.626
+        },
+        {
+          "iterations": 3322,
+          "method": "dense-reference",
+          "per_expert_ms": 0.007513425647200481,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 24.9596
+        },
+        {
+          "iterations": 3322,
+          "method": "dense-faer",
+          "per_expert_ms": 0.0026653521974714027,
+          "round": 2,
+          "slot": 4,
+          "wall_ms": 8.8543
+        },
+        {
+          "iterations": 3322,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.0020618302227573752,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 6.8494
+        },
+        {
+          "iterations": 3322,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.0021524382901866347,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 7.1504
+        },
+        {
+          "iterations": 3322,
+          "method": "dense-reference",
+          "per_expert_ms": 0.007521342564720047,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 24.985899999999997
+        },
+        {
+          "iterations": 3322,
+          "method": "dense-faer",
+          "per_expert_ms": 0.002548404575556894,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 8.465800000000002
+        },
+        {
+          "iterations": 3322,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.008426038531005419,
+          "round": 3,
+          "slot": 4,
+          "wall_ms": 27.9913
+        },
+        {
+          "iterations": 3322,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.0024112582781456956,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 8.010200000000001
+        },
+        {
+          "iterations": 3322,
+          "method": "dense-reference",
+          "per_expert_ms": 0.007921462974111981,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 26.3151
+        },
+        {
+          "iterations": 3322,
+          "method": "dense-faer",
+          "per_expert_ms": 0.0025087898856110775,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 8.3342
+        },
+        {
+          "iterations": 3322,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.008127363034316677,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 26.999100000000002
+        },
+        {
+          "iterations": 3322,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.0023699879590608065,
+          "round": 4,
+          "slot": 4,
+          "wall_ms": 7.873099999999999
+        }
+      ],
+      "setup_ms": {
+        "native_copy": 0.034499999999999996,
+        "separate_operation_plan": 0.0752,
+        "shared_operation_plan": 0.0844
+      },
+      "unique_rows_gate_up_down": [
+        54,
+        53,
+        64
+      ],
+      "weights_sha256": "ce6fa3571d241f0ffc5cd7a438ea7e150a8cd663e15d8e8e13dd420e5c16610c"
+    },
+    {
+      "block_width": 64,
+      "checked_inputs": 4,
+      "counts": {
+        "per_projection": {
+          "executed_block_dots": 188,
+          "projection_scalar_multiplications": 12032,
+          "requested_block_dots": 384,
+          "reused_block_dots": 196
+        },
+        "shared_gate_up": {
+          "executed_block_dots": 143,
+          "projection_scalar_multiplications": 9152,
+          "requested_block_dots": 384,
+          "reused_block_dots": 241
+        },
+        "storage_only": {
+          "executed_block_dots": 384,
+          "projection_scalar_multiplications": 24576,
+          "requested_block_dots": 384,
+          "reused_block_dots": 0
+        }
+      },
+      "cse_bitwise_equal_to_blocked": true,
+      "hidden": 128,
+      "input": 64,
+      "kind": "repeated-blocks",
+      "logical_rows_gate_up_down": [
+        128,
+        128,
+        64
+      ],
+      "max_abs_error_by_method": [
+        0.0,
+        1.6298145055770874e-09,
+        1.6298145055770874e-09,
+        1.6298145055770874e-09,
+        1.6298145055770874e-09
+      ],
+      "medians": [
+        {
+          "max_ms": 0.007648295102293863,
+          "method": "dense-reference",
+          "min_ms": 0.007139150650960942,
+          "per_expert_ms": 0.007186949783013019
+        },
+        {
+          "max_ms": 0.0026477061376317425,
+          "method": "dense-faer",
+          "min_ms": 0.0023757904525728455,
+          "per_expert_ms": 0.0024911345319280844
+        },
+        {
+          "max_ms": 0.00863388096714197,
+          "method": "block-storage-only",
+          "min_ms": 0.007957160570365777,
+          "per_expert_ms": 0.008065685058896465
+        },
+        {
+          "max_ms": 0.0047675449473031616,
+          "method": "block-cse-per-projection",
+          "min_ms": 0.0043420334779913205,
+          "per_expert_ms": 0.0046716986980781154
+        },
+        {
+          "max_ms": 0.004088995660260384,
+          "method": "block-cse-shared-gate-up",
+          "min_ms": 0.0038599814011159327,
+          "per_expert_ms": 0.0039806571605703655
+        }
+      ],
+      "method_order": [
+        "dense-reference",
+        "dense-faer",
+        "block-storage-only",
+        "block-cse-per-projection",
+        "block-cse-shared-gate-up"
+      ],
+      "payload_bytes": {
+        "deduplicated_blocks": 30208,
+        "dense_weights": 98304,
+        "separate_memo_scalar_upper": 752,
+        "separate_plan_indices_operations": 3040,
+        "shared_memo_scalar_upper": 572,
+        "shared_plan_indices_operations": 2680
+      },
+      "samples": [
+        {
+          "iterations": 3226,
+          "method": "dense-reference",
+          "per_expert_ms": 0.007139150650960942,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 23.0309
+        },
+        {
+          "iterations": 3226,
+          "method": "dense-faer",
+          "per_expert_ms": 0.0026477061376317425,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 8.541500000000001
+        },
+        {
+          "iterations": 3226,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.008081742095474272,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 26.0717
+        },
+        {
+          "iterations": 3226,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.0046716986980781154,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 15.0709
+        },
+        {
+          "iterations": 3226,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.003973775573465592,
+          "round": 0,
+          "slot": 4,
+          "wall_ms": 12.8194
+        },
+        {
+          "iterations": 3226,
+          "method": "dense-faer",
+          "per_expert_ms": 0.002456075635461872,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 7.923299999999999
+        },
+        {
+          "iterations": 3226,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.008065685058896465,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 26.0199
+        },
+        {
+          "iterations": 3226,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.004523713577185369,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 14.5935
+        },
+        {
+          "iterations": 3226,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.004088995660260384,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 13.1911
+        },
+        {
+          "iterations": 3226,
+          "method": "dense-reference",
+          "per_expert_ms": 0.0071503409795412275,
+          "round": 1,
+          "slot": 4,
+          "wall_ms": 23.067
+        },
+        {
+          "iterations": 3226,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.007984128952262864,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 25.7568
+        },
+        {
+          "iterations": 3226,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.004696931184128952,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 15.1523
+        },
+        {
+          "iterations": 3226,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.0039806571605703655,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 12.8416
+        },
+        {
+          "iterations": 3226,
+          "method": "dense-reference",
+          "per_expert_ms": 0.007648295102293863,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 24.6734
+        },
+        {
+          "iterations": 3226,
+          "method": "dense-faer",
+          "per_expert_ms": 0.0024911345319280844,
+          "round": 2,
+          "slot": 4,
+          "wall_ms": 8.0364
+        },
+        {
+          "iterations": 3226,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.0047675449473031616,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 15.3801
+        },
+        {
+          "iterations": 3226,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.0038599814011159327,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 12.4523
+        },
+        {
+          "iterations": 3226,
+          "method": "dense-reference",
+          "per_expert_ms": 0.007399070055796652,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 23.8694
+        },
+        {
+          "iterations": 3226,
+          "method": "dense-faer",
+          "per_expert_ms": 0.0025380967141971477,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 8.187899999999999
+        },
+        {
+          "iterations": 3226,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.007957160570365777,
+          "round": 3,
+          "slot": 4,
+          "wall_ms": 25.6698
+        },
+        {
+          "iterations": 3226,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.003991599504029758,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 12.876900000000001
+        },
+        {
+          "iterations": 3226,
+          "method": "dense-reference",
+          "per_expert_ms": 0.007186949783013019,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 23.1851
+        },
+        {
+          "iterations": 3226,
+          "method": "dense-faer",
+          "per_expert_ms": 0.0023757904525728455,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 7.6643
+        },
+        {
+          "iterations": 3226,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.00863388096714197,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 27.852899999999998
+        },
+        {
+          "iterations": 3226,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.0043420334779913205,
+          "round": 4,
+          "slot": 4,
+          "wall_ms": 14.0074
+        }
+      ],
+      "setup_ms": {
+        "native_copy": 0.0402,
+        "separate_operation_plan": 0.11220000000000001,
+        "shared_operation_plan": 0.12219999999999999
+      },
+      "unique_rows_gate_up_down": [
+        54,
+        53,
+        64
+      ],
+      "weights_sha256": "ce6fa3571d241f0ffc5cd7a438ea7e150a8cd663e15d8e8e13dd420e5c16610c"
+    },
+    {
+      "block_width": 32,
+      "checked_inputs": 4,
+      "counts": {
+        "per_projection": {
+          "executed_block_dots": 768,
+          "projection_scalar_multiplications": 24576,
+          "requested_block_dots": 768,
+          "reused_block_dots": 0
+        },
+        "shared_gate_up": {
+          "executed_block_dots": 640,
+          "projection_scalar_multiplications": 20480,
+          "requested_block_dots": 768,
+          "reused_block_dots": 128
+        },
+        "storage_only": {
+          "executed_block_dots": 768,
+          "projection_scalar_multiplications": 24576,
+          "requested_block_dots": 768,
+          "reused_block_dots": 0
+        }
+      },
+      "cse_bitwise_equal_to_blocked": true,
+      "hidden": 128,
+      "input": 64,
+      "kind": "shared-gate-up",
+      "logical_rows_gate_up_down": [
+        128,
+        128,
+        64
+      ],
+      "max_abs_error_by_method": [
+        0.0,
+        1.3969838619232178e-09,
+        1.6298145055770874e-09,
+        1.6298145055770874e-09,
+        1.6298145055770874e-09
+      ],
+      "medians": [
+        {
+          "max_ms": 0.008253931957612938,
+          "method": "dense-reference",
+          "min_ms": 0.007381176798661461,
+          "per_expert_ms": 0.007546346904629113
+        },
+        {
+          "max_ms": 0.002917484662576687,
+          "method": "dense-faer",
+          "min_ms": 0.0025251533742331285,
+          "per_expert_ms": 0.0026924428332403792
+        },
+        {
+          "max_ms": 0.012421249302844394,
+          "method": "block-storage-only",
+          "min_ms": 0.009878499721137758,
+          "per_expert_ms": 0.010541634132738426
+        },
+        {
+          "max_ms": 0.011103764640267707,
+          "method": "block-cse-per-projection",
+          "min_ms": 0.009824539877300614,
+          "per_expert_ms": 0.010168181818181818
+        },
+        {
+          "max_ms": 0.008634049079754602,
+          "method": "block-cse-shared-gate-up",
+          "min_ms": 0.008319074177356386,
+          "per_expert_ms": 0.008560150585610708
+        }
+      ],
+      "method_order": [
+        "dense-reference",
+        "dense-faer",
+        "block-storage-only",
+        "block-cse-per-projection",
+        "block-cse-shared-gate-up"
+      ],
+      "payload_bytes": {
+        "deduplicated_blocks": 81920,
+        "dense_weights": 98304,
+        "separate_memo_scalar_upper": 3072,
+        "separate_plan_indices_operations": 9216,
+        "shared_memo_scalar_upper": 2560,
+        "shared_plan_indices_operations": 8192
+      },
+      "samples": [
+        {
+          "iterations": 3586,
+          "method": "dense-reference",
+          "per_expert_ms": 0.007381176798661461,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 26.4689
+        },
+        {
+          "iterations": 3586,
+          "method": "dense-faer",
+          "per_expert_ms": 0.0025251533742331285,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 9.0552
+        },
+        {
+          "iterations": 3586,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.009878499721137758,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 35.4243
+        },
+        {
+          "iterations": 3586,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.009824539877300614,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 35.2308
+        },
+        {
+          "iterations": 3586,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.008634049079754602,
+          "round": 0,
+          "slot": 4,
+          "wall_ms": 30.9617
+        },
+        {
+          "iterations": 3586,
+          "method": "dense-faer",
+          "per_expert_ms": 0.002674121583937535,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 9.5894
+        },
+        {
+          "iterations": 3586,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.010352900167317344,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 37.125499999999995
+        },
+        {
+          "iterations": 3586,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.01003627997769102,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 35.9901
+        },
+        {
+          "iterations": 3586,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.008319074177356386,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 29.8322
+        },
+        {
+          "iterations": 3586,
+          "method": "dense-reference",
+          "per_expert_ms": 0.007712827663134412,
+          "round": 1,
+          "slot": 4,
+          "wall_ms": 27.6582
+        },
+        {
+          "iterations": 3586,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.010541634132738426,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 37.802299999999995
+        },
+        {
+          "iterations": 3586,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.010168181818181818,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 36.4631
+        },
+        {
+          "iterations": 3586,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.008560150585610708,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 30.6967
+        },
+        {
+          "iterations": 3586,
+          "method": "dense-reference",
+          "per_expert_ms": 0.007495789180145009,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 26.879900000000003
+        },
+        {
+          "iterations": 3586,
+          "method": "dense-faer",
+          "per_expert_ms": 0.0026924428332403792,
+          "round": 2,
+          "slot": 4,
+          "wall_ms": 9.6551
+        },
+        {
+          "iterations": 3586,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.010310791968767429,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 36.9745
+        },
+        {
+          "iterations": 3586,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.008594701617401003,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 30.8206
+        },
+        {
+          "iterations": 3586,
+          "method": "dense-reference",
+          "per_expert_ms": 0.007546346904629113,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 27.0612
+        },
+        {
+          "iterations": 3586,
+          "method": "dense-faer",
+          "per_expert_ms": 0.002697490239821528,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 9.6732
+        },
+        {
+          "iterations": 3586,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.010724790853318462,
+          "round": 3,
+          "slot": 4,
+          "wall_ms": 38.45910000000001
+        },
+        {
+          "iterations": 3586,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.008336447295036253,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 29.8945
+        },
+        {
+          "iterations": 3586,
+          "method": "dense-reference",
+          "per_expert_ms": 0.008253931957612938,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 29.598599999999998
+        },
+        {
+          "iterations": 3586,
+          "method": "dense-faer",
+          "per_expert_ms": 0.002917484662576687,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 10.4621
+        },
+        {
+          "iterations": 3586,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.012421249302844394,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 44.5426
+        },
+        {
+          "iterations": 3586,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.011103764640267707,
+          "round": 4,
+          "slot": 4,
+          "wall_ms": 39.8181
+        }
+      ],
+      "setup_ms": {
+        "native_copy": 0.0315,
+        "separate_operation_plan": 0.16449999999999998,
+        "shared_operation_plan": 0.1932
+      },
+      "unique_rows_gate_up_down": [
+        128,
+        128,
+        64
+      ],
+      "weights_sha256": "fd43561b91a8c385b29f771dff91945adfe8969ec1b1866aa640640d518977f0"
+    },
+    {
+      "block_width": 64,
+      "checked_inputs": 4,
+      "counts": {
+        "per_projection": {
+          "executed_block_dots": 384,
+          "projection_scalar_multiplications": 24576,
+          "requested_block_dots": 384,
+          "reused_block_dots": 0
+        },
+        "shared_gate_up": {
+          "executed_block_dots": 384,
+          "projection_scalar_multiplications": 24576,
+          "requested_block_dots": 384,
+          "reused_block_dots": 0
+        },
+        "storage_only": {
+          "executed_block_dots": 384,
+          "projection_scalar_multiplications": 24576,
+          "requested_block_dots": 384,
+          "reused_block_dots": 0
+        }
+      },
+      "cse_bitwise_equal_to_blocked": true,
+      "hidden": 128,
+      "input": 64,
+      "kind": "shared-gate-up",
+      "logical_rows_gate_up_down": [
+        128,
+        128,
+        64
+      ],
+      "max_abs_error_by_method": [
+        0.0,
+        1.3969838619232178e-09,
+        1.1641532182693481e-09,
+        1.1641532182693481e-09,
+        1.1641532182693481e-09
+      ],
+      "medians": [
+        {
+          "max_ms": 0.008628472020875615,
+          "method": "dense-reference",
+          "min_ms": 0.007468628587996521,
+          "per_expert_ms": 0.008141751232241229
+        },
+        {
+          "max_ms": 0.0029929834734705716,
+          "method": "dense-faer",
+          "min_ms": 0.0027400695853870686,
+          "per_expert_ms": 0.002946970136271383
+        },
+        {
+          "max_ms": 0.009853580748042911,
+          "method": "block-storage-only",
+          "min_ms": 0.008852971875906059,
+          "per_expert_ms": 0.009103827196288779
+        },
+        {
+          "max_ms": 0.009241983183531458,
+          "method": "block-cse-per-projection",
+          "min_ms": 0.008783154537547114,
+          "per_expert_ms": 0.009129602783415484
+        },
+        {
+          "max_ms": 0.010241055378370544,
+          "method": "block-cse-shared-gate-up",
+          "min_ms": 0.008616845462452885,
+          "per_expert_ms": 0.008931893302406495
+        }
+      ],
+      "method_order": [
+        "dense-reference",
+        "dense-faer",
+        "block-storage-only",
+        "block-cse-per-projection",
+        "block-cse-shared-gate-up"
+      ],
+      "payload_bytes": {
+        "deduplicated_blocks": 98304,
+        "dense_weights": 98304,
+        "separate_memo_scalar_upper": 1536,
+        "separate_plan_indices_operations": 4608,
+        "shared_memo_scalar_upper": 1536,
+        "shared_plan_indices_operations": 4608
+      },
+      "samples": [
+        {
+          "iterations": 3449,
+          "method": "dense-reference",
+          "per_expert_ms": 0.007468628587996521,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 25.7593
+        },
+        {
+          "iterations": 3449,
+          "method": "dense-faer",
+          "per_expert_ms": 0.002946970136271383,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 10.164100000000001
+        },
+        {
+          "iterations": 3449,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.008852971875906059,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 30.5339
+        },
+        {
+          "iterations": 3449,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.009130240649463613,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 31.4902
+        },
+        {
+          "iterations": 3449,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.008912177442737024,
+          "round": 0,
+          "slot": 4,
+          "wall_ms": 30.7381
+        },
+        {
+          "iterations": 3449,
+          "method": "dense-faer",
+          "per_expert_ms": 0.002964598434328791,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 10.2249
+        },
+        {
+          "iterations": 3449,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.009455842273122643,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 32.6132
+        },
+        {
+          "iterations": 3449,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.009241983183531458,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 31.8756
+        },
+        {
+          "iterations": 3449,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.009390489997100609,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 32.3878
+        },
+        {
+          "iterations": 3449,
+          "method": "dense-reference",
+          "per_expert_ms": 0.008628472020875615,
+          "round": 1,
+          "slot": 4,
+          "wall_ms": 29.7596
+        },
+        {
+          "iterations": 3449,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.009853580748042911,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 33.985
+        },
+        {
+          "iterations": 3449,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.009129602783415484,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 31.488000000000003
+        },
+        {
+          "iterations": 3449,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.010241055378370544,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 35.321400000000004
+        },
+        {
+          "iterations": 3449,
+          "method": "dense-reference",
+          "per_expert_ms": 0.008398434328790954,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 28.9662
+        },
+        {
+          "iterations": 3449,
+          "method": "dense-faer",
+          "per_expert_ms": 0.0029929834734705716,
+          "round": 2,
+          "slot": 4,
+          "wall_ms": 10.3228
+        },
+        {
+          "iterations": 3449,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.008902928385039142,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 30.7062
+        },
+        {
+          "iterations": 3449,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.008616845462452885,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 29.7195
+        },
+        {
+          "iterations": 3449,
+          "method": "dense-reference",
+          "per_expert_ms": 0.008141751232241229,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 28.0809
+        },
+        {
+          "iterations": 3449,
+          "method": "dense-faer",
+          "per_expert_ms": 0.0027400695853870686,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 9.4505
+        },
+        {
+          "iterations": 3449,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.009103827196288779,
+          "round": 3,
+          "slot": 4,
+          "wall_ms": 31.3991
+        },
+        {
+          "iterations": 3449,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.008931893302406495,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 30.8061
+        },
+        {
+          "iterations": 3449,
+          "method": "dense-reference",
+          "per_expert_ms": 0.007971296027834154,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 27.493
+        },
+        {
+          "iterations": 3449,
+          "method": "dense-faer",
+          "per_expert_ms": 0.0029255436358364747,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 10.090200000000001
+        },
+        {
+          "iterations": 3449,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.009030008698173383,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 31.144499999999997
+        },
+        {
+          "iterations": 3449,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.008783154537547114,
+          "round": 4,
+          "slot": 4,
+          "wall_ms": 30.2931
+        }
+      ],
+      "setup_ms": {
+        "native_copy": 0.0348,
+        "separate_operation_plan": 0.1402,
+        "shared_operation_plan": 0.1774
+      },
+      "unique_rows_gate_up_down": [
+        128,
+        128,
+        64
+      ],
+      "weights_sha256": "fd43561b91a8c385b29f771dff91945adfe8969ec1b1866aa640640d518977f0"
+    },
+    {
+      "block_width": 32,
+      "checked_inputs": 4,
+      "counts": {
+        "per_projection": {
+          "executed_block_dots": 12288,
+          "projection_scalar_multiplications": 393216,
+          "requested_block_dots": 12288,
+          "reused_block_dots": 0
+        },
+        "shared_gate_up": {
+          "executed_block_dots": 12288,
+          "projection_scalar_multiplications": 393216,
+          "requested_block_dots": 12288,
+          "reused_block_dots": 0
+        },
+        "storage_only": {
+          "executed_block_dots": 12288,
+          "projection_scalar_multiplications": 393216,
+          "requested_block_dots": 12288,
+          "reused_block_dots": 0
+        }
+      },
+      "cse_bitwise_equal_to_blocked": true,
+      "hidden": 512,
+      "input": 256,
+      "kind": "unique",
+      "logical_rows_gate_up_down": [
+        512,
+        512,
+        256
+      ],
+      "max_abs_error_by_method": [
+        0.0,
+        2.6775524020195007e-09,
+        2.7939677238464355e-09,
+        2.7939677238464355e-09,
+        2.7939677238464355e-09
+      ],
+      "medians": [
+        {
+          "max_ms": 0.20889999999999997,
+          "method": "dense-reference",
+          "min_ms": 0.14082011173184358,
+          "per_expert_ms": 0.14852625698324023
+        },
+        {
+          "max_ms": 0.04879776536312849,
+          "method": "dense-faer",
+          "min_ms": 0.026412849162011174,
+          "per_expert_ms": 0.030107821229050275
+        },
+        {
+          "max_ms": 0.2779921787709497,
+          "method": "block-storage-only",
+          "min_ms": 0.15083743016759776,
+          "per_expert_ms": 0.15323798882681564
+        },
+        {
+          "max_ms": 0.2046178770949721,
+          "method": "block-cse-per-projection",
+          "min_ms": 0.1604055865921788,
+          "per_expert_ms": 0.1665614525139665
+        },
+        {
+          "max_ms": 0.15804692737430168,
+          "method": "block-cse-shared-gate-up",
+          "min_ms": 0.1522983240223464,
+          "per_expert_ms": 0.15637206703910614
+        }
+      ],
+      "method_order": [
+        "dense-reference",
+        "dense-faer",
+        "block-storage-only",
+        "block-cse-per-projection",
+        "block-cse-shared-gate-up"
+      ],
+      "payload_bytes": {
+        "deduplicated_blocks": 1572864,
+        "dense_weights": 1572864,
+        "separate_memo_scalar_upper": 49152,
+        "separate_plan_indices_operations": 147456,
+        "shared_memo_scalar_upper": 49152,
+        "shared_plan_indices_operations": 147456
+      },
+      "samples": [
+        {
+          "iterations": 179,
+          "method": "dense-reference",
+          "per_expert_ms": 0.14852625698324023,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 26.5862
+        },
+        {
+          "iterations": 179,
+          "method": "dense-faer",
+          "per_expert_ms": 0.026412849162011174,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 4.7279
+        },
+        {
+          "iterations": 179,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.15652513966480447,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 28.018
+        },
+        {
+          "iterations": 179,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.1665614525139665,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 29.814500000000002
+        },
+        {
+          "iterations": 179,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.15637206703910614,
+          "round": 0,
+          "slot": 4,
+          "wall_ms": 27.9906
+        },
+        {
+          "iterations": 179,
+          "method": "dense-faer",
+          "per_expert_ms": 0.030107821229050275,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 5.3892999999999995
+        },
+        {
+          "iterations": 179,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.15138882681564247,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 27.0986
+        },
+        {
+          "iterations": 179,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.16047430167597768,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 28.7249
+        },
+        {
+          "iterations": 179,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.15752290502793295,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 28.1966
+        },
+        {
+          "iterations": 179,
+          "method": "dense-reference",
+          "per_expert_ms": 0.14773687150837989,
+          "round": 1,
+          "slot": 4,
+          "wall_ms": 26.4449
+        },
+        {
+          "iterations": 179,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.15083743016759776,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 26.9999
+        },
+        {
+          "iterations": 179,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.16721787709497207,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 29.932
+        },
+        {
+          "iterations": 179,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.15804692737430168,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 28.2904
+        },
+        {
+          "iterations": 179,
+          "method": "dense-reference",
+          "per_expert_ms": 0.14082011173184358,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 25.2068
+        },
+        {
+          "iterations": 179,
+          "method": "dense-faer",
+          "per_expert_ms": 0.033057541899441344,
+          "round": 2,
+          "slot": 4,
+          "wall_ms": 5.9173
+        },
+        {
+          "iterations": 179,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.1604055865921788,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 28.712600000000002
+        },
+        {
+          "iterations": 179,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.1529949720670391,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 27.3861
+        },
+        {
+          "iterations": 179,
+          "method": "dense-reference",
+          "per_expert_ms": 0.15642849162011171,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 28.0007
+        },
+        {
+          "iterations": 179,
+          "method": "dense-faer",
+          "per_expert_ms": 0.02808715083798883,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 5.0276000000000005
+        },
+        {
+          "iterations": 179,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.15323798882681564,
+          "round": 3,
+          "slot": 4,
+          "wall_ms": 27.429599999999997
+        },
+        {
+          "iterations": 179,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.1522983240223464,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 27.261400000000002
+        },
+        {
+          "iterations": 179,
+          "method": "dense-reference",
+          "per_expert_ms": 0.20889999999999997,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 37.3931
+        },
+        {
+          "iterations": 179,
+          "method": "dense-faer",
+          "per_expert_ms": 0.04879776536312849,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 8.7348
+        },
+        {
+          "iterations": 179,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.2779921787709497,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 49.760600000000004
+        },
+        {
+          "iterations": 179,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.2046178770949721,
+          "round": 4,
+          "slot": 4,
+          "wall_ms": 36.6266
+        }
+      ],
+      "setup_ms": {
+        "native_copy": 0.457,
+        "separate_operation_plan": 3.8131,
+        "shared_operation_plan": 3.9893000000000005
+      },
+      "unique_rows_gate_up_down": [
+        512,
+        512,
+        256
+      ],
+      "weights_sha256": "147896fc0947ddd385fd884e595803f83e38b5f740aa1ee1b84b65d576ad822c"
+    },
+    {
+      "block_width": 64,
+      "checked_inputs": 4,
+      "counts": {
+        "per_projection": {
+          "executed_block_dots": 6144,
+          "projection_scalar_multiplications": 393216,
+          "requested_block_dots": 6144,
+          "reused_block_dots": 0
+        },
+        "shared_gate_up": {
+          "executed_block_dots": 6144,
+          "projection_scalar_multiplications": 393216,
+          "requested_block_dots": 6144,
+          "reused_block_dots": 0
+        },
+        "storage_only": {
+          "executed_block_dots": 6144,
+          "projection_scalar_multiplications": 393216,
+          "requested_block_dots": 6144,
+          "reused_block_dots": 0
+        }
+      },
+      "cse_bitwise_equal_to_blocked": true,
+      "hidden": 512,
+      "input": 256,
+      "kind": "unique",
+      "logical_rows_gate_up_down": [
+        512,
+        512,
+        256
+      ],
+      "max_abs_error_by_method": [
+        0.0,
+        2.6775524020195007e-09,
+        2.7939677238464355e-09,
+        2.7939677238464355e-09,
+        2.7939677238464355e-09
+      ],
+      "medians": [
+        {
+          "max_ms": 0.1706157407407407,
+          "method": "dense-reference",
+          "min_ms": 0.13582916666666667,
+          "per_expert_ms": 0.15359166666666665
+        },
+        {
+          "max_ms": 0.03234722222222222,
+          "method": "dense-faer",
+          "min_ms": 0.023374999999999996,
+          "per_expert_ms": 0.027814814814814817
+        },
+        {
+          "max_ms": 0.15701296296296297,
+          "method": "block-storage-only",
+          "min_ms": 0.1294634259259259,
+          "per_expert_ms": 0.14892500000000003
+        },
+        {
+          "max_ms": 0.16552175925925924,
+          "method": "block-cse-per-projection",
+          "min_ms": 0.14963472222222224,
+          "per_expert_ms": 0.1609611111111111
+        },
+        {
+          "max_ms": 0.16180694444444443,
+          "method": "block-cse-shared-gate-up",
+          "min_ms": 0.15274444444444446,
+          "per_expert_ms": 0.1574263888888889
+        }
+      ],
+      "method_order": [
+        "dense-reference",
+        "dense-faer",
+        "block-storage-only",
+        "block-cse-per-projection",
+        "block-cse-shared-gate-up"
+      ],
+      "payload_bytes": {
+        "deduplicated_blocks": 1572864,
+        "dense_weights": 1572864,
+        "separate_memo_scalar_upper": 24576,
+        "separate_plan_indices_operations": 73728,
+        "shared_memo_scalar_upper": 24576,
+        "shared_plan_indices_operations": 73728
+      },
+      "samples": [
+        {
+          "iterations": 216,
+          "method": "dense-reference",
+          "per_expert_ms": 0.13582916666666667,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 29.3391
+        },
+        {
+          "iterations": 216,
+          "method": "dense-faer",
+          "per_expert_ms": 0.027187500000000003,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 5.8725000000000005
+        },
+        {
+          "iterations": 216,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.14892500000000003,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 32.16780000000001
+        },
+        {
+          "iterations": 216,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.16377222222222224,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 35.3748
+        },
+        {
+          "iterations": 216,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.15274444444444446,
+          "round": 0,
+          "slot": 4,
+          "wall_ms": 32.9928
+        },
+        {
+          "iterations": 216,
+          "method": "dense-faer",
+          "per_expert_ms": 0.028980555555555558,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 6.2598
+        },
+        {
+          "iterations": 216,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.15701296296296297,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 33.9148
+        },
+        {
+          "iterations": 216,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.1609611111111111,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 34.7676
+        },
+        {
+          "iterations": 216,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.15868935185185185,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 34.2769
+        },
+        {
+          "iterations": 216,
+          "method": "dense-reference",
+          "per_expert_ms": 0.1527412037037037,
+          "round": 1,
+          "slot": 4,
+          "wall_ms": 32.9921
+        },
+        {
+          "iterations": 216,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.14199953703703702,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 30.671899999999997
+        },
+        {
+          "iterations": 216,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.15688796296296298,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 33.887800000000006
+        },
+        {
+          "iterations": 216,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.1574263888888889,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 34.0041
+        },
+        {
+          "iterations": 216,
+          "method": "dense-reference",
+          "per_expert_ms": 0.15359166666666665,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 33.175799999999995
+        },
+        {
+          "iterations": 216,
+          "method": "dense-faer",
+          "per_expert_ms": 0.03234722222222222,
+          "round": 2,
+          "slot": 4,
+          "wall_ms": 6.987
+        },
+        {
+          "iterations": 216,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.16552175925925924,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 35.7527
+        },
+        {
+          "iterations": 216,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.15634120370370372,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 33.7697
+        },
+        {
+          "iterations": 216,
+          "method": "dense-reference",
+          "per_expert_ms": 0.16674305555555555,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 36.0165
+        },
+        {
+          "iterations": 216,
+          "method": "dense-faer",
+          "per_expert_ms": 0.023374999999999996,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 5.0489999999999995
+        },
+        {
+          "iterations": 216,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.1294634259259259,
+          "round": 3,
+          "slot": 4,
+          "wall_ms": 27.9641
+        },
+        {
+          "iterations": 216,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.16180694444444443,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 34.9503
+        },
+        {
+          "iterations": 216,
+          "method": "dense-reference",
+          "per_expert_ms": 0.1706157407407407,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 36.852999999999994
+        },
+        {
+          "iterations": 216,
+          "method": "dense-faer",
+          "per_expert_ms": 0.027814814814814817,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 6.008
+        },
+        {
+          "iterations": 216,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.14908564814814815,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 32.2025
+        },
+        {
+          "iterations": 216,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.14963472222222224,
+          "round": 4,
+          "slot": 4,
+          "wall_ms": 32.3211
+        }
+      ],
+      "setup_ms": {
+        "native_copy": 0.38739999999999997,
+        "separate_operation_plan": 1.9443,
+        "shared_operation_plan": 2.0347999999999997
+      },
+      "unique_rows_gate_up_down": [
+        512,
+        512,
+        256
+      ],
+      "weights_sha256": "147896fc0947ddd385fd884e595803f83e38b5f740aa1ee1b84b65d576ad822c"
+    },
+    {
+      "block_width": 32,
+      "checked_inputs": 4,
+      "counts": {
+        "per_projection": {
+          "executed_block_dots": 256,
+          "projection_scalar_multiplications": 8192,
+          "requested_block_dots": 12288,
+          "reused_block_dots": 12032
+        },
+        "shared_gate_up": {
+          "executed_block_dots": 192,
+          "projection_scalar_multiplications": 6144,
+          "requested_block_dots": 12288,
+          "reused_block_dots": 12096
+        },
+        "storage_only": {
+          "executed_block_dots": 12288,
+          "projection_scalar_multiplications": 393216,
+          "requested_block_dots": 12288,
+          "reused_block_dots": 0
+        }
+      },
+      "cse_bitwise_equal_to_blocked": true,
+      "hidden": 512,
+      "input": 256,
+      "kind": "repeated-blocks",
+      "logical_rows_gate_up_down": [
+        512,
+        512,
+        256
+      ],
+      "max_abs_error_by_method": [
+        0.0,
+        2.7939677238464355e-09,
+        3.259629011154175e-09,
+        3.259629011154175e-09,
+        3.259629011154175e-09
+      ],
+      "medians": [
+        {
+          "max_ms": 0.18639951219512196,
+          "method": "dense-reference",
+          "min_ms": 0.13754829268292684,
+          "per_expert_ms": 0.14299609756097562
+        },
+        {
+          "max_ms": 0.027805365853658535,
+          "method": "dense-faer",
+          "min_ms": 0.022548292682926827,
+          "per_expert_ms": 0.02696731707317073
+        },
+        {
+          "max_ms": 0.1363829268292683,
+          "method": "block-storage-only",
+          "min_ms": 0.11120536585365853,
+          "per_expert_ms": 0.11437121951219513
+        },
+        {
+          "max_ms": 0.014262926829268293,
+          "method": "block-cse-per-projection",
+          "min_ms": 0.013681951219512196,
+          "per_expert_ms": 0.013910731707317074
+        },
+        {
+          "max_ms": 0.018930731707317072,
+          "method": "block-cse-shared-gate-up",
+          "min_ms": 0.01231170731707317,
+          "per_expert_ms": 0.013180975609756096
+        }
+      ],
+      "method_order": [
+        "dense-reference",
+        "dense-faer",
+        "block-storage-only",
+        "block-cse-per-projection",
+        "block-cse-shared-gate-up"
+      ],
+      "payload_bytes": {
+        "deduplicated_blocks": 2048,
+        "dense_weights": 1572864,
+        "separate_memo_scalar_upper": 1024,
+        "separate_plan_indices_operations": 51200,
+        "shared_memo_scalar_upper": 768,
+        "shared_plan_indices_operations": 50688
+      },
+      "samples": [
+        {
+          "iterations": 205,
+          "method": "dense-reference",
+          "per_expert_ms": 0.17744634146341465,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 36.3765
+        },
+        {
+          "iterations": 205,
+          "method": "dense-faer",
+          "per_expert_ms": 0.022548292682926827,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 4.6224
+        },
+        {
+          "iterations": 205,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.11373902439024391,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 23.3165
+        },
+        {
+          "iterations": 205,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.01406487804878049,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 2.8833
+        },
+        {
+          "iterations": 205,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.01307609756097561,
+          "round": 0,
+          "slot": 4,
+          "wall_ms": 2.6806
+        },
+        {
+          "iterations": 205,
+          "method": "dense-faer",
+          "per_expert_ms": 0.027805365853658535,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 5.7001
+        },
+        {
+          "iterations": 205,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.11437121951219513,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 23.4461
+        },
+        {
+          "iterations": 205,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.013910731707317074,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 2.8517
+        },
+        {
+          "iterations": 205,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.013180975609756096,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 2.7020999999999997
+        },
+        {
+          "iterations": 205,
+          "method": "dense-reference",
+          "per_expert_ms": 0.13876975609756095,
+          "round": 1,
+          "slot": 4,
+          "wall_ms": 28.447799999999997
+        },
+        {
+          "iterations": 205,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.1363829268292683,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 27.9585
+        },
+        {
+          "iterations": 205,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.013797560975609757,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 2.8285
+        },
+        {
+          "iterations": 205,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.01231170731707317,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 2.5239
+        },
+        {
+          "iterations": 205,
+          "method": "dense-reference",
+          "per_expert_ms": 0.14299609756097562,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 29.3142
+        },
+        {
+          "iterations": 205,
+          "method": "dense-faer",
+          "per_expert_ms": 0.02744926829268293,
+          "round": 2,
+          "slot": 4,
+          "wall_ms": 5.6271
+        },
+        {
+          "iterations": 205,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.013681951219512196,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 2.8048
+        },
+        {
+          "iterations": 205,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.018930731707317072,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 3.8808
+        },
+        {
+          "iterations": 205,
+          "method": "dense-reference",
+          "per_expert_ms": 0.18639951219512196,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 38.2119
+        },
+        {
+          "iterations": 205,
+          "method": "dense-faer",
+          "per_expert_ms": 0.024153658536585368,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 4.9515
+        },
+        {
+          "iterations": 205,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.11120536585365853,
+          "round": 3,
+          "slot": 4,
+          "wall_ms": 22.7971
+        },
+        {
+          "iterations": 205,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.013425853658536584,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 2.7523
+        },
+        {
+          "iterations": 205,
+          "method": "dense-reference",
+          "per_expert_ms": 0.13754829268292684,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 28.197400000000002
+        },
+        {
+          "iterations": 205,
+          "method": "dense-faer",
+          "per_expert_ms": 0.02696731707317073,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 5.5283
+        },
+        {
+          "iterations": 205,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.13096146341463413,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 26.847099999999998
+        },
+        {
+          "iterations": 205,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.014262926829268293,
+          "round": 4,
+          "slot": 4,
+          "wall_ms": 2.9239
+        }
+      ],
+      "setup_ms": {
+        "native_copy": 0.7366999999999999,
+        "separate_operation_plan": 1.6145,
+        "shared_operation_plan": 1.7163
+      },
+      "unique_rows_gate_up_down": [
+        512,
+        512,
+        256
+      ],
+      "weights_sha256": "652a7ec8db8b26c8d6107d72fb6124f488450b8ddc21ffc56a3bd2a0772fb793"
+    },
+    {
+      "block_width": 64,
+      "checked_inputs": 4,
+      "counts": {
+        "per_projection": {
+          "executed_block_dots": 1016,
+          "projection_scalar_multiplications": 65024,
+          "requested_block_dots": 6144,
+          "reused_block_dots": 5128
+        },
+        "shared_gate_up": {
+          "executed_block_dots": 760,
+          "projection_scalar_multiplications": 48640,
+          "requested_block_dots": 6144,
+          "reused_block_dots": 5384
+        },
+        "storage_only": {
+          "executed_block_dots": 6144,
+          "projection_scalar_multiplications": 393216,
+          "requested_block_dots": 6144,
+          "reused_block_dots": 0
+        }
+      },
+      "cse_bitwise_equal_to_blocked": true,
+      "hidden": 512,
+      "input": 256,
+      "kind": "repeated-blocks",
+      "logical_rows_gate_up_down": [
+        512,
+        512,
+        256
+      ],
+      "max_abs_error_by_method": [
+        0.0,
+        2.7939677238464355e-09,
+        3.026798367500305e-09,
+        3.026798367500305e-09,
+        3.026798367500305e-09
+      ],
+      "medians": [
+        {
+          "max_ms": 0.15532570093457942,
+          "method": "dense-reference",
+          "min_ms": 0.14881448598130842,
+          "per_expert_ms": 0.15001869158878503
+        },
+        {
+          "max_ms": 0.029174299065420562,
+          "method": "dense-faer",
+          "min_ms": 0.026400000000000003,
+          "per_expert_ms": 0.026985514018691592
+        },
+        {
+          "max_ms": 0.12178925233644859,
+          "method": "block-storage-only",
+          "min_ms": 0.11681635514018691,
+          "per_expert_ms": 0.11971401869158879
+        },
+        {
+          "max_ms": 0.02950280373831776,
+          "method": "block-cse-per-projection",
+          "min_ms": 0.022916355140186914,
+          "per_expert_ms": 0.028388785046728975
+        },
+        {
+          "max_ms": 0.022676168224299062,
+          "method": "block-cse-shared-gate-up",
+          "min_ms": 0.01928130841121495,
+          "per_expert_ms": 0.021399999999999995
+        }
+      ],
+      "method_order": [
+        "dense-reference",
+        "dense-faer",
+        "block-storage-only",
+        "block-cse-per-projection",
+        "block-cse-shared-gate-up"
+      ],
+      "payload_bytes": {
+        "deduplicated_blocks": 32768,
+        "dense_weights": 1572864,
+        "separate_memo_scalar_upper": 4064,
+        "separate_plan_indices_operations": 32704,
+        "shared_memo_scalar_upper": 3040,
+        "shared_plan_indices_operations": 30656
+      },
+      "samples": [
+        {
+          "iterations": 214,
+          "method": "dense-reference",
+          "per_expert_ms": 0.1492228971962617,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 31.9337
+        },
+        {
+          "iterations": 214,
+          "method": "dense-faer",
+          "per_expert_ms": 0.026400000000000003,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 5.6496
+        },
+        {
+          "iterations": 214,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.12178925233644859,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 26.0629
+        },
+        {
+          "iterations": 214,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.022916355140186914,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 4.9041
+        },
+        {
+          "iterations": 214,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.01928130841121495,
+          "round": 0,
+          "slot": 4,
+          "wall_ms": 4.1262
+        },
+        {
+          "iterations": 214,
+          "method": "dense-faer",
+          "per_expert_ms": 0.02668457943925234,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 5.710500000000001
+        },
+        {
+          "iterations": 214,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.11681635514018691,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 24.9987
+        },
+        {
+          "iterations": 214,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.029341121495327104,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 6.279
+        },
+        {
+          "iterations": 214,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.021343457943925236,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 4.567500000000001
+        },
+        {
+          "iterations": 214,
+          "method": "dense-reference",
+          "per_expert_ms": 0.15001869158878503,
+          "round": 1,
+          "slot": 4,
+          "wall_ms": 32.104
+        },
+        {
+          "iterations": 214,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.11900794392523364,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 25.4677
+        },
+        {
+          "iterations": 214,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.028388785046728975,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 6.075200000000001
+        },
+        {
+          "iterations": 214,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.022676168224299062,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 4.8527
+        },
+        {
+          "iterations": 214,
+          "method": "dense-reference",
+          "per_expert_ms": 0.14881448598130842,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 31.8463
+        },
+        {
+          "iterations": 214,
+          "method": "dense-faer",
+          "per_expert_ms": 0.027692990654205604,
+          "round": 2,
+          "slot": 4,
+          "wall_ms": 5.9262999999999995
+        },
+        {
+          "iterations": 214,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.02950280373831776,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 6.3136
+        },
+        {
+          "iterations": 214,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.021399999999999995,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 4.579599999999999
+        },
+        {
+          "iterations": 214,
+          "method": "dense-reference",
+          "per_expert_ms": 0.15516308411214955,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 33.2049
+        },
+        {
+          "iterations": 214,
+          "method": "dense-faer",
+          "per_expert_ms": 0.026985514018691592,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 5.774900000000001
+        },
+        {
+          "iterations": 214,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.11971401869158879,
+          "round": 3,
+          "slot": 4,
+          "wall_ms": 25.6188
+        },
+        {
+          "iterations": 214,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.021839719626168225,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 4.6737
+        },
+        {
+          "iterations": 214,
+          "method": "dense-reference",
+          "per_expert_ms": 0.15532570093457942,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 33.2397
+        },
+        {
+          "iterations": 214,
+          "method": "dense-faer",
+          "per_expert_ms": 0.029174299065420562,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 6.2433000000000005
+        },
+        {
+          "iterations": 214,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.1198518691588785,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 25.6483
+        },
+        {
+          "iterations": 214,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.02774626168224299,
+          "round": 4,
+          "slot": 4,
+          "wall_ms": 5.9376999999999995
+        }
+      ],
+      "setup_ms": {
+        "native_copy": 0.5127,
+        "separate_operation_plan": 0.8262999999999999,
+        "shared_operation_plan": 0.8974
+      },
+      "unique_rows_gate_up_down": [
+        512,
+        512,
+        256
+      ],
+      "weights_sha256": "652a7ec8db8b26c8d6107d72fb6124f488450b8ddc21ffc56a3bd2a0772fb793"
+    },
+    {
+      "block_width": 32,
+      "checked_inputs": 4,
+      "counts": {
+        "per_projection": {
+          "executed_block_dots": 12288,
+          "projection_scalar_multiplications": 393216,
+          "requested_block_dots": 12288,
+          "reused_block_dots": 0
+        },
+        "shared_gate_up": {
+          "executed_block_dots": 10240,
+          "projection_scalar_multiplications": 327680,
+          "requested_block_dots": 12288,
+          "reused_block_dots": 2048
+        },
+        "storage_only": {
+          "executed_block_dots": 12288,
+          "projection_scalar_multiplications": 393216,
+          "requested_block_dots": 12288,
+          "reused_block_dots": 0
+        }
+      },
+      "cse_bitwise_equal_to_blocked": true,
+      "hidden": 512,
+      "input": 256,
+      "kind": "shared-gate-up",
+      "logical_rows_gate_up_down": [
+        512,
+        512,
+        256
+      ],
+      "max_abs_error_by_method": [
+        0.0,
+        3.725290298461914e-09,
+        3.725290298461914e-09,
+        3.725290298461914e-09,
+        3.725290298461914e-09
+      ],
+      "medians": [
+        {
+          "max_ms": 0.15638078817733989,
+          "method": "dense-reference",
+          "min_ms": 0.14639113300492612,
+          "per_expert_ms": 0.15043694581280787
+        },
+        {
+          "max_ms": 0.03272019704433497,
+          "method": "dense-faer",
+          "min_ms": 0.029741871921182262,
+          "per_expert_ms": 0.031676847290640395
+        },
+        {
+          "max_ms": 0.16706354679802954,
+          "method": "block-storage-only",
+          "min_ms": 0.15756502463054187,
+          "per_expert_ms": 0.16131724137931036
+        },
+        {
+          "max_ms": 0.1835073891625616,
+          "method": "block-cse-per-projection",
+          "min_ms": 0.17167733990147782,
+          "per_expert_ms": 0.17194137931034484
+        },
+        {
+          "max_ms": 0.13722118226600985,
+          "method": "block-cse-shared-gate-up",
+          "min_ms": 0.13089064039408865,
+          "per_expert_ms": 0.13322758620689654
+        }
+      ],
+      "method_order": [
+        "dense-reference",
+        "dense-faer",
+        "block-storage-only",
+        "block-cse-per-projection",
+        "block-cse-shared-gate-up"
+      ],
+      "payload_bytes": {
+        "deduplicated_blocks": 1310720,
+        "dense_weights": 1572864,
+        "separate_memo_scalar_upper": 49152,
+        "separate_plan_indices_operations": 147456,
+        "shared_memo_scalar_upper": 40960,
+        "shared_plan_indices_operations": 131072
+      },
+      "samples": [
+        {
+          "iterations": 203,
+          "method": "dense-reference",
+          "per_expert_ms": 0.14639113300492612,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 29.7174
+        },
+        {
+          "iterations": 203,
+          "method": "dense-faer",
+          "per_expert_ms": 0.03057536945812808,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 6.2068
+        },
+        {
+          "iterations": 203,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.16706354679802954,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 33.9139
+        },
+        {
+          "iterations": 203,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.17587684729064038,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 35.702999999999996
+        },
+        {
+          "iterations": 203,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.13454926108374385,
+          "round": 0,
+          "slot": 4,
+          "wall_ms": 27.3135
+        },
+        {
+          "iterations": 203,
+          "method": "dense-faer",
+          "per_expert_ms": 0.03272019704433497,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 6.6422
+        },
+        {
+          "iterations": 203,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.1580822660098522,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 32.0907
+        },
+        {
+          "iterations": 203,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.17167931034482756,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 34.850899999999996
+        },
+        {
+          "iterations": 203,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.13322758620689654,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 27.045199999999998
+        },
+        {
+          "iterations": 203,
+          "method": "dense-reference",
+          "per_expert_ms": 0.1485743842364532,
+          "round": 1,
+          "slot": 4,
+          "wall_ms": 30.1606
+        },
+        {
+          "iterations": 203,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.16131724137931036,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 32.747400000000006
+        },
+        {
+          "iterations": 203,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.17167733990147782,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 34.8505
+        },
+        {
+          "iterations": 203,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.13089064039408865,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 26.5708
+        },
+        {
+          "iterations": 203,
+          "method": "dense-reference",
+          "per_expert_ms": 0.15638078817733989,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 31.745299999999997
+        },
+        {
+          "iterations": 203,
+          "method": "dense-faer",
+          "per_expert_ms": 0.03262364532019704,
+          "round": 2,
+          "slot": 4,
+          "wall_ms": 6.6226
+        },
+        {
+          "iterations": 203,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.1835073891625616,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 37.252
+        },
+        {
+          "iterations": 203,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.13722118226600985,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 27.8559
+        },
+        {
+          "iterations": 203,
+          "method": "dense-reference",
+          "per_expert_ms": 0.15043694581280787,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 30.5387
+        },
+        {
+          "iterations": 203,
+          "method": "dense-faer",
+          "per_expert_ms": 0.031676847290640395,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 6.430400000000001
+        },
+        {
+          "iterations": 203,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.15756502463054187,
+          "round": 3,
+          "slot": 4,
+          "wall_ms": 31.985699999999998
+        },
+        {
+          "iterations": 203,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.13225024630541873,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 26.8468
+        },
+        {
+          "iterations": 203,
+          "method": "dense-reference",
+          "per_expert_ms": 0.15260049261083744,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 30.977899999999998
+        },
+        {
+          "iterations": 203,
+          "method": "dense-faer",
+          "per_expert_ms": 0.029741871921182262,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 6.037599999999999
+        },
+        {
+          "iterations": 203,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.16182857142857143,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 32.8512
+        },
+        {
+          "iterations": 203,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.17194137931034484,
+          "round": 4,
+          "slot": 4,
+          "wall_ms": 34.9041
+        }
+      ],
+      "setup_ms": {
+        "native_copy": 0.4115,
+        "separate_operation_plan": 3.1343,
+        "shared_operation_plan": 3.0713
+      },
+      "unique_rows_gate_up_down": [
+        512,
+        512,
+        256
+      ],
+      "weights_sha256": "61538751e4debd17231cc83a50ef8b29cc2f0c17835fe014061d2f2c8a614c59"
+    },
+    {
+      "block_width": 64,
+      "checked_inputs": 4,
+      "counts": {
+        "per_projection": {
+          "executed_block_dots": 6144,
+          "projection_scalar_multiplications": 393216,
+          "requested_block_dots": 6144,
+          "reused_block_dots": 0
+        },
+        "shared_gate_up": {
+          "executed_block_dots": 6144,
+          "projection_scalar_multiplications": 393216,
+          "requested_block_dots": 6144,
+          "reused_block_dots": 0
+        },
+        "storage_only": {
+          "executed_block_dots": 6144,
+          "projection_scalar_multiplications": 393216,
+          "requested_block_dots": 6144,
+          "reused_block_dots": 0
+        }
+      },
+      "cse_bitwise_equal_to_blocked": true,
+      "hidden": 512,
+      "input": 256,
+      "kind": "shared-gate-up",
+      "logical_rows_gate_up_down": [
+        512,
+        512,
+        256
+      ],
+      "max_abs_error_by_method": [
+        0.0,
+        3.725290298461914e-09,
+        3.259629011154175e-09,
+        3.259629011154175e-09,
+        3.259629011154175e-09
+      ],
+      "medians": [
+        {
+          "max_ms": 0.1568509523809524,
+          "method": "dense-reference",
+          "min_ms": 0.14393,
+          "per_expert_ms": 0.15129380952380952
+        },
+        {
+          "max_ms": 0.02765809523809524,
+          "method": "dense-faer",
+          "min_ms": 0.02402857142857143,
+          "per_expert_ms": 0.024841428571428573
+        },
+        {
+          "max_ms": 0.14843571428571428,
+          "method": "block-storage-only",
+          "min_ms": 0.1344295238095238,
+          "per_expert_ms": 0.13647571428571428
+        },
+        {
+          "max_ms": 0.14910380952380953,
+          "method": "block-cse-per-projection",
+          "min_ms": 0.13618333333333332,
+          "per_expert_ms": 0.14097666666666667
+        },
+        {
+          "max_ms": 0.13543285714285716,
+          "method": "block-cse-shared-gate-up",
+          "min_ms": 0.13275238095238096,
+          "per_expert_ms": 0.13490095238095237
+        }
+      ],
+      "method_order": [
+        "dense-reference",
+        "dense-faer",
+        "block-storage-only",
+        "block-cse-per-projection",
+        "block-cse-shared-gate-up"
+      ],
+      "payload_bytes": {
+        "deduplicated_blocks": 1572864,
+        "dense_weights": 1572864,
+        "separate_memo_scalar_upper": 24576,
+        "separate_plan_indices_operations": 73728,
+        "shared_memo_scalar_upper": 24576,
+        "shared_plan_indices_operations": 73728
+      },
+      "samples": [
+        {
+          "iterations": 210,
+          "method": "dense-reference",
+          "per_expert_ms": 0.14393,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 30.2253
+        },
+        {
+          "iterations": 210,
+          "method": "dense-faer",
+          "per_expert_ms": 0.024841428571428573,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 5.2167
+        },
+        {
+          "iterations": 210,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.14843571428571428,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 31.1715
+        },
+        {
+          "iterations": 210,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.13618333333333332,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 28.598499999999998
+        },
+        {
+          "iterations": 210,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.13352904761904763,
+          "round": 0,
+          "slot": 4,
+          "wall_ms": 28.0411
+        },
+        {
+          "iterations": 210,
+          "method": "dense-faer",
+          "per_expert_ms": 0.02727904761904762,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 5.7286
+        },
+        {
+          "iterations": 210,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.13610952380952382,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 28.583000000000002
+        },
+        {
+          "iterations": 210,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.1438447619047619,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 30.2074
+        },
+        {
+          "iterations": 210,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.13490095238095237,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 28.3292
+        },
+        {
+          "iterations": 210,
+          "method": "dense-reference",
+          "per_expert_ms": 0.15129380952380952,
+          "round": 1,
+          "slot": 4,
+          "wall_ms": 31.7717
+        },
+        {
+          "iterations": 210,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.1344295238095238,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 28.2302
+        },
+        {
+          "iterations": 210,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.1406804761904762,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 29.5429
+        },
+        {
+          "iterations": 210,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.13491238095238095,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 28.331599999999998
+        },
+        {
+          "iterations": 210,
+          "method": "dense-reference",
+          "per_expert_ms": 0.15153571428571427,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 31.822499999999998
+        },
+        {
+          "iterations": 210,
+          "method": "dense-faer",
+          "per_expert_ms": 0.02402857142857143,
+          "round": 2,
+          "slot": 4,
+          "wall_ms": 5.046
+        },
+        {
+          "iterations": 210,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.14910380952380953,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 31.3118
+        },
+        {
+          "iterations": 210,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.13543285714285716,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 28.440900000000003
+        },
+        {
+          "iterations": 210,
+          "method": "dense-reference",
+          "per_expert_ms": 0.1568509523809524,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 32.938700000000004
+        },
+        {
+          "iterations": 210,
+          "method": "dense-faer",
+          "per_expert_ms": 0.02431095238095238,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 5.1053
+        },
+        {
+          "iterations": 210,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.13906666666666667,
+          "round": 3,
+          "slot": 4,
+          "wall_ms": 29.204
+        },
+        {
+          "iterations": 210,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.13275238095238096,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 27.878
+        },
+        {
+          "iterations": 210,
+          "method": "dense-reference",
+          "per_expert_ms": 0.15096285714285715,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 31.7022
+        },
+        {
+          "iterations": 210,
+          "method": "dense-faer",
+          "per_expert_ms": 0.02765809523809524,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 5.8082
+        },
+        {
+          "iterations": 210,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.13647571428571428,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 28.659899999999997
+        },
+        {
+          "iterations": 210,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.14097666666666667,
+          "round": 4,
+          "slot": 4,
+          "wall_ms": 29.6051
+        }
+      ],
+      "setup_ms": {
+        "native_copy": 0.43429999999999996,
+        "separate_operation_plan": 2.1166,
+        "shared_operation_plan": 2.2935999999999996
+      },
+      "unique_rows_gate_up_down": [
+        512,
+        512,
+        256
+      ],
+      "weights_sha256": "61538751e4debd17231cc83a50ef8b29cc2f0c17835fe014061d2f2c8a614c59"
+    },
+    {
+      "block_width": 32,
+      "checked_inputs": 4,
+      "counts": {
+        "per_projection": {
+          "executed_block_dots": 49152,
+          "projection_scalar_multiplications": 1572864,
+          "requested_block_dots": 49152,
+          "reused_block_dots": 0
+        },
+        "shared_gate_up": {
+          "executed_block_dots": 49152,
+          "projection_scalar_multiplications": 1572864,
+          "requested_block_dots": 49152,
+          "reused_block_dots": 0
+        },
+        "storage_only": {
+          "executed_block_dots": 49152,
+          "projection_scalar_multiplications": 1572864,
+          "requested_block_dots": 49152,
+          "reused_block_dots": 0
+        }
+      },
+      "cse_bitwise_equal_to_blocked": true,
+      "hidden": 1024,
+      "input": 512,
+      "kind": "unique",
+      "logical_rows_gate_up_down": [
+        1024,
+        1024,
+        512
+      ],
+      "max_abs_error_by_method": [
+        0.0,
+        3.958120942115784e-09,
+        4.190951585769653e-09,
+        4.190951585769653e-09,
+        4.190951585769653e-09
+      ],
+      "medians": [
+        {
+          "max_ms": 0.8303568181818182,
+          "method": "dense-reference",
+          "min_ms": 0.6476909090909091,
+          "per_expert_ms": 0.7043840909090909
+        },
+        {
+          "max_ms": 0.14055227272727275,
+          "method": "dense-faer",
+          "min_ms": 0.10466818181818183,
+          "per_expert_ms": 0.13074545454545453
+        },
+        {
+          "max_ms": 1.184559090909091,
+          "method": "block-storage-only",
+          "min_ms": 0.7211318181818182,
+          "per_expert_ms": 0.7708386363636364
+        },
+        {
+          "max_ms": 1.9263204545454544,
+          "method": "block-cse-per-projection",
+          "min_ms": 1.1057977272727273,
+          "per_expert_ms": 1.2317500000000001
+        },
+        {
+          "max_ms": 0.9988386363636365,
+          "method": "block-cse-shared-gate-up",
+          "min_ms": 0.8080772727272727,
+          "per_expert_ms": 0.8478045454545455
+        }
+      ],
+      "method_order": [
+        "dense-reference",
+        "dense-faer",
+        "block-storage-only",
+        "block-cse-per-projection",
+        "block-cse-shared-gate-up"
+      ],
+      "payload_bytes": {
+        "deduplicated_blocks": 6291456,
+        "dense_weights": 6291456,
+        "separate_memo_scalar_upper": 196608,
+        "separate_plan_indices_operations": 589824,
+        "shared_memo_scalar_upper": 196608,
+        "shared_plan_indices_operations": 589824
+      },
+      "samples": [
+        {
+          "iterations": 44,
+          "method": "dense-reference",
+          "per_expert_ms": 0.8303568181818182,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 36.5357
+        },
+        {
+          "iterations": 44,
+          "method": "dense-faer",
+          "per_expert_ms": 0.13074545454545453,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 5.7528
+        },
+        {
+          "iterations": 44,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.7966522727272728,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 35.0527
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 1.9263204545454544,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 84.7581
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.9988386363636365,
+          "round": 0,
+          "slot": 4,
+          "wall_ms": 43.9489
+        },
+        {
+          "iterations": 44,
+          "method": "dense-faer",
+          "per_expert_ms": 0.13187727272727273,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 5.8026
+        },
+        {
+          "iterations": 44,
+          "method": "block-storage-only",
+          "per_expert_ms": 1.184559090909091,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 52.1206
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 1.425043181818182,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 62.7019
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.8080772727272727,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 35.5554
+        },
+        {
+          "iterations": 44,
+          "method": "dense-reference",
+          "per_expert_ms": 0.6476909090909091,
+          "round": 1,
+          "slot": 4,
+          "wall_ms": 28.4984
+        },
+        {
+          "iterations": 44,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.7211318181818182,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 31.7298
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 1.1057977272727273,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 48.6551
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.9386386363636364,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 41.3001
+        },
+        {
+          "iterations": 44,
+          "method": "dense-reference",
+          "per_expert_ms": 0.7188113636363637,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 31.6277
+        },
+        {
+          "iterations": 44,
+          "method": "dense-faer",
+          "per_expert_ms": 0.10466818181818183,
+          "round": 2,
+          "slot": 4,
+          "wall_ms": 4.6054
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 1.1164772727272727,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 49.125
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.8410590909090909,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 37.0066
+        },
+        {
+          "iterations": 44,
+          "method": "dense-reference",
+          "per_expert_ms": 0.7043840909090909,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 30.9929
+        },
+        {
+          "iterations": 44,
+          "method": "dense-faer",
+          "per_expert_ms": 0.11025681818181819,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 4.8513
+        },
+        {
+          "iterations": 44,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.7708386363636364,
+          "round": 3,
+          "slot": 4,
+          "wall_ms": 33.9169
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.8478045454545455,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 37.3034
+        },
+        {
+          "iterations": 44,
+          "method": "dense-reference",
+          "per_expert_ms": 0.7034340909090909,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 30.9511
+        },
+        {
+          "iterations": 44,
+          "method": "dense-faer",
+          "per_expert_ms": 0.14055227272727275,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 6.1843
+        },
+        {
+          "iterations": 44,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.7358477272727272,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 32.3773
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 1.2317500000000001,
+          "round": 4,
+          "slot": 4,
+          "wall_ms": 54.197
+        }
+      ],
+      "setup_ms": {
+        "native_copy": 1.3856000000000002,
+        "separate_operation_plan": 20.9864,
+        "shared_operation_plan": 20.8975
+      },
+      "unique_rows_gate_up_down": [
+        1024,
+        1024,
+        512
+      ],
+      "weights_sha256": "59ea168377bfdc6c88cc8f9fbbf82c4d2501d503b6ef07a222d3f48f9b8de9b2"
+    },
+    {
+      "block_width": 64,
+      "checked_inputs": 4,
+      "counts": {
+        "per_projection": {
+          "executed_block_dots": 24576,
+          "projection_scalar_multiplications": 1572864,
+          "requested_block_dots": 24576,
+          "reused_block_dots": 0
+        },
+        "shared_gate_up": {
+          "executed_block_dots": 24576,
+          "projection_scalar_multiplications": 1572864,
+          "requested_block_dots": 24576,
+          "reused_block_dots": 0
+        },
+        "storage_only": {
+          "executed_block_dots": 24576,
+          "projection_scalar_multiplications": 1572864,
+          "requested_block_dots": 24576,
+          "reused_block_dots": 0
+        }
+      },
+      "cse_bitwise_equal_to_blocked": true,
+      "hidden": 1024,
+      "input": 512,
+      "kind": "unique",
+      "logical_rows_gate_up_down": [
+        1024,
+        1024,
+        512
+      ],
+      "max_abs_error_by_method": [
+        0.0,
+        3.958120942115784e-09,
+        3.4924596548080444e-09,
+        3.4924596548080444e-09,
+        3.4924596548080444e-09
+      ],
+      "medians": [
+        {
+          "max_ms": 0.7201636363636363,
+          "method": "dense-reference",
+          "min_ms": 0.7043863636363636,
+          "per_expert_ms": 0.7152136363636363
+        },
+        {
+          "max_ms": 0.15879772727272728,
+          "method": "dense-faer",
+          "min_ms": 0.10019090909090908,
+          "per_expert_ms": 0.11693409090909089
+        },
+        {
+          "max_ms": 0.7869068181818182,
+          "method": "block-storage-only",
+          "min_ms": 0.5959886363636364,
+          "per_expert_ms": 0.6677886363636364
+        },
+        {
+          "max_ms": 0.9225431818181818,
+          "method": "block-cse-per-projection",
+          "min_ms": 0.7762,
+          "per_expert_ms": 0.8321090909090909
+        },
+        {
+          "max_ms": 0.9219954545454545,
+          "method": "block-cse-shared-gate-up",
+          "min_ms": 0.600775,
+          "per_expert_ms": 0.6263977272727272
+        }
+      ],
+      "method_order": [
+        "dense-reference",
+        "dense-faer",
+        "block-storage-only",
+        "block-cse-per-projection",
+        "block-cse-shared-gate-up"
+      ],
+      "payload_bytes": {
+        "deduplicated_blocks": 6291456,
+        "dense_weights": 6291456,
+        "separate_memo_scalar_upper": 98304,
+        "separate_plan_indices_operations": 294912,
+        "shared_memo_scalar_upper": 98304,
+        "shared_plan_indices_operations": 294912
+      },
+      "samples": [
+        {
+          "iterations": 44,
+          "method": "dense-reference",
+          "per_expert_ms": 0.7195590909090909,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 31.6606
+        },
+        {
+          "iterations": 44,
+          "method": "dense-faer",
+          "per_expert_ms": 0.15879772727272728,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 6.987100000000001
+        },
+        {
+          "iterations": 44,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.5959886363636364,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 26.2235
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.7981840909090909,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 35.1201
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.9219954545454545,
+          "round": 0,
+          "slot": 4,
+          "wall_ms": 40.5678
+        },
+        {
+          "iterations": 44,
+          "method": "dense-faer",
+          "per_expert_ms": 0.135525,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 5.9631
+        },
+        {
+          "iterations": 44,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.6338545454545454,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 27.8896
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.8321090909090909,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 36.6128
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.6034090909090909,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 26.55
+        },
+        {
+          "iterations": 44,
+          "method": "dense-reference",
+          "per_expert_ms": 0.7201636363636363,
+          "round": 1,
+          "slot": 4,
+          "wall_ms": 31.687199999999997
+        },
+        {
+          "iterations": 44,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.7869068181818182,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 34.6239
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.9225431818181818,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 40.5919
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.6413886363636364,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 28.2211
+        },
+        {
+          "iterations": 44,
+          "method": "dense-reference",
+          "per_expert_ms": 0.7152136363636363,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 31.4694
+        },
+        {
+          "iterations": 44,
+          "method": "dense-faer",
+          "per_expert_ms": 0.11693409090909089,
+          "round": 2,
+          "slot": 4,
+          "wall_ms": 5.145099999999999
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.7762,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 34.1528
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.6263977272727272,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 27.5615
+        },
+        {
+          "iterations": 44,
+          "method": "dense-reference",
+          "per_expert_ms": 0.7102818181818181,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 31.252399999999998
+        },
+        {
+          "iterations": 44,
+          "method": "dense-faer",
+          "per_expert_ms": 0.10584545454545456,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 4.6572000000000005
+        },
+        {
+          "iterations": 44,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.692175,
+          "round": 3,
+          "slot": 4,
+          "wall_ms": 30.4557
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.600775,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 26.434099999999997
+        },
+        {
+          "iterations": 44,
+          "method": "dense-reference",
+          "per_expert_ms": 0.7043863636363636,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 30.993
+        },
+        {
+          "iterations": 44,
+          "method": "dense-faer",
+          "per_expert_ms": 0.10019090909090908,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 4.408399999999999
+        },
+        {
+          "iterations": 44,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.6677886363636364,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 29.3827
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.842334090909091,
+          "round": 4,
+          "slot": 4,
+          "wall_ms": 37.0627
+        }
+      ],
+      "setup_ms": {
+        "native_copy": 2.0473000000000003,
+        "separate_operation_plan": 13.138,
+        "shared_operation_plan": 11.403500000000001
+      },
+      "unique_rows_gate_up_down": [
+        1024,
+        1024,
+        512
+      ],
+      "weights_sha256": "59ea168377bfdc6c88cc8f9fbbf82c4d2501d503b6ef07a222d3f48f9b8de9b2"
+    },
+    {
+      "block_width": 32,
+      "checked_inputs": 4,
+      "counts": {
+        "per_projection": {
+          "executed_block_dots": 512,
+          "projection_scalar_multiplications": 16384,
+          "requested_block_dots": 49152,
+          "reused_block_dots": 48640
+        },
+        "shared_gate_up": {
+          "executed_block_dots": 384,
+          "projection_scalar_multiplications": 12288,
+          "requested_block_dots": 49152,
+          "reused_block_dots": 48768
+        },
+        "storage_only": {
+          "executed_block_dots": 49152,
+          "projection_scalar_multiplications": 1572864,
+          "requested_block_dots": 49152,
+          "reused_block_dots": 0
+        }
+      },
+      "cse_bitwise_equal_to_blocked": true,
+      "hidden": 1024,
+      "input": 512,
+      "kind": "repeated-blocks",
+      "logical_rows_gate_up_down": [
+        1024,
+        1024,
+        512
+      ],
+      "max_abs_error_by_method": [
+        0.0,
+        3.725290298461914e-09,
+        3.725290298461914e-09,
+        3.725290298461914e-09,
+        3.725290298461914e-09
+      ],
+      "medians": [
+        {
+          "max_ms": 0.71599375,
+          "method": "dense-reference",
+          "min_ms": 0.6850375000000001,
+          "per_expert_ms": 0.700075
+        },
+        {
+          "max_ms": 0.15794583333333334,
+          "method": "dense-faer",
+          "min_ms": 0.105725,
+          "per_expert_ms": 0.12477083333333334
+        },
+        {
+          "max_ms": 0.5263416666666666,
+          "method": "block-storage-only",
+          "min_ms": 0.49011875,
+          "per_expert_ms": 0.4943291666666667
+        },
+        {
+          "max_ms": 0.04814791666666667,
+          "method": "block-cse-per-projection",
+          "min_ms": 0.03866666666666667,
+          "per_expert_ms": 0.04674375
+        },
+        {
+          "max_ms": 0.05633958333333334,
+          "method": "block-cse-shared-gate-up",
+          "min_ms": 0.04321041666666667,
+          "per_expert_ms": 0.04465
+        }
+      ],
+      "method_order": [
+        "dense-reference",
+        "dense-faer",
+        "block-storage-only",
+        "block-cse-per-projection",
+        "block-cse-shared-gate-up"
+      ],
+      "payload_bytes": {
+        "deduplicated_blocks": 2048,
+        "dense_weights": 6291456,
+        "separate_memo_scalar_upper": 2048,
+        "separate_plan_indices_operations": 200704,
+        "shared_memo_scalar_upper": 1536,
+        "shared_plan_indices_operations": 199680
+      },
+      "samples": [
+        {
+          "iterations": 48,
+          "method": "dense-reference",
+          "per_expert_ms": 0.700075,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 33.6036
+        },
+        {
+          "iterations": 48,
+          "method": "dense-faer",
+          "per_expert_ms": 0.105725,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 5.0748
+        },
+        {
+          "iterations": 48,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.5225979166666667,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 25.0847
+        },
+        {
+          "iterations": 48,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.04814791666666667,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 2.3111
+        },
+        {
+          "iterations": 48,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.04465,
+          "round": 0,
+          "slot": 4,
+          "wall_ms": 2.1432
+        },
+        {
+          "iterations": 48,
+          "method": "dense-faer",
+          "per_expert_ms": 0.12650208333333335,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 6.072100000000001
+        },
+        {
+          "iterations": 48,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.49011875,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 23.5257
+        },
+        {
+          "iterations": 48,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.04674375,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 2.2437
+        },
+        {
+          "iterations": 48,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.043637499999999996,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 2.0946
+        },
+        {
+          "iterations": 48,
+          "method": "dense-reference",
+          "per_expert_ms": 0.6869208333333333,
+          "round": 1,
+          "slot": 4,
+          "wall_ms": 32.9722
+        },
+        {
+          "iterations": 48,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.4908375,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 23.5602
+        },
+        {
+          "iterations": 48,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.0423875,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 2.0346
+        },
+        {
+          "iterations": 48,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.04321041666666667,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 2.0741
+        },
+        {
+          "iterations": 48,
+          "method": "dense-reference",
+          "per_expert_ms": 0.6850375000000001,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 32.881800000000005
+        },
+        {
+          "iterations": 48,
+          "method": "dense-faer",
+          "per_expert_ms": 0.11113333333333335,
+          "round": 2,
+          "slot": 4,
+          "wall_ms": 5.3344000000000005
+        },
+        {
+          "iterations": 48,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.03866666666666667,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 1.856
+        },
+        {
+          "iterations": 48,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.05633958333333334,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 2.7043000000000004
+        },
+        {
+          "iterations": 48,
+          "method": "dense-reference",
+          "per_expert_ms": 0.71599375,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 34.3677
+        },
+        {
+          "iterations": 48,
+          "method": "dense-faer",
+          "per_expert_ms": 0.15794583333333334,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 7.5814
+        },
+        {
+          "iterations": 48,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.4943291666666667,
+          "round": 3,
+          "slot": 4,
+          "wall_ms": 23.727800000000002
+        },
+        {
+          "iterations": 48,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.05435208333333333,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 2.6088999999999998
+        },
+        {
+          "iterations": 48,
+          "method": "dense-reference",
+          "per_expert_ms": 0.7041708333333334,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 33.800200000000004
+        },
+        {
+          "iterations": 48,
+          "method": "dense-faer",
+          "per_expert_ms": 0.12477083333333334,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 5.989000000000001
+        },
+        {
+          "iterations": 48,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.5263416666666666,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 25.2644
+        },
+        {
+          "iterations": 48,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.04741666666666666,
+          "round": 4,
+          "slot": 4,
+          "wall_ms": 2.276
+        }
+      ],
+      "setup_ms": {
+        "native_copy": 2.0694,
+        "separate_operation_plan": 3.3974,
+        "shared_operation_plan": 3.7371000000000003
+      },
+      "unique_rows_gate_up_down": [
+        1024,
+        1024,
+        512
+      ],
+      "weights_sha256": "daa0dda4c6ad928c4b5ddb382e845ced61d325c87b06a167fa176ced84e5084e"
+    },
+    {
+      "block_width": 64,
+      "checked_inputs": 4,
+      "counts": {
+        "per_projection": {
+          "executed_block_dots": 2047,
+          "projection_scalar_multiplications": 131008,
+          "requested_block_dots": 24576,
+          "reused_block_dots": 22529
+        },
+        "shared_gate_up": {
+          "executed_block_dots": 1535,
+          "projection_scalar_multiplications": 98240,
+          "requested_block_dots": 24576,
+          "reused_block_dots": 23041
+        },
+        "storage_only": {
+          "executed_block_dots": 24576,
+          "projection_scalar_multiplications": 1572864,
+          "requested_block_dots": 24576,
+          "reused_block_dots": 0
+        }
+      },
+      "cse_bitwise_equal_to_blocked": true,
+      "hidden": 1024,
+      "input": 512,
+      "kind": "repeated-blocks",
+      "logical_rows_gate_up_down": [
+        1024,
+        1024,
+        512
+      ],
+      "max_abs_error_by_method": [
+        0.0,
+        3.725290298461914e-09,
+        3.958120942115784e-09,
+        3.958120942115784e-09,
+        3.958120942115784e-09
+      ],
+      "medians": [
+        {
+          "max_ms": 0.8573604651162792,
+          "method": "dense-reference",
+          "min_ms": 0.6410837209302326,
+          "per_expert_ms": 0.6536744186046511
+        },
+        {
+          "max_ms": 0.1472139534883721,
+          "method": "dense-faer",
+          "min_ms": 0.10112325581395348,
+          "per_expert_ms": 0.11718372093023256
+        },
+        {
+          "max_ms": 0.5087023255813953,
+          "method": "block-storage-only",
+          "min_ms": 0.4083627906976745,
+          "per_expert_ms": 0.4671906976744186
+        },
+        {
+          "max_ms": 0.0717232558139535,
+          "method": "block-cse-per-projection",
+          "min_ms": 0.05367441860465117,
+          "per_expert_ms": 0.056546511627906984
+        },
+        {
+          "max_ms": 0.052818604651162795,
+          "method": "block-cse-shared-gate-up",
+          "min_ms": 0.043416279069767444,
+          "per_expert_ms": 0.04733953488372092
+        }
+      ],
+      "method_order": [
+        "dense-reference",
+        "dense-faer",
+        "block-storage-only",
+        "block-cse-per-projection",
+        "block-cse-shared-gate-up"
+      ],
+      "payload_bytes": {
+        "deduplicated_blocks": 32768,
+        "dense_weights": 6291456,
+        "separate_memo_scalar_upper": 8188,
+        "separate_plan_indices_operations": 114680,
+        "shared_memo_scalar_upper": 6140,
+        "shared_plan_indices_operations": 110584
+      },
+      "samples": [
+        {
+          "iterations": 43,
+          "method": "dense-reference",
+          "per_expert_ms": 0.8573604651162792,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 36.8665
+        },
+        {
+          "iterations": 43,
+          "method": "dense-faer",
+          "per_expert_ms": 0.13404651162790698,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 5.764
+        },
+        {
+          "iterations": 43,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.5087023255813953,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 21.8742
+        },
+        {
+          "iterations": 43,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.06626511627906977,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 2.8494
+        },
+        {
+          "iterations": 43,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.05269302325581395,
+          "round": 0,
+          "slot": 4,
+          "wall_ms": 2.2658
+        },
+        {
+          "iterations": 43,
+          "method": "dense-faer",
+          "per_expert_ms": 0.11718372093023256,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 5.0389
+        },
+        {
+          "iterations": 43,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.48931395348837214,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 21.0405
+        },
+        {
+          "iterations": 43,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.056546511627906984,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 2.4315
+        },
+        {
+          "iterations": 43,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.043416279069767444,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 1.8669
+        },
+        {
+          "iterations": 43,
+          "method": "dense-reference",
+          "per_expert_ms": 0.6410837209302326,
+          "round": 1,
+          "slot": 4,
+          "wall_ms": 27.5666
+        },
+        {
+          "iterations": 43,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.4083627906976745,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 17.559600000000003
+        },
+        {
+          "iterations": 43,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.05367441860465117,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 2.3080000000000003
+        },
+        {
+          "iterations": 43,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.0452953488372093,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 1.9477
+        },
+        {
+          "iterations": 43,
+          "method": "dense-reference",
+          "per_expert_ms": 0.6536744186046511,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 28.108
+        },
+        {
+          "iterations": 43,
+          "method": "dense-faer",
+          "per_expert_ms": 0.1040046511627907,
+          "round": 2,
+          "slot": 4,
+          "wall_ms": 4.4722
+        },
+        {
+          "iterations": 43,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.05581860465116279,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 2.4002
+        },
+        {
+          "iterations": 43,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.052818604651162795,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 2.2712000000000003
+        },
+        {
+          "iterations": 43,
+          "method": "dense-reference",
+          "per_expert_ms": 0.6496883720930232,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 27.9366
+        },
+        {
+          "iterations": 43,
+          "method": "dense-faer",
+          "per_expert_ms": 0.1472139534883721,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 6.3302000000000005
+        },
+        {
+          "iterations": 43,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.4671906976744186,
+          "round": 3,
+          "slot": 4,
+          "wall_ms": 20.0892
+        },
+        {
+          "iterations": 43,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.04733953488372092,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 2.0355999999999996
+        },
+        {
+          "iterations": 43,
+          "method": "dense-reference",
+          "per_expert_ms": 0.6566162790697675,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 28.2345
+        },
+        {
+          "iterations": 43,
+          "method": "dense-faer",
+          "per_expert_ms": 0.10112325581395348,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 4.3483
+        },
+        {
+          "iterations": 43,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.4575674418604651,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 19.6754
+        },
+        {
+          "iterations": 43,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.0717232558139535,
+          "round": 4,
+          "slot": 4,
+          "wall_ms": 3.0841000000000003
+        }
+      ],
+      "setup_ms": {
+        "native_copy": 1.3715000000000002,
+        "separate_operation_plan": 6.5652,
+        "shared_operation_plan": 2.9734000000000003
+      },
+      "unique_rows_gate_up_down": [
+        1024,
+        1024,
+        512
+      ],
+      "weights_sha256": "daa0dda4c6ad928c4b5ddb382e845ced61d325c87b06a167fa176ced84e5084e"
+    },
+    {
+      "block_width": 32,
+      "checked_inputs": 4,
+      "counts": {
+        "per_projection": {
+          "executed_block_dots": 49152,
+          "projection_scalar_multiplications": 1572864,
+          "requested_block_dots": 49152,
+          "reused_block_dots": 0
+        },
+        "shared_gate_up": {
+          "executed_block_dots": 40960,
+          "projection_scalar_multiplications": 1310720,
+          "requested_block_dots": 49152,
+          "reused_block_dots": 8192
+        },
+        "storage_only": {
+          "executed_block_dots": 49152,
+          "projection_scalar_multiplications": 1572864,
+          "requested_block_dots": 49152,
+          "reused_block_dots": 0
+        }
+      },
+      "cse_bitwise_equal_to_blocked": true,
+      "hidden": 1024,
+      "input": 512,
+      "kind": "shared-gate-up",
+      "logical_rows_gate_up_down": [
+        1024,
+        1024,
+        512
+      ],
+      "max_abs_error_by_method": [
+        0.0,
+        3.725290298461914e-09,
+        4.0745362639427185e-09,
+        4.0745362639427185e-09,
+        4.0745362639427185e-09
+      ],
+      "medians": [
+        {
+          "max_ms": 0.8164699999999999,
+          "method": "dense-reference",
+          "min_ms": 0.6839439999999999,
+          "per_expert_ms": 0.703416
+        },
+        {
+          "max_ms": 0.126622,
+          "method": "dense-faer",
+          "min_ms": 0.10551599999999998,
+          "per_expert_ms": 0.11844400000000001
+        },
+        {
+          "max_ms": 0.8264699999999999,
+          "method": "block-storage-only",
+          "min_ms": 0.744328,
+          "per_expert_ms": 0.75554
+        },
+        {
+          "max_ms": 1.351226,
+          "method": "block-cse-per-projection",
+          "min_ms": 1.04329,
+          "per_expert_ms": 1.095
+        },
+        {
+          "max_ms": 0.685962,
+          "method": "block-cse-shared-gate-up",
+          "min_ms": 0.607664,
+          "per_expert_ms": 0.6455420000000001
+        }
+      ],
+      "method_order": [
+        "dense-reference",
+        "dense-faer",
+        "block-storage-only",
+        "block-cse-per-projection",
+        "block-cse-shared-gate-up"
+      ],
+      "payload_bytes": {
+        "deduplicated_blocks": 5242880,
+        "dense_weights": 6291456,
+        "separate_memo_scalar_upper": 196608,
+        "separate_plan_indices_operations": 589824,
+        "shared_memo_scalar_upper": 163840,
+        "shared_plan_indices_operations": 524288
+      },
+      "samples": [
+        {
+          "iterations": 50,
+          "method": "dense-reference",
+          "per_expert_ms": 0.6839439999999999,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 34.197199999999995
+        },
+        {
+          "iterations": 50,
+          "method": "dense-faer",
+          "per_expert_ms": 0.11844400000000001,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 5.9222
+        },
+        {
+          "iterations": 50,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.75554,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 37.777
+        },
+        {
+          "iterations": 50,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 1.1063800000000001,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 55.319
+        },
+        {
+          "iterations": 50,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.685962,
+          "round": 0,
+          "slot": 4,
+          "wall_ms": 34.2981
+        },
+        {
+          "iterations": 50,
+          "method": "dense-faer",
+          "per_expert_ms": 0.125696,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 6.2848
+        },
+        {
+          "iterations": 50,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.744328,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 37.2164
+        },
+        {
+          "iterations": 50,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 1.04329,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 52.164500000000004
+        },
+        {
+          "iterations": 50,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.607664,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 30.3832
+        },
+        {
+          "iterations": 50,
+          "method": "dense-reference",
+          "per_expert_ms": 0.8164699999999999,
+          "round": 1,
+          "slot": 4,
+          "wall_ms": 40.823499999999996
+        },
+        {
+          "iterations": 50,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.751372,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 37.5686
+        },
+        {
+          "iterations": 50,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 1.095,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 54.75
+        },
+        {
+          "iterations": 50,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.6455420000000001,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 32.277100000000004
+        },
+        {
+          "iterations": 50,
+          "method": "dense-reference",
+          "per_expert_ms": 0.7363620000000001,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 36.8181
+        },
+        {
+          "iterations": 50,
+          "method": "dense-faer",
+          "per_expert_ms": 0.126622,
+          "round": 2,
+          "slot": 4,
+          "wall_ms": 6.3311
+        },
+        {
+          "iterations": 50,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 1.351226,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 67.5613
+        },
+        {
+          "iterations": 50,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.638308,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 31.915399999999998
+        },
+        {
+          "iterations": 50,
+          "method": "dense-reference",
+          "per_expert_ms": 0.701614,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 35.0807
+        },
+        {
+          "iterations": 50,
+          "method": "dense-faer",
+          "per_expert_ms": 0.10635800000000001,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 5.317900000000001
+        },
+        {
+          "iterations": 50,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.8264699999999999,
+          "round": 3,
+          "slot": 4,
+          "wall_ms": 41.323499999999996
+        },
+        {
+          "iterations": 50,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.6562859999999999,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 32.814299999999996
+        },
+        {
+          "iterations": 50,
+          "method": "dense-reference",
+          "per_expert_ms": 0.703416,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 35.1708
+        },
+        {
+          "iterations": 50,
+          "method": "dense-faer",
+          "per_expert_ms": 0.10551599999999998,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 5.275799999999999
+        },
+        {
+          "iterations": 50,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.7731600000000001,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 38.658
+        },
+        {
+          "iterations": 50,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 1.065232,
+          "round": 4,
+          "slot": 4,
+          "wall_ms": 53.2616
+        }
+      ],
+      "setup_ms": {
+        "native_copy": 1.3128,
+        "separate_operation_plan": 16.572400000000002,
+        "shared_operation_plan": 14.420499999999999
+      },
+      "unique_rows_gate_up_down": [
+        1024,
+        1024,
+        512
+      ],
+      "weights_sha256": "53d9fe674491f55bb8e6f5a93e9232f627bb047e90bbb777684e50a644674774"
+    },
+    {
+      "block_width": 64,
+      "checked_inputs": 4,
+      "counts": {
+        "per_projection": {
+          "executed_block_dots": 24576,
+          "projection_scalar_multiplications": 1572864,
+          "requested_block_dots": 24576,
+          "reused_block_dots": 0
+        },
+        "shared_gate_up": {
+          "executed_block_dots": 24576,
+          "projection_scalar_multiplications": 1572864,
+          "requested_block_dots": 24576,
+          "reused_block_dots": 0
+        },
+        "storage_only": {
+          "executed_block_dots": 24576,
+          "projection_scalar_multiplications": 1572864,
+          "requested_block_dots": 24576,
+          "reused_block_dots": 0
+        }
+      },
+      "cse_bitwise_equal_to_blocked": true,
+      "hidden": 1024,
+      "input": 512,
+      "kind": "shared-gate-up",
+      "logical_rows_gate_up_down": [
+        1024,
+        1024,
+        512
+      ],
+      "max_abs_error_by_method": [
+        0.0,
+        3.725290298461914e-09,
+        3.958120942115784e-09,
+        3.958120942115784e-09,
+        3.958120942115784e-09
+      ],
+      "medians": [
+        {
+          "max_ms": 1.0691181818181816,
+          "method": "dense-reference",
+          "min_ms": 0.7164704545454547,
+          "per_expert_ms": 0.723525
+        },
+        {
+          "max_ms": 0.2413931818181818,
+          "method": "dense-faer",
+          "min_ms": 0.10387727272727272,
+          "per_expert_ms": 0.13384545454545455
+        },
+        {
+          "max_ms": 0.7715318181818183,
+          "method": "block-storage-only",
+          "min_ms": 0.6310136363636364,
+          "per_expert_ms": 0.6489590909090909
+        },
+        {
+          "max_ms": 0.9455545454545454,
+          "method": "block-cse-per-projection",
+          "min_ms": 0.7932659090909091,
+          "per_expert_ms": 0.8384431818181818
+        },
+        {
+          "max_ms": 0.656915909090909,
+          "method": "block-cse-shared-gate-up",
+          "min_ms": 0.5900545454545454,
+          "per_expert_ms": 0.6449386363636364
+        }
+      ],
+      "method_order": [
+        "dense-reference",
+        "dense-faer",
+        "block-storage-only",
+        "block-cse-per-projection",
+        "block-cse-shared-gate-up"
+      ],
+      "payload_bytes": {
+        "deduplicated_blocks": 6291456,
+        "dense_weights": 6291456,
+        "separate_memo_scalar_upper": 98304,
+        "separate_plan_indices_operations": 294912,
+        "shared_memo_scalar_upper": 98304,
+        "shared_plan_indices_operations": 294912
+      },
+      "samples": [
+        {
+          "iterations": 44,
+          "method": "dense-reference",
+          "per_expert_ms": 0.7257977272727273,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 31.935100000000002
+        },
+        {
+          "iterations": 44,
+          "method": "dense-faer",
+          "per_expert_ms": 0.11120909090909091,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 4.8932
+        },
+        {
+          "iterations": 44,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.6489590909090909,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 28.554199999999998
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.7932659090909091,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 34.9037
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.5900545454545454,
+          "round": 0,
+          "slot": 4,
+          "wall_ms": 25.9624
+        },
+        {
+          "iterations": 44,
+          "method": "dense-faer",
+          "per_expert_ms": 0.1544977272727273,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 6.7979
+        },
+        {
+          "iterations": 44,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.6310136363636364,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 27.7646
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.8384431818181818,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 36.8915
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.6485568181818182,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 28.5365
+        },
+        {
+          "iterations": 44,
+          "method": "dense-reference",
+          "per_expert_ms": 0.723525,
+          "round": 1,
+          "slot": 4,
+          "wall_ms": 31.835099999999997
+        },
+        {
+          "iterations": 44,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.6325931818181818,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 27.8341
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.9455545454545454,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 41.6044
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.6069727272727272,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 26.706799999999998
+        },
+        {
+          "iterations": 44,
+          "method": "dense-reference",
+          "per_expert_ms": 0.7164704545454547,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 31.524700000000003
+        },
+        {
+          "iterations": 44,
+          "method": "dense-faer",
+          "per_expert_ms": 0.10387727272727272,
+          "round": 2,
+          "slot": 4,
+          "wall_ms": 4.5706
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.8494681818181818,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 37.3766
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.6449386363636364,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 28.3773
+        },
+        {
+          "iterations": 44,
+          "method": "dense-reference",
+          "per_expert_ms": 0.721425,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 31.7427
+        },
+        {
+          "iterations": 44,
+          "method": "dense-faer",
+          "per_expert_ms": 0.13384545454545455,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 5.8892
+        },
+        {
+          "iterations": 44,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.7715318181818183,
+          "round": 3,
+          "slot": 4,
+          "wall_ms": 33.9474
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-shared-gate-up",
+          "per_expert_ms": 0.656915909090909,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 28.9043
+        },
+        {
+          "iterations": 44,
+          "method": "dense-reference",
+          "per_expert_ms": 1.0691181818181816,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 47.041199999999996
+        },
+        {
+          "iterations": 44,
+          "method": "dense-faer",
+          "per_expert_ms": 0.2413931818181818,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 10.6213
+        },
+        {
+          "iterations": 44,
+          "method": "block-storage-only",
+          "per_expert_ms": 0.6657545454545454,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 29.2932
+        },
+        {
+          "iterations": 44,
+          "method": "block-cse-per-projection",
+          "per_expert_ms": 0.8162704545454545,
+          "round": 4,
+          "slot": 4,
+          "wall_ms": 35.9159
+        }
+      ],
+      "setup_ms": {
+        "native_copy": 1.668,
+        "separate_operation_plan": 13.7584,
+        "shared_operation_plan": 13.1474
+      },
+      "unique_rows_gate_up_down": [
+        1024,
+        1024,
+        512
+      ],
+      "weights_sha256": "53d9fe674491f55bb8e6f5a93e9232f627bb047e90bbb777684e50a644674774"
+    }
+  ],
+  "kernel_threads": 1,
+  "memory": "logical block/operation/index/memo payload only, excluding source/other variants, Vec/HashMap metadata, construction scratch, activations and process RSS",
+  "operator": "f32 contiguous block dot; identity includes full weight bits/length and input scope/offset",
+  "pretrained_weights": false,
+  "quantization": false,
+  "reference_window_target_ms": 30.0,
+  "relative_tolerance": 0.0002,
+  "rounds": 5,
+  "schema": "mesh-block-operation-v1",
+  "scope": "fresh per invocation; gate/up share immutable activation, down receives independent nonlinear hidden scope",
+  "sources": {
+    "example": "8f58dfe9e3ee3af0ef62156c02566636011051888051eb0bf1c8ec88faf2f210",
+    "operations": "62f12577d39c127ae3e7dc095439d9ca57fcb10d6bef170f517f9c397636303b",
+    "reuse": "2d86381e13e3dcd9e12d796c2463f84f36e77a5c5d55edbbc94dc94f5b1bf6fe"
+  },
+  "timing": "resident full SwiGLU including memo allocation/counters/finite checks; construction outside samples",
+  "total_seconds": 11.4746376,
+  "hardware": {
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+    "ram_bytes": 34029125632,
+    "os": "Microsoft Windows 11 Enterprise",
+    "rust": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "target_cpu": "default; faer runtime dispatch",
+    "power_and_interference": "uncontrolled",
+    "rss_measured": false
+  },
+  "command_clocks": {
+    "build_seconds": 2.2554439,
+    "run_seconds": 11.6223025,
+    "run_exit": 0
+  },
+  "date": "2026-10-28"
+}

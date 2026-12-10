@@ -1,0 +1,341 @@
+diff --git a/apps/mesh-peer/examples/qwen-ring-node.rs b/apps/mesh-peer/examples/qwen-ring-node.rs
+index c07441c..67fbac6 100644
+--- a/apps/mesh-peer/examples/qwen-ring-node.rs
++++ b/apps/mesh-peer/examples/qwen-ring-node.rs
+@@ -13,7 +13,7 @@
+ //! are not measured. `--exact` turns the approximations off (BF16 weights, float32 wire and cache; on that wire the groups give the butterfly's bits; a split attention still splits from its length, which changes the
+ //! order of its additions). Singly: `--int base|none|MASK`, `--more LIST` (head, router, down, all, none),
+ //! `--wire auto|q8|int4|f16|f32` (`auto`, the default: the ring times a token's sums on both integer wires once it is complete, and takes 4-bit integers with a scale every 16 values, `int4`, where they shorten them
+-//! by 1 ms and 15 percent or more, else the 8-bit wire; every node takes node 0's choice; PERF-264, PERF-277), `--radix 2` (the plain butterfly), `--no-read-ahead`, `--no-placement`, `--busy-poll MICROS` (0: off), `--threads N` (2 unless told). `--split-embedding` keeps only this node's rows of the
++//! by 1 ms and 15 percent or more, else the 8-bit wire; every node takes node 0's choice; PERF-264, PERF-277), `--radix 2` (the plain butterfly), `--no-read-ahead`, `--no-placement`, `--no-spare-ports`, `--busy-poll MICROS` (0: off), `--threads N` (2 unless told). `--split-embedding` keeps only this node's rows of the
+ //! embedding table (less memory, one more exchange a pass; a bundle written so is already split). A message in `--pieces` does not go by groups: unless `--radix` is given, such a run (or scenario) takes the butterfly, and
+ //! `--radix 4` with it is refused. On the 8-bit wire the groups' bits differ from the butterfly's, so a long message (by the butterfly) and a short one (by groups) are rounded differently: the same on every node.
+ //! The full attention over a long context: `--attention-threads N` shares a head's work among N threads (0, the default: the node's `--threads`; 1: none; the same bits). Its keys and values are kept in 8-bit
+@@ -96,6 +96,8 @@ type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>
+ 
+ /// The rows a pass reads at most: a long addition is read in passes of these (it bounds the memory and the size of a message).
+ const PASS_ROWS: usize = 1024;
++/// A link's second pair of ports: this far above its first, on both sides (every node of a ring of up to 32 uses ports below it).
++const SPARE_ABOVE: u16 = 256;
+ /// The positions a conversation may reach: the model's own longest context. The full attention's caches grow with them (about 20 KB a position a node at the real widths).
+ const MOST_POSITIONS: usize = 262_144;
+ /// How often the first node says nothing to the ring while it waits for a request (far below the links' 10 s of patience).
+@@ -264,6 +266,8 @@ struct Args {
+     startup: Duration,
+     threads: usize,
+     placement: bool,
++    /// Every link has a second pair of ports to move to when the first falls silent (`ConnectedUdp::with_spare`; on unless `--no-spare-ports`).
++    spare_ports: bool,
+     parts: Option<IntParts>,
+     more: More,
+     split_embedding: bool,
+@@ -572,10 +576,12 @@ fn args() -> Result<Args> {
+     let mut together_parts = None;
+     let mut read_piece = None;
+     let mut read_lanes = true;
++    let mut spare_ports = true;
+     let mut it = std::env::args().skip(1);
+     while let Some(flag) = it.next() {
+         match flag.as_str() {
+             "--no-placement" => placement = false,
++            "--no-spare-ports" => spare_ports = false,
+             "--no-read-ahead" => network.read_ahead = false,
+             "--no-send-together" => network.send_together = false,
+             "--no-halving" => network.halving = false,
+@@ -695,7 +701,7 @@ fn args() -> Result<Args> {
+     if std::iter::once(&network).chain(scenarios.iter().map(|s| &s.network)).any(|n| !(n.radix() == 2 || (n.radix() == 4 && n.pieces == 1))) {
+         return Err("--radix is 2 or 4, and 4 does not go with a message in pieces".into());
+     }
+-    Ok(Args { model, bundle, nodes, me, hosts, bind, base_port, port_by_bit, secret, startup: Duration::from_secs(startup), threads, placement, parts, more, split_embedding, network, guess, draft, time_rounds: timed_rounds, draft_window, attention, scenarios, converse, conversations, together_parts, read_piece, read_lanes, time_sums, state_dir, out })
++    Ok(Args { model, bundle, nodes, me, hosts, bind, base_port, port_by_bit, secret, startup: Duration::from_secs(startup), threads, placement, parts, more, split_embedding, network, guess, draft, time_rounds: timed_rounds, draft_window, attention, scenarios, converse, conversations, together_parts, read_piece, read_lanes, time_sums, state_dir, out, spare_ports })
+ }
+ 
+ /// What every node of a ring must have alike: what changes the messages or the bits. (A node whose files do not split the attention, among nodes whose files do, would stop the ring at the split's length.)
+@@ -1431,7 +1437,7 @@ fn run_scenario(a: &Args, s: &Scenario, node: &mut Qwen36Node, exchange: &mut Ud
+         "per_pass_ms": times_json(&decode),
+         "links_delta": {
+             "sent": after.sent - before.sent, "delivered": after.delivered - before.delivered, "retransmitted": after.retransmitted - before.retransmitted,
+-            "duplicates": after.duplicates - before.duplicates, "ahead": after.ahead - before.ahead, "acks_alone": after.acks_alone - before.acks_alone, "rejected": after.rejected - before.rejected,
++            "duplicates": after.duplicates - before.duplicates, "ahead": after.ahead - before.ahead, "acks_alone": after.acks_alone - before.acks_alone, "rejected": after.rejected - before.rejected, "moved": after.moved - before.moved,
+         },
+     }))
+ }
+@@ -1957,9 +1963,13 @@ fn run() -> Result<()> {
+     for (bit, step) in link_distances(a.nodes, radix).into_iter().enumerate() {
+         let (partner, bit) = (a.me ^ step, bit as u16);
+         let (mine, theirs) = if a.port_by_bit { (a.base_port + bit, a.base_port + bit) } else { (a.base_port + a.me as u16 * 8 + bit, a.base_port + partner as u16 * 8 + bit) };
+-        let socket = std::net::UdpSocket::bind((a.bind.as_str(), mine))?;
+-        socket.connect((a.hosts[partner].as_str(), theirs))?;
+-        sockets.push((partner, socket));
++        let connected = |mine: u16, theirs: u16| -> std::io::Result<std::net::UdpSocket> {
++            let socket = std::net::UdpSocket::bind((a.bind.as_str(), mine))?;
++            socket.connect((a.hosts[partner].as_str(), theirs))?;
++            Ok(socket)
++        };
++        let spare = if a.spare_ports { Some(connected(mine + SPARE_ABOVE, theirs + SPARE_ABOVE)?) } else { None };
++        sockets.push((partner, connected(mine, theirs)?, spare));
+         ports.push(mine);
+     }
+     let mut node = load(&a)?;
+@@ -1984,10 +1994,15 @@ fn run() -> Result<()> {
+     );
+     let mut exchange = UdpExchange::new(a.nodes);
+     exchange.set_datagram_payload(a.network.datagram)?;
+-    for (partner, socket) in sockets {
++    for (partner, socket, spare) in sockets {
+         let role = if a.me < partner { Role::Initiator } else { Role::Responder };
+         let keys = SessionKeys::from_secret(&a.secret, role)?;
+-        exchange.set_link(partner, UdpLink::new(ConnectedUdp::new(socket)?, keys).with_give_up(a.startup));
++        let port = ConnectedUdp::new(socket)?;
++        let port = match spare {
++            Some(spare) => port.with_spare(spare)?,
++            None => port,
++        };
++        exchange.set_link(partner, UdpLink::new(port, keys).with_give_up(a.startup));
+     }
+     set_network(&a.network, &mut node, &mut exchange)?;
+     let busy = exchange.set_busy_poll(a.network.busy_poll);
+diff --git a/apps/mesh-peer/src/udp_exchange.rs b/apps/mesh-peer/src/udp_exchange.rs
+index 07a671d..dc78acc 100644
+--- a/apps/mesh-peer/src/udp_exchange.rs
++++ b/apps/mesh-peer/src/udp_exchange.rs
+@@ -373,6 +373,7 @@ impl UdpExchange {
+             total.ahead += s.ahead;
+             total.rejected += s.rejected;
+             total.acks_alone += s.acks_alone;
++            total.moved += s.moved;
+         }
+         total
+     }
+diff --git a/apps/mesh-peer/src/udp_link.rs b/apps/mesh-peer/src/udp_link.rs
+index 62f680e..3578a0f 100644
+--- a/apps/mesh-peer/src/udp_link.rs
++++ b/apps/mesh-peer/src/udp_link.rs
+@@ -151,6 +151,10 @@ pub trait DatagramPort {
+     fn release_due(&mut self) -> io::Result<()> {
+         Ok(())
+     }
++    /// How many times the port has moved to its spare sockets (`ConnectedUdp::with_spare`); 0 where it has none.
++    fn moved(&self) -> u64 {
++        0
++    }
+ }
+ 
+ /// Bytes an Ethernet frame costs on the wire beyond its IP packet: header 14, frame check 4, preamble 8, inter-frame gap 12.
+@@ -232,8 +236,27 @@ pub struct ConnectedUdp {
+     cut: usize,
+     /// Whether several datagrams go in one call: unless turned off, and until the system refuses it.
+     together: bool,
++    /// A second socket connected to the same partner on other ports, for a path that stops carrying the first (`with_spare`).
++    spare: Option<Spare>,
++}
++
++/// The other socket of a port that has two (`ConnectedUdp::with_spare`) and what decides which one is in use.
++struct Spare {
++    socket: std::net::UdpSocket,
++    /// The cutting in force on that socket (see `ConnectedUdp::cut`).
++    cut: usize,
++    /// When a datagram last arrived, on either socket.
++    heard: Instant,
++    /// When the port last moved.
++    moved_at: Instant,
++    moved: u64,
+ }
+ 
++/// A port with a spare socket that has heard nothing for this long reads both.
++const READ_SPARE_AFTER: Duration = Duration::from_millis(300);
++/// A port with a spare socket that has to send and has heard nothing for this long moves to it, and no sooner again. No step of an exchange takes this long; both are far below `GIVE_UP`.
++const MOVE_AFTER: Duration = Duration::from_secs(1);
++
+ /// Tells the system to cut every send of this socket longer than `segment` bytes into datagrams of that size, the last one as long as what is left (0: no cutting). `false` where it cannot (Windows
+ /// `UDP_SEND_MSG_SIZE`, Linux `UDP_SEGMENT`; other systems have neither).
+ #[cfg(windows)]
+@@ -327,12 +350,34 @@ pub fn default_busy_poll_micros() -> u32 {
+ impl ConnectedUdp {
+     pub fn new(socket: std::net::UdpSocket) -> io::Result<Self> {
+         socket.set_nonblocking(true)?;
+-        let mut port = Self { socket, pacing: None, cut: 0, together: true };
++        let mut port = Self { socket, pacing: None, cut: 0, together: true, spare: None };
+         // best effort: a refused option (no privilege, another system) leaves the socket as it was
+         let _ = port.set_busy_poll(default_busy_poll_micros());
+         Ok(port)
+     }
+ 
++    /// The same port with a second socket, connected to the same partner on OTHER ports, which the partner has too. For a path that stops carrying one pair of ports while it carries others (PERF-338: a
++    /// mirrored WSL on one laptop did, for good, under a ring's long sums). While datagrams arrive nothing changes. A port that has heard nothing for `READ_SPARE_AFTER` reads both sockets; one that must
++    /// send and has heard nothing for `MOVE_AFTER` sends on the other one; a datagram arriving on the other one moves the port there too. The datagrams are the same bytes on either: the keys, the numbers and
++    /// the acknowledgements are the link's.
++    pub fn with_spare(mut self, socket: std::net::UdpSocket) -> io::Result<Self> {
++        socket.set_nonblocking(true)?;
++        let now = Instant::now();
++        self.spare = Some(Spare { socket, cut: 0, heard: now, moved_at: now, moved: 0 });
++        let _ = self.set_busy_poll(default_busy_poll_micros());
++        Ok(self)
++    }
++
++    /// The two sockets change places.
++    fn move_over(&mut self, now: Instant) {
++        if let Some(spare) = self.spare.as_mut() {
++            std::mem::swap(&mut self.socket, &mut spare.socket);
++            std::mem::swap(&mut self.cut, &mut spare.cut);
++            spare.moved_at = now;
++            spare.moved += 1;
++        }
++    }
++
+     /// Hands to the network every held-back datagram whose time has come (`LinkLimit`); nothing on a port with no limit.
+     fn pump(&mut self) -> io::Result<()> {
+         let Some(pacing) = self.pacing.as_mut() else { return Ok(()) };
+@@ -359,8 +404,9 @@ impl DatagramPort for ConnectedUdp {
+         const SOL_SOCKET: i32 = 1;
+         const SO_BUSY_POLL: i32 = 46;
+         let value = micros as i32;
+-        // SAFETY: a valid descriptor of this socket, the address and the length of one `i32` that lives through the call.
+-        unsafe { setsockopt(self.socket.as_raw_fd(), SOL_SOCKET, SO_BUSY_POLL, std::ptr::from_ref(&value).cast(), 4) == 0 }
++        let spare = self.spare.as_ref().map(|s| s.socket.as_raw_fd());
++        // SAFETY: valid descriptors of this port's sockets, the address and the length of one `i32` that lives through the calls.
++        [Some(self.socket.as_raw_fd()), spare].into_iter().flatten().all(|fd| unsafe { setsockopt(fd, SOL_SOCKET, SO_BUSY_POLL, std::ptr::from_ref(&value).cast(), 4) == 0 })
+     }
+ 
+     fn set_limit(&mut self, limit: Option<LinkLimit>) -> bool {
+@@ -389,7 +435,12 @@ impl DatagramPort for ConnectedUdp {
+     }
+ 
+     fn set_receive_buffer(&mut self, bytes: usize) -> bool {
+-        socket2::SockRef::from(&self.socket).set_recv_buffer_size(bytes).is_ok()
++        let spare = self.spare.as_ref().map(|s| &s.socket);
++        [Some(&self.socket), spare].into_iter().flatten().all(|s| socket2::SockRef::from(s).set_recv_buffer_size(bytes).is_ok())
++    }
++
++    fn moved(&self) -> u64 {
++        self.spare.as_ref().map_or(0, |s| s.moved)
+     }
+ 
+     fn send(&mut self, datagram: &[u8]) -> io::Result<()> {
+@@ -397,6 +448,12 @@ impl DatagramPort for ConnectedUdp {
+     }
+ 
+     fn send_together(&mut self, datagrams: &[u8], segment: usize) -> io::Result<()> {
++        if let Some(spare) = self.spare.as_ref() {
++            let now = Instant::now();
++            if now.duration_since(spare.heard) > MOVE_AFTER && now.duration_since(spare.moved_at) > MOVE_AFTER {
++                self.move_over(now);
++            }
++        }
+         let Some(pacing) = self.pacing.as_mut() else { return put(&self.socket, &mut self.cut, &mut self.together, datagrams, segment) };
+         // an emulated card: each datagram takes its own time on the wire; those handed to the system together go out together, when the card is done with the last
+         let now = Instant::now();
+@@ -426,16 +483,34 @@ impl DatagramPort for ConnectedUdp {
+         let got = self.socket.recv(buf);
+         profile::end(started, if got.is_ok() { profile::RECEIVE } else { profile::EMPTY });
+         match got {
+-            Ok(n) => Ok(Some(n)),
++            Ok(n) => {
++                if let Some(spare) = self.spare.as_mut() {
++                    spare.heard = Instant::now();
++                }
++                Ok(Some(n))
++            }
+             Err(e)
+                 if matches!(
+                     e.kind(),
+                     io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut
+-                ) =>
++                ) || port_closed(&e) =>
+             {
+-                Ok(None)
++                // nothing here for a while: the partner may be sending on the other ports
++                let Some(spare) = self.spare.as_mut() else { return Ok(None) };
++                let now = Instant::now();
++                if now.duration_since(spare.heard) <= READ_SPARE_AFTER {
++                    return Ok(None);
++                }
++                match spare.socket.recv(buf) {
++                    Ok(n) => {
++                        spare.heard = now;
++                        self.move_over(now);
++                        Ok(Some(n))
++                    }
++                    Err(e) if matches!(e.kind(), io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut) || port_closed(&e) => Ok(None),
++                    Err(e) => Err(e),
++                }
+             }
+-            Err(e) if port_closed(&e) => Ok(None),
+             Err(e) => Err(e),
+         }
+     }
+@@ -489,6 +564,8 @@ pub struct LinkStats {
+     pub ahead: u64,
+     pub rejected: u64,
+     pub acks_alone: u64,
++    /// Times the link moved to its other sockets (`ConnectedUdp::with_spare`).
++    pub moved: u64,
+ }
+ 
+ struct Unacked {
+@@ -583,7 +660,7 @@ impl<P: DatagramPort> UdpLink<P> {
+     }
+ 
+     pub fn stats(&self) -> LinkStats {
+-        self.stats
++        LinkStats { moved: self.port.moved(), ..self.stats }
+     }
+ 
+     /// The lowest timeout before a retransmission this link uses (`RTO_MIN`, 300 microseconds, unless set; at most the highest it ever uses). A message lost for real is retransmitted that much later, so it trades the wait after a
+@@ -1229,6 +1306,56 @@ mod tests {
+         }
+     }
+ 
++    /// Two ends of a link on real sockets, each with a primary and a spare one. `dead`: the primaries are connected to a socket of a third party that never reads, as a path that stopped carrying them.
++    fn pair_with_spares(dead: bool) -> (UdpLink<ConnectedUdp>, UdpLink<ConnectedUdp>, std::net::UdpSocket) {
++        let bound = || std::net::UdpSocket::bind("127.0.0.1:0").unwrap();
++        let (pa, pb, sa, sb, nowhere) = (bound(), bound(), bound(), bound(), bound());
++        let at = |s: &std::net::UdpSocket| s.local_addr().unwrap();
++        pa.connect(if dead { at(&nowhere) } else { at(&pb) }).unwrap();
++        pb.connect(if dead { at(&nowhere) } else { at(&pa) }).unwrap();
++        sa.connect(at(&sb)).unwrap();
++        sb.connect(at(&sa)).unwrap();
++        let end = |primary, spare, role| UdpLink::new(ConnectedUdp::new(primary).unwrap().with_spare(spare).unwrap(), SessionKeys::from_secret(&[7_u8; 32], role).unwrap());
++        (end(pa, sa, Role::Initiator), end(pb, sb, Role::Responder), nowhere)
++    }
++
++    /// Both ends say 40 messages and hear the other's 40, in order.
++    fn forty_each_way(a: &mut UdpLink<ConnectedUdp>, b: &mut UdpLink<ConnectedUdp>) {
++        let run = |link: &mut UdpLink<ConnectedUdp>, mine: u8, theirs: u8| {
++            let mut got = Vec::new();
++            for k in 0..40_u8 {
++                link.send(&[mine, k]).unwrap();
++                link.recv(&mut got).unwrap();
++                assert_eq!(got, [theirs, k]);
++            }
++            link.flush().unwrap();
++            link.linger(Duration::from_millis(1500)).unwrap();
++        };
++        std::thread::scope(|scope| {
++            scope.spawn(|| run(b, 2, 1));
++            run(a, 1, 2);
++        });
++    }
++
++    /// A path that carries nothing on the first pair of ports (PERF-338: a mirrored WSL did so to a ring's ports, for good, while it carried others): both ends move to the spare pair and every message arrives,
++    /// well before the link would give up.
++    #[test]
++    fn a_link_whose_first_ports_carry_nothing_moves_to_its_spare_ones() {
++        let (mut a, mut b, _nowhere) = pair_with_spares(true);
++        let started = Instant::now();
++        forty_each_way(&mut a, &mut b);
++        assert!(a.stats().moved >= 1 && b.stats().moved >= 1, "moved {} and {}", a.stats().moved, b.stats().moved);
++        assert!(started.elapsed() < Duration::from_secs(5), "{:?}", started.elapsed());
++    }
++
++    /// While datagrams arrive the spare ports are never taken.
++    #[test]
++    fn a_link_that_carries_does_not_move() {
++        let (mut a, mut b, _nowhere) = pair_with_spares(false);
++        forty_each_way(&mut a, &mut b);
++        assert_eq!((a.stats().moved, b.stats().moved), (0, 0));
++    }
++
+     /// A partner that is not listening yet (its program starts seconds later than the others): the ICMP answers of what is sent to its closed port do not end the link, and the message arrives when it appears. On Linux
+     /// that answer is "connection refused", which ended the link until 2026-11-27 (a ring whose 16 programs started over 8 seconds did not form).
+     #[test]

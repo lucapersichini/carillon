@@ -1,0 +1,632 @@
+{
+ "schema": "mesh-lowbit-better-quantizer-results-v1",
+ "date": "2026-11-04",
+ "adr": "0097",
+ "kit_revision": "6a679a0",
+ "topology": "four non-interruptible 4 vCPU / 32 GiB (AMD EPYC 9R14), every expert on two owners, glibc set; OLMoE original BF16 in the split layout; ten owner settings (exact, 4, 4:sq, 5:sq, 5/4:sq, 4/5:sq, 4/3:sq, 3/4:sq, 3:sq, exact again); each: 2,240 positions scored (PERF-118 text) and three speed runs of one user (8 x 32 tokens, prompts 0, 1, 2); a setting is the bits of gate and up, / the bits of down when different, :sq for the squared-error fit of the scale of each group",
+ "launch": {
+  "minutes_launch_to_cleanup": 69.8,
+  "compute_disks_endpoints_upper_bound_usd": 1.53,
+  "idle_stack_minutes_after_login_expired": 7.7,
+  "idle_stack_upper_bound_usd": 0.17,
+  "interruption": "the cloud login expired at 07:23 UTC during the staging; resumed on the same stack at 07:31 UTC after a new login, not launched again"
+ },
+ "credit_gate": {
+  "remaining_usd": 85.43,
+  "unposted_usd": 36.37,
+  "envelope_usd": 5.67
+ },
+ "cleanup": {
+  "supervisor_record": "verified-deleted",
+  "separate_read": "no instance, volume or stack (DELETE_COMPLETE); temporary role absent"
+ },
+ "paired_differences_between_settings": {
+  "sq_vs_plain_4": {
+   "a": "lowbit4sq",
+   "b": "lowbit4",
+   "mean": 0.02649,
+   "standard_error": 0.00654,
+   "interval95": [
+    0.01367,
+    0.03931
+   ]
+  },
+  "gu5_vs_gu4_down4": {
+   "a": "lowbit5-4sq",
+   "b": "lowbit4sq",
+   "mean": 0.04057,
+   "standard_error": 0.00761,
+   "interval95": [
+    0.02566,
+    0.05548
+   ]
+  },
+  "gu3_vs_gu4_down4": {
+   "a": "lowbit3-4sq",
+   "b": "lowbit4sq",
+   "mean": 0.00535,
+   "standard_error": 0.00777,
+   "interval95": [
+    -0.00988,
+    0.02058
+   ]
+  },
+  "gu5_vs_gu4_down5": {
+   "a": "lowbit5sq",
+   "b": "lowbit4-5sq",
+   "mean": 0.00182,
+   "standard_error": 0.00362,
+   "interval95": [
+    -0.00527,
+    0.00891
+   ]
+  },
+  "down5_vs_down4_gu4": {
+   "a": "lowbit4-5sq",
+   "b": "lowbit4sq",
+   "mean": -0.08963,
+   "standard_error": 0.0169,
+   "interval95": [
+    -0.12274,
+    -0.05652
+   ]
+  },
+  "down5_vs_down4_gu5": {
+   "a": "lowbit5sq",
+   "b": "lowbit5-4sq",
+   "mean": -0.12838,
+   "standard_error": 0.02235,
+   "interval95": [
+    -0.17218,
+    -0.08458
+   ]
+  },
+  "down3_vs_down4_gu4": {
+   "a": "lowbit4-3sq",
+   "b": "lowbit4sq",
+   "mean": 0.1847,
+   "standard_error": 0.01883,
+   "interval95": [
+    0.14779,
+    0.2216
+   ]
+  },
+  "gu3_vs_gu4_down3": {
+   "a": "lowbit3sq",
+   "b": "lowbit4-3sq",
+   "mean": 0.02513,
+   "standard_error": 0.00785,
+   "interval95": [
+    0.00974,
+    0.04053
+   ]
+  }
+ },
+ "result": {
+  "positions": 2240,
+  "chunks": 40,
+  "settings": {
+   "exact": {
+    "setting": null,
+    "bits_per_weight": null,
+    "mean_cost_per_word": 5.68186,
+    "perplexity": 293.494,
+    "paired_cost_difference_to_exact": {
+     "mean": 0.0,
+     "standard_error": 0.0,
+     "interval95": [
+      0.0,
+      0.0
+     ]
+    },
+    "perplexity_ratio_to_exact": 1.0,
+    "top_choice_is_the_next_word": 0.1866,
+    "top_choice_equals_exact_top_choice": 1.0,
+    "scoring_window_seconds": 62.2,
+    "tokens_per_second": [
+     36.51,
+     34.55,
+     35.89
+    ],
+    "tokens_per_second_mean": 35.65,
+    "speed_over_exact": 1.001,
+    "owners": [
+     {
+      "bytes": null,
+      "calls_after_ready": 0
+     },
+     {
+      "bytes": null,
+      "calls_after_ready": 0
+     },
+     {
+      "bytes": null,
+      "calls_after_ready": 0
+     },
+     {
+      "bytes": null,
+      "calls_after_ready": 0
+     }
+    ],
+    "costs_sha256": "5f980e17d0e1f231",
+    "keeps_the_model": false
+   },
+   "lowbit4": {
+    "setting": "4",
+    "bits_per_weight": 4.5,
+    "mean_cost_per_word": 5.74531,
+    "perplexity": 312.7204,
+    "paired_cost_difference_to_exact": {
+     "mean": 0.06345,
+     "standard_error": 0.01452,
+     "interval95": [
+      0.03498,
+      0.09192
+     ]
+    },
+    "perplexity_ratio_to_exact": 1.0655,
+    "top_choice_is_the_next_word": 0.1821,
+    "top_choice_equals_exact_top_choice": 0.8237,
+    "scoring_window_seconds": 48.3,
+    "tokens_per_second": [
+     47.25,
+     44.37,
+     46.46
+    ],
+    "tokens_per_second_mean": 46.03,
+    "speed_over_exact": 1.293,
+    "owners": [
+     {
+      "bytes": 1811939328,
+      "calls_after_ready": 108013
+     },
+     {
+      "bytes": 1811939328,
+      "calls_after_ready": 106742
+     },
+     {
+      "bytes": 1811939328,
+      "calls_after_ready": 108135
+     },
+     {
+      "bytes": 1811939328,
+      "calls_after_ready": 110262
+     }
+    ],
+    "costs_sha256": "29abc93d60860995",
+    "keeps_the_model": false
+   },
+   "lowbit4sq": {
+    "setting": "4:sq",
+    "bits_per_weight": 4.5,
+    "mean_cost_per_word": 5.7718,
+    "perplexity": 321.1155,
+    "paired_cost_difference_to_exact": {
+     "mean": 0.08994,
+     "standard_error": 0.0175,
+     "interval95": [
+      0.05564,
+      0.12425
+     ]
+    },
+    "perplexity_ratio_to_exact": 1.0941,
+    "top_choice_is_the_next_word": 0.1812,
+    "top_choice_equals_exact_top_choice": 0.8241,
+    "scoring_window_seconds": 47.9,
+    "tokens_per_second": [
+     47.32,
+     44.42,
+     46.23
+    ],
+    "tokens_per_second_mean": 45.99,
+    "speed_over_exact": 1.292,
+    "owners": [
+     {
+      "bytes": 1811939328,
+      "calls_after_ready": 108020
+     },
+     {
+      "bytes": 1811939328,
+      "calls_after_ready": 106798
+     },
+     {
+      "bytes": 1811939328,
+      "calls_after_ready": 108091
+     },
+     {
+      "bytes": 1811939328,
+      "calls_after_ready": 110243
+     }
+    ],
+    "costs_sha256": "7d820a749d227bfd",
+    "keeps_the_model": false
+   },
+   "lowbit5sq": {
+    "setting": "5:sq",
+    "bits_per_weight": 6.083,
+    "mean_cost_per_word": 5.68399,
+    "perplexity": 294.1212,
+    "paired_cost_difference_to_exact": {
+     "mean": 0.00213,
+     "standard_error": 0.00322,
+     "interval95": [
+      -0.00418,
+      0.00845
+     ]
+    },
+    "perplexity_ratio_to_exact": 1.0021,
+    "top_choice_is_the_next_word": 0.1862,
+    "top_choice_equals_exact_top_choice": 0.9362,
+    "scoring_window_seconds": 50.7,
+    "tokens_per_second": [
+     45.12,
+     42.43,
+     44.01
+    ],
+    "tokens_per_second_mean": 43.85,
+    "speed_over_exact": 1.232,
+    "owners": [
+     {
+      "bytes": 2449473536,
+      "calls_after_ready": 107934
+     },
+     {
+      "bytes": 2449473536,
+      "calls_after_ready": 106790
+     },
+     {
+      "bytes": 2449473536,
+      "calls_after_ready": 108242
+     },
+     {
+      "bytes": 2449473536,
+      "calls_after_ready": 110186
+     }
+    ],
+    "costs_sha256": "49824a4de3a2bea8",
+    "keeps_the_model": true
+   },
+   "lowbit5-4sq": {
+    "setting": "5/4:sq",
+    "bits_per_weight": 5.542,
+    "mean_cost_per_word": 5.81237,
+    "perplexity": 334.4113,
+    "paired_cost_difference_to_exact": {
+     "mean": 0.13051,
+     "standard_error": 0.02259,
+     "interval95": [
+      0.08623,
+      0.1748
+     ]
+    },
+    "perplexity_ratio_to_exact": 1.1394,
+    "top_choice_is_the_next_word": 0.1821,
+    "top_choice_equals_exact_top_choice": 0.8357,
+    "scoring_window_seconds": 49.9,
+    "tokens_per_second": [
+     45.68,
+     43.11,
+     44.77
+    ],
+    "tokens_per_second_mean": 44.52,
+    "speed_over_exact": 1.25,
+    "owners": [
+     {
+      "bytes": 2231369728,
+      "calls_after_ready": 107813
+     },
+     {
+      "bytes": 2231369728,
+      "calls_after_ready": 106803
+     },
+     {
+      "bytes": 2231369728,
+      "calls_after_ready": 108230
+     },
+     {
+      "bytes": 2231369728,
+      "calls_after_ready": 110306
+     }
+    ],
+    "costs_sha256": "fc29164080b6bcb3",
+    "keeps_the_model": false
+   },
+   "lowbit4-5sq": {
+    "setting": "4/5:sq",
+    "bits_per_weight": 5.042,
+    "mean_cost_per_word": 5.68217,
+    "perplexity": 293.5859,
+    "paired_cost_difference_to_exact": {
+     "mean": 0.00031,
+     "standard_error": 0.00443,
+     "interval95": [
+      -0.00838,
+      0.009
+     ]
+    },
+    "perplexity_ratio_to_exact": 1.0003,
+    "top_choice_is_the_next_word": 0.1839,
+    "top_choice_equals_exact_top_choice": 0.9054,
+    "scoring_window_seconds": 49.0,
+    "tokens_per_second": [
+     46.69,
+     43.92,
+     45.85
+    ],
+    "tokens_per_second_mean": 45.49,
+    "speed_over_exact": 1.278,
+    "owners": [
+     {
+      "bytes": 2030043136,
+      "calls_after_ready": 107881
+     },
+     {
+      "bytes": 2030043136,
+      "calls_after_ready": 106767
+     },
+     {
+      "bytes": 2030043136,
+      "calls_after_ready": 108258
+     },
+     {
+      "bytes": 2030043136,
+      "calls_after_ready": 110246
+     }
+    ],
+    "costs_sha256": "53d2721dc81ef495",
+    "keeps_the_model": true
+   },
+   "lowbit4-3sq": {
+    "setting": "4/3:sq",
+    "bits_per_weight": 4.375,
+    "mean_cost_per_word": 5.9565,
+    "perplexity": 386.2549,
+    "paired_cost_difference_to_exact": {
+     "mean": 0.27464,
+     "standard_error": 0.0306,
+     "interval95": [
+      0.21466,
+      0.33462
+     ]
+    },
+    "perplexity_ratio_to_exact": 1.3161,
+    "top_choice_is_the_next_word": 0.1701,
+    "top_choice_equals_exact_top_choice": 0.6759,
+    "scoring_window_seconds": 48.1,
+    "tokens_per_second": [
+     47.51,
+     44.25,
+     46.51
+    ],
+    "tokens_per_second_mean": 46.09,
+    "speed_over_exact": 1.294,
+    "owners": [
+     {
+      "bytes": 1761607680,
+      "calls_after_ready": 108367
+     },
+     {
+      "bytes": 1761607680,
+      "calls_after_ready": 106769
+     },
+     {
+      "bytes": 1761607680,
+      "calls_after_ready": 107751
+     },
+     {
+      "bytes": 1761607680,
+      "calls_after_ready": 110265
+     }
+    ],
+    "costs_sha256": "a5f24025b12c5acf",
+    "keeps_the_model": false
+   },
+   "lowbit3-4sq": {
+    "setting": "3/4:sq",
+    "bits_per_weight": 4.042,
+    "mean_cost_per_word": 5.77715,
+    "perplexity": 322.8391,
+    "paired_cost_difference_to_exact": {
+     "mean": 0.0953,
+     "standard_error": 0.01646,
+     "interval95": [
+      0.06303,
+      0.12756
+     ]
+    },
+    "perplexity_ratio_to_exact": 1.1,
+    "top_choice_is_the_next_word": 0.1804,
+    "top_choice_equals_exact_top_choice": 0.7759,
+    "scoring_window_seconds": 47.7,
+    "tokens_per_second": [
+     47.62,
+     44.77,
+     46.74
+    ],
+    "tokens_per_second_mean": 46.38,
+    "speed_over_exact": 1.302,
+    "owners": [
+     {
+      "bytes": 1627389952,
+      "calls_after_ready": 108029
+     },
+     {
+      "bytes": 1627389952,
+      "calls_after_ready": 106681
+     },
+     {
+      "bytes": 1627389952,
+      "calls_after_ready": 108030
+     },
+     {
+      "bytes": 1627389952,
+      "calls_after_ready": 110412
+     }
+    ],
+    "costs_sha256": "22dca2dbe23dddcf",
+    "keeps_the_model": false
+   },
+   "lowbit3sq": {
+    "setting": "3:sq",
+    "bits_per_weight": 3.917,
+    "mean_cost_per_word": 5.98163,
+    "perplexity": 396.0856,
+    "paired_cost_difference_to_exact": {
+     "mean": 0.29977,
+     "standard_error": 0.03128,
+     "interval95": [
+      0.23846,
+      0.36109
+     ]
+    },
+    "perplexity_ratio_to_exact": 1.3496,
+    "top_choice_is_the_next_word": 0.171,
+    "top_choice_equals_exact_top_choice": 0.6589,
+    "scoring_window_seconds": 47.7,
+    "tokens_per_second": [
+     47.8,
+     45.12,
+     46.87
+    ],
+    "tokens_per_second_mean": 46.6,
+    "speed_over_exact": 1.309,
+    "owners": [
+     {
+      "bytes": 1577058304,
+      "calls_after_ready": 107877
+     },
+     {
+      "bytes": 1577058304,
+      "calls_after_ready": 106768
+     },
+     {
+      "bytes": 1577058304,
+      "calls_after_ready": 108194
+     },
+     {
+      "bytes": 1577058304,
+      "calls_after_ready": 110313
+     }
+    ],
+    "costs_sha256": "ee22c95581ac82ee",
+    "keeps_the_model": false
+   },
+   "exact-again": {
+    "setting": null,
+    "bits_per_weight": null,
+    "mean_cost_per_word": 5.68186,
+    "perplexity": 293.494,
+    "paired_cost_difference_to_exact": {
+     "mean": 0.0,
+     "standard_error": 0.0,
+     "interval95": [
+      0.0,
+      0.0
+     ]
+    },
+    "perplexity_ratio_to_exact": 1.0,
+    "top_choice_is_the_next_word": 0.1866,
+    "top_choice_equals_exact_top_choice": 1.0,
+    "scoring_window_seconds": 62.5,
+    "tokens_per_second": [
+     36.56,
+     34.73,
+     35.39
+    ],
+    "tokens_per_second_mean": 35.56,
+    "speed_over_exact": 0.999,
+    "owners": [
+     {
+      "bytes": null,
+      "calls_after_ready": 0
+     },
+     {
+      "bytes": null,
+      "calls_after_ready": 0
+     },
+     {
+      "bytes": null,
+      "calls_after_ready": 0
+     },
+     {
+      "bytes": null,
+      "calls_after_ready": 0
+     }
+    ],
+    "costs_sha256": "5f980e17d0e1f231",
+    "keeps_the_model": false
+   }
+  },
+  "squared_fit_against_plain_at_4_bits": {
+   "mean": 0.02649,
+   "standard_error": 0.00654,
+   "interval95": [
+    0.01367,
+    0.03931
+   ],
+   "better_by_the_rule": false
+  },
+  "plain_4_bits_equal_to_perf141": {
+   "costs_sha256": "29abc93d60860995",
+   "perf141": "29abc93d60860995",
+   "equal": true
+  },
+  "exact_runs_identical": true,
+  "exact_equals_perf118": {
+   "same_positions_and_tops": true,
+   "max_cost_gap": 0.0,
+   "mean_cost_gap": 0.0
+  },
+  "exact_speed_runs_equal_to_the_earlier_hashes": {
+   "equal": 6,
+   "of": 6
+  },
+  "exact_speed_drift": 0.998,
+  "exact_speed_mean": 35.61,
+  "prediction": {
+   "quality": {
+    "lowbit4": 0.0635,
+    "lowbit4sq": 0.058,
+    "lowbit5sq": 0.015,
+    "lowbit5-4sq": 0.029,
+    "lowbit4-5sq": 0.044,
+    "lowbit3sq": 0.205,
+    "lowbit4-3sq": 0.11,
+    "lowbit3-4sq": 0.15
+   },
+   "chance_keeps": {
+    "lowbit5sq": 0.85,
+    "lowbit5-4sq": 0.45,
+    "lowbit4-5sq": 0.12
+   },
+   "chance_sq_better": 0.35,
+   "speed": {
+    "exact_tokens_per_second": 36.5,
+    "lowbit4": 1.285,
+    "lowbit4sq": 1.285,
+    "lowbit5sq": 1.25,
+    "lowbit5-4sq": 1.26,
+    "lowbit4-5sq": 1.27
+   }
+  },
+  "rules": {
+   "keeps_the_model_if": "paired cost against exact at most +0.03 nats and the upper end of the 95% interval below +0.05",
+   "speed_next_step_if": "a number of bits that keeps the model, at least 1.10 times the exact speed, the two exact runs within 3% of each other"
+  },
+  "verdict": {
+   "keeps_the_model": [
+    "lowbit5sq",
+    "lowbit4-5sq"
+   ],
+   "keeping_by_fewest_bytes": [
+    "lowbit4-5sq",
+    "lowbit5sq"
+   ],
+   "goes_on_to_the_sixteen_nodes": [
+    "lowbit5sq",
+    "lowbit4-5sq"
+   ],
+   "text": "both exact runs identical; keeps the model: lowbit5sq, lowbit4-5sq; fast enough to go on: lowbit5sq, lowbit4-5sq"
+  }
+ }
+}

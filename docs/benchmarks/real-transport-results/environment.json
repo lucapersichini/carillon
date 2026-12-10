@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-24",
+  "cpu": [
+    {
+      "Name": "13th Gen Intel(R) Core(TM) i7-1355U",
+      "NumberOfLogicalProcessors": 12
+    }
+  ],
+  "ram_bytes": 34029125632,
+  "os": {
+    "Caption": "Microsoft Windows 11 Enterprise",
+    "Version": "10.0.26300"
+  },
+  "storage": [
+    {
+      "FriendlyName": "NVMe 2400A NVMe Micron 512GB",
+      "BusType": "NVMe",
+      "MediaType": "SSD"
+    },
+    {
+      "FriendlyName": "KIOXIA-E XCERIA SATA SSD",
+      "BusType": "USB",
+      "MediaType": "SSD"
+    }
+  ],
+  "rust": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "backend": "gated F32 reference",
+  "source_precision": "BF16 promoted to F32",
+  "network": "same Windows host, local process correctness and diagnostic timings only",
+  "rss_measured": false,
+  "input_size": 2048,
+  "hidden_size": 1024,
+  "experts": 64,
+  "top_k": 8,
+  "model_revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5"
+}

@@ -1,0 +1,980 @@
+[
+  {
+    "admitted_and_removed_contexts": 12,
+    "main_backend_commands": {
+      "Open/Opened": {
+        "queue_ms": {
+          "samples": 9,
+          "min": 0.011300000000000001,
+          "mean": 2780.6963,
+          "p50": 0.0721,
+          "p95": 6712.033899999999,
+          "max": 6712.033899999999
+        },
+        "backend_ms": {
+          "samples": 9,
+          "min": 0.2252,
+          "mean": 0.41644444444444445,
+          "p50": 0.3794,
+          "p95": 0.7558,
+          "max": 0.7558
+        }
+      },
+      "Next(0)/Token": {
+        "queue_ms": {
+          "samples": 9,
+          "min": 0.018199999999999997,
+          "mean": 3169.2201555555557,
+          "p50": 0.0309,
+          "p95": 10764.7615,
+          "max": 10764.7615
+        },
+        "backend_ms": {
+          "samples": 9,
+          "min": 5895.3154,
+          "mean": 6191.768888888889,
+          "p50": 6087.9534,
+          "p95": 6706.0578,
+          "max": 6706.0578
+        }
+      },
+      "Next(0)/WrongPosition": {
+        "queue_ms": {
+          "samples": 9,
+          "min": 0.0187,
+          "mean": 3537.1994000000004,
+          "p50": 5942.5684,
+          "p95": 6701.071800000001,
+          "max": 6701.071800000001
+        },
+        "backend_ms": {
+          "samples": 9,
+          "min": 0.0006,
+          "mean": 0.0009555555555555555,
+          "p50": 0.0007999999999999999,
+          "p95": 0.0021,
+          "max": 0.0021
+        }
+      },
+      "Next(1)/Token": {
+        "queue_ms": {
+          "samples": 9,
+          "min": 0.018600000000000002,
+          "mean": 1756.737,
+          "p50": 0.0477,
+          "p95": 6213.5325,
+          "max": 6213.5325
+        },
+        "backend_ms": {
+          "samples": 9,
+          "min": 6214.8152,
+          "mean": 6421.8634,
+          "p50": 6437.5517,
+          "p95": 6712.868399999999,
+          "max": 6712.868399999999
+        }
+      },
+      "Status/State": {
+        "queue_ms": {
+          "samples": 9,
+          "min": 0.0246,
+          "mean": 2866.5432666666666,
+          "p50": 0.11699999999999999,
+          "p95": 6701.196999999999,
+          "max": 6701.196999999999
+        },
+        "backend_ms": {
+          "samples": 9,
+          "min": 0.0006,
+          "mean": 0.0011555555555555555,
+          "p50": 0.001,
+          "p95": 0.002,
+          "max": 0.002
+        }
+      },
+      "Cancel/Cancelled": {
+        "queue_ms": {
+          "samples": 9,
+          "min": 0.019899999999999998,
+          "mean": 2167.763922222222,
+          "p50": 0.08729999999999999,
+          "p95": 6707.6023,
+          "max": 6707.6023
+        },
+        "backend_ms": {
+          "samples": 9,
+          "min": 0.0143,
+          "mean": 0.22383333333333333,
+          "p50": 0.1479,
+          "p95": 0.9007000000000001,
+          "max": 0.9007000000000001
+        }
+      },
+      "Next(2)/NotOpen": {
+        "queue_ms": {
+          "samples": 9,
+          "min": 0.0176,
+          "mean": 1406.0071222222223,
+          "p50": 0.0603,
+          "p95": 6611.3681,
+          "max": 6611.3681
+        },
+        "backend_ms": {
+          "samples": 9,
+          "min": 0.00019999999999999998,
+          "mean": 0.0005666666666666666,
+          "p50": 0.0006,
+          "p95": 0.0007999999999999999,
+          "max": 0.0007999999999999999
+        }
+      }
+    },
+    "transport": "tls",
+    "rounds": 3,
+    "main_predictions": 18,
+    "recovery_predictions": 2,
+    "load_wall_ms": 116854.875,
+    "main_predicted_tokens_per_second": 0.1540372192430996,
+    "clients": [
+      {
+        "owner_ordinal": 1,
+        "main_backend_dispatches": 21,
+        "all_main_backend_queue_ms": {
+          "samples": 21,
+          "min": 0.011300000000000001,
+          "mean": 2436.050619047619,
+          "p50": 0.0721,
+          "p95": 6701.071800000001,
+          "max": 6707.6023
+        },
+        "delay_ms": 0,
+        "predictions": 6,
+        "client_wall_ms": 101269.5559,
+        "next_rpc_ms": {
+          "samples": 6,
+          "min": 6047.2624000000005,
+          "mean": 7324.935283333333,
+          "p50": 6336.6425,
+          "p95": 12272.4784,
+          "max": 12272.4784
+        },
+        "queue_ms": {
+          "samples": 6,
+          "min": 0.018199999999999997,
+          "mean": 1061.5363499999999,
+          "p50": 0.0281,
+          "p95": 6369.025,
+          "max": 6369.025
+        },
+        "backend_ms": {
+          "samples": 6,
+          "min": 5895.3154,
+          "mean": 6256.335133333333,
+          "p50": 6214.8152,
+          "p95": 6617.6483,
+          "max": 6617.6483
+        },
+        "unattributed_control_residual_ms": {
+          "samples": 6,
+          "min": 4.662900000000263,
+          "mean": 7.063800000000053,
+          "p50": 7.04740000000038,
+          "p95": 8.539200000000164,
+          "max": 8.539200000000164
+        }
+      },
+      {
+        "owner_ordinal": 2,
+        "main_backend_dispatches": 21,
+        "all_main_backend_queue_ms": {
+          "samples": 21,
+          "min": 0.0187,
+          "mean": 2117.7128666666667,
+          "p50": 0.0477,
+          "p95": 6462.8714,
+          "max": 6611.6087
+        },
+        "delay_ms": 0,
+        "predictions": 6,
+        "client_wall_ms": 101277.3177,
+        "next_rpc_ms": {
+          "samples": 6,
+          "min": 5953.803599999999,
+          "mean": 8509.169533333334,
+          "p50": 6373.6243,
+          "p95": 13163.9959,
+          "max": 13163.9959
+        },
+        "queue_ms": {
+          "samples": 6,
+          "min": 0.0252,
+          "mean": 2110.94345,
+          "p50": 0.030199999999999998,
+          "p95": 6452.0044,
+          "max": 6452.0044
+        },
+        "backend_ms": {
+          "samples": 6,
+          "min": 5947.5999,
+          "mean": 6391.733916666666,
+          "p50": 6340.4103000000005,
+          "p95": 6712.868399999999,
+          "max": 6712.868399999999
+        },
+        "unattributed_control_residual_ms": {
+          "samples": 6,
+          "min": 4.329400000000533,
+          "mean": 6.492166666666435,
+          "p50": 6.173499999998967,
+          "p95": 7.953499999999622,
+          "max": 7.953499999999622
+        }
+      },
+      {
+        "owner_ordinal": 3,
+        "main_backend_dispatches": 21,
+        "all_main_backend_queue_ms": {
+          "samples": 21,
+          "min": 0.019899999999999998,
+          "mean": 3025.1653,
+          "p50": 0.3085,
+          "p95": 6712.033899999999,
+          "max": 10764.7615
+        },
+        "delay_ms": 1500,
+        "predictions": 6,
+        "client_wall_ms": 116668.2136,
+        "next_rpc_ms": {
+          "samples": 6,
+          "min": 6093.1584,
+          "mean": 10496.375049999999,
+          "p50": 11242.2906,
+          "p95": 16743.8948,
+          "max": 16743.8948
+        },
+        "queue_ms": {
+          "samples": 6,
+          "min": 0.028900000000000002,
+          "mean": 4216.455933333334,
+          "p50": 4764.3065,
+          "p95": 10764.7615,
+          "max": 10764.7615
+        },
+        "backend_ms": {
+          "samples": 6,
+          "min": 5973.1337,
+          "mean": 6272.379383333333,
+          "p50": 6273.6056,
+          "p95": 6468.2292,
+          "max": 6468.2292
+        },
+        "unattributed_control_residual_ms": {
+          "samples": 6,
+          "min": 5.015699999999924,
+          "mean": 7.539733333332909,
+          "p50": 5.999599999997372,
+          "p95": 11.067600000000311,
+          "max": 11.067600000000311
+        }
+      }
+    ],
+    "main_token_owner_order": [
+      2,
+      1,
+      3,
+      1,
+      2,
+      3,
+      1,
+      2,
+      1,
+      3,
+      2,
+      1,
+      3,
+      2,
+      1,
+      2,
+      3,
+      3
+    ],
+    "peak_contexts": 3,
+    "peak_kv_bytes": 1572864,
+    "final_contexts": 0,
+    "final_kv_bytes": 0,
+    "sampled_combined_peak_resident_bytes": 2899890176.0,
+    "sampled_combined_peak_private_bytes": 2874884096.0,
+    "transport_stats": null,
+    "scope": "fixed two-step resets, three users on one physical host; no latency SLA or leak/scaling proof",
+    "percentiles": "nearest rank, main Next RPCs only, six samples per user at default rounds",
+    "residual_scope": "client RPC minus authenticated queue and backend wall; includes TLS, framing, scheduling, post-dispatch work; not pure transport",
+    "memory_sampling": {
+      "transport": "tls",
+      "load_sample_count": 462,
+      "observed_load_sample_gap_ms": {
+        "samples": 461,
+        "min": 226.56510000000708,
+        "mean": 252.88687201735357,
+        "p50": 253.3796000000002,
+        "p95": 267.15970000000016,
+        "max": 302.8150000000023
+      }
+    }
+  },
+  {
+    "admitted_and_removed_contexts": 12,
+    "main_backend_commands": {
+      "Open/Opened": {
+        "queue_ms": {
+          "samples": 9,
+          "min": 0.0237,
+          "mean": 1249.5778777777778,
+          "p50": 0.0467,
+          "p95": 11245.7649,
+          "max": 11245.7649
+        },
+        "backend_ms": {
+          "samples": 9,
+          "min": 0.3162,
+          "mean": 0.4398444444444444,
+          "p50": 0.366,
+          "p95": 0.6199,
+          "max": 0.6199
+        }
+      },
+      "Next(0)/Token": {
+        "queue_ms": {
+          "samples": 9,
+          "min": 0.0301,
+          "mean": 3923.6904888888885,
+          "p50": 5516.4339,
+          "p95": 9580.7568,
+          "max": 9580.7568
+        },
+        "backend_ms": {
+          "samples": 9,
+          "min": 5102.7328,
+          "mean": 5536.686488888889,
+          "p50": 5552.2489000000005,
+          "p95": 5865.355100000001,
+          "max": 5865.355100000001
+        }
+      },
+      "Next(0)/WrongPosition": {
+        "queue_ms": {
+          "samples": 9,
+          "min": 0.0244,
+          "mean": 0.06662222222222222,
+          "p50": 0.0353,
+          "p95": 0.28709999999999997,
+          "max": 0.28709999999999997
+        },
+        "backend_ms": {
+          "samples": 9,
+          "min": 0.0009,
+          "mean": 0.0014555555555555556,
+          "p50": 0.0015,
+          "p95": 0.0018,
+          "max": 0.0018
+        }
+      },
+      "Next(1)/Token": {
+        "queue_ms": {
+          "samples": 9,
+          "min": 0.022500000000000003,
+          "mean": 4035.8727222222224,
+          "p50": 5434.4647,
+          "p95": 9949.258,
+          "max": 9949.258
+        },
+        "backend_ms": {
+          "samples": 9,
+          "min": 5367.623100000001,
+          "mean": 5681.120511111111,
+          "p50": 5634.0239,
+          "p95": 6174.0684,
+          "max": 6174.0684
+        }
+      },
+      "Status/State": {
+        "queue_ms": {
+          "samples": 9,
+          "min": 0.0399,
+          "mean": 4295.182,
+          "p50": 5361.4454,
+          "p95": 11176.6466,
+          "max": 11176.6466
+        },
+        "backend_ms": {
+          "samples": 9,
+          "min": 0.00039999999999999996,
+          "mean": 0.0009111111111111111,
+          "p50": 0.0007999999999999999,
+          "p95": 0.0015999999999999999,
+          "max": 0.0015999999999999999
+        }
+      },
+      "Cancel/Cancelled": {
+        "queue_ms": {
+          "samples": 9,
+          "min": 0.013,
+          "mean": 1304.2419222222222,
+          "p50": 0.0621,
+          "p95": 11737.5258,
+          "max": 11737.5258
+        },
+        "backend_ms": {
+          "samples": 9,
+          "min": 0.0074,
+          "mean": 0.2081111111111111,
+          "p50": 0.2806,
+          "p95": 0.4535,
+          "max": 0.4535
+        }
+      },
+      "Next(2)/NotOpen": {
+        "queue_ms": {
+          "samples": 9,
+          "min": 0.0277,
+          "mean": 0.07745555555555556,
+          "p50": 0.06810000000000001,
+          "p95": 0.2403,
+          "max": 0.2403
+        },
+        "backend_ms": {
+          "samples": 9,
+          "min": 0.00039999999999999996,
+          "mean": 0.0005222222222222222,
+          "p50": 0.0005,
+          "p95": 0.0007,
+          "max": 0.0007
+        }
+      }
+    },
+    "transport": "persistent",
+    "rounds": 3,
+    "main_predictions": 18,
+    "recovery_predictions": 2,
+    "load_wall_ms": 104150.2455,
+    "main_predicted_tokens_per_second": 0.17282724503995525,
+    "clients": [
+      {
+        "owner_ordinal": 1,
+        "main_backend_dispatches": 21,
+        "all_main_backend_queue_ms": {
+          "samples": 21,
+          "min": 0.013,
+          "mean": 1837.7115809523812,
+          "p50": 0.0741,
+          "p95": 5758.7570000000005,
+          "max": 10815.438900000001
+        },
+        "delay_ms": 0,
+        "predictions": 6,
+        "client_wall_ms": 89605.0797,
+        "next_rpc_ms": {
+          "samples": 6,
+          "min": 5517.8511,
+          "mean": 8338.310483333333,
+          "p50": 5975.6333,
+          "p95": 11251.307499999999,
+          "max": 11251.307499999999
+        },
+        "queue_ms": {
+          "samples": 6,
+          "min": 0.039400000000000004,
+          "mean": 2745.4974833333335,
+          "p50": 0.078,
+          "p95": 5521.8948,
+          "max": 5521.8948
+        },
+        "backend_ms": {
+          "samples": 6,
+          "min": 5102.7328,
+          "mean": 5586.6329000000005,
+          "p50": 5578.5372,
+          "p95": 5969.9609,
+          "max": 5969.9609
+        },
+        "unattributed_control_residual_ms": {
+          "samples": 6,
+          "min": 5.041000000000167,
+          "mean": 6.180099999999887,
+          "p50": 5.598300000000563,
+          "p95": 7.360899999999674,
+          "max": 7.360899999999674
+        }
+      },
+      {
+        "owner_ordinal": 2,
+        "main_backend_dispatches": 21,
+        "all_main_backend_queue_ms": {
+          "samples": 21,
+          "min": 0.022500000000000003,
+          "mean": 1599.8330952380952,
+          "p50": 0.045599999999999995,
+          "p95": 5969.5589,
+          "max": 11176.6466
+        },
+        "delay_ms": 0,
+        "predictions": 6,
+        "client_wall_ms": 89610.5771,
+        "next_rpc_ms": {
+          "samples": 6,
+          "min": 5446.076899999999,
+          "mean": 8443.872133333334,
+          "p50": 5527.9853,
+          "p95": 11743.9894,
+          "max": 11743.9894
+        },
+        "queue_ms": {
+          "samples": 6,
+          "min": 0.022500000000000003,
+          "mean": 2842.9109,
+          "p50": 0.043699999999999996,
+          "p95": 5969.5589,
+          "max": 5969.5589
+        },
+        "backend_ms": {
+          "samples": 6,
+          "min": 5440.366,
+          "mean": 5594.8547,
+          "p50": 5516.977599999999,
+          "p95": 5865.355100000001,
+          "max": 5865.355100000001
+        },
+        "unattributed_control_residual_ms": {
+          "samples": 6,
+          "min": 5.641700000000128,
+          "mean": 6.106533333333573,
+          "p50": 5.815700000001016,
+          "p95": 6.976600000000872,
+          "max": 6.976600000000872
+        }
+      },
+      {
+        "owner_ordinal": 3,
+        "main_backend_dispatches": 21,
+        "all_main_backend_queue_ms": {
+          "samples": 21,
+          "min": 0.0251,
+          "mean": 2909.044933333333,
+          "p50": 0.0621,
+          "p95": 11245.7649,
+          "max": 11737.5258
+        },
+        "delay_ms": 1500,
+        "predictions": 6,
+        "client_wall_ms": 104115.5395,
+        "next_rpc_ms": {
+          "samples": 6,
+          "min": 5660.3401,
+          "mean": 12003.776466666666,
+          "p50": 14439.7577,
+          "p95": 16130.022400000002,
+          "max": 16130.022400000002
+        },
+        "queue_ms": {
+          "samples": 6,
+          "min": 0.0314,
+          "mean": 6350.936433333333,
+          "p50": 9116.442799999999,
+          "p95": 9949.258,
+          "max": 9949.258
+        },
+        "backend_ms": {
+          "samples": 6,
+          "min": 5313.129,
+          "mean": 5645.222900000001,
+          "p50": 5552.2489000000005,
+          "p95": 6174.0684,
+          "max": 6174.0684
+        },
+        "unattributed_control_residual_ms": {
+          "samples": 6,
+          "min": 5.338799999999537,
+          "mean": 7.617133333333489,
+          "p50": 6.696000000001732,
+          "p95": 10.185900000001311,
+          "max": 10.185900000001311
+        }
+      }
+    ],
+    "main_token_owner_order": [
+      2,
+      1,
+      3,
+      1,
+      2,
+      3,
+      2,
+      1,
+      2,
+      1,
+      3,
+      1,
+      2,
+      3,
+      1,
+      2,
+      3,
+      3
+    ],
+    "peak_contexts": 3,
+    "peak_kv_bytes": 1572864,
+    "final_contexts": 0,
+    "final_kv_bytes": 0,
+    "sampled_combined_peak_resident_bytes": 2900754432.0,
+    "sampled_combined_peak_private_bytes": 2878173184.0,
+    "transport_stats": {
+      "connections": 5,
+      "failures": 1,
+      "requests": 1152,
+      "reused_requests": 1147,
+      "setup_us": 15820.800000000001
+    },
+    "scope": "fixed two-step resets, three users on one physical host; no latency SLA or leak/scaling proof",
+    "percentiles": "nearest rank, main Next RPCs only, six samples per user at default rounds",
+    "residual_scope": "client RPC minus authenticated queue and backend wall; includes TLS, framing, scheduling, post-dispatch work; not pure transport",
+    "memory_sampling": {
+      "transport": "persistent",
+      "load_sample_count": 414,
+      "observed_load_sample_gap_ms": {
+        "samples": 413,
+        "min": 225.03010000000359,
+        "mean": 251.50772784503633,
+        "p50": 252.456299999998,
+        "p95": 264.9369000000006,
+        "max": 284.1146000000008
+      }
+    }
+  },
+  {
+    "admitted_and_removed_contexts": 12,
+    "main_backend_commands": {
+      "Open/Opened": {
+        "queue_ms": {
+          "samples": 9,
+          "min": 0.0299,
+          "mean": 2052.482211111111,
+          "p50": 0.0823,
+          "p95": 6160.5166,
+          "max": 6160.5166
+        },
+        "backend_ms": {
+          "samples": 9,
+          "min": 0.2311,
+          "mean": 0.46673333333333333,
+          "p50": 0.4758,
+          "p95": 0.7653,
+          "max": 0.7653
+        }
+      },
+      "Next(0)/Token": {
+        "queue_ms": {
+          "samples": 9,
+          "min": 0.023799999999999998,
+          "mean": 3710.8793111111113,
+          "p50": 0.073,
+          "p95": 11770.874,
+          "max": 11770.874
+        },
+        "backend_ms": {
+          "samples": 9,
+          "min": 5673.9839999999995,
+          "mean": 6238.365311111111,
+          "p50": 6166.3017,
+          "p95": 6697.816699999999,
+          "max": 6697.816699999999
+        }
+      },
+      "Next(0)/WrongPosition": {
+        "queue_ms": {
+          "samples": 9,
+          "min": 0.0185,
+          "mean": 1404.2241111111111,
+          "p50": 0.0614,
+          "p95": 6384.186,
+          "max": 6384.186
+        },
+        "backend_ms": {
+          "samples": 9,
+          "min": 0.001,
+          "mean": 0.0014777777777777777,
+          "p50": 0.0015,
+          "p95": 0.0022,
+          "max": 0.0022
+        }
+      },
+      "Next(1)/Token": {
+        "queue_ms": {
+          "samples": 9,
+          "min": 0.032799999999999996,
+          "mean": 3618.3149555555556,
+          "p50": 4683.5673,
+          "p95": 6383.3553,
+          "max": 6383.3553
+        },
+        "backend_ms": {
+          "samples": 9,
+          "min": 5774.4039,
+          "mean": 6169.627844444444,
+          "p50": 6186.5364,
+          "p95": 6384.2054,
+          "max": 6384.2054
+        }
+      },
+      "Status/State": {
+        "queue_ms": {
+          "samples": 9,
+          "min": 0.0342,
+          "mean": 3377.3194555555556,
+          "p50": 5667.1679,
+          "p95": 6348.2901,
+          "max": 6348.2901
+        },
+        "backend_ms": {
+          "samples": 9,
+          "min": 0.0006,
+          "mean": 0.0008666666666666666,
+          "p50": 0.0007,
+          "p95": 0.0014,
+          "max": 0.0014
+        }
+      },
+      "Cancel/Cancelled": {
+        "queue_ms": {
+          "samples": 9,
+          "min": 0.028,
+          "mean": 1374.174011111111,
+          "p50": 0.07279999999999999,
+          "p95": 6348.8177,
+          "max": 6348.8177
+        },
+        "backend_ms": {
+          "samples": 9,
+          "min": 0.0217,
+          "mean": 0.22268888888888888,
+          "p50": 0.27690000000000003,
+          "p95": 0.5708,
+          "max": 0.5708
+        }
+      },
+      "Next(2)/NotOpen": {
+        "queue_ms": {
+          "samples": 9,
+          "min": 0.019,
+          "mean": 1355.183722222222,
+          "p50": 0.0671,
+          "p95": 6176.974999999999,
+          "max": 6176.974999999999
+        },
+        "backend_ms": {
+          "samples": 9,
+          "min": 9.999999999999999e-05,
+          "mean": 0.0004888888888888889,
+          "p50": 0.00039999999999999996,
+          "p95": 0.0009,
+          "max": 0.0009
+        }
+      }
+    },
+    "transport": "quic",
+    "rounds": 3,
+    "main_predictions": 18,
+    "recovery_predictions": 2,
+    "load_wall_ms": 111958.9828,
+    "main_predicted_tokens_per_second": 0.160773164866589,
+    "clients": [
+      {
+        "owner_ordinal": 1,
+        "main_backend_dispatches": 21,
+        "all_main_backend_queue_ms": {
+          "samples": 21,
+          "min": 0.023799999999999998,
+          "mean": 2329.3283714285712,
+          "p50": 0.0823,
+          "p95": 6253.3741,
+          "max": 6348.8177
+        },
+        "delay_ms": 0,
+        "predictions": 6,
+        "client_wall_ms": 99471.2965,
+        "next_rpc_ms": {
+          "samples": 6,
+          "min": 6029.5935,
+          "mean": 8227.531866666666,
+          "p50": 6389.688999999999,
+          "p95": 12390.8683,
+          "max": 12390.8683
+        },
+        "queue_ms": {
+          "samples": 6,
+          "min": 0.023799999999999998,
+          "mean": 2030.6280833333333,
+          "p50": 0.032799999999999996,
+          "p95": 6158.058999999999,
+          "max": 6158.058999999999
+        },
+        "backend_ms": {
+          "samples": 6,
+          "min": 5774.4039,
+          "mean": 6190.367016666666,
+          "p50": 6159.623500000001,
+          "p95": 6575.677299999999,
+          "max": 6575.677299999999
+        },
+        "unattributed_control_residual_ms": {
+          "samples": 6,
+          "min": 5.450799999999617,
+          "mean": 6.536766666667215,
+          "p50": 5.966099999999642,
+          "p95": 8.367700000001605,
+          "max": 8.367700000001605
+        }
+      },
+      {
+        "owner_ordinal": 2,
+        "main_backend_dispatches": 21,
+        "all_main_backend_queue_ms": {
+          "samples": 21,
+          "min": 0.0185,
+          "mean": 2082.9504857142856,
+          "p50": 0.07279999999999999,
+          "p95": 6383.3553,
+          "max": 6575.666800000001
+        },
+        "delay_ms": 0,
+        "predictions": 6,
+        "client_wall_ms": 111785.4708,
+        "next_rpc_ms": {
+          "samples": 6,
+          "min": 6037.7209,
+          "mean": 8417.134983333333,
+          "p50": 6203.1859,
+          "p95": 13279.9515,
+          "max": 13279.9515
+        },
+        "queue_ms": {
+          "samples": 6,
+          "min": 0.0369,
+          "mean": 2159.8805666666667,
+          "p50": 0.073,
+          "p95": 6575.666800000001,
+          "max": 6575.666800000001
+        },
+        "backend_ms": {
+          "samples": 6,
+          "min": 6031.8152,
+          "mean": 6250.5044,
+          "p50": 6186.5364,
+          "p95": 6697.816699999999,
+          "max": 6697.816699999999
+        },
+        "unattributed_control_residual_ms": {
+          "samples": 6,
+          "min": 5.868800000000192,
+          "mean": 6.750016666666397,
+          "p50": 6.467999999998938,
+          "p95": 7.752800000000207,
+          "max": 7.752800000000207
+        }
+      },
+      {
+        "owner_ordinal": 3,
+        "main_backend_dispatches": 21,
+        "all_main_backend_queue_ms": {
+          "samples": 21,
+          "min": 0.019,
+          "mean": 2827.3973333333333,
+          "p50": 0.0937,
+          "p95": 10296.7894,
+          "max": 11770.874
+        },
+        "delay_ms": 1500,
+        "predictions": 6,
+        "client_wall_ms": 111791.4837,
+        "next_rpc_ms": {
+          "samples": 6,
+          "min": 10799.214,
+          "mean": 12982.967,
+          "p50": 10931.526399999999,
+          "p95": 18336.3475,
+          "max": 18336.3475
+        },
+        "queue_ms": {
+          "samples": 6,
+          "min": 4623.307699999999,
+          "mean": 6803.282749999999,
+          "p50": 4690.7723,
+          "p95": 11770.874,
+          "max": 11770.874
+        },
+        "backend_ms": {
+          "samples": 6,
+          "min": 5673.9839999999995,
+          "mean": 6171.118316666667,
+          "p50": 6166.3017,
+          "p95": 6557.2219000000005,
+          "max": 6557.2219000000005
+        },
+        "unattributed_control_residual_ms": {
+          "samples": 6,
+          "min": 5.365900000000693,
+          "mean": 8.565933333333456,
+          "p50": 8.251599999999598,
+          "p95": 10.83889999999883,
+          "max": 10.83889999999883
+        }
+      }
+    ],
+    "main_token_owner_order": [
+      1,
+      2,
+      3,
+      1,
+      2,
+      3,
+      1,
+      2,
+      3,
+      1,
+      2,
+      3,
+      1,
+      2,
+      1,
+      3,
+      2,
+      3
+    ],
+    "peak_contexts": 3,
+    "peak_kv_bytes": 1572864,
+    "final_contexts": 0,
+    "final_kv_bytes": 0,
+    "sampled_combined_peak_resident_bytes": 2907938816.0,
+    "sampled_combined_peak_private_bytes": 2878648320.0,
+    "transport_stats": {
+      "connections": 5,
+      "failures": 1,
+      "requests": 1152,
+      "reused_requests": 1147,
+      "setup_us": 23408.600000000002
+    },
+    "scope": "fixed two-step resets, three users on one physical host; no latency SLA or leak/scaling proof",
+    "percentiles": "nearest rank, main Next RPCs only, six samples per user at default rounds",
+    "residual_scope": "client RPC minus authenticated queue and backend wall; includes TLS, framing, scheduling, post-dispatch work; not pure transport",
+    "memory_sampling": {
+      "transport": "quic",
+      "load_sample_count": 437,
+      "observed_load_sample_gap_ms": {
+        "samples": 436,
+        "min": 236.81200000000536,
+        "mean": 256.1467532110092,
+        "p50": 255.29170000000158,
+        "p95": 268.9503000000004,
+        "max": 277.6769000000004
+      }
+    }
+  }
+]

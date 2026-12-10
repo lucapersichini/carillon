@@ -1,0 +1,160 @@
+{
+  "utc": "2026-10-24T08:00:15.9429204Z",
+  "scope": "Read-only local adapter/driver and remote reachability inventory; no authenticated remote hardware inventory or packet-bypass test",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "adapters": [
+    {
+      "Name": "Network Bridge",
+      "InterfaceDescription": "Microsoft Network Adapter Multiplexor Driver",
+      "Status": "Up",
+      "LinkSpeed": "143 Mbps",
+      "DriverVersion": "10.0.26100.1"
+    },
+    {
+      "Name": "Wi-Fi",
+      "InterfaceDescription": "Intel(R) Wi-Fi 6E AX211 160MHz",
+      "Status": "Up",
+      "LinkSpeed": "143 Mbps",
+      "DriverVersion": "24.40.0.4"
+    },
+    {
+      "Name": "Bluetooth Network Connection",
+      "InterfaceDescription": "Bluetooth Device (Personal Area Network)",
+      "Status": "Disconnected",
+      "LinkSpeed": "3 Mbps",
+      "DriverVersion": "10.0.26100.8972"
+    },
+    {
+      "Name": "Ethernet",
+      "InterfaceDescription": "Realtek PCIe GbE Family Controller",
+      "Status": "Disconnected",
+      "LinkSpeed": "0 bps",
+      "DriverVersion": "1168.29.202.2026"
+    },
+    {
+      "Name": "Ethernet 4",
+      "InterfaceDescription": "Windows virtual network adapter",
+      "Status": "Not Present",
+      "LinkSpeed": "0 bps",
+      "DriverVersion": "17.1.29.118"
+    },
+    {
+      "Name": "vEthernet (FSE HostVnic)",
+      "InterfaceDescription": "Hyper-V Virtual Ethernet Container Adapter",
+      "Status": "Up",
+      "LinkSpeed": "10 Gbps",
+      "DriverVersion": null
+    },
+    {
+      "Name": "Windows virtual network adapter",
+      "InterfaceDescription": "Windows virtual network adapter",
+      "Status": "Disconnected",
+      "LinkSpeed": "1 Gbps",
+      "DriverVersion": "2.8.7.0"
+    },
+    {
+      "Name": "virtualized Network Adapter VMnet1",
+      "InterfaceDescription": "virtualized Virtual Ethernet Adapter for VMnet1",
+      "Status": "Up",
+      "LinkSpeed": "100 Mbps",
+      "DriverVersion": "25.0.0.0"
+    },
+    {
+      "Name": "vEthernet (Default Switch)",
+      "InterfaceDescription": "Hyper-V Virtual Ethernet Adapter",
+      "Status": "Up",
+      "LinkSpeed": "10 Gbps",
+      "DriverVersion": null
+    },
+    {
+      "Name": "virtualized Network Adapter VMnet8",
+      "InterfaceDescription": "virtualized Virtual Ethernet Adapter for VMnet8",
+      "Status": "Up",
+      "LinkSpeed": "100 Mbps",
+      "DriverVersion": "25.0.0.0"
+    },
+    {
+      "Name": "Ethernet 3",
+      "InterfaceDescription": "Windows virtual network adapter",
+      "Status": "Disconnected",
+      "LinkSpeed": "100 Mbps",
+      "DriverVersion": "5.11.59.242"
+    },
+    {
+      "Name": "Local Area Connection",
+      "InterfaceDescription": "Windows virtual network adapter",
+      "Status": "Disconnected",
+      "LinkSpeed": "1 Gbps",
+      "DriverVersion": "9.27.0.0"
+    },
+    {
+      "Name": "Windows virtual network adapter",
+      "InterfaceDescription": "Windows virtual network adapter",
+      "Status": "Disconnected",
+      "LinkSpeed": "1 Gbps",
+      "DriverVersion": "2.8.7.0"
+    },
+    {
+      "Name": "Ethernet 5",
+      "InterfaceDescription": "Cisco AnyConnect Secure Mobility Client Virtual Miniport Adapter for Windows x64",
+      "Status": "Not Present",
+      "LinkSpeed": "0 bps",
+      "DriverVersion": "4.7.3045.0"
+    },
+    {
+      "Name": "Ethernet 2",
+      "InterfaceDescription": "Windows virtual network adapter",
+      "Status": "Up",
+      "LinkSpeed": "2 Gbps",
+      "DriverVersion": "16.44.17.166"
+    },
+    {
+      "Name": "Windows virtual network adapter",
+      "InterfaceDescription": "TAP-Windows Adapter V9 #2",
+      "Status": "Disconnected",
+      "LinkSpeed": "1 Gbps",
+      "DriverVersion": "9.27.0.0"
+    },
+    {
+      "Name": "Windows virtual network adapter",
+      "InterfaceDescription": "TAP-Windows Adapter V9",
+      "Status": "Disconnected",
+      "LinkSpeed": "1 Gbps",
+      "DriverVersion": "9.27.0.0"
+    },
+    {
+      "Name": "vEthernet (New Virtual Switch)",
+      "InterfaceDescription": "Hyper-V Virtual Ethernet Adapter #3",
+      "Status": "Up",
+      "LinkSpeed": "143 Mbps",
+      "DriverVersion": "10.0.26100.1"
+    }
+  ],
+  "xdp_ebpf_system_drivers": [],
+  "server_dns": [
+    {
+      "Name": "windows-peer-b",
+      "IPAddress": "203.0.113.20"
+    }
+  ],
+  "winrm": {
+    "ProtocolVersion": "http://schemas.dmtf.org/wbem/wsman/1/wsman.xsd",
+    "ProductVersion": "OS: 0.0.0 SP: 0.0 Stack: 3.0"
+  },
+  "route": [
+    {
+      "InterfaceAlias": "Ethernet 2",
+      "DestinationPrefix": null,
+      "NextHop": null,
+      "IPAddress": "198.51.100.10",
+      "RouteMetric": null
+    },
+    {
+      "InterfaceAlias": "Ethernet 2",
+      "DestinationPrefix": "192.0.2.12/16",
+      "NextHop": "0.0.0.0",
+      "IPAddress": null,
+      "RouteMetric": 0
+    }
+  ]
+}

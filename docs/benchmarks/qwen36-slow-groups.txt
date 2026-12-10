@@ -1,0 +1,55 @@
+
+== PERF-298: scenarios with a slow node 7 of 17
+   a-chat-auto-b      slow [0, 10, 11, 12, 15]  x[1.24, 1.27, 1.21, 1.28, 1.3]
+   a-code-auto        slow [6, 15]  x[1.31, 1.36]
+   w4k-whole-a        slow [0, 3, 10, 11, 15]  x[1.26, 1.3, 1.28, 1.29, 1.28]
+   w4k-win512-b       slow [12]  x[1.26]
+   w16k-whole         slow [5, 6, 8, 13, 14]  x[1.32, 1.29, 1.3, 1.29, 1.3]
+   w16k-win2048       slow [2, 10]  x[1.21, 1.26]
+   w16k-nohead        slow [5, 6, 8, 9, 13, 14]  x[1.33, 1.5, 1.35, 1.58, 1.5, 1.38]
+   times each node was slow: {0: 2, 2: 1, 3: 1, 5: 2, 6: 3, 8: 2, 9: 1, 10: 3, 11: 2, 12: 2, 13: 2, 14: 2, 15: 3}
+   pairs slow together (both, either; 75%% or more): [((0, 11), 2, 2), ((5, 8), 2, 2), ((5, 13), 2, 2), ((5, 14), 2, 2), ((8, 13), 2, 2), ((8, 14), 2, 2), ((13, 14), 2, 2)]
+
+== PERF-302: scenarios with a slow node 11 of 18
+   a-chat-auto        slow [0, 1, 4, 6, 10, 11]  x[1.27, 1.29, 1.34, 1.24, 1.3, 1.32]
+   r4k-nojoin-a       slow [1]  x[1.23]
+   r4k-neither-a      slow [8]  x[1.22]
+   r4k-nohead-a       slow [1, 8, 11]  x[1.28, 1.48, 1.32]
+   r4k-nohead-b       slow [8]  x[1.21]
+   r4k-norows-b       slow [5]  x[1.33]
+   r4k-nojoin-b       slow [3]  x[1.21]
+   r4k-on-b           slow [6, 9, 15]  x[1.23, 1.28, 1.31]
+   l16k-on            slow [2, 3, 5]  x[1.29, 1.47, 1.84]
+   l16k-neither       slow [1, 11]  x[1.29, 1.25]
+   l16k-nohead        slow [5, 8]  x[1.25, 1.22]
+   times each node was slow: {0: 1, 1: 4, 2: 1, 3: 2, 4: 1, 5: 3, 6: 2, 8: 4, 9: 1, 10: 1, 11: 3, 15: 1}
+   pairs slow together (both, either; 75%% or more): [((1, 11), 3, 4)]
+
+== PERF-303: scenarios with a slow node 1 of 18
+   f-parts2-on-b      slow [2]  x[1.25]
+   times each node was slow: {2: 1}
+   pairs slow together (both, either; 75%% or more): []
+
+== PERF-305: scenarios with a slow node 2 of 12
+   r-parts4-a         slow [3, 5, 6, 8, 12, 13, 14, 15]  x[1.23, 1.21, 1.23, 1.24, 1.21, 1.25, 1.21, 1.2]
+   a-prose-auto       slow [0, 4, 8]  x[1.22, 1.3, 1.46]
+   times each node was slow: {0: 1, 3: 1, 4: 1, 5: 1, 6: 1, 8: 2, 12: 1, 13: 1, 14: 1, 15: 1}
+   pairs slow together (both, either; 75%% or more): []
+
+== PERF-306: scenarios with a slow node 3 of 21
+   a-code-old-2       slow [0, 1, 11, 13, 15]  x[1.47, 1.48, 1.49, 1.48, 1.48]
+   a-prose-old-1      slow [9]  x[1.2]
+   r-parts2-old-2     slow [4, 7]  x[1.29, 1.28]
+   times each node was slow: {0: 1, 1: 1, 4: 1, 7: 1, 9: 1, 11: 1, 13: 1, 15: 1}
+   pairs slow together (both, either; 75%% or more): []
+
+== PERF-307: scenarios with a slow node 1 of 11
+   a-chat-early-2     slow [8]  x[1.21]
+   times each node was slow: {8: 1}
+   pairs slow together (both, either; 75%% or more): []
+
+== PERF-309: scenarios with a slow node 2 of 15
+   a-chat-pin-1       slow [4, 5]  x[1.43, 1.41]
+   a-chat-free-7      slow [4, 5]  x[1.26, 1.23]
+   times each node was slow: {4: 2, 5: 2}
+   pairs slow together (both, either; 75%% or more): [((4, 5), 2, 2)]

@@ -1,0 +1,16 @@
+# Text is stored and checked out with LF; Windows launchers keep CRLF.
+* text=auto eol=lf
+*.cmd text eol=crlf
+# Files whose bytes are pinned by a recorded hash, or that are evidence kept byte for byte.
+docs/benchmarks/qwen36-streamed-reference.py -text
+apps/mesh-peer/examples/multi_support/dispatch.rs -text
+
+# Hashed JSONL evidence must survive Windows checkout unchanged.
+# Unhashed structured metadata uses canonical LF for portable text diffs.
+docs/benchmarks/hyperv-lab-results/** text eol=lf
+docs/benchmarks/hyperv-lab-results/*.jsonl -text
+docs/benchmarks/hyperv-lab-results/*.stderr -text
+docs/benchmarks/hyperv-lab-first-tls-samples.jsonl -text
+
+# The tiny random Nemotron-H checkpoint and the reference outputs of the model's own code: the Rust adapter is checked against these bytes.
+crates/mesh-model/tests/data/nemotron-tiny/* -text

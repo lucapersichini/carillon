@@ -1,0 +1,39 @@
+{
+  "reports": [
+    {
+      "case": "catalog-mismatch",
+      "seconds": 0.0873451000006753,
+      "exit_code": 2,
+      "stdout_empty": true,
+      "error": "remote model mismatch"
+    },
+    {
+      "case": "untrusted-certificate",
+      "seconds": 0.03808570000001055,
+      "exit_code": 2,
+      "stdout_empty": true,
+      "error": "received fatal alert: DecryptError"
+    },
+    {
+      "case": "missing-remote-weights",
+      "seconds": 0.10455399999955262,
+      "exit_code": 2,
+      "stdout_empty": true,
+      "error": "remote expert error 1"
+    },
+    {
+      "case": "disconnected-peer",
+      "seconds": 2.032926400001088,
+      "exit_code": 2,
+      "stdout_empty": true,
+      "error": "connection timed out"
+    },
+    {
+      "case": "silent-peer-timeout",
+      "seconds": 2.0387793999998394,
+      "exit_code": 2,
+      "stdout_empty": true,
+      "error": "A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond. (os error 10060)"
+    }
+  ]
+}

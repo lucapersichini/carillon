@@ -1,0 +1,68 @@
+PERF-349, 2026-12-05. One laptop (13th Gen Intel Core i7-1355U, 32 GB, Windows 11), node processes over loopback, harness qwen36-node-files-local.py.
+The random checkpoint has the names and shapes of qwen36-standin.py (4 layers, 16 heads, 2 key/value heads, experts of width 512, vocabulary 4,096, a draft head) and was written with numpy alone, because this PC had no torch
+for that script: other random values, same sizes. Every ring: --wire int4, --busy-poll 0, --no-placement. The request: 200 random tokens appended, 48 written.
+"takes requests after": from the first process started to node 0's line; it varies with the system's file cache and is NOT a measure of loading.
+
+== the last run, every size (all ring starts answered)
+
+files of 16 nodes: 2.17 GB
+files written for 2 nodes: 0.93 GB
+ring of 2: 48 tokens (48 different ones), first [157, 1984, 1749, 394, 1384, 3388]
+  its own files : takes requests after   8.7 s; node 0: reading its share from 1 of the files in files-2
+  the files of 16: takes requests after  10.7 s; node 0: reading its share from 8 of the files in files-16
+  the same tokens: yes
+files written for 4 nodes: 1.11 GB
+ring of 4: 48 tokens (45 different ones), first [475, 1198, 711, 768, 3417, 2798]
+  its own files : takes requests after   5.5 s; node 0: reading its share from 1 of the files in files-4
+  the files of 16: takes requests after   6.2 s; node 0: reading its share from 4 of the files in files-16
+  the same tokens: yes
+files written for 8 nodes: 1.46 GB
+ring of 8: 48 tokens (48 different ones), first [1270, 1908, 1014, 285, 3809, 4029]
+  its own files : takes requests after   9.2 s; node 0: reading its share from 1 of the files in files-8
+  the files of 16: takes requests after  10.4 s; node 0: reading its share from 2 of the files in files-16
+  the same tokens: yes
+ring of 16: 48 tokens (47 different ones), first [1270, 1908, 1014, 3158, 2804, 1710]
+  its own files : takes requests after  15.4 s; node 0: reading its share from 1 of the files in files-16
+all sizes write the same tokens from the files of 16
+
+== every ring started that day with this harness (or a loop of it), in order
+
+A  sizes 2: own ok, from 16 ok. (Size 4 did not start: its conversation port fell in a range Windows reserves; ports changed afterwards. Not counted.)
+B  all sizes: 2 own, 2 from 16, 4 own, 4 from 16 ok; 8 OWN ENDED (connection reset; the nodes' logs were not kept)
+C  size 8: own ok, from 16 ok
+D  all sizes: 2 and 4 ok; 8 OWN ENDED at the first request, 0 tokens (below)
+E  size 8, files written once, 4 turns of own and from 16: 8 starts ok
+F  size 8, files written anew, 3 times own and from 16: 6 starts ok
+G  sizes 2, 4, 8: 2 OWN ENDED at the first request, 0 tokens (below)
+H  the last run above: 7 starts ok
+Together 36 starts: 16 from the files of 16, none ended; 20 from files written for the size, 3 ended. All three came in a run right after those files had been written. Cause NOT found. The change under test reads files
+and does not touch the network code; the earlier build was NOT run under the same conditions.
+
+== D, ring of 8 (node 0 and part of node 1; the others the same message)
+
+after 0 tokens the ring answered {'error': 'ConnectionResetError'}
+node 0 (exit 1): invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer"))
+  LinkStats { sent: 4101, delivered: 4100, retransmitted: 143, duplicates: 144, ahead: 0, rejected: 0, acks_alone: 144 }
+  LinkStats { sent: 4043, delivered: 4042, retransmitted: 126, duplicates: 154, ahead: 0, rejected: 0, acks_alone: 154 }
+  LinkStats { sent: 3582, delivered: 3581, retransmitted: 186, duplicates: 229, ahead: 0, rejected: 0, acks_alone: 229 }
+  LinkStats { sent: 4098, delivered: 4098, retransmitted: 172, duplicates: 330, ahead: 0, rejected: 0 }
+node 1 (exit 1): the same message
+  LinkStats { sent: 4100, delivered: 4099, retransmitted: 144, duplicates: 64, ahead: 0, rejected: 0, acks_alone: 64 }
+
+== G, ring of 2
+
+node 0: its links greeted their partners in 0.1 s
+node 0: wire int4 by the butterfly, reading ahead on, busy polling off, attention whole, its cache int8
+node 0: the ring of 2 is complete (waited 0 s)
+node 0: rounds timed in 9.1 s: a token alone 11.7 ms; 1 draft(s): one message (22.4 ms), 2 draft(s): one message (24.5 ms), 3 draft(s): one message (68.7 ms); a draft costs 0.91 of a token
+node 0: the conversation takes requests
+node 0: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer"))
+  LinkStats { sent: 4184, delivered: 4183, retransmitted: 96, duplicates: 408, ahead: 0, rejected: 0, acks_alone: 413 }
+node 1: the same message
+  LinkStats { sent: 4183, delivered: 4182, retransmitted: 408, duplicates: 16, ahead: 1, rejected: 0 }
+
+== tests
+
+cargo test --release -p mesh-model --test qwen36_ring: 46 passed (the_files_of_a_finer_ring_make_up_the_nodes_of_a_coarser_one among them: on the tiny test checkpoint, files of 8 and of 4 nodes joined into the files of 4, 2
+and 1 are byte for byte the files written for those sizes, with the embedding table whole or split and the full attention split or whole).
+cargo test --release -p mesh-engine --lib --tests --features bf16-cpu: 250 passed.

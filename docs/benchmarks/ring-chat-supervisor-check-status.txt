@@ -1,0 +1,82 @@
+(The screen's own lines below were Italian when this check ran; they are translated here. The numbers are unchanged.)
+      a ring of 4 stands
+ok    the interface finds the supervisor by itself and shows its ring and PCs ({'state': 'ready', 'checked_s_ago': 0.0, 'answer_ms': 45.8, 'words': None, 'reconnections': 0})
+ok    two turns of pi, the second reading only what is new (reused 1517 of 1533)
+ok    /ring shows the ring and the PCs
+      | Ring        ready: ring no. 2 of 4 nodes
+      | PCs         4 heard of 4 listed; pc-0 decides
+      |             pc-0 (this PC): place 0, ready, 16 files, memory 154 MB, messages sent 1.452, resent 4
+      |             pc-3 127.0.0.1: place 1, ready, 8 files, memory 154 MB, messages sent 1.452, resent 0
+      |             pc-1 127.0.0.1: place 2, ready, 8 files, memory 154 MB, messages sent 1.452, resent 4
+      |             pc-2 127.0.0.1: place 3, ready, 8 files, memory 154 MB, messages sent 1.452, resent 6
+ok    every node of the ring says its memory and its links, and the screen shows them ([{'drafts': 0, 'drafts_taken': 0, 'links_resent': 4, 'links_sent': 1452, 'memory_mb': 154}, {'drafts': 0, 'drafts_taken': 0, 'links_resent': 0, 'links_sent': 1452, 'memory_mb': 154}, {'drafts': 0, 'drafts_taken': 0, 'links_resent': 4, 'links_sent': 1452, 'memory_mb': 154}, {'drafts': 0, 'drafts_taken': 0, 'links_resent': 6, 'links_sent': 1452, 'memory_mb': 154}]
+      | Nodes       4 of 4 have said their state
+      |             memory 154 MB
+      |             messages sent 5.808, resent 14 (0.24% of those sent); most: pc-2 (6)
+      |             drafts: none read yet)
+      | Nodes       4 of 4 have said their state
+      |             memory 154 MB
+      |             messages sent 5.808, resent 14 (0.24% of those sent); most: pc-2 (6)
+      |             drafts: none read yet
+      # Model scope: qwen3.6-35b-a3b (Ctrl+P to cycle)
+      #  ▀▀█  v1.7.0
+      #  █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more
+      #  Press ctrl+o to show full startup help and loaded resources.
+      #  Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.
+      # [Extensions]
+      #   approve.ts, ring_screen.ts
+      #  Warning: fd not found. Offline mode enabled, skipping download.
+      #  Warning: ripgrep not found. Offline mode enabled, skipping download.
+      # Ring - administration
+      # Ring        ready: ring no. 2 of 4 nodes
+      # Now         free
+      # Waiting     no request
+      # Context     1.557 of 262.144 tokens (0.6%) [....................]
+      # PCs         4 heard of 4 listed; pc-0 decides
+      #             pc-0 (this PC): place 0, ready, 16 files, memory 154 MB, messages sent 1.452, resent 4
+      #             pc-3 127.0.0.1: place 1, ready, 8 files, memory 154 MB, messages sent 1.452, resent 0
+      #             pc-1 127.0.0.1: place 2, ready, 8 files, memory 154 MB, messages sent 1.452, resent 4
+      #             pc-2 127.0.0.1: place 3, ready, 8 files, memory 154 MB, messages sent 1.452, resent 6
+      # Nodes       4 of 4 have said their state
+      #             memory 154 MB
+      #             messages sent 5.808, resent 14 (0.24% of those sent); most: pc-2 (6)
+      #             drafts: none read yet
+      # Last        stopped at the token limit, 1.6 s ago, took 0.2 s
+      #             request of 1,533 tokens: 1,517 already in the ring, 16 read, 24 written
+      #             reads -, writes 159 tokens/s, first token after 0.0 s
+      # Average     last 2: reads 2.699 tokens/s, writes 169 tokens/s, first token 0.3 s (middle value)
+      # Total       in 3.7 s: 2 requests (0 interrupted, 0 failed, 0 too long)
+      #             tokens read 1.509, reused 1.517, written 48
+      # Saves       0 usable of 4 names; made 0, failed 0, resumed 0
+      # Faults      0; connections to the ring made again: 0
+      # r restart the conversation   s save now   esc closes
+      # D:\mesh-moe-scratch\stats-check\tmpgjfgn7es\project
+      # 0.0%/262k (auto)                                                                qwen3.6-35b-a3b • thinking off
+      > conversation of 1557 tokens saved to the nodes' disks (asked on the administration screen), 0.0 s
+ok    saved now, a file on every PC of the ring ({'ok': True, 'seconds': 0.2, 'tokens': 1557}; files on [0, 1, 2, 3])
+      a ring of 2 stands without pc-2
+      > saved conversation of 1557 tokens not taken back: no saved conversation of that name here: The system cannot find the file specified. (os error 2)
+ok    after a PC was lost with nothing asked, the next request is answered at the first try (failed 0; ['the ring closed the connection while nothing was asked of it'])
+ok    it read from the beginning: a ring of 2 has nothing of a ring of 4 (reused 0; taken back 0)
+ok    a PC lost while the ring writes: the caller is told (HTTP 502; {'error': {'message': 'the ring failed: the ring ended before the answer was complete; ask again on a new connection: a ring is formed on the PCs that are there', 'type': 'api_error', 'code': None}})
+ok    and nothing is believed held
+ok    the request after it waits for the next ring and is answered (states seen meanwhile: ['busy', 'forming', 'none', 'ready']; lines that kept the stream: 53)
+      node files copied between the loss and that answer (both PCs of a pair were gone): 8
+      a ring of 4 stands
+      > saved conversation of 1557 tokens not taken back: the nodes' files are not of one saving, or another node could not read its own: nothing was loaded
+ok    after the ring grew again with nothing asked, the next request is answered at the first try (failed 1 (were 1), failures counted 3 (were 2); reused 0 of 1614, taken back 0)
+      no ring stands: the first PC is alone
+ok    /ring says there is no ring, and why
+      | Ring        there is none: a request waits 2 minutes, then fails
+      |             PC pc-1 of the ring is not heard
+      | PCs         1 heard of 4 listed; pc-0 decides
+      |             pc-0 (this PC): outside the ring, 16 files
+      |             pc-3 127.0.0.1: outside the ring, not heard for 14 s, 16 files
+      |             pc-1 127.0.0.1: outside the ring, not heard for 15 s, 8 files
+      |             pc-2 127.0.0.1: outside the ring, not heard for 15 s, 9 files, 7 missing
+ok    a request is told there is none, its stream kept while it waits (data: {"error": {"message": "the ring failed: there is no ring to ask: PC pc-1 of the ring is not heard", "type": "api_error"}})
+      a ring of 4 stands
+      > saved conversation of 1557 tokens not taken back: the nodes' files are not of one saving, or another node could not read its own: nothing was loaded
+ok    and with the PCs back a request is answered
+ok    no node is left behind
+15 of 15 checks passed

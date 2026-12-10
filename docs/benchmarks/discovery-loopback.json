@@ -1,0 +1,338 @@
+{
+  "utc": "2026-10-22T08:09:32.7015481Z",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+  "ram_bytes": 34029125632,
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "rust": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "profile": "release",
+  "backend": "reference-rust-f32",
+  "quantization": "none",
+  "network": "loopback; four persistent DHT processes plus one fresh requester per command; separate TLS inference process",
+  "topology": "D -> B -> A <- C <- E; E bootstraps only C",
+  "libp2p": "0.57.1; kad0.49.0; TCP/Noise/Yamux",
+  "experts": 16,
+  "top_k": 2,
+  "input_size": 8,
+  "hidden_size": 16,
+  "seed": 42,
+  "provider_ttl_seconds": 60,
+  "requester_ttl_seconds": 10,
+  "storage_inventory": [
+    {
+      "FriendlyName": "NVMe 2400A NVMe Micron 512GB",
+      "MediaType": "SSD",
+      "BusType": "NVMe"
+    },
+    {
+      "FriendlyName": "KIOXIA-E XCERIA SATA SSD",
+      "MediaType": "SSD",
+      "BusType": "USB"
+    }
+  ],
+  "page_cache": "uncontrolled",
+  "lookup_p50_us": 24544.4,
+  "lookup_p95_us": 38954.299999999996,
+  "max_abs_error": 0.0,
+  "lookups": [
+    {
+      "command": "dht-lookup",
+      "expert": 0,
+      "provider_count": 1,
+      "claims": [
+        {
+          "node_id": "12D3KooWNTvGhdN9fXMWvTZDN9LgYz6CsnnJe2Fy6PcayfTn2DWU",
+          "tls_id": "35ca00af66da1d67c096b65719bf16c77302d2a6a84fc7b225ad3dde23f5b8a3",
+          "inference_address": "127.0.0.1:60714",
+          "expires_at": 1792656627
+        }
+      ],
+      "lookup_us": 38669.700000000004,
+      "stats": {
+        "queries": 2,
+        "query_errors": 0,
+        "publications": 0,
+        "rejected_records": 0,
+        "connections": 4
+      }
+    },
+    {
+      "command": "dht-lookup",
+      "expert": 0,
+      "provider_count": 1,
+      "claims": [
+        {
+          "node_id": "12D3KooWNTvGhdN9fXMWvTZDN9LgYz6CsnnJe2Fy6PcayfTn2DWU",
+          "tls_id": "35ca00af66da1d67c096b65719bf16c77302d2a6a84fc7b225ad3dde23f5b8a3",
+          "inference_address": "127.0.0.1:60714",
+          "expires_at": 1792656627
+        }
+      ],
+      "lookup_us": 38954.299999999996,
+      "stats": {
+        "queries": 2,
+        "query_errors": 0,
+        "publications": 0,
+        "rejected_records": 0,
+        "connections": 4
+      }
+    },
+    {
+      "command": "dht-lookup",
+      "expert": 0,
+      "provider_count": 1,
+      "claims": [
+        {
+          "node_id": "12D3KooWNTvGhdN9fXMWvTZDN9LgYz6CsnnJe2Fy6PcayfTn2DWU",
+          "tls_id": "35ca00af66da1d67c096b65719bf16c77302d2a6a84fc7b225ad3dde23f5b8a3",
+          "inference_address": "127.0.0.1:60714",
+          "expires_at": 1792656627
+        }
+      ],
+      "lookup_us": 24589.8,
+      "stats": {
+        "queries": 2,
+        "query_errors": 0,
+        "publications": 0,
+        "rejected_records": 0,
+        "connections": 4
+      }
+    },
+    {
+      "command": "dht-lookup",
+      "expert": 0,
+      "provider_count": 1,
+      "claims": [
+        {
+          "node_id": "12D3KooWNTvGhdN9fXMWvTZDN9LgYz6CsnnJe2Fy6PcayfTn2DWU",
+          "tls_id": "35ca00af66da1d67c096b65719bf16c77302d2a6a84fc7b225ad3dde23f5b8a3",
+          "inference_address": "127.0.0.1:60714",
+          "expires_at": 1792656627
+        }
+      ],
+      "lookup_us": 21487,
+      "stats": {
+        "queries": 2,
+        "query_errors": 0,
+        "publications": 0,
+        "rejected_records": 0,
+        "connections": 4
+      }
+    },
+    {
+      "command": "dht-lookup",
+      "expert": 0,
+      "provider_count": 1,
+      "claims": [
+        {
+          "node_id": "12D3KooWNTvGhdN9fXMWvTZDN9LgYz6CsnnJe2Fy6PcayfTn2DWU",
+          "tls_id": "35ca00af66da1d67c096b65719bf16c77302d2a6a84fc7b225ad3dde23f5b8a3",
+          "inference_address": "127.0.0.1:60714",
+          "expires_at": 1792656627
+        }
+      ],
+      "lookup_us": 21934.8,
+      "stats": {
+        "queries": 2,
+        "query_errors": 0,
+        "publications": 0,
+        "rejected_records": 0,
+        "connections": 4
+      }
+    },
+    {
+      "command": "dht-lookup",
+      "expert": 0,
+      "provider_count": 1,
+      "claims": [
+        {
+          "node_id": "12D3KooWNTvGhdN9fXMWvTZDN9LgYz6CsnnJe2Fy6PcayfTn2DWU",
+          "tls_id": "35ca00af66da1d67c096b65719bf16c77302d2a6a84fc7b225ad3dde23f5b8a3",
+          "inference_address": "127.0.0.1:60714",
+          "expires_at": 1792656627
+        }
+      ],
+      "lookup_us": 19827.399999999998,
+      "stats": {
+        "queries": 2,
+        "query_errors": 0,
+        "publications": 0,
+        "rejected_records": 0,
+        "connections": 4
+      }
+    },
+    {
+      "command": "dht-lookup",
+      "expert": 0,
+      "provider_count": 1,
+      "claims": [
+        {
+          "node_id": "12D3KooWNTvGhdN9fXMWvTZDN9LgYz6CsnnJe2Fy6PcayfTn2DWU",
+          "tls_id": "35ca00af66da1d67c096b65719bf16c77302d2a6a84fc7b225ad3dde23f5b8a3",
+          "inference_address": "127.0.0.1:60714",
+          "expires_at": 1792656627
+        }
+      ],
+      "lookup_us": 24544.4,
+      "stats": {
+        "queries": 2,
+        "query_errors": 0,
+        "publications": 0,
+        "rejected_records": 0,
+        "connections": 4
+      }
+    },
+    {
+      "command": "dht-lookup",
+      "expert": 0,
+      "provider_count": 1,
+      "claims": [
+        {
+          "node_id": "12D3KooWNTvGhdN9fXMWvTZDN9LgYz6CsnnJe2Fy6PcayfTn2DWU",
+          "tls_id": "35ca00af66da1d67c096b65719bf16c77302d2a6a84fc7b225ad3dde23f5b8a3",
+          "inference_address": "127.0.0.1:60714",
+          "expires_at": 1792656627
+        }
+      ],
+      "lookup_us": 27944,
+      "stats": {
+        "queries": 2,
+        "query_errors": 0,
+        "publications": 0,
+        "rejected_records": 0,
+        "connections": 4
+      }
+    },
+    {
+      "command": "dht-lookup",
+      "expert": 0,
+      "provider_count": 1,
+      "claims": [
+        {
+          "node_id": "12D3KooWNTvGhdN9fXMWvTZDN9LgYz6CsnnJe2Fy6PcayfTn2DWU",
+          "tls_id": "35ca00af66da1d67c096b65719bf16c77302d2a6a84fc7b225ad3dde23f5b8a3",
+          "inference_address": "127.0.0.1:60714",
+          "expires_at": 1792656627
+        }
+      ],
+      "lookup_us": 23899.8,
+      "stats": {
+        "queries": 2,
+        "query_errors": 0,
+        "publications": 0,
+        "rejected_records": 0,
+        "connections": 4
+      }
+    },
+    {
+      "command": "dht-lookup",
+      "expert": 0,
+      "provider_count": 1,
+      "claims": [
+        {
+          "node_id": "12D3KooWNTvGhdN9fXMWvTZDN9LgYz6CsnnJe2Fy6PcayfTn2DWU",
+          "tls_id": "35ca00af66da1d67c096b65719bf16c77302d2a6a84fc7b225ad3dde23f5b8a3",
+          "inference_address": "127.0.0.1:60714",
+          "expires_at": 1792656627
+        }
+      ],
+      "lookup_us": 32194.6,
+      "stats": {
+        "queries": 2,
+        "query_errors": 0,
+        "publications": 0,
+        "rejected_records": 0,
+        "connections": 4
+      }
+    }
+  ],
+  "inferences": [
+    {
+      "command": "dht-infer",
+      "provider": "12D3KooWNTvGhdN9fXMWvTZDN9LgYz6CsnnJe2Fy6PcayfTn2DWU",
+      "lookup_us": 23017.5,
+      "inference_us": 12146.8,
+      "remote_experts": 2,
+      "cache": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "output": [
+        -0.06668447,
+        -0.058249854,
+        0.04880894,
+        0.04680996,
+        0.05035112,
+        0.025947172,
+        0.00012818631,
+        -0.02094329
+      ]
+    },
+    {
+      "command": "dht-infer",
+      "provider": "12D3KooWNTvGhdN9fXMWvTZDN9LgYz6CsnnJe2Fy6PcayfTn2DWU",
+      "lookup_us": 39574.1,
+      "inference_us": 14797,
+      "remote_experts": 2,
+      "cache": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "output": [
+        -0.06668447,
+        -0.058249854,
+        0.04880894,
+        0.04680996,
+        0.05035112,
+        0.025947172,
+        0.00012818631,
+        -0.02094329
+      ]
+    },
+    {
+      "command": "dht-infer",
+      "provider": "12D3KooWNTvGhdN9fXMWvTZDN9LgYz6CsnnJe2Fy6PcayfTn2DWU",
+      "lookup_us": 19301.100000000002,
+      "inference_us": 13719.5,
+      "remote_experts": 2,
+      "cache": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "output": [
+        -0.06668447,
+        -0.058249854,
+        0.04880894,
+        0.04680996,
+        0.05035112,
+        0.025947172,
+        0.00012818631,
+        -0.02094329
+      ]
+    }
+  ],
+  "disconnected_failure_ms": 4191.7632,
+  "disconnected_exit": 2,
+  "control_traffic_bytes": null,
+  "rss_bytes": null
+}

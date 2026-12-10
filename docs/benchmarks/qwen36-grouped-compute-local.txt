@@ -1,0 +1,90 @@
+PERF-316, one node (qwen36-node-read --users --wire-int4 --reps 3 --threads 2 --tokens 512) of the stand-in of 8 layers at the real widths with 16 experts, sums answered with zeros, Windows laptop (i7-1355U, AVX-VNNI: the kernel
+meets 2 inputs a pass over a block); "before" is the commit before this change, "after" this change; alternated, three runs each; another job on the same laptop used about 6 cores throughout.
+
+best of the three runs of each build (computing a row, ms):
+ 2 users in  1 part(s): computing 2.210 -> 1.678 (-24%)  mixer 1.257 -> 0.907 (-28%)  experts 0.953 -> 0.771
+ 2 users in  2 part(s): computing 2.483 -> 2.465 (-1%)  mixer 1.478 -> 1.438 (-3%)  experts 1.005 -> 1.027
+ 4 users in  1 part(s): computing 1.627 -> 1.350 (-17%)  mixer 0.924 -> 0.712 (-23%)  experts 0.703 -> 0.637
+ 4 users in  2 part(s): computing 1.712 -> 1.713 (+0%)  mixer 0.980 -> 0.908 (-7%)  experts 0.731 -> 0.804
+ 4 users in  4 part(s): computing 2.232 -> 2.213 (-1%)  mixer 1.300 -> 1.281 (-1%)  experts 0.932 -> 0.932
+ 8 users in  1 part(s): computing 1.286 -> 1.251 (-3%)  mixer 0.732 -> 0.664 (-9%)  experts 0.554 -> 0.587
+ 8 users in  2 part(s): computing 1.584 -> 1.486 (-6%)  mixer 0.901 -> 0.784 (-13%)  experts 0.683 -> 0.697
+ 8 users in  8 part(s): computing 2.170 -> 2.219 (+2%)  mixer 1.248 -> 1.288 (+3%)  experts 0.890 -> 0.931
+16 users in  1 part(s): computing 1.302 -> 1.095 (-16%)  mixer 0.754 -> 0.577 (-23%)  experts 0.547 -> 0.518
+16 users in  2 part(s): computing 1.378 -> 1.198 (-13%)  mixer 0.784 -> 0.620 (-21%)  experts 0.594 -> 0.579
+16 users in 16 part(s): computing 2.087 -> 2.143 (+3%)  mixer 1.232 -> 1.246 (+1%)  experts 0.856 -> 0.898
+
+every run:
+== before run 1
+ 2 conversations in  2 part(s): computing 3.113 ms a row (mixer 1.902, experts 1.210)
+ 2 conversations in  1 part(s): computing 2.357 ms a row (mixer 1.350, experts 1.007)
+ 4 conversations in  4 part(s): computing 2.232 ms a row (mixer 1.300, experts 0.932)
+ 4 conversations in  2 part(s): computing 1.726 ms a row (mixer 0.991, experts 0.735)
+ 4 conversations in  1 part(s): computing 1.708 ms a row (mixer 0.977, experts 0.731)
+ 8 conversations in  8 part(s): computing 2.354 ms a row (mixer 1.367, experts 0.987)
+ 8 conversations in  2 part(s): computing 1.584 ms a row (mixer 0.901, experts 0.683)
+ 8 conversations in  1 part(s): computing 1.286 ms a row (mixer 0.732, experts 0.554)
+16 conversations in 16 part(s): computing 2.130 ms a row (mixer 1.248, experts 0.882)
+16 conversations in  2 part(s): computing 1.378 ms a row (mixer 0.784, experts 0.594)
+16 conversations in  1 part(s): computing 1.302 ms a row (mixer 0.754, experts 0.547)
+== after run 1
+ 2 conversations in  2 part(s): computing 3.186 ms a row (mixer 1.901, experts 1.285)
+ 2 conversations in  1 part(s): computing 2.215 ms a row (mixer 1.206, experts 1.009)
+ 4 conversations in  4 part(s): computing 2.271 ms a row (mixer 1.307, experts 0.964)
+ 4 conversations in  2 part(s): computing 1.713 ms a row (mixer 0.908, experts 0.804)
+ 4 conversations in  1 part(s): computing 1.350 ms a row (mixer 0.712, experts 0.637)
+ 8 conversations in  8 part(s): computing 2.293 ms a row (mixer 1.328, experts 0.965)
+ 8 conversations in  2 part(s): computing 1.578 ms a row (mixer 0.838, experts 0.740)
+ 8 conversations in  1 part(s): computing 1.348 ms a row (mixer 0.705, experts 0.643)
+16 conversations in 16 part(s): computing 2.143 ms a row (mixer 1.246, experts 0.898)
+16 conversations in  2 part(s): computing 1.198 ms a row (mixer 0.620, experts 0.579)
+16 conversations in  1 part(s): computing 1.202 ms a row (mixer 0.635, experts 0.567)
+== before run 2
+ 2 conversations in  2 part(s): computing 2.792 ms a row (mixer 1.683, experts 1.109)
+ 2 conversations in  1 part(s): computing 2.457 ms a row (mixer 1.388, experts 1.069)
+ 4 conversations in  4 part(s): computing 2.355 ms a row (mixer 1.392, experts 0.963)
+ 4 conversations in  2 part(s): computing 1.712 ms a row (mixer 0.980, experts 0.731)
+ 4 conversations in  1 part(s): computing 1.627 ms a row (mixer 0.924, experts 0.703)
+ 8 conversations in  8 part(s): computing 2.170 ms a row (mixer 1.248, experts 0.923)
+ 8 conversations in  2 part(s): computing 1.632 ms a row (mixer 0.927, experts 0.704)
+ 8 conversations in  1 part(s): computing 1.499 ms a row (mixer 0.862, experts 0.637)
+16 conversations in 16 part(s): computing 2.098 ms a row (mixer 1.235, experts 0.863)
+16 conversations in  2 part(s): computing 1.434 ms a row (mixer 0.823, experts 0.611)
+16 conversations in  1 part(s): computing 1.348 ms a row (mixer 0.767, experts 0.581)
+== after run 2
+ 2 conversations in  2 part(s): computing 2.561 ms a row (mixer 1.483, experts 1.078)
+ 2 conversations in  1 part(s): computing 1.678 ms a row (mixer 0.907, experts 0.771)
+ 4 conversations in  4 part(s): computing 2.213 ms a row (mixer 1.281, experts 0.932)
+ 4 conversations in  2 part(s): computing 1.852 ms a row (mixer 0.995, experts 0.857)
+ 4 conversations in  1 part(s): computing 1.540 ms a row (mixer 0.817, experts 0.722)
+ 8 conversations in  8 part(s): computing 2.219 ms a row (mixer 1.288, experts 0.931)
+ 8 conversations in  2 part(s): computing 1.491 ms a row (mixer 0.784, experts 0.707)
+ 8 conversations in  1 part(s): computing 1.251 ms a row (mixer 0.664, experts 0.587)
+16 conversations in 16 part(s): computing 2.210 ms a row (mixer 1.272, experts 0.938)
+16 conversations in  2 part(s): computing 1.216 ms a row (mixer 0.627, experts 0.589)
+16 conversations in  1 part(s): computing 1.095 ms a row (mixer 0.577, experts 0.518)
+== before run 3
+ 2 conversations in  2 part(s): computing 2.483 ms a row (mixer 1.478, experts 1.005)
+ 2 conversations in  1 part(s): computing 2.210 ms a row (mixer 1.257, experts 0.953)
+ 4 conversations in  4 part(s): computing 2.338 ms a row (mixer 1.372, experts 0.966)
+ 4 conversations in  2 part(s): computing 1.772 ms a row (mixer 0.997, experts 0.775)
+ 4 conversations in  1 part(s): computing 1.651 ms a row (mixer 0.947, experts 0.704)
+ 8 conversations in  8 part(s): computing 2.174 ms a row (mixer 1.284, experts 0.890)
+ 8 conversations in  2 part(s): computing 1.651 ms a row (mixer 0.962, experts 0.689)
+ 8 conversations in  1 part(s): computing 1.509 ms a row (mixer 0.870, experts 0.639)
+16 conversations in 16 part(s): computing 2.087 ms a row (mixer 1.232, experts 0.856)
+16 conversations in  2 part(s): computing 1.504 ms a row (mixer 0.870, experts 0.634)
+16 conversations in  1 part(s): computing 1.413 ms a row (mixer 0.837, experts 0.576)
+== after run 3
+ 2 conversations in  2 part(s): computing 2.465 ms a row (mixer 1.438, experts 1.027)
+ 2 conversations in  1 part(s): computing 1.836 ms a row (mixer 0.997, experts 0.838)
+ 4 conversations in  4 part(s): computing 2.575 ms a row (mixer 1.470, experts 1.105)
+ 4 conversations in  2 part(s): computing 1.778 ms a row (mixer 0.931, experts 0.847)
+ 4 conversations in  1 part(s): computing 1.575 ms a row (mixer 0.840, experts 0.735)
+ 8 conversations in  8 part(s): computing 2.231 ms a row (mixer 1.298, experts 0.933)
+ 8 conversations in  2 part(s): computing 1.486 ms a row (mixer 0.789, experts 0.697)
+ 8 conversations in  1 part(s): computing 1.292 ms a row (mixer 0.695, experts 0.597)
+16 conversations in 16 part(s): computing 2.600 ms a row (mixer 1.483, experts 1.117)
+16 conversations in  2 part(s): computing 1.811 ms a row (mixer 0.930, experts 0.881)
+16 conversations in  1 part(s): computing 1.285 ms a row (mixer 0.686, experts 0.600)
+done

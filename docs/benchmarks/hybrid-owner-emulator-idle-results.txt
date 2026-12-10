@@ -1,0 +1,230 @@
+Hybrid owner emulator, third round repeated on an idle laptop (2026-11-18): the same two scenarios, the same test binary built from the committed source (87adaf5), run again when the machine was quiet (PERF-176).
+Same method as hybrid-owner-emulator-measured-results.txt (one process pinned to logical CPU 0 at high priority, configurations in turns, 8 rounds, best of the rounds kept; the measured scenario first, the random one right after).
+Commands: cargo test --release -p mesh-engine --lib -- hybrid_emulator::hybrid_owner_emulator_measured --exact --ignored --nocapture
+          cargo test --release -p mesh-engine --lib -- hybrid_emulator::hybrid_owner_emulator --exact --ignored --nocapture   (run from the test binary, pinned)
+MACHINE STATE: before the run the total CPU load was below 15 percent for 4 samples in a row (Visual Studio and MSBuild, which had kept the earlier run at 100 percent, were quiet); during the run the other 11 logical processors averaged 9 percent
+(2 to 34 percent in 8-second samples, the sampler's own work included). The two tests took 154 s and 139 s, against 281 s and 305 s on the busy laptop: the raw milliseconds of a pass are 20 to 45 percent lower than in the busy file.
+The modeled tokens a second scale each pass by its own group's dense reference (taken in the same state), so they move much less than the raw milliseconds (see the table at the end).
+One run only: S1 is the same code as S0 at one row; here it differs from S0 by 0.7, 1.1 and 2.3 percent in three groups and by 13 percent in the first group of the run (the first measured step: a warm-up, S0 slower than it should be). So about +-5 percent is a guess from these pairs, not a measured error bar.
+The route statistics (the first tables of each scenario) are not timings and are identical to the busy file's.
+======== SCENARIO measured: 91 percent zero, real router ========
+
+running 1 test
+scenario: 91% of the experts' neurons at zero, the experts of the rows from the real router's choices for consecutive tokens (census 2026-11-18)
+building the owner's share of a synthetic hybrid (about 2 GB) ...
+input mean for the fraction of zero neurons asked: [(0.5, 0.010075988), (0.909, 0.20582306), (0.95, 0.24305755)]
+layers: 23 Mamba-2, 23 MoE, 6 attention; the owner holds 8 experts of 19 MB a MoE layer (4 in memory, the others alias them)
+
+the busiest owner's distinct experts in a MoE layer (mean of 4000 draws, 6 experts a row, 16 owners):
+  rows     1 copy   2 copies   3 copies
+     1       1.66       1.11       1.01
+     6       4.29       3.10       2.93
+    16       6.68       5.34       5.03
+    64       8.00       8.44       8.18
+   128       8.00       8.97       8.88
+
+the same with the real router's choices for consecutive tokens (23 MoE layers, every 4th start position of 4,096 tokens):
+  rows     1 copy   2 copies   3 copies
+     1       1.68       1.12       1.01
+     6       3.54       2.50       2.19
+    16       5.15       3.85       3.51
+    64       7.32       6.31       6.01
+   128       7.89       7.36       7.10
+
+ context  rows |  configuration (each adds to the one before) | ms a pass     vs S0   neurons
+    2048     1 |      reference: dense, 64 positions, no wait |      85.2     1.76x    100.0%
+    2048     1 |  S0 dense, rows one at a time, with the wait |     149.7     1.00x    100.0%
+    2048     1 |          S1 + rows together in the attention |     130.2     1.15x    100.0%
+    2048     1 |         S2 + zero neurons skipped (91% zero) |     102.3     1.46x      8.5%
+    2048     1 |          S3 + positions split among 8 owners |     106.2     1.41x      8.5%
+    2048     1 | S4 + prefetch of the next dense shard in the wait |     108.9     1.37x      8.5%
+    2048     1 |       S5 + 3 copies of the experts, balanced |      92.7     1.62x      8.5%
+
+    2048     6 |      reference: dense, 64 positions, no wait |     253.2     1.25x    100.0%
+    2048     6 |  S0 dense, rows one at a time, with the wait |     316.1     1.00x    100.0%
+    2048     6 |          S1 + rows together in the attention |     313.4     1.01x    100.0%
+    2048     6 |         S2 + zero neurons skipped (91% zero) |     232.9     1.36x     12.0%
+    2048     6 |          S3 + positions split among 8 owners |     205.9     1.54x     12.0%
+    2048     6 | S4 + prefetch of the next dense shard in the wait |     214.4     1.47x     12.0%
+    2048     6 |       S5 + 3 copies of the experts, balanced |     182.7     1.73x     12.1%
+
+test hybrid_emulator::hybrid_owner_emulator_measured has been running for over 60 seconds
+   32768     1 |      reference: dense, 64 positions, no wait |      86.8     1.85x    100.0%
+   32768     1 |  S0 dense, rows one at a time, with the wait |     160.5     1.00x    100.0%
+   32768     1 |          S1 + rows together in the attention |     161.6     0.99x    100.0%
+   32768     1 |         S2 + zero neurons skipped (91% zero) |     121.8     1.32x      8.5%
+   32768     1 |          S3 + positions split among 8 owners |     107.8     1.49x      8.5%
+   32768     1 | S4 + prefetch of the next dense shard in the wait |     112.6     1.43x      8.5%
+   32768     1 |       S5 + 3 copies of the experts, balanced |      92.9     1.73x      8.5%
+
+   32768     6 |      reference: dense, 64 positions, no wait |     263.8     1.65x    100.0%
+   32768     6 |  S0 dense, rows one at a time, with the wait |     434.7     1.00x    100.0%
+   32768     6 |          S1 + rows together in the attention |     385.9     1.13x    100.0%
+   32768     6 |         S2 + zero neurons skipped (91% zero) |     306.4     1.42x     12.0%
+   32768     6 |          S3 + positions split among 8 owners |     232.1     1.87x     12.0%
+   32768     6 | S4 + prefetch of the next dense shard in the wait |     233.6     1.86x     12.0%
+   32768     6 |       S5 + 3 copies of the experts, balanced |     187.8     2.32x     12.1%
+
+prompt chunks at 2,048 positions (rows of a chunk go through one pass; ms a row = the pass's time over its rows, the wait included):
+ context  rows |                                configuration |  ms a row  vs dense
+    2048    16 |                                dense, 1 copy |     34.14     1.00x
+    2048    16 |    rows together, zero neurons skipped (91%) |     24.06     1.42x
+    2048    16 |          + 3 copies of the experts, balanced |     22.35     1.53x
+
+    2048    64 |                                dense, 1 copy |     26.50     1.00x
+    2048    64 |    rows together, zero neurons skipped (91%) |     17.50     1.51x
+    2048    64 |          + 3 copies of the experts, balanced |     16.24     1.63x
+
+    2048   128 |                                dense, 1 copy |     23.85     1.00x
+    2048   128 |    rows together, zero neurons skipped (91%) |     16.98     1.40x
+    2048   128 |          + 3 copies of the experts, balanced |     15.52     1.54x
+
+test hybrid_emulator::hybrid_owner_emulator_measured ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 86 filtered out; finished in 154.49s
+
+
+======== SCENARIO random84: 84 percent zero, random draws ========
+
+running 1 test
+scenario: 84% of the experts' neurons at zero, the experts of the rows drawn at random, independently
+building the owner's share of a synthetic hybrid (about 2 GB) ...
+input mean for the fraction of zero neurons asked: [(0.5, 0.010075988), (0.84, 0.1353055), (0.95, 0.24305755)]
+layers: 23 Mamba-2, 23 MoE, 6 attention; the owner holds 8 experts of 19 MB a MoE layer (4 in memory, the others alias them)
+
+the busiest owner's distinct experts in a MoE layer (mean of 4000 draws, 6 experts a row, 16 owners):
+  rows     1 copy   2 copies   3 copies
+     1       1.66       1.11       1.01
+     6       4.29       3.10       2.93
+    16       6.68       5.34       5.03
+    64       8.00       8.44       8.18
+   128       8.00       8.97       8.88
+
+ context  rows |  configuration (each adds to the one before) | ms a pass     vs S0   neurons
+    2048     1 |      reference: dense, 64 positions, no wait |      76.2     1.64x    100.0%
+    2048     1 |  S0 dense, rows one at a time, with the wait |     124.8     1.00x    100.0%
+    2048     1 |          S1 + rows together in the attention |     126.2     0.99x    100.0%
+    2048     1 |         S2 + zero neurons skipped (84% zero) |     100.1     1.25x     16.2%
+    2048     1 |          S3 + positions split among 8 owners |      98.3     1.27x     16.2%
+    2048     1 | S4 + prefetch of the next dense shard in the wait |      96.9     1.29x     16.2%
+    2048     1 |       S5 + 3 copies of the experts, balanced |      92.1     1.36x     16.2%
+
+    2048     6 |      reference: dense, 64 positions, no wait |     233.4     1.20x    100.0%
+    2048     6 |  S0 dense, rows one at a time, with the wait |     281.0     1.00x    100.0%
+    2048     6 |          S1 + rows together in the attention |     270.3     1.04x    100.0%
+    2048     6 |         S2 + zero neurons skipped (84% zero) |     222.4     1.26x     18.9%
+    2048     6 |          S3 + positions split among 8 owners |     203.5     1.38x     18.9%
+    2048     6 | S4 + prefetch of the next dense shard in the wait |     202.4     1.39x     18.9%
+    2048     6 |       S5 + 3 copies of the experts, balanced |     172.6     1.63x     19.4%
+
+   32768     1 |      reference: dense, 64 positions, no wait |      72.6     1.87x    100.0%
+   32768     1 |  S0 dense, rows one at a time, with the wait |     136.1     1.00x    100.0%
+   32768     1 |          S1 + rows together in the attention |     139.2     0.98x    100.0%
+   32768     1 |         S2 + zero neurons skipped (84% zero) |     110.2     1.24x     16.2%
+   32768     1 |          S3 + positions split among 8 owners |     102.7     1.33x     16.2%
+   32768     1 | S4 + prefetch of the next dense shard in the wait |     111.5     1.22x     16.2%
+   32768     1 |       S5 + 3 copies of the experts, balanced |      87.2     1.56x     16.2%
+
+test hybrid_emulator::hybrid_owner_emulator has been running for over 60 seconds
+   32768     6 |      reference: dense, 64 positions, no wait |     226.9     1.74x    100.0%
+   32768     6 |  S0 dense, rows one at a time, with the wait |     394.2     1.00x    100.0%
+   32768     6 |          S1 + rows together in the attention |     361.8     1.09x    100.0%
+   32768     6 |         S2 + zero neurons skipped (84% zero) |     274.2     1.44x     18.9%
+   32768     6 |          S3 + positions split among 8 owners |     209.5     1.88x     18.9%
+   32768     6 | S4 + prefetch of the next dense shard in the wait |     225.1     1.75x     18.9%
+   32768     6 |       S5 + 3 copies of the experts, balanced |     193.3     2.04x     19.4%
+
+prompt chunks at 2,048 positions (rows of a chunk go through one pass; ms a row = the pass's time over its rows, the wait included):
+ context  rows |                                configuration |  ms a row  vs dense
+    2048    16 |                                dense, 1 copy |     34.39     1.00x
+    2048    16 |    rows together, zero neurons skipped (84%) |     25.86     1.33x
+    2048    16 |          + 3 copies of the experts, balanced |     21.42     1.61x
+
+    2048    64 |                                dense, 1 copy |     23.03     1.00x
+    2048    64 |    rows together, zero neurons skipped (84%) |     17.16     1.34x
+    2048    64 |          + 3 copies of the experts, balanced |     17.02     1.35x
+
+    2048   128 |                                dense, 1 copy |     21.27     1.00x
+    2048   128 |    rows together, zero neurons skipped (84%) |     15.74     1.35x
+    2048   128 |          + 3 copies of the experts, balanced |     16.48     1.29x
+
+test hybrid_emulator::hybrid_owner_emulator ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 86 filtered out; finished in 138.86s
+
+
+======== MODELED ONTO THE RING (derived; the derivation of the research note: owner compute 24.4 ms for one row and 73.2 for six rows, scaled by (pass - the 52 ms wait) / the group's own dense reference; network 17.5 ms for one row, 37.5 for six, +1.1 ms with the position split; 1 accepted token a pass for one row, 3.5 for six rows on code that repeats) ========
+--- measured scenario (idle laptop)
+  2048 positions, 1 row(s): reference (dense, no wait) 85.2 ms
+   S0 dense, rows one at a time, with the wait          pass  149.7 ms -> owner on the ring  28.0 + network  17.5 =  45.5 ms ->  22.0 tokens/s
+   S1 + rows together in the attention                  pass  130.2 ms -> owner on the ring  22.4 + network  17.5 =  39.9 ms ->  25.1 tokens/s
+   S2 + zero neurons skipped (91% zero)                 pass  102.3 ms -> owner on the ring  14.4 + network  17.5 =  31.9 ms ->  31.3 tokens/s
+   S3 + positions split among 8 owners                  pass  106.2 ms -> owner on the ring  15.5 + network  18.6 =  34.1 ms ->  29.3 tokens/s
+   S4 + prefetch of the next dense shard in the wait    pass  108.9 ms -> owner on the ring  16.3 + network  18.6 =  34.9 ms ->  28.7 tokens/s
+   S5 + 3 copies of the experts, balanced               pass   92.7 ms -> owner on the ring  11.7 + network  18.6 =  30.3 ms ->  33.1 tokens/s
+  2048 positions, 6 row(s): reference (dense, no wait) 253.2 ms
+   S0 dense, rows one at a time, with the wait          pass  316.1 ms -> owner on the ring  76.4 + network  37.5 = 113.9 ms ->  30.7 tokens/s
+   S1 + rows together in the attention                  pass  313.4 ms -> owner on the ring  75.6 + network  37.5 = 113.1 ms ->  31.0 tokens/s
+   S2 + zero neurons skipped (91% zero)                 pass  232.9 ms -> owner on the ring  52.3 + network  37.5 =  89.8 ms ->  39.0 tokens/s
+   S3 + positions split among 8 owners                  pass  205.9 ms -> owner on the ring  44.5 + network  38.6 =  83.1 ms ->  42.1 tokens/s
+   S4 + prefetch of the next dense shard in the wait    pass  214.4 ms -> owner on the ring  46.9 + network  38.6 =  85.5 ms ->  40.9 tokens/s
+   S5 + 3 copies of the experts, balanced               pass  182.7 ms -> owner on the ring  37.8 + network  38.6 =  76.4 ms ->  45.8 tokens/s
+ 32768 positions, 1 row(s): reference (dense, no wait) 86.8 ms
+   S0 dense, rows one at a time, with the wait          pass  160.5 ms -> owner on the ring  30.5 + network  17.5 =  48.0 ms ->  20.8 tokens/s
+   S1 + rows together in the attention                  pass  161.6 ms -> owner on the ring  30.8 + network  17.5 =  48.3 ms ->  20.7 tokens/s
+   S2 + zero neurons skipped (91% zero)                 pass  121.8 ms -> owner on the ring  19.6 + network  17.5 =  37.1 ms ->  26.9 tokens/s
+   S3 + positions split among 8 owners                  pass  107.8 ms -> owner on the ring  15.7 + network  18.6 =  34.3 ms ->  29.2 tokens/s
+   S4 + prefetch of the next dense shard in the wait    pass  112.6 ms -> owner on the ring  17.0 + network  18.6 =  35.6 ms ->  28.1 tokens/s
+   S5 + 3 copies of the experts, balanced               pass   92.9 ms -> owner on the ring  11.5 + network  18.6 =  30.1 ms ->  33.2 tokens/s
+ 32768 positions, 6 row(s): reference (dense, no wait) 263.8 ms
+   S0 dense, rows one at a time, with the wait          pass  434.7 ms -> owner on the ring 106.2 + network  37.5 = 143.7 ms ->  24.4 tokens/s
+   S1 + rows together in the attention                  pass  385.9 ms -> owner on the ring  92.7 + network  37.5 = 130.2 ms ->  26.9 tokens/s
+   S2 + zero neurons skipped (91% zero)                 pass  306.4 ms -> owner on the ring  70.6 + network  37.5 = 108.1 ms ->  32.4 tokens/s
+   S3 + positions split among 8 owners                  pass  232.1 ms -> owner on the ring  50.0 + network  38.6 =  88.6 ms ->  39.5 tokens/s
+   S4 + prefetch of the next dense shard in the wait    pass  233.6 ms -> owner on the ring  50.4 + network  38.6 =  89.0 ms ->  39.3 tokens/s
+   S5 + 3 copies of the experts, balanced               pass  187.8 ms -> owner on the ring  37.7 + network  38.6 =  76.3 ms ->  45.9 tokens/s
+--- random84 scenario (idle laptop)
+  2048 positions, 1 row(s): reference (dense, no wait) 76.2 ms
+   S0 dense, rows one at a time, with the wait          pass  124.8 ms -> owner on the ring  23.3 + network  17.5 =  40.8 ms ->  24.5 tokens/s
+   S1 + rows together in the attention                  pass  126.2 ms -> owner on the ring  23.8 + network  17.5 =  41.3 ms ->  24.2 tokens/s
+   S2 + zero neurons skipped (84% zero)                 pass  100.1 ms -> owner on the ring  15.4 + network  17.5 =  32.9 ms ->  30.4 tokens/s
+   S3 + positions split among 8 owners                  pass   98.3 ms -> owner on the ring  14.8 + network  18.6 =  33.4 ms ->  29.9 tokens/s
+   S4 + prefetch of the next dense shard in the wait    pass   96.9 ms -> owner on the ring  14.4 + network  18.6 =  33.0 ms ->  30.3 tokens/s
+   S5 + 3 copies of the experts, balanced               pass   92.1 ms -> owner on the ring  12.8 + network  18.6 =  31.4 ms ->  31.8 tokens/s
+  2048 positions, 6 row(s): reference (dense, no wait) 233.4 ms
+   S0 dense, rows one at a time, with the wait          pass  281.0 ms -> owner on the ring  71.8 + network  37.5 = 109.3 ms ->  32.0 tokens/s
+   S1 + rows together in the attention                  pass  270.3 ms -> owner on the ring  68.5 + network  37.5 = 106.0 ms ->  33.0 tokens/s
+   S2 + zero neurons skipped (84% zero)                 pass  222.4 ms -> owner on the ring  53.4 + network  37.5 =  90.9 ms ->  38.5 tokens/s
+   S3 + positions split among 8 owners                  pass  203.5 ms -> owner on the ring  47.5 + network  38.6 =  86.1 ms ->  40.6 tokens/s
+   S4 + prefetch of the next dense shard in the wait    pass  202.4 ms -> owner on the ring  47.2 + network  38.6 =  85.8 ms ->  40.8 tokens/s
+   S5 + 3 copies of the experts, balanced               pass  172.6 ms -> owner on the ring  37.8 + network  38.6 =  76.4 ms ->  45.8 tokens/s
+ 32768 positions, 1 row(s): reference (dense, no wait) 72.6 ms
+   S0 dense, rows one at a time, with the wait          pass  136.1 ms -> owner on the ring  28.3 + network  17.5 =  45.8 ms ->  21.9 tokens/s
+   S1 + rows together in the attention                  pass  139.2 ms -> owner on the ring  29.3 + network  17.5 =  46.8 ms ->  21.4 tokens/s
+   S2 + zero neurons skipped (84% zero)                 pass  110.2 ms -> owner on the ring  19.6 + network  17.5 =  37.1 ms ->  27.0 tokens/s
+   S3 + positions split among 8 owners                  pass  102.7 ms -> owner on the ring  17.0 + network  18.6 =  35.6 ms ->  28.1 tokens/s
+   S4 + prefetch of the next dense shard in the wait    pass  111.5 ms -> owner on the ring  20.0 + network  18.6 =  38.6 ms ->  25.9 tokens/s
+   S5 + 3 copies of the experts, balanced               pass   87.2 ms -> owner on the ring  11.8 + network  18.6 =  30.4 ms ->  32.9 tokens/s
+ 32768 positions, 6 row(s): reference (dense, no wait) 226.9 ms
+   S0 dense, rows one at a time, with the wait          pass  394.2 ms -> owner on the ring 110.4 + network  37.5 = 147.9 ms ->  23.7 tokens/s
+   S1 + rows together in the attention                  pass  361.8 ms -> owner on the ring  99.9 + network  37.5 = 137.4 ms ->  25.5 tokens/s
+   S2 + zero neurons skipped (84% zero)                 pass  274.2 ms -> owner on the ring  71.7 + network  37.5 = 109.2 ms ->  32.1 tokens/s
+   S3 + positions split among 8 owners                  pass  209.5 ms -> owner on the ring  50.8 + network  38.6 =  89.4 ms ->  39.1 tokens/s
+   S4 + prefetch of the next dense shard in the wait    pass  225.1 ms -> owner on the ring  55.8 + network  38.6 =  94.4 ms ->  37.1 tokens/s
+   S5 + 3 copies of the experts, balanced               pass  193.3 ms -> owner on the ring  45.6 + network  38.6 =  84.2 ms ->  41.6 tokens/s
+
+======== TOKENS A SECOND, ALL FIVE RUNS (derived; columns: 2,048 positions 1 row | 2,048, 6 rows | 32,768, 1 row | 32,768, 6 rows) ========
+S5 (zero neurons skipped + positions split + 3 copies of the experts; the prefetch step S4 gave nothing measurable and is not counted):
+  second round (84% zero, random draws, quieter laptop)      34.0  45.6  30.5  42.1
+  third round, busy laptop, 84% zero, random draws           28.8  44.9  32.8  34.4   (one slow step in the last column)
+  third round, busy laptop, 91% zero, real router            29.0  48.5  34.3  45.5
+  IDLE laptop, 84% zero, random draws                        31.8  45.8  32.9  41.6
+  IDLE laptop, 91% zero, real router                         33.1  45.8  33.2  45.9
+S3 (the same without the 3 copies of the experts):
+  IDLE laptop, 84% zero, random draws                        29.9  40.6  28.1  39.1
+  IDLE laptop, 91% zero, real router                         29.3  42.1  29.2  39.5
+  third round, busy laptop, 91% zero, real router            25.3  42.2  28.7  39.1
+S2 (zero neurons skipped only), idle: 84% zero 30.4 38.5 27.0 32.1; 91% zero 31.3 39.0 26.9 32.4.
+Reading (derived from timings of synthetic weights on one laptop, the network side modeled): on the idle laptop the model gives about 33 tokens a second one row at a time with the 3 copies and 29 without, and about 46 on code that repeats with the copies and 40 to 42 without;
+the 48.5 of the busy run was noise. Putting the real zero fraction and the real router in changes the estimate by -2 to +10 percent (mostly +1 to +4), inside the run's noise. 70 is not reached. The 3 copies need three times the experts in memory (about 11.5 GB a node against 4) and a router at the hub that chooses the holder: neither exists.
+Not done: the network side measured; contexts beyond 32,768 positions; the zero fraction by layer (the mean is used); a second idle run to put an error bar on a single machine state.

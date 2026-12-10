@@ -1,0 +1,17 @@
+# One owner (2 of 32 heads of Qwen3-30B-A3B, BF16, the dense kernel on 4 threads as the product runs it), the decode step of 1 to 8 sessions asked one at a time (a thread each) or together (one request a layer), at 500, 2,000 and 4,000 held positions. Laptop (Intel Core i7-1355U), the test pinned to 4 logical CPUs, medians of 3 alternating runs. Reading: apps/mesh-peer/src/attention_shards.rs, test sessions_asked_together_or_one_at_a_time (ignored). 2026-11-08.
+one owner of 16 (2 of 32 heads), BF16, dense kernel on 4 threads; a decode step = 48 layer requests; medians of 3 alternating runs of 6 steps
+context   500: the rows of 8 sessions asked together are the same bits as asked alone
+  1 session(s): one at a time    67 steps a second together (66.6 each); asked together    72 (72.0 each); 1.08 times
+  2 session(s): one at a time    90 steps a second together (44.9 each); asked together    69 (34.7 each); 0.77 times
+  4 session(s): one at a time    98 steps a second together (24.4 each); asked together    92 (23.1 each); 0.94 times
+  8 session(s): one at a time    91 steps a second together (11.3 each); asked together   113 (14.2 each); 1.25 times
+context  2000: the rows of 8 sessions asked together are the same bits as asked alone
+  1 session(s): one at a time    32 steps a second together (31.6 each); asked together    31 (31.5 each); 1.00 times
+  2 session(s): one at a time    48 steps a second together (24.1 each); asked together    34 (16.9 each); 0.70 times
+  4 session(s): one at a time    60 steps a second together (15.1 each); asked together    58 (14.6 each); 0.97 times
+  8 session(s): one at a time    62 steps a second together (7.7 each); asked together    71 (8.9 each); 1.16 times
+context  4000: the rows of 8 sessions asked together are the same bits as asked alone
+  1 session(s): one at a time    20 steps a second together (19.6 each); asked together    24 (24.0 each); 1.23 times
+  2 session(s): one at a time    35 steps a second together (17.3 each); asked together    24 (11.9 each); 0.69 times
+  4 session(s): one at a time    32 steps a second together (7.9 each); asked together    26 (6.4 each); 0.81 times
+  8 session(s): one at a time    41 steps a second together (5.2 each); asked together    38 (4.7 each); 0.91 times

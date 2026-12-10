@@ -1,0 +1,46 @@
+﻿{
+    "topology":  "Two Windows11 guests on one private Hyper-V switch",
+    "physical_lan":  false,
+    "xdp":  false,
+    "peer_sha256":  "7AF657F7424005DDCDD79B178630DE872F96CAD7F494EC83B5C8FF83776842DA",
+    "cases":  [
+                  {
+                      "server":  0,
+                      "samples":  20,
+                      "mode":  "tls",
+                      "raw_file":  "tls-server0-client.jsonl"
+                  },
+                  {
+                      "server":  1,
+                      "samples":  20,
+                      "mode":  "tls",
+                      "raw_file":  "tls-server1-client.jsonl"
+                  },
+                  {
+                      "server":  0,
+                      "samples":  20,
+                      "mode":  "persistent-tls",
+                      "raw_file":  "persistent-tls-server0-client.jsonl"
+                  },
+                  {
+                      "server":  1,
+                      "samples":  20,
+                      "mode":  "persistent-tls",
+                      "raw_file":  "persistent-tls-server1-client.jsonl"
+                  },
+                  {
+                      "server":  0,
+                      "samples":  20,
+                      "mode":  "quic",
+                      "raw_file":  "quic-server0-client.jsonl"
+                  },
+                  {
+                      "server":  1,
+                      "samples":  20,
+                      "mode":  "quic",
+                      "raw_file":  "quic-server1-client.jsonl"
+                  }
+              ],
+    "failed":  false,
+    "error":  null
+}

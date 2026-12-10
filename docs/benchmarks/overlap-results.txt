@@ -1,0 +1,702 @@
+PERF-195 - overlap of compute and exchange by two halves of the rows (the lever of ADR 0101 "overlap of compute and exchange (two half-batches)", derived +17 percent when assumed perfect and free), BUILT in the ring bench and MEASURED; i7-1355U, Windows 11, release, 2026-11-20, High priority, WSL not running, loopback, the made-up hybrid ring, one process a node, 2 dense + 2 expert threads, FP16 wire, nodes pinned by the fast-core helper (the exchange thread takes the fast core in the overlap schedule). The machine's load was 10 to 45 percent in these batches (other programs of the owner): medians of interleaved runs.
+Schedules (HYBRID_SCHEDULE in hybrid-ring-bench, `procs` mode): whole = the rows of the pass together, a layer's exchange blocks the node (what the other results are); halves = the pass cut in two halves of rows, a layer's two halves one after the other, each exchanged before the next starts (the cost of the cut alone); overlap = the same halves, the exchange of a half on a thread of its own while the node computes the other half (exchange order: first half of layer 0, second half of layer 0, first half of layer 1, ...; the same on every node). The second half of a layer needs the first half's state (Mamba-2 recurrence, attention cache): it is computed after it on the same node, so every row keeps its inputs and the bits do not change. The head's weights are read once for both halves.
+Checks: in every run the streams of all nodes equal the nodes run one after the other with one thread, layer by layer, the first half then the second, each half's partials summed in butterfly order on the FP16 wire (reference_halves): "true ref true" on every line; the overlap changes WHEN things run, not what is computed or summed.
+Columns: pass_p50_ms = a pass of node 0; compute_ms; exchange_ms = the time the node was blocked waiting for an exchange (in the overlap schedule only what the compute did not hide).
+
+SECTION A - the cost of the cut alone: the owner alone (no exchange), whole against halves, five interleaved runs
+## rep=1 n=1 rows=2 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=whole load_before=15 free_gb=19 no-wsl 2026-11-20T18:00:03.1668829+01:00
+hybrid_ring check_procs n=1 rows=2 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=1 rows=2 pass_p50_ms=24.4 pass_mean_ms=25.3 compute_ms=25.3 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=1 n=1 rows=2 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=halves load_before=2 free_gb=19 no-wsl 2026-11-20T18:00:07.4642771+01:00
+hybrid_ring check_procs n=1 rows=2 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=1 rows=2 pass_p50_ms=38.0 pass_mean_ms=37.4 compute_ms=37.4 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=1 n=1 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=whole load_before=6 free_gb=19 no-wsl 2026-11-20T18:00:11.9129926+01:00
+hybrid_ring check_procs n=1 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=1 rows=4 pass_p50_ms=44.7 pass_mean_ms=44.0 compute_ms=43.9 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=1 n=1 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=halves load_before=0 free_gb=19 no-wsl 2026-11-20T18:00:16.6028089+01:00
+hybrid_ring check_procs n=1 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=1 rows=4 pass_p50_ms=55.5 pass_mean_ms=58.7 compute_ms=58.5 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=1 n=1 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=whole load_before=13 free_gb=19 no-wsl 2026-11-20T18:00:21.5403116+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=1 rows=6 pass_p50_ms=50.4 pass_mean_ms=50.3 compute_ms=50.1 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=1 n=1 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=halves load_before=27 free_gb=19 no-wsl 2026-11-20T18:00:26.3651251+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=1 rows=6 pass_p50_ms=66.2 pass_mean_ms=66.8 compute_ms=66.7 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=2 n=1 rows=2 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=whole load_before=10 free_gb=19 no-wsl 2026-11-20T18:00:31.5197462+01:00
+hybrid_ring check_procs n=1 rows=2 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=1 rows=2 pass_p50_ms=23.2 pass_mean_ms=24.5 compute_ms=24.4 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=2 n=1 rows=2 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=halves load_before=0 free_gb=19 no-wsl 2026-11-20T18:00:34.6004767+01:00
+hybrid_ring check_procs n=1 rows=2 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=1 rows=2 pass_p50_ms=32.1 pass_mean_ms=33.2 compute_ms=33.1 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=2 n=1 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=whole load_before=7 free_gb=19 no-wsl 2026-11-20T18:00:37.8157081+01:00
+hybrid_ring check_procs n=1 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=1 rows=4 pass_p50_ms=42.1 pass_mean_ms=42.3 compute_ms=42.2 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=2 n=1 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=halves load_before=8 free_gb=19 no-wsl 2026-11-20T18:00:41.1720741+01:00
+hybrid_ring check_procs n=1 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=1 rows=4 pass_p50_ms=56.2 pass_mean_ms=56.5 compute_ms=56.3 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=2 n=1 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=whole load_before=18 free_gb=19 no-wsl 2026-11-20T18:00:44.7200157+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=1 rows=6 pass_p50_ms=58.9 pass_mean_ms=60.1 compute_ms=59.9 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=2 n=1 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=halves load_before=17 free_gb=19 no-wsl 2026-11-20T18:00:48.3775536+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=1 rows=6 pass_p50_ms=71.5 pass_mean_ms=73.4 compute_ms=73.1 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=3 n=1 rows=2 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=whole load_before=9 free_gb=18.9 no-wsl 2026-11-20T18:00:52.2402809+01:00
+hybrid_ring check_procs n=1 rows=2 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=1 rows=2 pass_p50_ms=29.8 pass_mean_ms=29.2 compute_ms=29.1 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=3 n=1 rows=2 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=halves load_before=23 free_gb=18.9 no-wsl 2026-11-20T18:00:55.4503233+01:00
+hybrid_ring check_procs n=1 rows=2 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=1 rows=2 pass_p50_ms=40.7 pass_mean_ms=40.1 compute_ms=40.1 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=3 n=1 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=whole load_before=17 free_gb=19 no-wsl 2026-11-20T18:00:58.8710590+01:00
+hybrid_ring check_procs n=1 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=1 rows=4 pass_p50_ms=48.4 pass_mean_ms=50.4 compute_ms=50.2 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=3 n=1 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=halves load_before=13 free_gb=19 no-wsl 2026-11-20T18:01:02.5593406+01:00
+hybrid_ring check_procs n=1 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=1 rows=4 pass_p50_ms=49.4 pass_mean_ms=51.2 compute_ms=51.1 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=3 n=1 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=whole load_before=20 free_gb=19 no-wsl 2026-11-20T18:01:06.0891471+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=1 rows=6 pass_p50_ms=60.2 pass_mean_ms=62.5 compute_ms=62.2 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=3 n=1 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=halves load_before=25 free_gb=19 no-wsl 2026-11-20T18:01:09.7423751+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=1 rows=6 pass_p50_ms=74.5 pass_mean_ms=75.2 compute_ms=74.9 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=4 n=1 rows=2 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=whole load_before=31 free_gb=18.9 no-wsl 2026-11-20T18:01:13.7711117+01:00
+hybrid_ring check_procs n=1 rows=2 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=1 rows=2 pass_p50_ms=35.3 pass_mean_ms=34.2 compute_ms=34.2 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=4 n=1 rows=2 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=halves load_before=14 free_gb=18.9 no-wsl 2026-11-20T18:01:17.2703761+01:00
+hybrid_ring check_procs n=1 rows=2 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=1 rows=2 pass_p50_ms=35.6 pass_mean_ms=37.4 compute_ms=37.4 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=4 n=1 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=whole load_before=18 free_gb=18.9 no-wsl 2026-11-20T18:01:20.6444825+01:00
+hybrid_ring check_procs n=1 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=1 rows=4 pass_p50_ms=43.7 pass_mean_ms=44.0 compute_ms=43.8 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=4 n=1 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=halves load_before=34 free_gb=18.8 no-wsl 2026-11-20T18:01:24.2587478+01:00
+hybrid_ring check_procs n=1 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=1 rows=4 pass_p50_ms=50.8 pass_mean_ms=53.6 compute_ms=53.5 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=4 n=1 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=whole load_before=18 free_gb=18.9 no-wsl 2026-11-20T18:01:27.9423295+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=1 rows=6 pass_p50_ms=64.1 pass_mean_ms=64.6 compute_ms=64.4 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=4 n=1 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=halves load_before=23 free_gb=18.9 no-wsl 2026-11-20T18:01:31.7423528+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=1 rows=6 pass_p50_ms=87.5 pass_mean_ms=87.5 compute_ms=87.3 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=5 n=1 rows=2 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=whole load_before=19 free_gb=18.9 no-wsl 2026-11-20T18:01:35.8659279+01:00
+hybrid_ring check_procs n=1 rows=2 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=1 rows=2 pass_p50_ms=30.1 pass_mean_ms=31.1 compute_ms=31.1 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=5 n=1 rows=2 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=halves load_before=29 free_gb=18.9 no-wsl 2026-11-20T18:01:39.2668536+01:00
+hybrid_ring check_procs n=1 rows=2 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=1 rows=2 pass_p50_ms=44.3 pass_mean_ms=44.1 compute_ms=44.0 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=5 n=1 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=whole load_before=23 free_gb=18.8 no-wsl 2026-11-20T18:01:43.0535891+01:00
+hybrid_ring check_procs n=1 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=1 rows=4 pass_p50_ms=46.3 pass_mean_ms=47.0 compute_ms=46.8 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=5 n=1 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=halves load_before=27 free_gb=18.9 no-wsl 2026-11-20T18:01:46.6710988+01:00
+hybrid_ring check_procs n=1 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=1 rows=4 pass_p50_ms=51.9 pass_mean_ms=52.8 compute_ms=52.7 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=5 n=1 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=whole load_before=29 free_gb=18.9 no-wsl 2026-11-20T18:01:50.4160944+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=1 rows=6 pass_p50_ms=66.5 pass_mean_ms=65.1 compute_ms=64.9 exchange_ms=0.0 exchange_us_per_layer=0
+## rep=5 n=1 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=- wire=f16 sched=halves load_before=25 free_gb=18.8 no-wsl 2026-11-20T18:01:54.3112380+01:00
+hybrid_ring check_procs n=1 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=1 rows=6 pass_p50_ms=71.3 pass_mean_ms=74.1 compute_ms=73.8 exchange_ms=0.0 exchange_us_per_layer=0
+
+SECTION B - 2 nodes, five interleaved runs (one overlap run of rows 6 stalled on the bench rendezvous bug of section D: 4 results)
+## rep=1 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=10 free_gb=18.8 no-wsl 2026-11-20T18:01:58.3433021+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=4 pass_p50_ms=155.5 pass_mean_ms=162.0 compute_ms=130.4 exchange_ms=31.4 exchange_us_per_layer=604
+## rep=1 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=17 free_gb=18.8 no-wsl 2026-11-20T18:02:07.4236646+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=4 pass_p50_ms=236.5 pass_mean_ms=231.1 compute_ms=179.4 exchange_ms=51.5 exchange_us_per_layer=990
+## rep=1 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=37 free_gb=18.7 no-wsl 2026-11-20T18:02:17.9989732+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=4 pass_p50_ms=296.2 pass_mean_ms=283.2 compute_ms=204.0 exchange_ms=76.6 exchange_us_per_layer=1474
+## rep=1 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=23 free_gb=18.7 no-wsl 2026-11-20T18:02:27.1109490+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=176.6 pass_mean_ms=173.0 compute_ms=151.8 exchange_ms=20.9 exchange_us_per_layer=402
+## rep=1 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=11 free_gb=18.8 no-wsl 2026-11-20T18:02:33.9791596+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=208.0 pass_mean_ms=216.5 compute_ms=182.8 exchange_ms=33.4 exchange_us_per_layer=643
+## rep=1 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=21 free_gb=19.2 no-wsl 2026-11-20T18:02:41.4743050+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=234.1 pass_mean_ms=217.1 compute_ms=207.4 exchange_ms=7.1 exchange_us_per_layer=136
+## rep=2 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=16 free_gb=19.2 no-wsl 2026-11-20T18:02:48.9691398+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=4 pass_p50_ms=113.7 pass_mean_ms=115.4 compute_ms=102.8 exchange_ms=12.4 exchange_us_per_layer=238
+## rep=2 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=16 free_gb=19.1 no-wsl 2026-11-20T18:02:54.5415446+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=4 pass_p50_ms=153.8 pass_mean_ms=158.3 compute_ms=123.4 exchange_ms=34.8 exchange_us_per_layer=668
+## rep=2 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=35 free_gb=19 no-wsl 2026-11-20T18:03:01.0261026+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=4 pass_p50_ms=126.1 pass_mean_ms=129.2 compute_ms=115.6 exchange_ms=12.0 exchange_us_per_layer=231
+## rep=2 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=23 free_gb=19 no-wsl 2026-11-20T18:03:07.1557471+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=177.8 pass_mean_ms=180.4 compute_ms=146.4 exchange_ms=33.7 exchange_us_per_layer=649
+## rep=2 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=11 free_gb=18.8 no-wsl 2026-11-20T18:03:14.6807844+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=231.1 pass_mean_ms=234.1 compute_ms=195.7 exchange_ms=38.1 exchange_us_per_layer=732
+## rep=2 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=20 free_gb=19 no-wsl 2026-11-20T18:03:23.5197051+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=167.8 pass_mean_ms=195.1 compute_ms=179.2 exchange_ms=13.9 exchange_us_per_layer=267
+## rep=3 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=10 free_gb=19 no-wsl 2026-11-20T18:03:30.8864215+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=4 pass_p50_ms=128.4 pass_mean_ms=144.2 compute_ms=116.8 exchange_ms=27.2 exchange_us_per_layer=523
+## rep=3 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=5 free_gb=18.9 no-wsl 2026-11-20T18:03:37.2797937+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=4 pass_p50_ms=137.3 pass_mean_ms=145.8 compute_ms=119.3 exchange_ms=26.3 exchange_us_per_layer=506
+## rep=3 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=10 free_gb=18.9 no-wsl 2026-11-20T18:03:43.4566678+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=4 pass_p50_ms=139.5 pass_mean_ms=139.8 compute_ms=120.6 exchange_ms=17.7 exchange_us_per_layer=341
+## rep=3 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=35 free_gb=18.8 no-wsl 2026-11-20T18:03:49.8891842+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=192.0 pass_mean_ms=202.6 compute_ms=159.1 exchange_ms=43.1 exchange_us_per_layer=829
+## rep=3 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=23 free_gb=18.8 no-wsl 2026-11-20T18:03:57.6062001+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=268.8 pass_mean_ms=280.9 compute_ms=219.9 exchange_ms=60.7 exchange_us_per_layer=1168
+## rep=3 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=21 free_gb=18.7 no-wsl 2026-11-20T18:04:08.0949337+01:00
+STDERR: procs failed: node 0 exited with exit code: 1; stderr of the nodes: ["node failed: node 0: invalid configuration: a link of the ring failed (Some(\"the peer of a datagram link did not answer\"))\n", "node failed: node 1: invalid configuration: a link of the ring failed (Some(\"the peer of a datagram link did not answer\"))\n"]
+## rep=4 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=40 free_gb=18.6 no-wsl 2026-11-20T18:04:16.7925602+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=4 pass_p50_ms=144.1 pass_mean_ms=159.1 compute_ms=126.9 exchange_ms=32.0 exchange_us_per_layer=615
+## rep=4 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=36 free_gb=18.8 no-wsl 2026-11-20T18:04:23.5378953+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=4 pass_p50_ms=172.6 pass_mean_ms=174.6 compute_ms=133.3 exchange_ms=41.1 exchange_us_per_layer=790
+## rep=4 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=19 free_gb=18.8 no-wsl 2026-11-20T18:04:30.9213991+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=4 pass_p50_ms=147.0 pass_mean_ms=151.1 compute_ms=131.2 exchange_ms=18.2 exchange_us_per_layer=351
+## rep=4 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=30 free_gb=18.8 no-wsl 2026-11-20T18:04:37.6478025+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=219.1 pass_mean_ms=230.6 compute_ms=191.7 exchange_ms=38.6 exchange_us_per_layer=742
+## rep=4 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=28 free_gb=18.7 no-wsl 2026-11-20T18:04:46.0133464+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=275.4 pass_mean_ms=277.3 compute_ms=225.2 exchange_ms=51.8 exchange_us_per_layer=995
+## rep=4 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=34 free_gb=18.7 no-wsl 2026-11-20T18:04:55.3379247+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=257.9 pass_mean_ms=267.4 compute_ms=257.4 exchange_ms=6.8 exchange_us_per_layer=130
+## rep=5 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=12 free_gb=18.7 no-wsl 2026-11-20T18:05:04.2588240+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=4 pass_p50_ms=169.3 pass_mean_ms=178.1 compute_ms=144.3 exchange_ms=33.6 exchange_us_per_layer=646
+## rep=5 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=28 free_gb=18.6 no-wsl 2026-11-20T18:05:11.2213058+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=4 pass_p50_ms=176.1 pass_mean_ms=201.8 compute_ms=160.2 exchange_ms=41.3 exchange_us_per_layer=795
+## rep=5 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=29 free_gb=18.5 no-wsl 2026-11-20T18:05:19.1488317+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=4 pass_p50_ms=212.5 pass_mean_ms=192.5 compute_ms=182.2 exchange_ms=7.6 exchange_us_per_layer=145
+## rep=5 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=22 free_gb=18.4 no-wsl 2026-11-20T18:05:26.8941808+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=180.4 pass_mean_ms=182.4 compute_ms=159.7 exchange_ms=22.4 exchange_us_per_layer=431
+## rep=5 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=29 free_gb=18.3 no-wsl 2026-11-20T18:05:34.1900258+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=239.9 pass_mean_ms=236.2 compute_ms=210.9 exchange_ms=25.0 exchange_us_per_layer=480
+## rep=5 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=29 free_gb=18.4 no-wsl 2026-11-20T18:05:42.9864813+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=222.0 pass_mean_ms=225.2 compute_ms=212.7 exchange_ms=9.9 exchange_us_per_layer=191
+
+SECTION C - 2 nodes, eight interleaved runs each (the final batch)
+## rep=1 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=17 free_gb=19.3 no-wsl 2026-11-20T18:22:42.4823677+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=4 pass_p50_ms=111.1 pass_mean_ms=110.1 compute_ms=96.9 exchange_ms=12.9 exchange_us_per_layer=249
+## rep=1 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=37 free_gb=19.1 no-wsl 2026-11-20T18:22:47.8693547+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=4 pass_p50_ms=126.8 pass_mean_ms=124.6 compute_ms=110.3 exchange_ms=14.2 exchange_us_per_layer=273
+## rep=1 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=38 free_gb=19.1 no-wsl 2026-11-20T18:22:53.6096227+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=4 pass_p50_ms=118.0 pass_mean_ms=120.8 compute_ms=110.2 exchange_ms=8.9 exchange_us_per_layer=172
+## rep=1 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=21 free_gb=19.2 no-wsl 2026-11-20T18:22:59.2973675+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=168.5 pass_mean_ms=167.6 compute_ms=140.1 exchange_ms=27.1 exchange_us_per_layer=522
+## rep=1 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=25 free_gb=19.1 no-wsl 2026-11-20T18:23:05.9741887+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=190.7 pass_mean_ms=192.4 compute_ms=169.2 exchange_ms=22.9 exchange_us_per_layer=441
+## rep=1 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=10 free_gb=19 no-wsl 2026-11-20T18:23:13.1611684+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=172.8 pass_mean_ms=174.0 compute_ms=163.5 exchange_ms=8.7 exchange_us_per_layer=167
+## rep=2 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=17 free_gb=19 no-wsl 2026-11-20T18:23:20.0001383+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=4 pass_p50_ms=136.2 pass_mean_ms=144.4 compute_ms=115.4 exchange_ms=28.8 exchange_us_per_layer=554
+## rep=2 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=26 free_gb=19.1 no-wsl 2026-11-20T18:23:26.2655734+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=4 pass_p50_ms=134.6 pass_mean_ms=136.4 compute_ms=121.5 exchange_ms=14.7 exchange_us_per_layer=282
+## rep=2 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=28 free_gb=19.1 no-wsl 2026-11-20T18:23:32.3780635+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=4 pass_p50_ms=123.3 pass_mean_ms=122.3 compute_ms=114.3 exchange_ms=6.4 exchange_us_per_layer=123
+## rep=2 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=28 free_gb=19 no-wsl 2026-11-20T18:23:38.1887252+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=170.7 pass_mean_ms=171.1 compute_ms=145.6 exchange_ms=25.2 exchange_us_per_layer=485
+## rep=2 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=21 free_gb=19 no-wsl 2026-11-20T18:23:44.9715745+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=197.6 pass_mean_ms=197.3 compute_ms=172.7 exchange_ms=24.3 exchange_us_per_layer=467
+## rep=2 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=15 free_gb=19.1 no-wsl 2026-11-20T18:23:52.3139307+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=177.0 pass_mean_ms=180.8 compute_ms=168.0 exchange_ms=10.9 exchange_us_per_layer=211
+## rep=3 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=17 free_gb=18.9 no-wsl 2026-11-20T18:23:59.3111723+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=4 pass_p50_ms=124.5 pass_mean_ms=123.8 compute_ms=106.6 exchange_ms=17.1 exchange_us_per_layer=328
+## rep=3 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=38 free_gb=19 no-wsl 2026-11-20T18:24:05.2112551+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=4 pass_p50_ms=140.9 pass_mean_ms=141.3 compute_ms=109.5 exchange_ms=31.5 exchange_us_per_layer=606
+## rep=3 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=18 free_gb=19 no-wsl 2026-11-20T18:24:11.5524996+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=4 pass_p50_ms=150.7 pass_mean_ms=161.0 compute_ms=140.2 exchange_ms=19.2 exchange_us_per_layer=368
+## rep=3 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=39 free_gb=19.1 no-wsl 2026-11-20T18:24:18.2910005+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=175.2 pass_mean_ms=176.7 compute_ms=147.5 exchange_ms=28.9 exchange_us_per_layer=556
+## rep=3 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=30 free_gb=19 no-wsl 2026-11-20T18:24:25.4710148+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=206.1 pass_mean_ms=210.2 compute_ms=181.7 exchange_ms=28.2 exchange_us_per_layer=543
+## rep=3 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=22 free_gb=19 no-wsl 2026-11-20T18:24:33.2631029+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=222.7 pass_mean_ms=225.3 compute_ms=206.5 exchange_ms=16.6 exchange_us_per_layer=318
+## rep=4 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=31 free_gb=19 no-wsl 2026-11-20T18:24:41.3202781+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=4 pass_p50_ms=139.2 pass_mean_ms=140.5 compute_ms=120.3 exchange_ms=20.0 exchange_us_per_layer=384
+## rep=4 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=10 free_gb=19.1 no-wsl 2026-11-20T18:24:47.8021570+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=4 pass_p50_ms=152.6 pass_mean_ms=152.3 compute_ms=132.9 exchange_ms=19.2 exchange_us_per_layer=370
+## rep=4 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=30 free_gb=19.1 no-wsl 2026-11-20T18:24:54.4028860+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=4 pass_p50_ms=146.9 pass_mean_ms=147.6 compute_ms=137.4 exchange_ms=8.5 exchange_us_per_layer=163
+## rep=4 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=6 free_gb=19 no-wsl 2026-11-20T18:25:01.1268894+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=188.1 pass_mean_ms=188.2 compute_ms=158.9 exchange_ms=29.0 exchange_us_per_layer=558
+## rep=4 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=41 free_gb=19.1 no-wsl 2026-11-20T18:25:08.5409077+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=225.9 pass_mean_ms=230.2 compute_ms=194.5 exchange_ms=35.4 exchange_us_per_layer=680
+## rep=4 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=40 free_gb=19.1 no-wsl 2026-11-20T18:25:16.6231164+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=218.4 pass_mean_ms=220.4 compute_ms=201.3 exchange_ms=17.1 exchange_us_per_layer=328
+## rep=5 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=28 free_gb=19 no-wsl 2026-11-20T18:25:24.4919336+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=4 pass_p50_ms=152.9 pass_mean_ms=148.1 compute_ms=126.4 exchange_ms=21.3 exchange_us_per_layer=410
+## rep=5 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=19 free_gb=19.1 no-wsl 2026-11-20T18:25:31.0113460+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=4 pass_p50_ms=169.9 pass_mean_ms=169.8 compute_ms=147.8 exchange_ms=21.7 exchange_us_per_layer=418
+## rep=5 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=34 free_gb=19.1 no-wsl 2026-11-20T18:25:38.1693896+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=4 pass_p50_ms=160.1 pass_mean_ms=161.5 compute_ms=148.9 exchange_ms=10.7 exchange_us_per_layer=206
+## rep=5 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=19 free_gb=19.1 no-wsl 2026-11-20T18:25:45.0288154+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=187.3 pass_mean_ms=188.0 compute_ms=160.2 exchange_ms=27.5 exchange_us_per_layer=530
+## rep=5 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=17 free_gb=19.1 no-wsl 2026-11-20T18:25:52.3592077+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=227.5 pass_mean_ms=226.9 compute_ms=199.4 exchange_ms=27.2 exchange_us_per_layer=522
+## rep=5 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=2 free_gb=19.1 no-wsl 2026-11-20T18:26:00.6023444+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=206.2 pass_mean_ms=205.3 compute_ms=186.6 exchange_ms=16.6 exchange_us_per_layer=319
+## rep=6 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=24 free_gb=19.1 no-wsl 2026-11-20T18:26:08.1807924+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=4 pass_p50_ms=140.8 pass_mean_ms=140.3 compute_ms=117.7 exchange_ms=22.5 exchange_us_per_layer=432
+## rep=6 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=18 free_gb=19.3 no-wsl 2026-11-20T18:26:14.5034281+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=4 pass_p50_ms=155.1 pass_mean_ms=156.3 compute_ms=138.9 exchange_ms=17.2 exchange_us_per_layer=331
+## rep=6 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=28 free_gb=19.2 no-wsl 2026-11-20T18:26:21.1745862+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=4 pass_p50_ms=132.8 pass_mean_ms=132.1 compute_ms=122.2 exchange_ms=8.4 exchange_us_per_layer=161
+## rep=6 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=26 free_gb=19.2 no-wsl 2026-11-20T18:26:27.3068898+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=180.7 pass_mean_ms=181.6 compute_ms=154.8 exchange_ms=26.5 exchange_us_per_layer=511
+## rep=6 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=26 free_gb=19.2 no-wsl 2026-11-20T18:26:34.3668745+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=211.3 pass_mean_ms=215.3 compute_ms=187.7 exchange_ms=27.3 exchange_us_per_layer=525
+## rep=6 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=31 free_gb=19.2 no-wsl 2026-11-20T18:26:42.1831732+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=189.2 pass_mean_ms=189.4 compute_ms=176.0 exchange_ms=11.4 exchange_us_per_layer=220
+## rep=7 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=29 free_gb=19 no-wsl 2026-11-20T18:26:49.5109561+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=4 pass_p50_ms=136.2 pass_mean_ms=137.3 compute_ms=118.1 exchange_ms=19.0 exchange_us_per_layer=365
+## rep=7 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=36 free_gb=19.1 no-wsl 2026-11-20T18:26:55.7246515+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=4 pass_p50_ms=153.0 pass_mean_ms=153.4 compute_ms=132.5 exchange_ms=20.6 exchange_us_per_layer=396
+## rep=7 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=19 free_gb=19.1 no-wsl 2026-11-20T18:27:02.3749635+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=4 pass_p50_ms=130.7 pass_mean_ms=130.8 compute_ms=122.6 exchange_ms=6.6 exchange_us_per_layer=126
+## rep=7 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=28 free_gb=19 no-wsl 2026-11-20T18:27:08.4580116+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=185.5 pass_mean_ms=185.7 compute_ms=157.5 exchange_ms=27.9 exchange_us_per_layer=536
+## rep=7 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=12 free_gb=19 no-wsl 2026-11-20T18:27:15.6837896+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=232.4 pass_mean_ms=230.8 compute_ms=200.5 exchange_ms=30.0 exchange_us_per_layer=577
+## rep=7 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=45 free_gb=19 no-wsl 2026-11-20T18:27:23.7985736+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=211.8 pass_mean_ms=209.1 compute_ms=189.4 exchange_ms=17.7 exchange_us_per_layer=341
+## rep=8 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=25 free_gb=18.9 no-wsl 2026-11-20T18:27:31.5847857+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=4 pass_p50_ms=151.4 pass_mean_ms=150.7 compute_ms=128.4 exchange_ms=22.1 exchange_us_per_layer=426
+## rep=8 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=28 free_gb=19 no-wsl 2026-11-20T18:27:38.3359734+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=4 pass_p50_ms=163.3 pass_mean_ms=167.0 compute_ms=144.6 exchange_ms=22.1 exchange_us_per_layer=425
+## rep=8 n=2 rows=4 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=26 free_gb=19 no-wsl 2026-11-20T18:27:45.4726474+01:00
+hybrid_ring check_procs n=2 rows=4 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=4 pass_p50_ms=145.9 pass_mean_ms=147.6 compute_ms=136.9 exchange_ms=9.0 exchange_us_per_layer=173
+## rep=8 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=30 free_gb=18.9 no-wsl 2026-11-20T18:27:52.0466645+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=194.0 pass_mean_ms=206.1 compute_ms=173.0 exchange_ms=32.8 exchange_us_per_layer=630
+## rep=8 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=27 free_gb=19 no-wsl 2026-11-20T18:27:59.7252830+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=215.4 pass_mean_ms=217.8 compute_ms=188.2 exchange_ms=29.2 exchange_us_per_layer=561
+## rep=8 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=15 free_gb=19 no-wsl 2026-11-20T18:28:07.6602747+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=207.8 pass_mean_ms=207.3 compute_ms=193.0 exchange_ms=12.3 exchange_us_per_layer=236
+
+SECTION D - 60 runs of the three schedules to catch the stalls; the two failures print the counters of each node's link: sent 1, delivered 0, retransmitted 22, on BOTH nodes, in the very first exchange: the first datagram never arrived. Cause: the run directory of the bench was named by the parent's process id, which Windows reuses within minutes, and the port and ready files of an earlier run in the reused directory made the nodes connect to stale ports. Fixed (a directory named by pid and time)
+## rep=1 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=19 free_gb=18.3 no-wsl 2026-11-20T18:06:52.3567267+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=163.4 pass_mean_ms=164.8 compute_ms=150.5 exchange_ms=12.5 exchange_us_per_layer=241
+## rep=1 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=30 free_gb=18.2 no-wsl 2026-11-20T18:06:59.4117504+01:00
+STDERR: procs failed: node 0 exited with exit code: 1; stderr of the nodes: ["node failed: node 0: invalid configuration: a link of the ring failed (Some(\"the peer of a datagram link did not answer\")) links [\"LinkStats { sent: 1, delivered: 0, retransmitted: 22, duplicates: 0, ahead: 0, rejected: 0, acks_alone: 0 }\"]\n", "node failed: node 1: invalid configuration: a link of the ring failed (Some(\"the peer of a datagram link did not answer\")) links [\"LinkStats { sent: 1, delivered: 0, retransmitted: 22, duplicates: 0, ahead: 0, rejected: 0, acks_alone: 0 }\"]\n"]
+## rep=1 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=27 free_gb=18 no-wsl 2026-11-20T18:07:07.7740831+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=174.5 pass_mean_ms=179.6 compute_ms=145.7 exchange_ms=33.6 exchange_us_per_layer=646
+## rep=2 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=24 free_gb=18.3 no-wsl 2026-11-20T18:07:14.6495289+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=167.0 pass_mean_ms=169.1 compute_ms=156.1 exchange_ms=11.1 exchange_us_per_layer=213
+## rep=2 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=21 free_gb=18.3 no-wsl 2026-11-20T18:07:21.7141253+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=218.0 pass_mean_ms=226.2 compute_ms=184.9 exchange_ms=41.0 exchange_us_per_layer=789
+## rep=2 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=19 free_gb=18.3 no-wsl 2026-11-20T18:07:29.5463217+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=193.3 pass_mean_ms=194.5 compute_ms=163.3 exchange_ms=30.9 exchange_us_per_layer=595
+## rep=3 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=24 free_gb=18.3 no-wsl 2026-11-20T18:07:37.1144972+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=332.6 pass_mean_ms=361.4 compute_ms=292.0 exchange_ms=65.9 exchange_us_per_layer=1268
+## rep=3 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=18 free_gb=18.2 no-wsl 2026-11-20T18:07:47.7744112+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=244.7 pass_mean_ms=256.3 compute_ms=205.9 exchange_ms=50.1 exchange_us_per_layer=964
+## rep=3 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=24 free_gb=18.3 no-wsl 2026-11-20T18:07:56.6112391+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=179.6 pass_mean_ms=196.3 compute_ms=162.8 exchange_ms=33.2 exchange_us_per_layer=639
+## rep=4 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=11 free_gb=18.3 no-wsl 2026-11-20T18:08:04.0633192+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=176.7 pass_mean_ms=181.2 compute_ms=163.9 exchange_ms=15.4 exchange_us_per_layer=297
+## rep=4 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=21 free_gb=18.3 no-wsl 2026-11-20T18:08:11.3947451+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=199.0 pass_mean_ms=208.5 compute_ms=170.1 exchange_ms=38.1 exchange_us_per_layer=733
+## rep=4 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=13 free_gb=18.4 no-wsl 2026-11-20T18:08:19.1777648+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=202.1 pass_mean_ms=197.2 compute_ms=159.1 exchange_ms=37.7 exchange_us_per_layer=724
+## rep=5 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=26 free_gb=18.4 no-wsl 2026-11-20T18:08:26.8357387+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=184.6 pass_mean_ms=190.1 compute_ms=174.2 exchange_ms=13.9 exchange_us_per_layer=267
+## rep=5 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=39 free_gb=18.3 no-wsl 2026-11-20T18:08:34.1325462+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=246.7 pass_mean_ms=241.9 compute_ms=192.9 exchange_ms=48.6 exchange_us_per_layer=935
+## rep=5 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=21 free_gb=18.3 no-wsl 2026-11-20T18:08:43.0633419+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=192.0 pass_mean_ms=198.7 compute_ms=160.4 exchange_ms=37.9 exchange_us_per_layer=729
+## rep=6 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=27 free_gb=18.3 no-wsl 2026-11-20T18:08:50.6536284+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=169.6 pass_mean_ms=172.0 compute_ms=159.4 exchange_ms=10.9 exchange_us_per_layer=209
+## rep=6 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=30 free_gb=18.3 no-wsl 2026-11-20T18:08:57.7301377+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=242.1 pass_mean_ms=241.3 compute_ms=192.1 exchange_ms=48.9 exchange_us_per_layer=940
+## rep=6 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=14 free_gb=18.3 no-wsl 2026-11-20T18:09:06.1353169+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=191.0 pass_mean_ms=193.0 compute_ms=154.8 exchange_ms=37.8 exchange_us_per_layer=728
+## rep=7 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=12 free_gb=18.3 no-wsl 2026-11-20T18:09:13.6793700+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=200.8 pass_mean_ms=201.8 compute_ms=192.8 exchange_ms=6.7 exchange_us_per_layer=129
+## rep=7 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=18 free_gb=18.4 no-wsl 2026-11-20T18:09:21.1748835+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=182.6 pass_mean_ms=183.3 compute_ms=166.9 exchange_ms=16.1 exchange_us_per_layer=309
+## rep=7 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=10 free_gb=18.3 no-wsl 2026-11-20T18:09:28.2325813+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=161.9 pass_mean_ms=161.7 compute_ms=144.3 exchange_ms=17.2 exchange_us_per_layer=330
+## rep=8 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=8 free_gb=18.5 no-wsl 2026-11-20T18:09:34.8560953+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=215.0 pass_mean_ms=216.1 compute_ms=200.0 exchange_ms=13.8 exchange_us_per_layer=265
+## rep=8 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=10 free_gb=18.4 no-wsl 2026-11-20T18:09:42.4762144+01:00
+STDERR: procs failed: node 0 exited with exit code: 1; stderr of the nodes: ["node failed: node 0: invalid configuration: a link of the ring failed (Some(\"the peer of a datagram link did not answer\")) links [\"LinkStats { sent: 1, delivered: 0, retransmitted: 22, duplicates: 0, ahead: 0, rejected: 0, acks_alone: 0 }\"]\n", "node failed: node 1: invalid configuration: a link of the ring failed (Some(\"the peer of a datagram link did not answer\")) links [\"LinkStats { sent: 1, delivered: 0, retransmitted: 22, duplicates: 0, ahead: 0, rejected: 0, acks_alone: 0 }\"]\n"]
+## rep=8 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=31 free_gb=18 no-wsl 2026-11-20T18:09:50.8041014+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=174.0 pass_mean_ms=178.6 compute_ms=151.9 exchange_ms=26.4 exchange_us_per_layer=508
+## rep=9 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=15 free_gb=18.5 no-wsl 2026-11-20T18:09:57.8049876+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=191.9 pass_mean_ms=217.0 compute_ms=207.1 exchange_ms=7.5 exchange_us_per_layer=144
+## rep=9 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=24 free_gb=18.5 no-wsl 2026-11-20T18:10:05.5074573+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=195.8 pass_mean_ms=199.1 compute_ms=178.2 exchange_ms=20.6 exchange_us_per_layer=397
+## rep=9 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=10 free_gb=18.5 no-wsl 2026-11-20T18:10:12.9179680+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=186.9 pass_mean_ms=188.1 compute_ms=165.7 exchange_ms=22.1 exchange_us_per_layer=426
+## rep=10 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=3 free_gb=18.4 no-wsl 2026-11-20T18:10:20.1442961+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=193.9 pass_mean_ms=195.3 compute_ms=181.1 exchange_ms=12.0 exchange_us_per_layer=231
+## rep=10 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=28 free_gb=18.4 no-wsl 2026-11-20T18:10:27.4197114+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=187.9 pass_mean_ms=191.2 compute_ms=169.0 exchange_ms=21.9 exchange_us_per_layer=422
+## rep=10 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=7 free_gb=18.4 no-wsl 2026-11-20T18:10:34.6645772+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=161.8 pass_mean_ms=170.8 compute_ms=151.4 exchange_ms=19.1 exchange_us_per_layer=368
+## rep=11 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=5 free_gb=18.5 no-wsl 2026-11-20T18:10:41.4870721+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=184.2 pass_mean_ms=205.6 compute_ms=193.0 exchange_ms=10.3 exchange_us_per_layer=197
+## rep=11 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=15 free_gb=18.4 no-wsl 2026-11-20T18:10:48.8854549+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=198.5 pass_mean_ms=199.2 compute_ms=175.7 exchange_ms=23.2 exchange_us_per_layer=446
+## rep=11 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=4 free_gb=18.4 no-wsl 2026-11-20T18:10:56.2593534+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=183.2 pass_mean_ms=185.6 compute_ms=166.0 exchange_ms=19.3 exchange_us_per_layer=371
+## rep=12 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=17 free_gb=18.5 no-wsl 2026-11-20T18:11:03.3524503+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=197.4 pass_mean_ms=204.5 compute_ms=191.6 exchange_ms=10.6 exchange_us_per_layer=204
+## rep=12 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=16 free_gb=18.4 no-wsl 2026-11-20T18:11:10.9184597+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=211.7 pass_mean_ms=213.3 compute_ms=187.4 exchange_ms=25.6 exchange_us_per_layer=493
+## rep=12 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=31 free_gb=18.4 no-wsl 2026-11-20T18:11:18.4617186+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=177.2 pass_mean_ms=190.9 compute_ms=159.2 exchange_ms=31.5 exchange_us_per_layer=605
+## rep=13 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=13 free_gb=18.4 no-wsl 2026-11-20T18:11:25.4756579+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=206.1 pass_mean_ms=213.9 compute_ms=202.0 exchange_ms=9.5 exchange_us_per_layer=183
+## rep=13 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=18 free_gb=18.4 no-wsl 2026-11-20T18:11:33.1912478+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=212.9 pass_mean_ms=233.1 compute_ms=183.7 exchange_ms=49.1 exchange_us_per_layer=944
+## rep=13 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=12 free_gb=18.4 no-wsl 2026-11-20T18:11:41.3270572+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=188.5 pass_mean_ms=196.9 compute_ms=153.3 exchange_ms=43.3 exchange_us_per_layer=832
+## rep=14 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=41 free_gb=18.3 no-wsl 2026-11-20T18:11:48.6746630+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=167.3 pass_mean_ms=168.3 compute_ms=154.2 exchange_ms=12.4 exchange_us_per_layer=238
+## rep=14 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=12 free_gb=18.3 no-wsl 2026-11-20T18:11:55.4686552+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=218.2 pass_mean_ms=227.2 compute_ms=182.3 exchange_ms=44.5 exchange_us_per_layer=857
+## rep=14 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=13 free_gb=18.4 no-wsl 2026-11-20T18:12:03.7829494+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=216.6 pass_mean_ms=216.2 compute_ms=165.2 exchange_ms=50.6 exchange_us_per_layer=972
+## rep=15 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=26 free_gb=18.4 no-wsl 2026-11-20T18:12:11.8257404+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=166.8 pass_mean_ms=170.6 compute_ms=155.4 exchange_ms=13.5 exchange_us_per_layer=259
+## rep=15 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=12 free_gb=18.3 no-wsl 2026-11-20T18:12:18.6360122+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=201.2 pass_mean_ms=205.5 compute_ms=169.7 exchange_ms=35.5 exchange_us_per_layer=683
+## rep=15 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=14 free_gb=18.4 no-wsl 2026-11-20T18:12:26.2462101+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=186.7 pass_mean_ms=189.2 compute_ms=154.5 exchange_ms=34.4 exchange_us_per_layer=662
+## rep=16 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=20 free_gb=18.4 no-wsl 2026-11-20T18:12:33.5576498+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=182.7 pass_mean_ms=210.2 compute_ms=191.2 exchange_ms=17.0 exchange_us_per_layer=326
+## rep=16 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=18 free_gb=18.4 no-wsl 2026-11-20T18:12:41.2681763+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=230.8 pass_mean_ms=248.8 compute_ms=188.1 exchange_ms=60.4 exchange_us_per_layer=1162
+## rep=16 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=20 free_gb=18.5 no-wsl 2026-11-20T18:12:50.0083724+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=174.3 pass_mean_ms=175.1 compute_ms=151.0 exchange_ms=23.9 exchange_us_per_layer=459
+## rep=17 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=30 free_gb=18.5 no-wsl 2026-11-20T18:12:57.1350352+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=226.2 pass_mean_ms=220.1 compute_ms=212.9 exchange_ms=4.7 exchange_us_per_layer=90
+## rep=17 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=32 free_gb=18.5 no-wsl 2026-11-20T18:13:04.9814576+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=210.1 pass_mean_ms=223.7 compute_ms=178.8 exchange_ms=44.5 exchange_us_per_layer=857
+## rep=17 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=7 free_gb=18.5 no-wsl 2026-11-20T18:13:13.0543974+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=164.3 pass_mean_ms=173.5 compute_ms=144.3 exchange_ms=28.9 exchange_us_per_layer=556
+## rep=18 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=23 free_gb=18.5 no-wsl 2026-11-20T18:13:20.1338457+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=214.9 pass_mean_ms=213.7 compute_ms=203.8 exchange_ms=7.4 exchange_us_per_layer=143
+## rep=18 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=0 free_gb=18.5 no-wsl 2026-11-20T18:13:27.8694162+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=193.1 pass_mean_ms=191.6 compute_ms=161.5 exchange_ms=29.8 exchange_us_per_layer=574
+## rep=18 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=17 free_gb=18.5 no-wsl 2026-11-20T18:13:35.2425610+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=178.0 pass_mean_ms=177.5 compute_ms=147.6 exchange_ms=29.6 exchange_us_per_layer=570
+## rep=19 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=18 free_gb=18.5 no-wsl 2026-11-20T18:13:42.5034509+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=221.2 pass_mean_ms=227.0 compute_ms=214.0 exchange_ms=10.3 exchange_us_per_layer=199
+## rep=19 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=0 free_gb=18.5 no-wsl 2026-11-20T18:13:50.2777805+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=192.8 pass_mean_ms=299.6 compute_ms=213.2 exchange_ms=86.0 exchange_us_per_layer=1654
+## rep=19 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=35 free_gb=18.4 no-wsl 2026-11-20T18:13:59.6599423+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=174.1 pass_mean_ms=179.7 compute_ms=154.5 exchange_ms=24.9 exchange_us_per_layer=478
+## rep=20 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=12 free_gb=18.4 no-wsl 2026-11-20T18:14:07.4332269+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=191.9 pass_mean_ms=200.7 compute_ms=174.4 exchange_ms=24.3 exchange_us_per_layer=467
+## rep=20 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=21 free_gb=19.2 no-wsl 2026-11-20T18:14:15.2038212+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=196.8 pass_mean_ms=204.6 compute_ms=177.8 exchange_ms=26.5 exchange_us_per_layer=509
+## rep=20 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=26 free_gb=19.4 no-wsl 2026-11-20T18:14:22.7336847+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=167.1 pass_mean_ms=167.9 compute_ms=145.5 exchange_ms=22.0 exchange_us_per_layer=424
+
+SECTION E - the same 60 runs after the fix: no failure
+## rep=1 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=13 free_gb=19.4 no-wsl 2026-11-20T18:15:31.3663785+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=136.9 pass_mean_ms=138.2 compute_ms=127.5 exchange_ms=9.2 exchange_us_per_layer=177
+## rep=1 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=26 free_gb=19.4 no-wsl 2026-11-20T18:15:37.2580648+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=171.7 pass_mean_ms=171.7 compute_ms=149.8 exchange_ms=21.6 exchange_us_per_layer=416
+## rep=1 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=10 free_gb=19.3 no-wsl 2026-11-20T18:15:43.7011726+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=148.0 pass_mean_ms=149.5 compute_ms=126.1 exchange_ms=23.2 exchange_us_per_layer=446
+## rep=2 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=24 free_gb=19.2 no-wsl 2026-11-20T18:15:49.7943560+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=150.2 pass_mean_ms=149.7 compute_ms=138.6 exchange_ms=9.5 exchange_us_per_layer=182
+## rep=2 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=8 free_gb=19.2 no-wsl 2026-11-20T18:15:55.9451269+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=180.7 pass_mean_ms=181.4 compute_ms=159.6 exchange_ms=21.5 exchange_us_per_layer=413
+## rep=2 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=26 free_gb=19.3 no-wsl 2026-11-20T18:16:02.7298113+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=151.5 pass_mean_ms=154.0 compute_ms=130.6 exchange_ms=23.2 exchange_us_per_layer=446
+## rep=3 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=32 free_gb=19.3 no-wsl 2026-11-20T18:16:08.9252192+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=156.3 pass_mean_ms=157.8 compute_ms=142.7 exchange_ms=13.4 exchange_us_per_layer=257
+## rep=3 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=18 free_gb=19.3 no-wsl 2026-11-20T18:16:15.2294116+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=188.7 pass_mean_ms=181.5 compute_ms=158.9 exchange_ms=22.4 exchange_us_per_layer=430
+## rep=3 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=8 free_gb=19.3 no-wsl 2026-11-20T18:16:22.0571459+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=162.4 pass_mean_ms=164.8 compute_ms=139.9 exchange_ms=24.7 exchange_us_per_layer=474
+## rep=4 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=18 free_gb=19.2 no-wsl 2026-11-20T18:16:28.5898532+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=160.1 pass_mean_ms=159.9 compute_ms=147.8 exchange_ms=10.5 exchange_us_per_layer=201
+## rep=4 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=18 free_gb=19.3 no-wsl 2026-11-20T18:16:34.9918648+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=192.2 pass_mean_ms=193.2 compute_ms=167.4 exchange_ms=25.6 exchange_us_per_layer=492
+## rep=4 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=26 free_gb=19.3 no-wsl 2026-11-20T18:16:42.1594813+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=180.1 pass_mean_ms=180.6 compute_ms=155.6 exchange_ms=24.7 exchange_us_per_layer=475
+## rep=5 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=38 free_gb=19.3 no-wsl 2026-11-20T18:16:48.9885144+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=164.7 pass_mean_ms=166.1 compute_ms=157.9 exchange_ms=6.4 exchange_us_per_layer=123
+## rep=5 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=30 free_gb=19.2 no-wsl 2026-11-20T18:16:55.5951281+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=186.2 pass_mean_ms=190.3 compute_ms=165.9 exchange_ms=24.1 exchange_us_per_layer=464
+## rep=5 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=27 free_gb=19.3 no-wsl 2026-11-20T18:17:02.6968798+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=169.6 pass_mean_ms=170.1 compute_ms=145.7 exchange_ms=24.2 exchange_us_per_layer=465
+## rep=6 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=33 free_gb=19.3 no-wsl 2026-11-20T18:17:09.3717942+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=168.2 pass_mean_ms=170.0 compute_ms=157.3 exchange_ms=11.0 exchange_us_per_layer=211
+## rep=6 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=28 free_gb=19.3 no-wsl 2026-11-20T18:17:16.0870110+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=200.9 pass_mean_ms=204.0 compute_ms=178.8 exchange_ms=24.9 exchange_us_per_layer=479
+## rep=6 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=31 free_gb=19.3 no-wsl 2026-11-20T18:17:23.5972004+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=166.0 pass_mean_ms=167.4 compute_ms=134.7 exchange_ms=32.5 exchange_us_per_layer=624
+## rep=7 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=14 free_gb=19.3 no-wsl 2026-11-20T18:17:30.2166131+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=172.3 pass_mean_ms=172.7 compute_ms=159.6 exchange_ms=11.3 exchange_us_per_layer=217
+## rep=7 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=18 free_gb=19.2 no-wsl 2026-11-20T18:17:36.9158039+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=187.0 pass_mean_ms=188.6 compute_ms=164.5 exchange_ms=23.8 exchange_us_per_layer=457
+## rep=7 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=36 free_gb=19.3 no-wsl 2026-11-20T18:17:43.9868727+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=169.2 pass_mean_ms=168.8 compute_ms=142.5 exchange_ms=26.1 exchange_us_per_layer=502
+## rep=8 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=61 free_gb=19.3 no-wsl 2026-11-20T18:17:50.6704133+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=169.6 pass_mean_ms=169.7 compute_ms=155.9 exchange_ms=12.0 exchange_us_per_layer=231
+## rep=8 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=30 free_gb=19.3 no-wsl 2026-11-20T18:17:57.4022576+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=190.7 pass_mean_ms=194.2 compute_ms=168.4 exchange_ms=25.5 exchange_us_per_layer=490
+## rep=8 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=13 free_gb=19.3 no-wsl 2026-11-20T18:18:04.5698287+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=163.5 pass_mean_ms=167.9 compute_ms=137.8 exchange_ms=29.9 exchange_us_per_layer=575
+## rep=9 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=24 free_gb=19.2 no-wsl 2026-11-20T18:18:11.1622040+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=179.3 pass_mean_ms=177.8 compute_ms=163.9 exchange_ms=12.0 exchange_us_per_layer=231
+## rep=9 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=22 free_gb=19.2 no-wsl 2026-11-20T18:18:18.1758825+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=196.3 pass_mean_ms=197.1 compute_ms=172.0 exchange_ms=24.9 exchange_us_per_layer=478
+## rep=9 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=27 free_gb=19.3 no-wsl 2026-11-20T18:18:25.5023120+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=165.1 pass_mean_ms=166.2 compute_ms=139.7 exchange_ms=26.2 exchange_us_per_layer=504
+## rep=10 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=18 free_gb=19.3 no-wsl 2026-11-20T18:18:32.2341296+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=165.2 pass_mean_ms=167.1 compute_ms=154.7 exchange_ms=10.6 exchange_us_per_layer=203
+## rep=10 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=23 free_gb=19.2 no-wsl 2026-11-20T18:18:38.8157829+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=189.0 pass_mean_ms=189.8 compute_ms=164.3 exchange_ms=25.2 exchange_us_per_layer=484
+## rep=10 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=18 free_gb=19.3 no-wsl 2026-11-20T18:18:45.9029849+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=171.8 pass_mean_ms=171.4 compute_ms=139.2 exchange_ms=31.9 exchange_us_per_layer=613
+## rep=11 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=8 free_gb=19.3 no-wsl 2026-11-20T18:18:52.6519170+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=170.2 pass_mean_ms=171.9 compute_ms=159.3 exchange_ms=11.0 exchange_us_per_layer=211
+## rep=11 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=26 free_gb=19.2 no-wsl 2026-11-20T18:18:59.3730664+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=194.5 pass_mean_ms=194.9 compute_ms=170.3 exchange_ms=24.3 exchange_us_per_layer=467
+## rep=11 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=0 free_gb=19.3 no-wsl 2026-11-20T18:19:06.6586769+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=169.0 pass_mean_ms=173.4 compute_ms=138.3 exchange_ms=34.9 exchange_us_per_layer=670
+## rep=12 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=13 free_gb=19.3 no-wsl 2026-11-20T18:19:13.4318238+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=163.5 pass_mean_ms=167.1 compute_ms=153.4 exchange_ms=12.0 exchange_us_per_layer=231
+## rep=12 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=12 free_gb=19.3 no-wsl 2026-11-20T18:19:20.0229288+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=202.1 pass_mean_ms=199.7 compute_ms=174.4 exchange_ms=25.0 exchange_us_per_layer=481
+## rep=12 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=56 free_gb=19.3 no-wsl 2026-11-20T18:19:27.3500316+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=166.8 pass_mean_ms=170.0 compute_ms=142.1 exchange_ms=27.6 exchange_us_per_layer=531
+## rep=13 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=56 free_gb=19.3 no-wsl 2026-11-20T18:19:34.0530016+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=168.4 pass_mean_ms=168.9 compute_ms=157.1 exchange_ms=10.0 exchange_us_per_layer=193
+## rep=13 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=21 free_gb=19.3 no-wsl 2026-11-20T18:19:40.7176163+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=195.9 pass_mean_ms=198.6 compute_ms=170.9 exchange_ms=27.3 exchange_us_per_layer=526
+## rep=13 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=23 free_gb=19.4 no-wsl 2026-11-20T18:19:47.9929151+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=170.7 pass_mean_ms=179.1 compute_ms=148.4 exchange_ms=30.4 exchange_us_per_layer=585
+## rep=14 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=26 free_gb=19.3 no-wsl 2026-11-20T18:19:54.9089994+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=166.2 pass_mean_ms=167.4 compute_ms=151.6 exchange_ms=14.0 exchange_us_per_layer=270
+## rep=14 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=11 free_gb=19.2 no-wsl 2026-11-20T18:20:01.5937351+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=173.8 pass_mean_ms=178.3 compute_ms=157.6 exchange_ms=20.5 exchange_us_per_layer=393
+## rep=14 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=25 free_gb=19.4 no-wsl 2026-11-20T18:20:08.5258972+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=164.5 pass_mean_ms=164.1 compute_ms=137.5 exchange_ms=26.4 exchange_us_per_layer=507
+## rep=15 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=18 free_gb=19.4 no-wsl 2026-11-20T18:20:15.1188736+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=161.7 pass_mean_ms=164.7 compute_ms=151.4 exchange_ms=11.5 exchange_us_per_layer=222
+## rep=15 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=4 free_gb=19.2 no-wsl 2026-11-20T18:20:21.6944173+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=207.1 pass_mean_ms=208.3 compute_ms=181.1 exchange_ms=26.8 exchange_us_per_layer=516
+## rep=15 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=46 free_gb=19.3 no-wsl 2026-11-20T18:20:29.1786068+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=167.0 pass_mean_ms=168.1 compute_ms=141.4 exchange_ms=26.4 exchange_us_per_layer=508
+## rep=16 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=16 free_gb=19.3 no-wsl 2026-11-20T18:20:35.8529062+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=169.0 pass_mean_ms=172.6 compute_ms=157.3 exchange_ms=13.5 exchange_us_per_layer=260
+## rep=16 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=31 free_gb=19.4 no-wsl 2026-11-20T18:20:42.6105533+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=202.0 pass_mean_ms=203.6 compute_ms=176.6 exchange_ms=26.7 exchange_us_per_layer=514
+## rep=16 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=51 free_gb=19.4 no-wsl 2026-11-20T18:20:49.9815435+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=164.3 pass_mean_ms=164.7 compute_ms=141.7 exchange_ms=22.7 exchange_us_per_layer=437
+## rep=17 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=51 free_gb=19.4 no-wsl 2026-11-20T18:20:56.6017502+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=169.3 pass_mean_ms=171.8 compute_ms=160.0 exchange_ms=9.9 exchange_us_per_layer=190
+## rep=17 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=26 free_gb=19.3 no-wsl 2026-11-20T18:21:03.3070979+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=195.3 pass_mean_ms=197.3 compute_ms=172.0 exchange_ms=25.0 exchange_us_per_layer=481
+## rep=17 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=18 free_gb=19.4 no-wsl 2026-11-20T18:21:10.5948776+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=168.9 pass_mean_ms=169.3 compute_ms=141.0 exchange_ms=28.1 exchange_us_per_layer=540
+## rep=18 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=30 free_gb=19.4 no-wsl 2026-11-20T18:21:17.2978096+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=170.4 pass_mean_ms=168.8 compute_ms=157.2 exchange_ms=9.7 exchange_us_per_layer=187
+## rep=18 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=15 free_gb=19.4 no-wsl 2026-11-20T18:21:23.9665771+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=192.8 pass_mean_ms=193.5 compute_ms=171.7 exchange_ms=21.5 exchange_us_per_layer=413
+## rep=18 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=0 free_gb=19.4 no-wsl 2026-11-20T18:21:31.1617886+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=165.7 pass_mean_ms=165.3 compute_ms=139.4 exchange_ms=25.7 exchange_us_per_layer=494
+## rep=19 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=19 free_gb=19.4 no-wsl 2026-11-20T18:21:37.7771163+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=169.8 pass_mean_ms=173.3 compute_ms=158.5 exchange_ms=13.0 exchange_us_per_layer=250
+## rep=19 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=20 free_gb=19.4 no-wsl 2026-11-20T18:21:44.6118574+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=196.8 pass_mean_ms=201.0 compute_ms=175.2 exchange_ms=25.5 exchange_us_per_layer=491
+## rep=19 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=14 free_gb=19.4 no-wsl 2026-11-20T18:21:51.9760366+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=169.2 pass_mean_ms=170.5 compute_ms=142.6 exchange_ms=27.6 exchange_us_per_layer=530
+## rep=20 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=overlap load_before=10 free_gb=19.5 no-wsl 2026-11-20T18:21:58.7784449+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=overlap passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_overlap n=2 rows=6 pass_p50_ms=174.6 pass_mean_ms=173.9 compute_ms=160.1 exchange_ms=12.1 exchange_us_per_layer=233
+## rep=20 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=halves load_before=15 free_gb=19.4 no-wsl 2026-11-20T18:22:05.5549519+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=halves passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_halves n=2 rows=6 pass_p50_ms=204.1 pass_mean_ms=204.1 compute_ms=177.0 exchange_ms=26.8 exchange_us_per_layer=516
+## rep=20 n=2 rows=6 dense=2 expert=2 masks=- maincpu=- prio=- place=auto wire=f16 sched=whole load_before=17 free_gb=19.4 no-wsl 2026-11-20T18:22:12.9299276+01:00
+hybrid_ring check_procs n=2 rows=6 dense_threads=2 expert_threads=2 wire=f16 schedule=whole passes=3: same bits on every node true ref true
+hybrid_ring procs_d2_e2_f16_whole n=2 rows=6 pass_p50_ms=169.3 pass_mean_ms=170.8 compute_ms=141.8 exchange_ms=28.7 exchange_us_per_layer=553
+
+SUMMARY (medians of interleaved runs; ms a pass)
+  owner alone (section A), 2 + 2 threads: 2 rows whole 29.8, halves 38.0 (+28 percent); 4 rows 44.7 -> 51.9 (+16); 6 rows 60.2 -> 71.5 (+19). The cut re-reads the weights (the owner is memory-bound): this is the price of an overlap by halves.
+  2 nodes, 4 rows (section C): whole 136.2, halves 152.6 (+12), overlap 132.8 (-2.5 against whole, -13 against halves); compute 117.7 / 132.5 / 122.6; exposed exchange 20.0 / 19.2 / 8.5.
+  2 nodes, 6 rows (section C): whole 180.7, halves 211.3 (+17), overlap 206.2 (+14 against whole, -2 against halves); compute 154.8 / 187.7 / 186.6; exposed exchange 27.5 / 27.3 / 12.3.
+  So the overlap hides 55 to 57 percent of the exposed exchange (what remains is mostly the wait for the slowest node, which an overlap cannot hide) and costs more than it hides on this PC; with 2 nodes on one PC the cut costs more than the owner alone shows (+33 ms against +11 at 6 rows) because the two nodes' re-reads share the memory.
+DERIVED for 16 separate PCs, 6 rows, FP16 wire (owner 55 ms, the cut +11 as the owner alone shows, 208 exchange steps of about 115 us = 24 ms, wait for the slowest 5 to 27 ms, the session peer 4): a pass of 88 to 110 ms whole. Overlapped, if the overlap hides the 55 percent of the exchange and the wait that it hid at 2 nodes: 83 to 93 ms (5 to 15 percent shorter, 6 to 18 percent more tokens a second); if it hides only 30 percent (the wait for the slowest of 16 grows and cannot be hidden): 90 to 111 ms, no gain. The hidden fraction at 16 PCs is the unknown that decides; the measurement on one PC says no gain (-2.5 percent at 4 rows, +14 percent at 6) because there the cut costs +33 ms. The earlier +17 percent assumed a free cut and a perfect hiding. At ONE row the pass cannot be cut: no gain.NOT MEASURED: 16 nodes or nodes on separate PCs, a real network (where the exchange is longer and more of it could be hidden), the cost of the cut with the owner's kernels made row-aware (a cut inside the layer that computes the first rows' output before the weights of the others are read), prefetching the next layer's weights during the exchange (an overlap without the cut).

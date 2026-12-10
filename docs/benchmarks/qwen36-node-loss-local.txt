@@ -1,0 +1,48 @@
+== run 1
+web-shaped request: 6 lines refused, then the body: {'mark': 0, 'ok': True, 'positions': 0}
+first request: {'done': True, 'first_ms': 1165.5415, 'ms': 1461.9591, 'positions': 607, 'stopped': False, 'tokens': 8}
+saved: {'bytes_here': 2295923, 'ms': 44.0963, 'ok': True, 'positions': 607, 'saved': 'before'}
+idle, node 2 killed; the others ended (seconds after, exit code): {0: (11.1, 1), 1: (11.1, 1), 3: (10.0, 1)}
+  the program asking then gets a broken connection and no message: ConnectionResetError
+  node 0, last words: qwen-ring-node: node 0: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer"))
+  node 1, last words: qwen-ring-node: node 1: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer"))
+  node 3, last words: qwen-ring-node: node 3: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer"))
+started again in 6.5 s (small checkpoint); the save loaded in 0.01 s: {'loaded': 'before', 'ms': 2.6691000000000003, 'ok': True, 'positions': 607}
+writing, node 1 killed after 100 tokens; after 10.0 s the program asking gets: a broken connection and no message (ConnectionResetError)
+  the others ended (seconds after, exit code): {0: (10.1, 1), 2: (10.1, 1), 3: (10.1, 1)}
+  node 0, last words: qwen-ring-node: node 0: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer"))
+  node 2, last words: qwen-ring-node: node 2: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer"))
+  node 3, last words: qwen-ring-node: node 3: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer"))
+(exit 0)
+== run 2
+web-shaped request: 6 lines refused, then the body: {'mark': 0, 'ok': True, 'positions': 0}
+first request: {'done': True, 'first_ms': 1252.4269000000002, 'ms': 1520.6299, 'positions': 607, 'stopped': False, 'tokens': 8}
+saved: {'bytes_here': 2295923, 'ms': 23.949499999999997, 'ok': True, 'positions': 607, 'saved': 'before'}
+idle, node 2 killed; the others ended (seconds after, exit code): {0: (11.1, 1), 1: (11.1, 1), 3: (10.1, 1)}
+  the program asking then gets a broken connection and no message: ConnectionResetError
+  node 0, last words: qwen-ring-node: node 0: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer"))
+  node 1, last words: qwen-ring-node: node 1: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer"))
+  node 3, last words: qwen-ring-node: node 3: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer"))
+started again in 6.5 s (small checkpoint); the save loaded in 0.00 s: {'loaded': 'before', 'ms': 2.5408000000000004, 'ok': True, 'positions': 607}
+writing, node 1 killed after 100 tokens; after 10.0 s the program asking gets: a broken connection and no message (ConnectionResetError)
+  the others ended (seconds after, exit code): {0: (10.1, 1), 2: (10.1, 1), 3: (10.1, 1)}
+  node 0, last words: qwen-ring-node: node 0: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer"))
+  node 2, last words: qwen-ring-node: node 2: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer"))
+  node 3, last words: qwen-ring-node: node 3: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer"))
+(exit 0)
+== run 3
+web-shaped request: 6 lines refused, then the body: {'mark': 0, 'ok': True, 'positions': 0}
+first request: {'done': True, 'first_ms': 1279.5605, 'ms': 1546.4556, 'positions': 607, 'stopped': False, 'tokens': 8}
+saved: {'bytes_here': 2295923, 'ms': 22.411, 'ok': True, 'positions': 607, 'saved': 'before'}
+idle, node 2 killed; the others ended (seconds after, exit code): {0: (11.1, 1), 1: (11.1, 1), 3: (10.1, 1)}
+  the program asking then gets a broken connection and no message: ConnectionResetError
+  node 0, last words: qwen-ring-node: node 0: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer"))
+  node 1, last words: qwen-ring-node: node 1: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer"))
+  node 3, last words: qwen-ring-node: node 3: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer"))
+started again in 7.5 s (small checkpoint); the save loaded in 0.01 s: {'loaded': 'before', 'ms': 2.9965, 'ok': True, 'positions': 607}
+writing, node 1 killed after 100 tokens; after 10.0 s the program asking gets: a broken connection and no message (ConnectionResetError)
+  the others ended (seconds after, exit code): {0: (10.1, 1), 2: (10.1, 1), 3: (10.1, 1)}
+  node 0, last words: qwen-ring-node: node 0: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer"))
+  node 2, last words: qwen-ring-node: node 2: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer"))
+  node 3, last words: qwen-ring-node: node 3: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer"))
+(exit 0)

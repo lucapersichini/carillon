@@ -1,0 +1,281 @@
+{
+  "schema": "mesh-helper-sharing-results-v1",
+  "date": "2026-11-01",
+  "topology": "four peers, 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD EPYC 9R14, four cores, DDR5), each the owner of one quarter of the experts and the host of at most one user; persistent TLS; row-sharded vocabulary head",
+  "kit_revision": "d722353",
+  "configuration": {
+    "owner_connections": 8,
+    "owner_cpus": 4,
+    "user_cpus": 4,
+    "expert_threads": 4,
+    "dense_threads": 2,
+    "layout": "split12 (default)",
+    "decoded_payload_budget_mib": 2400,
+    "generations_per_user": 8,
+    "tokens_per_generation": 32,
+    "users": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "repetitions": 3,
+    "phases": "owners with the new hand-off first, then restarted with the queueing of before (MESH_LAB_HELPER_QUEUE=1)",
+    "cpu_watch": "every node, from 3s to 9s after the common start, in each of the 24 rounds"
+  },
+  "rounds": 24,
+  "user_runs": 60,
+  "groups": {
+    "1-default": {
+      "users": 1,
+      "mode": "default",
+      "rounds": 3,
+      "per_user_tokens_per_second": {
+        "median": 21.73,
+        "min": 20.99,
+        "max": 22.0,
+        "n": 3
+      },
+      "total_tokens_per_second": 21.73,
+      "step_median_ms": 42.6,
+      "step_p95_ms": 45.0,
+      "per_token_ms": {
+        "total": 46.0,
+        "expert_dispatch": 23.6,
+        "head": 2.6,
+        "the_rest_on_the_users_node": 19.8
+      },
+      "cpus_busy": {
+        "session_peer": 1.05,
+        "owner_on_node_with_user": 0.69,
+        "owner_on_node_without_user": 0.82,
+        "node_with_user": 1.75,
+        "node_without_user": 0.8
+      },
+      "cpu_waiting_share": 0.002,
+      "worst_cpu_steal_share": 0.0017,
+      "all_logits_equal_to_single_stream": true
+    },
+    "1-queue": {
+      "users": 1,
+      "mode": "queue",
+      "rounds": 3,
+      "per_user_tokens_per_second": {
+        "median": 21.86,
+        "min": 21.1,
+        "max": 22.17,
+        "n": 3
+      },
+      "total_tokens_per_second": 21.86,
+      "step_median_ms": 42.2,
+      "step_p95_ms": 44.2,
+      "per_token_ms": {
+        "total": 45.7,
+        "expert_dispatch": 23.2,
+        "head": 2.6,
+        "the_rest_on_the_users_node": 19.9
+      },
+      "cpus_busy": {
+        "session_peer": 1.05,
+        "owner_on_node_with_user": 0.69,
+        "owner_on_node_without_user": 0.82,
+        "node_with_user": 1.78,
+        "node_without_user": 0.82
+      },
+      "cpu_waiting_share": 0.002,
+      "worst_cpu_steal_share": 0.0,
+      "all_logits_equal_to_single_stream": true
+    },
+    "2-default": {
+      "users": 2,
+      "mode": "default",
+      "rounds": 3,
+      "per_user_tokens_per_second": {
+        "median": 17.45,
+        "min": 16.81,
+        "max": 17.76,
+        "n": 6
+      },
+      "total_tokens_per_second": 34.95,
+      "step_median_ms": 52.3,
+      "step_p95_ms": 56.2,
+      "per_token_ms": {
+        "total": 57.3,
+        "expert_dispatch": 32.0,
+        "head": 2.9,
+        "the_rest_on_the_users_node": 22.4
+      },
+      "cpus_busy": {
+        "session_peer": 0.89,
+        "owner_on_node_with_user": 1.15,
+        "owner_on_node_without_user": 1.26,
+        "node_with_user": 2.08,
+        "node_without_user": 1.34
+      },
+      "cpu_waiting_share": 0.053,
+      "worst_cpu_steal_share": 0.0017,
+      "all_logits_equal_to_single_stream": true
+    },
+    "2-queue": {
+      "users": 2,
+      "mode": "queue",
+      "rounds": 3,
+      "per_user_tokens_per_second": {
+        "median": 17.48,
+        "min": 16.94,
+        "max": 17.96,
+        "n": 6
+      },
+      "total_tokens_per_second": 35.09,
+      "step_median_ms": 52.3,
+      "step_p95_ms": 56.3,
+      "per_token_ms": {
+        "total": 57.2,
+        "expert_dispatch": 31.9,
+        "head": 2.8,
+        "the_rest_on_the_users_node": 22.5
+      },
+      "cpus_busy": {
+        "session_peer": 0.9,
+        "owner_on_node_with_user": 1.14,
+        "owner_on_node_without_user": 1.25,
+        "node_with_user": 2.11,
+        "node_without_user": 1.26
+      },
+      "cpu_waiting_share": 0.057,
+      "worst_cpu_steal_share": 0.0018,
+      "all_logits_equal_to_single_stream": true
+    },
+    "3-default": {
+      "users": 3,
+      "mode": "default",
+      "rounds": 3,
+      "per_user_tokens_per_second": {
+        "median": 14.93,
+        "min": 14.29,
+        "max": 15.24,
+        "n": 9
+      },
+      "total_tokens_per_second": 44.86,
+      "step_median_ms": 61.5,
+      "step_p95_ms": 66.4,
+      "per_token_ms": {
+        "total": 67.0,
+        "expert_dispatch": 39.6,
+        "head": 3.2,
+        "the_rest_on_the_users_node": 24.2
+      },
+      "cpus_busy": {
+        "session_peer": 0.8,
+        "owner_on_node_with_user": 1.46,
+        "owner_on_node_without_user": 1.54,
+        "node_with_user": 2.33,
+        "node_without_user": 1.46
+      },
+      "cpu_waiting_share": 0.16,
+      "worst_cpu_steal_share": 0.0016,
+      "all_logits_equal_to_single_stream": true
+    },
+    "3-queue": {
+      "users": 3,
+      "mode": "queue",
+      "rounds": 3,
+      "per_user_tokens_per_second": {
+        "median": 14.8,
+        "min": 14.32,
+        "max": 15.05,
+        "n": 9
+      },
+      "total_tokens_per_second": 44.38,
+      "step_median_ms": 62.0,
+      "step_p95_ms": 67.0,
+      "per_token_ms": {
+        "total": 67.6,
+        "expert_dispatch": 40.5,
+        "head": 3.0,
+        "the_rest_on_the_users_node": 24.1
+      },
+      "cpus_busy": {
+        "session_peer": 0.78,
+        "owner_on_node_with_user": 1.47,
+        "owner_on_node_without_user": 1.54,
+        "node_with_user": 2.31,
+        "node_without_user": 1.51
+      },
+      "cpu_waiting_share": 0.158,
+      "worst_cpu_steal_share": 0.0017,
+      "all_logits_equal_to_single_stream": true
+    },
+    "4-default": {
+      "users": 4,
+      "mode": "default",
+      "rounds": 3,
+      "per_user_tokens_per_second": {
+        "median": 12.91,
+        "min": 12.6,
+        "max": 13.16,
+        "n": 12
+      },
+      "total_tokens_per_second": 51.61,
+      "step_median_ms": 70.9,
+      "step_p95_ms": 77.4,
+      "per_token_ms": {
+        "total": 77.5,
+        "expert_dispatch": 47.2,
+        "head": 3.4,
+        "the_rest_on_the_users_node": 26.9
+      },
+      "cpus_busy": {
+        "session_peer": 0.71,
+        "owner_on_node_with_user": 1.71,
+        "owner_on_node_without_user": null,
+        "node_with_user": 2.47,
+        "node_without_user": null
+      },
+      "cpu_waiting_share": 0.21,
+      "worst_cpu_steal_share": 0.0,
+      "all_logits_equal_to_single_stream": true
+    },
+    "4-queue": {
+      "users": 4,
+      "mode": "queue",
+      "rounds": 3,
+      "per_user_tokens_per_second": {
+        "median": 12.74,
+        "min": 12.48,
+        "max": 12.99,
+        "n": 12
+      },
+      "total_tokens_per_second": 50.9,
+      "step_median_ms": 71.5,
+      "step_p95_ms": 77.5,
+      "per_token_ms": {
+        "total": 78.5,
+        "expert_dispatch": 49.0,
+        "head": 3.2,
+        "the_rest_on_the_users_node": 26.3
+      },
+      "cpus_busy": {
+        "session_peer": 0.7,
+        "owner_on_node_with_user": 1.69,
+        "owner_on_node_without_user": null,
+        "node_with_user": 2.44,
+        "node_without_user": null
+      },
+      "cpu_waiting_share": 0.201,
+      "worst_cpu_steal_share": 0.0,
+      "all_logits_equal_to_single_stream": true
+    }
+  },
+  "new_over_queueing_per_user": {
+    "1": 0.994,
+    "2": 0.998,
+    "3": 1.009,
+    "4": 1.013
+  },
+  "reading": {
+    "no_effect": "the speed of each user is the same with or without the change, within -0.6% to +1.3%",
+    "owner_cpu_unchanged": "the owners keep the same number of CPUs busy (1.71 and 1.69 with four users)",
+    "so": "the three helper threads of an owner were not what the users waited for"
+  }
+}

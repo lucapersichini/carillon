@@ -1,0 +1,1281 @@
+{
+  "timing_repetitions": 64,
+  "limitations": "CPU codec only. If repetitions>1, times and percentiles are per-call averages of repeated-call groups, not single-call tail latency. Owned read is the current equivalent allocating wrapper, not a frozen historical decoder. GlobalAlloc requested bytes are not live memory. Submicrosecond samples include clock resolution effects; zeros are retained. No network speedup inferred.",
+  "groups": [
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 0.36875,
+        "p50_us": 0.35781250000000003,
+        "max_us": 2.0796875000000004,
+        "mean_us": 0.36946875000000057,
+        "zero_samples": 0
+      },
+      "kind": "batch",
+      "allocation_profile": {
+        "alloc": 2,
+        "alloc_zeroed": 0,
+        "realloc": 5,
+        "dealloc": 2,
+        "requested_bytes": 956
+      },
+      "candidate": "legacy-encode",
+      "allocation_samples": 8,
+      "size": 32,
+      "trial_mean_us": [
+        0.3572265625,
+        0.3623828125,
+        0.36027343749999996,
+        0.4031249999999999,
+        0.3643359375
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 0.1953125,
+        "p50_us": 0.1875,
+        "max_us": 0.2578125,
+        "mean_us": 0.1890390624999999,
+        "zero_samples": 0
+      },
+      "kind": "batch",
+      "allocation_profile": {
+        "alloc": 3,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 3,
+        "requested_bytes": 359
+      },
+      "candidate": "owned-read",
+      "allocation_samples": 8,
+      "size": 32,
+      "trial_mean_us": [
+        0.18636718750000003,
+        0.19199218749999997,
+        0.18968749999999998,
+        0.18984374999999992,
+        0.1873046875
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 0.051562500000000004,
+        "p50_us": 0.045312500000000006,
+        "max_us": 5.859375,
+        "mean_us": 0.07542187499999994,
+        "zero_samples": 0
+      },
+      "kind": "batch",
+      "allocation_profile": {
+        "alloc": 0,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 0,
+        "requested_bytes": 0
+      },
+      "candidate": "reused-encode",
+      "allocation_samples": 8,
+      "size": 32,
+      "trial_mean_us": [
+        0.04628906249999999,
+        0.04585937500000001,
+        0.0459375,
+        0.0463671875,
+        0.19265625
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 0.15,
+        "p50_us": 0.14375,
+        "max_us": 0.2359375,
+        "mean_us": 0.14581250000000023,
+        "zero_samples": 0
+      },
+      "kind": "batch",
+      "allocation_profile": {
+        "alloc": 2,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 2,
+        "requested_bytes": 136
+      },
+      "candidate": "reused-read",
+      "allocation_samples": 8,
+      "size": 32,
+      "trial_mean_us": [
+        0.14382812499999997,
+        0.14593749999999997,
+        0.14699218749999998,
+        0.1457421875,
+        0.14656249999999996
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 0.0828125,
+        "p50_us": 0.078125,
+        "max_us": 0.146875,
+        "mean_us": 0.07953906250000015,
+        "zero_samples": 0
+      },
+      "kind": "batch",
+      "allocation_profile": {
+        "alloc": 1,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 1,
+        "requested_bytes": 227
+      },
+      "candidate": "single-encode",
+      "allocation_samples": 8,
+      "size": 32,
+      "trial_mean_us": [
+        0.07855468750000001,
+        0.08007812499999994,
+        0.079296875,
+        0.07964843749999999,
+        0.08011718750000002
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 1.0046875000000002,
+        "p50_us": 0.3234375,
+        "max_us": 1.4421875,
+        "mean_us": 0.41017968750000017,
+        "zero_samples": 0
+      },
+      "kind": "execute",
+      "allocation_profile": {
+        "alloc": 2,
+        "alloc_zeroed": 0,
+        "realloc": 5,
+        "dealloc": 2,
+        "requested_bytes": 948
+      },
+      "candidate": "legacy-encode",
+      "allocation_samples": 8,
+      "size": 32,
+      "trial_mean_us": [
+        0.8197656249999999,
+        0.3190625,
+        0.2671484375,
+        0.29296875,
+        0.351953125
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 0.4234375,
+        "p50_us": 0.1171875,
+        "max_us": 0.734375,
+        "mean_us": 0.1648749999999999,
+        "zero_samples": 0
+      },
+      "kind": "execute",
+      "allocation_profile": {
+        "alloc": 2,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 2,
+        "requested_bytes": 343
+      },
+      "candidate": "owned-read",
+      "allocation_samples": 8,
+      "size": 32,
+      "trial_mean_us": [
+        0.35554687500000004,
+        0.1087890625,
+        0.10570312500000004,
+        0.11546874999999997,
+        0.13886718750000002
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 0.08125,
+        "p50_us": 0.034375,
+        "max_us": 0.1390625,
+        "mean_us": 0.04435937499999995,
+        "zero_samples": 0
+      },
+      "kind": "execute",
+      "allocation_profile": {
+        "alloc": 0,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 0,
+        "requested_bytes": 0
+      },
+      "candidate": "reused-encode",
+      "allocation_samples": 8,
+      "size": 32,
+      "trial_mean_us": [
+        0.07078124999999993,
+        0.034648437500000025,
+        0.03464843750000001,
+        0.037148437499999985,
+        0.044570312500000014
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 0.20781249999999998,
+        "p50_us": 0.0875,
+        "max_us": 0.30624999999999997,
+        "mean_us": 0.11260937500000001,
+        "zero_samples": 0
+      },
+      "kind": "execute",
+      "allocation_profile": {
+        "alloc": 1,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 1,
+        "requested_bytes": 128
+      },
+      "candidate": "reused-read",
+      "allocation_samples": 8,
+      "size": 32,
+      "trial_mean_us": [
+        0.1816796875,
+        0.08800781249999999,
+        0.08644531250000001,
+        0.09398437499999995,
+        0.11292968750000006
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 0.3015625,
+        "p50_us": 0.06718750000000001,
+        "max_us": 0.375,
+        "mean_us": 0.09294531250000002,
+        "zero_samples": 0
+      },
+      "kind": "execute",
+      "allocation_profile": {
+        "alloc": 1,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 1,
+        "requested_bytes": 219
+      },
+      "candidate": "single-encode",
+      "allocation_samples": 8,
+      "size": 32,
+      "trial_mean_us": [
+        0.19285156249999996,
+        0.061953125,
+        0.06140625000000001,
+        0.06730468749999999,
+        0.08121093750000001
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 0.4578125,
+        "p50_us": 0.353125,
+        "max_us": 0.7796875,
+        "mean_us": 0.3700781249999996,
+        "zero_samples": 0
+      },
+      "kind": "output",
+      "allocation_profile": {
+        "alloc": 2,
+        "alloc_zeroed": 0,
+        "realloc": 5,
+        "dealloc": 2,
+        "requested_bytes": 655
+      },
+      "candidate": "legacy-encode",
+      "allocation_samples": 8,
+      "size": 32,
+      "trial_mean_us": [
+        0.3623437500000001,
+        0.3588671875000001,
+        0.4010546875,
+        0.3641796875,
+        0.3639453125
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 0.190625,
+        "p50_us": 0.125,
+        "max_us": 0.284375,
+        "mean_us": 0.13239843749999985,
+        "zero_samples": 0
+      },
+      "kind": "output",
+      "allocation_profile": {
+        "alloc": 2,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 2,
+        "requested_bytes": 275
+      },
+      "candidate": "owned-read",
+      "allocation_samples": 8,
+      "size": 32,
+      "trial_mean_us": [
+        0.126640625,
+        0.1303125,
+        0.14773437500000003,
+        0.1280078125,
+        0.12929687500000003
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 0.0546875,
+        "p50_us": 0.0359375,
+        "max_us": 0.08906249999999999,
+        "mean_us": 0.03842968749999991,
+        "zero_samples": 0
+      },
+      "kind": "output",
+      "allocation_profile": {
+        "alloc": 0,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 0,
+        "requested_bytes": 0
+      },
+      "candidate": "reused-encode",
+      "allocation_samples": 8,
+      "size": 32,
+      "trial_mean_us": [
+        0.038046874999999994,
+        0.037265625,
+        0.042304687500000014,
+        0.03710937499999999,
+        0.037421874999999986
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 0.12031250000000002,
+        "p50_us": 0.096875,
+        "max_us": 0.17812499999999998,
+        "mean_us": 0.09964062500000008,
+        "zero_samples": 0
+      },
+      "kind": "output",
+      "allocation_profile": {
+        "alloc": 1,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 1,
+        "requested_bytes": 128
+      },
+      "candidate": "reused-read",
+      "allocation_samples": 8,
+      "size": 32,
+      "trial_mean_us": [
+        0.09757812499999997,
+        0.09699218749999995,
+        0.10777343749999999,
+        0.09777343749999998,
+        0.09808593749999996
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 0.0984375,
+        "p50_us": 0.0703125,
+        "max_us": 0.16093749999999998,
+        "mean_us": 0.07328124999999998,
+        "zero_samples": 0
+      },
+      "kind": "output",
+      "allocation_profile": {
+        "alloc": 1,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 1,
+        "requested_bytes": 151
+      },
+      "candidate": "single-encode",
+      "allocation_samples": 8,
+      "size": 32,
+      "trial_mean_us": [
+        0.07175781250000003,
+        0.07054687500000002,
+        0.08058593750000001,
+        0.07156250000000001,
+        0.07195312500000002
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 2.1859375,
+        "p50_us": 1.8265624999999999,
+        "max_us": 53.415625,
+        "mean_us": 2.2765625,
+        "zero_samples": 0
+      },
+      "kind": "batch",
+      "allocation_profile": {
+        "alloc": 2,
+        "alloc_zeroed": 0,
+        "realloc": 9,
+        "dealloc": 2,
+        "requested_bytes": 16204
+      },
+      "candidate": "legacy-encode",
+      "allocation_samples": 8,
+      "size": 1024,
+      "trial_mean_us": [
+        1.8832031249999996,
+        1.8940234374999996,
+        1.8368359375,
+        3.4791015624999995,
+        2.2896484374999995
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 1.2546875,
+        "p50_us": 1.103125,
+        "max_us": 5.19375,
+        "mean_us": 1.1429453124999998,
+        "zero_samples": 0
+      },
+      "kind": "batch",
+      "allocation_profile": {
+        "alloc": 3,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 3,
+        "requested_bytes": 8295
+      },
+      "candidate": "owned-read",
+      "allocation_samples": 8,
+      "size": 1024,
+      "trial_mean_us": [
+        1.2301562499999998,
+        1.1379687500000002,
+        1.1214843750000003,
+        1.11671875,
+        1.1083984375
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 1.14375,
+        "p50_us": 0.90625,
+        "max_us": 1.4140625,
+        "mean_us": 0.9225312500000012,
+        "zero_samples": 0
+      },
+      "kind": "batch",
+      "allocation_profile": {
+        "alloc": 0,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 0,
+        "requested_bytes": 0
+      },
+      "candidate": "reused-encode",
+      "allocation_samples": 8,
+      "size": 1024,
+      "trial_mean_us": [
+        0.9630468750000002,
+        0.9293750000000001,
+        0.9236328124999998,
+        0.8804296875000001,
+        0.9161718749999999
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 1.340625,
+        "p50_us": 1.046875,
+        "max_us": 1.540625,
+        "mean_us": 1.0695156250000004,
+        "zero_samples": 0
+      },
+      "kind": "batch",
+      "allocation_profile": {
+        "alloc": 2,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 2,
+        "requested_bytes": 4104
+      },
+      "candidate": "reused-read",
+      "allocation_samples": 8,
+      "size": 1024,
+      "trial_mean_us": [
+        1.0757031250000002,
+        1.1001953125000006,
+        1.06875,
+        1.0335546874999995,
+        1.0693750000000002
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 1.1140625,
+        "p50_us": 0.940625,
+        "max_us": 4.5125,
+        "mean_us": 0.9745468749999995,
+        "zero_samples": 0
+      },
+      "kind": "batch",
+      "allocation_profile": {
+        "alloc": 1,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 1,
+        "requested_bytes": 4195
+      },
+      "candidate": "single-encode",
+      "allocation_samples": 8,
+      "size": 1024,
+      "trial_mean_us": [
+        0.9794140625000003,
+        0.9615625,
+        1.0483203125,
+        0.9164843749999999,
+        0.9669531250000002
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 2.015625,
+        "p50_us": 1.75,
+        "max_us": 2.6265625,
+        "mean_us": 1.768242187500001,
+        "zero_samples": 0
+      },
+      "kind": "execute",
+      "allocation_profile": {
+        "alloc": 2,
+        "alloc_zeroed": 0,
+        "realloc": 9,
+        "dealloc": 2,
+        "requested_bytes": 16196
+      },
+      "candidate": "legacy-encode",
+      "allocation_samples": 8,
+      "size": 1024,
+      "trial_mean_us": [
+        1.6895703125000003,
+        1.7885937500000004,
+        1.8339843750000004,
+        1.7720703124999997,
+        1.7569921874999999
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 1.2093749999999999,
+        "p50_us": 1.0796875,
+        "max_us": 53.5546875,
+        "mean_us": 1.3804531249999998,
+        "zero_samples": 0
+      },
+      "kind": "execute",
+      "allocation_profile": {
+        "alloc": 2,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 2,
+        "requested_bytes": 8279
+      },
+      "candidate": "owned-read",
+      "allocation_samples": 8,
+      "size": 1024,
+      "trial_mean_us": [
+        2.4376953124999994,
+        1.20125,
+        1.0955078125000004,
+        1.0897265625000006,
+        1.0780859375
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 1.084375,
+        "p50_us": 0.8984375,
+        "max_us": 1.2265625,
+        "mean_us": 0.9276093749999995,
+        "zero_samples": 0
+      },
+      "kind": "execute",
+      "allocation_profile": {
+        "alloc": 0,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 0,
+        "requested_bytes": 0
+      },
+      "candidate": "reused-encode",
+      "allocation_samples": 8,
+      "size": 1024,
+      "trial_mean_us": [
+        0.8812890625000003,
+        0.9761718750000001,
+        0.9366406249999999,
+        0.9444140625000003,
+        0.8995312500000001
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 1.221875,
+        "p50_us": 1.0109375,
+        "max_us": 11.7171875,
+        "mean_us": 1.0874453124999999,
+        "zero_samples": 0
+      },
+      "kind": "execute",
+      "allocation_profile": {
+        "alloc": 1,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 1,
+        "requested_bytes": 4096
+      },
+      "candidate": "reused-read",
+      "allocation_samples": 8,
+      "size": 1024,
+      "trial_mean_us": [
+        1.0002734374999998,
+        1.06265625,
+        1.0435546875000001,
+        1.0392187500000003,
+        1.2915234375
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 1.2015625,
+        "p50_us": 1.0015625,
+        "max_us": 1.53125,
+        "mean_us": 1.0232499999999998,
+        "zero_samples": 0
+      },
+      "kind": "execute",
+      "allocation_profile": {
+        "alloc": 1,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 1,
+        "requested_bytes": 4187
+      },
+      "candidate": "single-encode",
+      "allocation_samples": 8,
+      "size": 1024,
+      "trial_mean_us": [
+        0.9818749999999999,
+        1.0392187500000003,
+        1.0302343749999998,
+        1.0367187500000001,
+        1.028203125
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 2.3046875,
+        "p50_us": 1.85625,
+        "max_us": 37.284375000000004,
+        "mean_us": 2.1757812500000004,
+        "zero_samples": 0
+      },
+      "kind": "output",
+      "allocation_profile": {
+        "alloc": 2,
+        "alloc_zeroed": 0,
+        "realloc": 10,
+        "dealloc": 2,
+        "requested_bytes": 20495
+      },
+      "candidate": "legacy-encode",
+      "allocation_samples": 8,
+      "size": 1024,
+      "trial_mean_us": [
+        2.051484375,
+        3.1092968750000005,
+        2.0018749999999996,
+        1.8301562500000004,
+        1.8860937500000001
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 1.1921875,
+        "p50_us": 1.046875,
+        "max_us": 1.9375,
+        "mean_us": 1.0734062499999997,
+        "zero_samples": 0
+      },
+      "kind": "output",
+      "allocation_profile": {
+        "alloc": 2,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 2,
+        "requested_bytes": 8211
+      },
+      "candidate": "owned-read",
+      "allocation_samples": 8,
+      "size": 1024,
+      "trial_mean_us": [
+        1.0894140625,
+        1.0505078124999998,
+        1.1251171875000001,
+        1.03515625,
+        1.0668359375
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 0.99375,
+        "p50_us": 0.8953125,
+        "max_us": 2.2765625,
+        "mean_us": 0.9210859375,
+        "zero_samples": 0
+      },
+      "kind": "output",
+      "allocation_profile": {
+        "alloc": 0,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 0,
+        "requested_bytes": 0
+      },
+      "candidate": "reused-encode",
+      "allocation_samples": 8,
+      "size": 1024,
+      "trial_mean_us": [
+        0.9546093750000004,
+        0.8848437500000003,
+        0.9348828125,
+        0.8980859374999997,
+        0.9330078125000002
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 1.2734375,
+        "p50_us": 0.9968750000000001,
+        "max_us": 2.0734375,
+        "mean_us": 1.0330703125000007,
+        "zero_samples": 0
+      },
+      "kind": "output",
+      "allocation_profile": {
+        "alloc": 1,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 1,
+        "requested_bytes": 4096
+      },
+      "candidate": "reused-read",
+      "allocation_samples": 8,
+      "size": 1024,
+      "trial_mean_us": [
+        1.02296875,
+        0.9971874999999999,
+        1.090703125,
+        1.0242968749999997,
+        1.0301953125000003
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 1.1171875,
+        "p50_us": 0.9421875000000001,
+        "max_us": 18.6140625,
+        "mean_us": 1.0920078124999995,
+        "zero_samples": 0
+      },
+      "kind": "output",
+      "allocation_profile": {
+        "alloc": 1,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 1,
+        "requested_bytes": 4119
+      },
+      "candidate": "single-encode",
+      "allocation_samples": 8,
+      "size": 1024,
+      "trial_mean_us": [
+        0.9907031250000001,
+        0.9285937499999998,
+        1.2109765625,
+        1.3686328125000002,
+        0.9611328125
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 101.865625,
+        "p50_us": 52.659375,
+        "max_us": 132.9640625,
+        "mean_us": 58.81412499999997,
+        "zero_samples": 0
+      },
+      "kind": "batch",
+      "allocation_profile": {
+        "alloc": 2,
+        "alloc_zeroed": 0,
+        "realloc": 14,
+        "dealloc": 2,
+        "requested_bytes": 516172
+      },
+      "candidate": "legacy-encode",
+      "allocation_samples": 8,
+      "size": 32768,
+      "trial_mean_us": [
+        58.48023437500001,
+        57.649882812499996,
+        56.61441406249999,
+        56.4720703125,
+        64.85402343749999
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 78.7625,
+        "p50_us": 41.7890625,
+        "max_us": 133.0140625,
+        "mean_us": 45.650671875000015,
+        "zero_samples": 0
+      },
+      "kind": "batch",
+      "allocation_profile": {
+        "alloc": 3,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 3,
+        "requested_bytes": 262247
+      },
+      "candidate": "owned-read",
+      "allocation_samples": 8,
+      "size": 32768,
+      "trial_mean_us": [
+        49.7419921875,
+        44.8382421875,
+        47.337890625,
+        43.91234375000002,
+        42.422890625
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 51.4984375,
+        "p50_us": 30.859375000000004,
+        "max_us": 97.5546875,
+        "mean_us": 33.41849218750002,
+        "zero_samples": 0
+      },
+      "kind": "batch",
+      "allocation_profile": {
+        "alloc": 0,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 0,
+        "requested_bytes": 0
+      },
+      "candidate": "reused-encode",
+      "allocation_samples": 8,
+      "size": 32768,
+      "trial_mean_us": [
+        34.96796875,
+        34.7484765625,
+        34.3787109375,
+        30.723828125,
+        32.27347656250001
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 60.9609375,
+        "p50_us": 36.059375,
+        "max_us": 96.625,
+        "mean_us": 38.874625000000016,
+        "zero_samples": 0
+      },
+      "kind": "batch",
+      "allocation_profile": {
+        "alloc": 2,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 2,
+        "requested_bytes": 131080
+      },
+      "candidate": "reused-read",
+      "allocation_samples": 8,
+      "size": 32768,
+      "trial_mean_us": [
+        38.038554687499996,
+        37.726093750000004,
+        38.75554687500001,
+        44.08734375000001,
+        35.76558593749999
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 38.675,
+        "p50_us": 30.6359375,
+        "max_us": 109.66562499999999,
+        "mean_us": 32.4511796875,
+        "zero_samples": 0
+      },
+      "kind": "batch",
+      "allocation_profile": {
+        "alloc": 1,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 1,
+        "requested_bytes": 131171
+      },
+      "candidate": "single-encode",
+      "allocation_samples": 8,
+      "size": 32768,
+      "trial_mean_us": [
+        32.27425781250001,
+        33.5720703125,
+        31.890078125000002,
+        31.72234375000001,
+        32.797148437500006
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 114.9171875,
+        "p50_us": 51.8578125,
+        "max_us": 208.3296875,
+        "mean_us": 62.09123437500001,
+        "zero_samples": 0
+      },
+      "kind": "execute",
+      "allocation_profile": {
+        "alloc": 2,
+        "alloc_zeroed": 0,
+        "realloc": 14,
+        "dealloc": 2,
+        "requested_bytes": 516164
+      },
+      "candidate": "legacy-encode",
+      "allocation_samples": 8,
+      "size": 32768,
+      "trial_mean_us": [
+        82.45195312500002,
+        59.647578124999995,
+        56.989218749999985,
+        55.83746093749998,
+        55.52996093750001
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 77.6890625,
+        "p50_us": 41.5125,
+        "max_us": 131.1015625,
+        "mean_us": 46.03607812499997,
+        "zero_samples": 0
+      },
+      "kind": "execute",
+      "allocation_profile": {
+        "alloc": 2,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 2,
+        "requested_bytes": 262231
+      },
+      "candidate": "owned-read",
+      "allocation_samples": 8,
+      "size": 32768,
+      "trial_mean_us": [
+        49.85390625000001,
+        43.75191406249999,
+        46.02734374999999,
+        45.54300781250001,
+        45.00421875
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 42.590625,
+        "p50_us": 30.8984375,
+        "max_us": 230.23125,
+        "mean_us": 34.4390703125,
+        "zero_samples": 0
+      },
+      "kind": "execute",
+      "allocation_profile": {
+        "alloc": 0,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 0,
+        "requested_bytes": 0
+      },
+      "candidate": "reused-encode",
+      "allocation_samples": 8,
+      "size": 32768,
+      "trial_mean_us": [
+        33.29242187500002,
+        34.9716015625,
+        32.03699218749999,
+        35.04460937500001,
+        36.8497265625
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 61.4140625,
+        "p50_us": 35.8734375,
+        "max_us": 168.9453125,
+        "mean_us": 39.781992187499995,
+        "zero_samples": 0
+      },
+      "kind": "execute",
+      "allocation_profile": {
+        "alloc": 1,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 1,
+        "requested_bytes": 131072
+      },
+      "candidate": "reused-read",
+      "allocation_samples": 8,
+      "size": 32768,
+      "trial_mean_us": [
+        37.9636328125,
+        40.69695312499999,
+        41.26699218750001,
+        38.43148437500001,
+        40.55089843750001
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 66.75,
+        "p50_us": 31.070312499999996,
+        "max_us": 225.353125,
+        "mean_us": 36.50003125000001,
+        "zero_samples": 0
+      },
+      "kind": "execute",
+      "allocation_profile": {
+        "alloc": 1,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 1,
+        "requested_bytes": 131163
+      },
+      "candidate": "single-encode",
+      "allocation_samples": 8,
+      "size": 32768,
+      "trial_mean_us": [
+        37.4941796875,
+        39.5630859375,
+        37.65953124999999,
+        34.326796875000014,
+        33.456562500000004
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 128.146875,
+        "p50_us": 59.901562500000004,
+        "max_us": 306.98593750000003,
+        "mean_us": 74.469046875,
+        "zero_samples": 0
+      },
+      "kind": "output",
+      "allocation_profile": {
+        "alloc": 2,
+        "alloc_zeroed": 0,
+        "realloc": 15,
+        "dealloc": 2,
+        "requested_bytes": 655375
+      },
+      "candidate": "legacy-encode",
+      "allocation_samples": 8,
+      "size": 32768,
+      "trial_mean_us": [
+        78.98371093750002,
+        74.4,
+        69.18109375000003,
+        69.6826171875,
+        80.0978125
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 59.8984375,
+        "p50_us": 41.371875,
+        "max_us": 104.49531250000001,
+        "mean_us": 44.043164062500026,
+        "zero_samples": 0
+      },
+      "kind": "output",
+      "allocation_profile": {
+        "alloc": 2,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 2,
+        "requested_bytes": 262163
+      },
+      "candidate": "owned-read",
+      "allocation_samples": 8,
+      "size": 32768,
+      "trial_mean_us": [
+        42.961171875,
+        44.0237890625,
+        42.713437500000005,
+        44.598671875,
+        45.918749999999996
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 46.2921875,
+        "p50_us": 30.824999999999996,
+        "max_us": 80.409375,
+        "mean_us": 32.859523437499995,
+        "zero_samples": 0
+      },
+      "kind": "output",
+      "allocation_profile": {
+        "alloc": 0,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 0,
+        "requested_bytes": 0
+      },
+      "candidate": "reused-encode",
+      "allocation_samples": 8,
+      "size": 32768,
+      "trial_mean_us": [
+        31.92261718749999,
+        32.77296875,
+        32.5209375,
+        32.350039062499995,
+        34.73105468750001
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 52.0953125,
+        "p50_us": 35.9078125,
+        "max_us": 329.8265625,
+        "mean_us": 40.03920312500001,
+        "zero_samples": 0
+      },
+      "kind": "output",
+      "allocation_profile": {
+        "alloc": 1,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 1,
+        "requested_bytes": 131072
+      },
+      "candidate": "reused-read",
+      "allocation_samples": 8,
+      "size": 32768,
+      "trial_mean_us": [
+        37.89992187499999,
+        38.925742187500006,
+        36.333007812499986,
+        36.07101562500002,
+        50.966328125000004
+      ]
+    },
+    {
+      "timing": {
+        "count": 200,
+        "p95_us": 48.2640625,
+        "p50_us": 30.7296875,
+        "max_us": 74.72187500000001,
+        "mean_us": 32.93976562500001,
+        "zero_samples": 0
+      },
+      "kind": "output",
+      "allocation_profile": {
+        "alloc": 1,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 1,
+        "requested_bytes": 131095
+      },
+      "candidate": "single-encode",
+      "allocation_samples": 8,
+      "size": 32768,
+      "trial_mean_us": [
+        31.053007812500006,
+        33.0641015625,
+        32.80257812499999,
+        33.951210937499994,
+        33.8279296875
+      ]
+    }
+  ],
+  "builds": [
+    {
+      "exit_code": 0,
+      "wall_ms": 769.5541,
+      "log": "   Compiling mesh-protocol v0.1.0 (C:\\Users\\developer\\mesh-moe\\crates\\mesh-protocol)\r\n    Finished `release` profile [optimized] target(s) in 0.68s\r\n",
+      "kind": "latency"
+    },
+    {
+      "exit_code": 0,
+      "wall_ms": 756.1201,
+      "log": "   Compiling mesh-protocol v0.1.0 (C:\\Users\\developer\\mesh-moe\\crates\\mesh-protocol)\r\n    Finished `release` profile [optimized] target(s) in 0.67s\r\n",
+      "kind": "allocations"
+    }
+  ],
+  "harness_wall_ms": 13162.8674
+}

@@ -1,0 +1,1420 @@
+{
+ "schema": "mesh-weight-census-results-v1",
+ "date": "2026-10-31",
+ "kit_commit": "4d3fd91",
+ "hardware": {
+  "cpu": "Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz",
+  "vcpus": 4,
+  "memory_kib": 32314700,
+  "isa": {
+   "avx2": true,
+   "fma": true,
+   "avx512f": true,
+   "avx512bw": true,
+   "avx512vl": true,
+   "avx512_vnni": true,
+   "avx512_bf16": false,
+   "amx_bf16": false,
+   "amx_tile": false,
+   "avx_vnni": false,
+   "bmi2": true,
+   "f16c": true
+  },
+  "caches": [
+   "96 KiB (2 instances)",
+   "2.5 MiB (2 instances)",
+   "54 MiB (1 instance)"
+  ]
+ },
+ "weight_census": {
+  "all_bf16": {
+   "bits_per_weight": {
+    "bf16": 16.0,
+    "entropy_of_exponent_given_column_per_tensor_plug_in": 2.55872118662298,
+    "entropy_of_exponent_given_previous_pooled": 2.5889964121736866,
+    "entropy_of_exponent_pooled": 2.597914109514342,
+    "entropy_of_sign_and_mantissa_given_exponent_pooled": 7.925101310210092,
+    "entropy_of_value_per_tensor": 10.493799720641894,
+    "entropy_of_value_pooled": 10.523015419724434,
+    "exponent_top15_coverage": 0.9994768470408217,
+    "fixed_12_bit_packing_with_escape": 12.0,
+    "huffman_exponent_plus_8_per_tensor": 10.610338313496449,
+    "huffman_exponent_plus_8_pooled": 10.634391409010565,
+    "per_row_dictionary_with_indices": 19.32461242427106
+   },
+   "distinct_values_pooled": 28258,
+   "equal_to_previous_fraction": 0.0008904347272433571,
+   "mean_row_distinct_fraction": 0.5560975801806709,
+   "most_common_value_share": 0.0018177904003059645,
+   "rows": 4427073,
+   "saving_percent_against_bf16": {
+    "fixed_12_bit_packing_with_escape": 25.0,
+    "huffman_exponent_per_tensor": 33.6853855406472,
+    "huffman_exponent_pooled": 33.53505369368397,
+    "ideal_order0_per_tensor": 34.413751745988165,
+    "ideal_order0_pooled": 34.23115362672229,
+    "per_row_dictionary_with_indices": -20.778827651694122
+   },
+   "tensors": 3219,
+   "weights": 6919161856,
+   "zero_fraction": 0.0
+  },
+  "bf16_tensors": 3219,
+  "by_kind": {
+   "attention_k": {
+    "bits_per_weight": {
+     "bf16": 16.0,
+     "entropy_of_exponent_given_column_per_tensor_plug_in": 3.0322947190646663,
+     "entropy_of_exponent_given_previous_pooled": 2.846901833644952,
+     "entropy_of_exponent_pooled": 3.2346750539454705,
+     "entropy_of_sign_and_mantissa_given_exponent_pooled": 7.944573968033789,
+     "entropy_of_value_per_tensor": 11.005381624480512,
+     "entropy_of_value_pooled": 11.17924902197926,
+     "exponent_top15_coverage": 0.9926406741142273,
+     "fixed_12_bit_packing_with_escape": 12.0,
+     "huffman_exponent_plus_8_per_tensor": 11.097051426768303,
+     "huffman_exponent_plus_8_pooled": 11.273680239915848,
+     "per_row_dictionary_with_indices": 18.783634662628174
+    },
+    "distinct_values_pooled": 7158,
+    "equal_to_previous_fraction": 0.0008825510740280151,
+    "mean_row_distinct_fraction": 0.5052244961261749,
+    "most_common_value_share": 0.0012945383787155151,
+    "rows": 32768,
+    "saving_percent_against_bf16": {
+     "fixed_12_bit_packing_with_escape": 25.0,
+     "huffman_exponent_per_tensor": 30.643428582698107,
+     "huffman_exponent_pooled": 29.53949850052595,
+     "ideal_order0_per_tensor": 31.216364846996804,
+     "ideal_order0_pooled": 30.129693612629627,
+     "per_row_dictionary_with_indices": -17.397716641426086
+    },
+    "tensors": 16,
+    "weights": 67108864,
+    "zero_fraction": 0.0
+   },
+   "attention_o": {
+    "bits_per_weight": {
+     "bf16": 16.0,
+     "entropy_of_exponent_given_column_per_tensor_plug_in": 2.5607577588059733,
+     "entropy_of_exponent_given_previous_pooled": 2.648778486915802,
+     "entropy_of_exponent_pooled": 2.658707604771177,
+     "entropy_of_sign_and_mantissa_given_exponent_pooled": 7.931781326702229,
+     "entropy_of_value_per_tensor": 10.532752386983198,
+     "entropy_of_value_pooled": 10.590488931473406,
+     "exponent_top15_coverage": 0.9997316300868988,
+     "fixed_12_bit_packing_with_escape": 12.0,
+     "huffman_exponent_plus_8_per_tensor": 10.639683738350868,
+     "huffman_exponent_plus_8_pooled": 10.691777914762497,
+     "per_row_dictionary_with_indices": 19.025365591049194
+    },
+    "distinct_values_pooled": 5796,
+    "equal_to_previous_fraction": 0.0008877962827682495,
+    "mean_row_distinct_fraction": 0.5115245431661606,
+    "most_common_value_share": 0.0016616135835647583,
+    "rows": 32768,
+    "saving_percent_against_bf16": {
+     "fixed_12_bit_packing_with_escape": 25.0,
+     "huffman_exponent_per_tensor": 33.501976635307074,
+     "huffman_exponent_pooled": 33.176388032734394,
+     "ideal_order0_per_tensor": 34.170297581355015,
+     "ideal_order0_pooled": 33.809444178291216,
+     "per_row_dictionary_with_indices": -18.908534944057465
+    },
+    "tensors": 16,
+    "weights": 67108864,
+    "zero_fraction": 0.0
+   },
+   "attention_q": {
+    "bits_per_weight": {
+     "bf16": 16.0,
+     "entropy_of_exponent_given_column_per_tensor_plug_in": 2.958366960626056,
+     "entropy_of_exponent_given_previous_pooled": 2.7908083666913104,
+     "entropy_of_exponent_pooled": 3.259147160713343,
+     "entropy_of_sign_and_mantissa_given_exponent_pooled": 7.940174375072958,
+     "entropy_of_value_per_tensor": 10.975802020420213,
+     "entropy_of_value_pooled": 11.199321535786302,
+     "exponent_top15_coverage": 0.9909080415964127,
+     "fixed_12_bit_packing_with_escape": 12.0,
+     "huffman_exponent_plus_8_per_tensor": 11.078065410256386,
+     "huffman_exponent_plus_8_pooled": 11.291402980685234,
+     "per_row_dictionary_with_indices": 18.79236674308777
+    },
+    "distinct_values_pooled": 27483,
+    "equal_to_previous_fraction": 0.0008757412433624268,
+    "mean_row_distinct_fraction": 0.5053754299879074,
+    "most_common_value_share": 0.0013065189123153687,
+    "rows": 32768,
+    "saving_percent_against_bf16": {
+     "fixed_12_bit_packing_with_escape": 25.0,
+     "huffman_exponent_per_tensor": 30.76209118589759,
+     "huffman_exponent_pooled": 29.428731370717287,
+     "ideal_order0_per_tensor": 31.401237372373668,
+     "ideal_order0_pooled": 30.004240401335615,
+     "per_row_dictionary_with_indices": -17.452292144298553
+    },
+    "tensors": 16,
+    "weights": 67108864,
+    "zero_fraction": 0.0
+   },
+   "attention_v": {
+    "bits_per_weight": {
+     "bf16": 16.0,
+     "entropy_of_exponent_given_column_per_tensor_plug_in": 2.5822100443969065,
+     "entropy_of_exponent_given_previous_pooled": 2.6297502850923156,
+     "entropy_of_exponent_pooled": 2.6325670289260654,
+     "entropy_of_sign_and_mantissa_given_exponent_pooled": 7.929496333058951,
+     "entropy_of_value_per_tensor": 10.53200831506732,
+     "entropy_of_value_pooled": 10.562063361985016,
+     "exponent_top15_coverage": 0.9997778534889221,
+     "fixed_12_bit_packing_with_escape": 12.0,
+     "huffman_exponent_plus_8_per_tensor": 10.641155302524567,
+     "huffman_exponent_plus_8_pooled": 10.666626378893852,
+     "per_row_dictionary_with_indices": 18.94052767753601
+    },
+    "distinct_values_pooled": 5537,
+    "equal_to_previous_fraction": 0.0008787959814071655,
+    "mean_row_distinct_fraction": 0.5076641291379929,
+    "most_common_value_share": 0.0017148703336715698,
+    "rows": 32768,
+    "saving_percent_against_bf16": {
+     "fixed_12_bit_packing_with_escape": 25.0,
+     "huffman_exponent_per_tensor": 33.49277935922146,
+     "huffman_exponent_pooled": 33.33358513191342,
+     "ideal_order0_per_tensor": 34.174948030829256,
+     "ideal_order0_pooled": 33.98710398759365,
+     "per_row_dictionary_with_indices": -18.378297984600067
+    },
+    "tensors": 16,
+    "weights": 67108864,
+    "zero_fraction": 0.0
+   },
+   "embedding": {
+    "bits_per_weight": {
+     "bf16": 16.0,
+     "entropy_of_exponent_given_column_per_tensor_plug_in": 2.6507719921935724,
+     "entropy_of_exponent_given_previous_pooled": 2.612554013594249,
+     "entropy_of_exponent_pooled": 2.6607578880940848,
+     "entropy_of_sign_and_mantissa_given_exponent_pooled": 7.928063385968431,
+     "entropy_of_value_per_tensor": 10.588821274062516,
+     "entropy_of_value_pooled": 10.588821274062516,
+     "exponent_top15_coverage": 0.9971343275851573,
+     "fixed_12_bit_packing_with_escape": 12.0,
+     "huffman_exponent_plus_8_per_tensor": 10.695301609184906,
+     "huffman_exponent_plus_8_pooled": 10.695301609184906,
+     "per_row_dictionary_with_indices": 18.75658014894442
+    },
+    "distinct_values_pooled": 8943,
+    "equal_to_previous_fraction": 0.000889329206549181,
+    "mean_row_distinct_fraction": 0.5045138157657691,
+    "most_common_value_share": 0.001730435980488629,
+    "rows": 50304,
+    "saving_percent_against_bf16": {
+     "fixed_12_bit_packing_with_escape": 25.0,
+     "huffman_exponent_per_tensor": 33.15436494259434,
+     "huffman_exponent_pooled": 33.15436494259434,
+     "ideal_order0_per_tensor": 33.819867037109276,
+     "ideal_order0_pooled": 33.819867037109276,
+     "per_row_dictionary_with_indices": -17.22862593090262
+    },
+    "tensors": 1,
+    "weights": 103022592,
+    "zero_fraction": 0.0
+   },
+   "expert_down": {
+    "bits_per_weight": {
+     "bf16": 16.0,
+     "entropy_of_exponent_given_column_per_tensor_plug_in": 2.5468019067235796,
+     "entropy_of_exponent_given_previous_pooled": 2.559071654553021,
+     "entropy_of_exponent_pooled": 2.5591619205307703,
+     "entropy_of_sign_and_mantissa_given_exponent_pooled": 7.922119524675243,
+     "entropy_of_value_per_tensor": 10.47621798163583,
+     "entropy_of_value_pooled": 10.481281445206013,
+     "exponent_top15_coverage": 0.9997812029905617,
+     "fixed_12_bit_packing_with_escape": 12.0,
+     "huffman_exponent_plus_8_per_tensor": 10.591970645356923,
+     "huffman_exponent_plus_8_pooled": 10.596407994627953,
+     "per_row_dictionary_with_indices": 20.79807687550783
+    },
+    "distinct_values_pooled": 10610,
+    "equal_to_previous_fraction": 0.000890243798494339,
+    "mean_row_distinct_fraction": 0.6748798047192395,
+    "most_common_value_share": 0.0018505556508898735,
+    "rows": 2097152,
+    "saving_percent_against_bf16": {
+     "fixed_12_bit_packing_with_escape": 25.0,
+     "huffman_exponent_per_tensor": 33.80018346651923,
+     "huffman_exponent_pooled": 33.772450033575296,
+     "ideal_order0_per_tensor": 34.52363761477606,
+     "ideal_order0_pooled": 34.491990967462414,
+     "per_row_dictionary_with_indices": -29.987980471923947
+    },
+    "tensors": 1024,
+    "weights": 2147483648,
+    "zero_fraction": 0.0
+   },
+   "expert_gate": {
+    "bits_per_weight": {
+     "bf16": 16.0,
+     "entropy_of_exponent_given_column_per_tensor_plug_in": 2.5549997473929853,
+     "entropy_of_exponent_given_previous_pooled": 2.5726079156171835,
+     "entropy_of_exponent_pooled": 2.5738463444735973,
+     "entropy_of_sign_and_mantissa_given_exponent_pooled": 7.924622958210806,
+     "entropy_of_value_per_tensor": 10.490904746502958,
+     "entropy_of_value_pooled": 10.498469302684404,
+     "exponent_top15_coverage": 0.9997843485325575,
+     "fixed_12_bit_packing_with_escape": 12.0,
+     "huffman_exponent_plus_8_per_tensor": 10.610171136911958,
+     "huffman_exponent_plus_8_pooled": 10.614796065259725,
+     "per_row_dictionary_with_indices": 18.625474013388157
+    },
+    "distinct_values_pooled": 10589,
+    "equal_to_previous_fraction": 0.0008913874626159668,
+    "mean_row_distinct_fraction": 0.5020239376462996,
+    "most_common_value_share": 0.0018359138630330563,
+    "rows": 1048576,
+    "saving_percent_against_bf16": {
+     "fixed_12_bit_packing_with_escape": 25.0,
+     "huffman_exponent_per_tensor": 33.68643039430026,
+     "huffman_exponent_pooled": 33.65752459212672,
+     "ideal_order0_per_tensor": 34.43184533435652,
+     "ideal_order0_pooled": 34.38456685822248,
+     "per_row_dictionary_with_indices": -16.40921258367598
+    },
+    "tensors": 1024,
+    "weights": 2147483648,
+    "zero_fraction": 0.0
+   },
+   "expert_up": {
+    "bits_per_weight": {
+     "bf16": 16.0,
+     "entropy_of_exponent_given_column_per_tensor_plug_in": 2.542508082657773,
+     "entropy_of_exponent_given_previous_pooled": 2.5593639167105504,
+     "entropy_of_exponent_pooled": 2.559691918966004,
+     "entropy_of_sign_and_mantissa_given_exponent_pooled": 7.922289269316119,
+     "entropy_of_value_per_tensor": 10.476152836297775,
+     "entropy_of_value_pooled": 10.481981188282123,
+     "exponent_top15_coverage": 0.999780491925776,
+     "fixed_12_bit_packing_with_escape": 12.0,
+     "huffman_exponent_plus_8_per_tensor": 10.592329196631908,
+     "huffman_exponent_plus_8_pooled": 10.597833028063178,
+     "per_row_dictionary_with_indices": 18.663712717592716
+    },
+    "distinct_values_pooled": 10431,
+    "equal_to_previous_fraction": 0.000889164861291647,
+    "mean_row_distinct_fraction": 0.5025573507882655,
+    "most_common_value_share": 0.0018520811572670937,
+    "rows": 1048576,
+    "saving_percent_against_bf16": {
+     "fixed_12_bit_packing_with_escape": 25.0,
+     "huffman_exponent_per_tensor": 33.79794252105057,
+     "huffman_exponent_pooled": 33.76354357460514,
+     "ideal_order0_per_tensor": 34.524044773138904,
+     "ideal_order0_pooled": 34.487617573236726,
+     "per_row_dictionary_with_indices": -16.648204484954476
+    },
+    "tensors": 1024,
+    "weights": 2147483648,
+    "zero_fraction": 0.0
+   },
+   "lm_head": {
+    "bits_per_weight": {
+     "bf16": 16.0,
+     "entropy_of_exponent_given_column_per_tensor_plug_in": 2.5474774934248963,
+     "entropy_of_exponent_given_previous_pooled": 2.573055824816641,
+     "entropy_of_exponent_pooled": 2.5733439403679053,
+     "entropy_of_sign_and_mantissa_given_exponent_pooled": 7.925461967766699,
+     "entropy_of_value_per_tensor": 10.498805908134607,
+     "entropy_of_value_pooled": 10.498805908134605,
+     "exponent_top15_coverage": 0.9997009587955232,
+     "fixed_12_bit_packing_with_escape": 12.0,
+     "huffman_exponent_plus_8_per_tensor": 10.62521785512832,
+     "huffman_exponent_plus_8_pooled": 10.62521785512832,
+     "per_row_dictionary_with_indices": 18.68386211832061
+    },
+    "distinct_values_pooled": 5863,
+    "equal_to_previous_fraction": 0.0008948425603580232,
+    "mean_row_distinct_fraction": 0.5029023536895675,
+    "most_common_value_share": 0.0017060626857456664,
+    "rows": 50304,
+    "saving_percent_against_bf16": {
+     "fixed_12_bit_packing_with_escape": 25.0,
+     "huffman_exponent_per_tensor": 33.592388405448006,
+     "huffman_exponent_pooled": 33.592388405448006,
+     "ideal_order0_per_tensor": 34.38246307415871,
+     "ideal_order0_pooled": 34.38246307415872,
+     "per_row_dictionary_with_indices": -16.77413823950382
+    },
+    "tensors": 1,
+    "weights": 103022592,
+    "zero_fraction": 0.0
+   },
+   "norm": {
+    "bits_per_weight": {
+     "bf16": 16.0,
+     "entropy_of_exponent_given_column_per_tensor_plug_in": null,
+     "entropy_of_exponent_given_previous_pooled": 1.6047143253824594,
+     "entropy_of_exponent_pooled": 3.1537934458543915,
+     "entropy_of_sign_and_mantissa_given_exponent_pooled": 6.603704079122689,
+     "entropy_of_value_per_tensor": 6.834030619989517,
+     "entropy_of_value_pooled": 9.757497524977081,
+     "exponent_top15_coverage": 0.9539513221153846,
+     "fixed_12_bit_packing_with_escape": 12.0,
+     "huffman_exponent_plus_8_per_tensor": 9.743825120192307,
+     "huffman_exponent_plus_8_pooled": 11.214430588942307,
+     "per_row_dictionary_with_indices": 11.312740384615385
+    },
+    "distinct_values_pooled": 5888,
+    "equal_to_previous_fraction": 0.02540564903846154,
+    "mean_row_distinct_fraction": 0.1733924278846154,
+    "most_common_value_share": 0.01103515625,
+    "rows": 65,
+    "saving_percent_against_bf16": {
+     "fixed_12_bit_packing_with_escape": 25.0,
+     "huffman_exponent_per_tensor": 39.10109299879808,
+     "huffman_exponent_pooled": 29.909808819110584,
+     "ideal_order0_per_tensor": 57.28730862506553,
+     "ideal_order0_pooled": 39.015640468893245,
+     "per_row_dictionary_with_indices": 29.295372596153847
+    },
+    "tensors": 65,
+    "weights": 133120,
+    "zero_fraction": 0.0
+   },
+   "router": {
+    "bits_per_weight": {
+     "bf16": 16.0,
+     "entropy_of_exponent_given_column_per_tensor_plug_in": 2.4475550753404836,
+     "entropy_of_exponent_given_previous_pooled": 2.7410348283361703,
+     "entropy_of_exponent_pooled": 2.7548494209273247,
+     "entropy_of_sign_and_mantissa_given_exponent_pooled": 7.940395158499268,
+     "entropy_of_value_per_tensor": 10.586955478909402,
+     "entropy_of_value_pooled": 10.695244579426593,
+     "exponent_top15_coverage": 0.9994034767150879,
+     "fixed_12_bit_packing_with_escape": 12.0,
+     "huffman_exponent_plus_8_per_tensor": 10.714294910430908,
+     "huffman_exponent_plus_8_pooled": 10.80187463760376,
+     "per_row_dictionary_with_indices": 19.27581787109375
+    },
+    "distinct_values_pooled": 4565,
+    "equal_to_previous_fraction": 0.0008716583251953125,
+    "mean_row_distinct_fraction": 0.5185203552246094,
+    "most_common_value_share": 0.0015459060668945312,
+    "rows": 1024,
+    "saving_percent_against_bf16": {
+     "fixed_12_bit_packing_with_escape": 25.0,
+     "huffman_exponent_per_tensor": 33.035656809806824,
+     "huffman_exponent_pooled": 32.4882835149765,
+     "ideal_order0_per_tensor": 33.831528256816235,
+     "ideal_order0_pooled": 33.154721378583794,
+     "per_row_dictionary_with_indices": -20.473861694335938
+    },
+    "tensors": 16,
+    "weights": 2097152,
+    "zero_fraction": 0.0
+   }
+  },
+  "files": [
+   "model-00001-of-00003.safetensors",
+   "model-00002-of-00003.safetensors",
+   "model-00003-of-00003.safetensors"
+  ],
+  "schema": "mesh-weight-census-v1",
+  "skipped_non_bf16_bytes": 0,
+  "threads": 4,
+  "wall_seconds": 49.615423123,
+  "process_wall_seconds": 49.617782182999974
+ },
+ "bf16_kernel_bench": {
+  "seconds": 22.028320650000012,
+  "rows": [
+   {
+    "kernel": "avx2-fma",
+    "rows": 128,
+    "matrix_kib": 512,
+    "best_gb_per_s": 25.89,
+    "median_gb_per_s": 25.74,
+    "windows": 12
+   },
+   {
+    "kernel": "avx2-fma",
+    "rows": 2048,
+    "matrix_kib": 8192,
+    "best_gb_per_s": 24.62,
+    "median_gb_per_s": 23.9,
+    "windows": 12
+   },
+   {
+    "kernel": "avx2-fma",
+    "rows": 32768,
+    "matrix_kib": 131072,
+    "best_gb_per_s": 11.95,
+    "median_gb_per_s": 11.85,
+    "windows": 12
+   },
+   {
+    "kernel": "avx2-fma",
+    "rows": 131072,
+    "matrix_kib": 524288,
+    "best_gb_per_s": 13.09,
+    "median_gb_per_s": 12.9,
+    "windows": 12
+   },
+   {
+    "kernel": "portable-fma32",
+    "rows": 128,
+    "matrix_kib": 512,
+    "best_gb_per_s": 0.55,
+    "median_gb_per_s": 0.55,
+    "windows": 12
+   },
+   {
+    "kernel": "portable-fma32",
+    "rows": 2048,
+    "matrix_kib": 8192,
+    "best_gb_per_s": 0.55,
+    "median_gb_per_s": 0.55,
+    "windows": 12
+   },
+   {
+    "kernel": "portable-fma32",
+    "rows": 32768,
+    "matrix_kib": 131072,
+    "best_gb_per_s": 0.55,
+    "median_gb_per_s": 0.55,
+    "windows": 12
+   },
+   {
+    "kernel": "portable-fma32",
+    "rows": 131072,
+    "matrix_kib": 524288,
+    "best_gb_per_s": 0.55,
+    "median_gb_per_s": 0.55,
+    "windows": 12
+   }
+  ]
+ },
+ "lossless_fixed_sweep": {
+  "exit_code": 1,
+  "wall_seconds": 10.847657919000028,
+  "explicit_avx2_fma": true,
+  "rounds": 5,
+  "iterations": 4,
+  "source_sha256": "726dfc26ddfd041410de5537af50b037f724bab2e2ed218c29aa52db2ebb5f85",
+  "cases": [
+   {
+    "input": 128,
+    "hidden": 64,
+    "kind": "alphabet-4",
+    "bank": 1,
+    "co_resident_logical_bytes": 231113,
+    "methods": [
+     {
+      "method": "faer",
+      "median_ms": 0.0038985,
+      "min_ms": 0.0036025,
+      "max_ms": 0.007978,
+      "payload_bytes_per_expert": 98304
+     },
+     {
+      "method": "dense-f32-control",
+      "median_ms": 0.00337125,
+      "min_ms": 0.0033060000000000003,
+      "max_ms": 0.008105,
+      "payload_bytes_per_expert": 98304
+     },
+     {
+      "method": "bf16-inline",
+      "median_ms": 0.0036245,
+      "min_ms": 0.00352225,
+      "max_ms": 0.0074684999999999994,
+      "payload_bytes_per_expert": 49152
+     },
+     {
+      "method": "exponent-packed",
+      "median_ms": 0.009889249999999999,
+      "min_ms": 0.009649,
+      "max_ms": 0.02020025,
+      "payload_bytes_per_expert": 37945
+     },
+     {
+      "method": "column-products",
+      "median_ms": 0.00834075,
+      "min_ms": 0.008173749999999999,
+      "max_ms": 0.012664,
+      "payload_bytes_per_expert": 26888
+     },
+     {
+      "method": "shared-pairs",
+      "median_ms": 0.012968875000000001,
+      "min_ms": 0.01048175,
+      "max_ms": 0.0238465,
+      "payload_bytes_per_expert": 18824
+     }
+    ],
+    "accuracy_passed": true,
+    "methods_over_tolerance": {},
+    "lossless_storage_bit_identical_to_dense_control": true
+   },
+   {
+    "input": 128,
+    "hidden": 64,
+    "kind": "broad-bf16",
+    "bank": 1,
+    "co_resident_logical_bytes": 319127,
+    "methods": [
+     {
+      "method": "faer",
+      "median_ms": 0.003597125,
+      "min_ms": 0.00351425,
+      "max_ms": 0.00405,
+      "payload_bytes_per_expert": 98304
+     },
+     {
+      "method": "dense-f32-control",
+      "median_ms": 0.00326875,
+      "min_ms": 0.003123,
+      "max_ms": 0.0036322499999999996,
+      "payload_bytes_per_expert": 98304
+     },
+     {
+      "method": "bf16-inline",
+      "median_ms": 0.003586625,
+      "min_ms": 0.003538,
+      "max_ms": 0.003997,
+      "payload_bytes_per_expert": 49152
+     },
+     {
+      "method": "exponent-packed",
+      "median_ms": 0.0139175,
+      "min_ms": 0.010285,
+      "max_ms": 0.0147095,
+      "payload_bytes_per_expert": 38149
+     },
+     {
+      "method": "column-products",
+      "median_ms": 0.010693999999999999,
+      "min_ms": 0.01050425,
+      "max_ms": 0.012621499999999999,
+      "payload_bytes_per_expert": 71690
+     },
+     {
+      "method": "shared-pairs",
+      "median_ms": 0.054685874999999995,
+      "min_ms": 0.0544485,
+      "max_ms": 0.0554325,
+      "payload_bytes_per_expert": 61832
+     }
+    ],
+    "accuracy_passed": true,
+    "methods_over_tolerance": {},
+    "lossless_storage_bit_identical_to_dense_control": true
+   },
+   {
+    "input": 128,
+    "hidden": 64,
+    "kind": "shared-pairs",
+    "bank": 1,
+    "co_resident_logical_bytes": 229577,
+    "methods": [
+     {
+      "method": "faer",
+      "median_ms": 0.00363675,
+      "min_ms": 0.0036225,
+      "max_ms": 0.003679,
+      "payload_bytes_per_expert": 98304
+     },
+     {
+      "method": "dense-f32-control",
+      "median_ms": 0.003420875,
+      "min_ms": 0.003282,
+      "max_ms": 0.006688,
+      "payload_bytes_per_expert": 98304
+     },
+     {
+      "method": "bf16-inline",
+      "median_ms": 0.003630625,
+      "min_ms": 0.00355275,
+      "max_ms": 0.0038870000000000003,
+      "payload_bytes_per_expert": 49152
+     },
+     {
+      "method": "exponent-packed",
+      "median_ms": 0.009851374999999999,
+      "min_ms": 0.009727250000000002,
+      "max_ms": 0.011928250000000001,
+      "payload_bytes_per_expert": 37945
+     },
+     {
+      "method": "column-products",
+      "median_ms": 0.008624375,
+      "min_ms": 0.00850025,
+      "max_ms": 0.00895325,
+      "payload_bytes_per_expert": 28424
+     },
+     {
+      "method": "shared-pairs",
+      "median_ms": 0.006222125,
+      "min_ms": 0.00614325,
+      "max_ms": 0.006333,
+      "payload_bytes_per_expert": 15752
+     }
+    ],
+    "accuracy_passed": true,
+    "methods_over_tolerance": {},
+    "lossless_storage_bit_identical_to_dense_control": true
+   },
+   {
+    "input": 128,
+    "hidden": 64,
+    "kind": "unique-column",
+    "bank": 1,
+    "co_resident_logical_bytes": 321737,
+    "methods": [
+     {
+      "method": "faer",
+      "median_ms": 0.0034723749999999998,
+      "min_ms": 0.003454,
+      "max_ms": 0.003761,
+      "payload_bytes_per_expert": 98304
+     },
+     {
+      "method": "dense-f32-control",
+      "median_ms": 0.003342875,
+      "min_ms": 0.00314275,
+      "max_ms": 0.00421875,
+      "payload_bytes_per_expert": 98304
+     },
+     {
+      "method": "bf16-inline",
+      "median_ms": 0.003638625,
+      "min_ms": 0.003575,
+      "max_ms": 0.00368525,
+      "payload_bytes_per_expert": 49152
+     },
+     {
+      "method": "exponent-packed",
+      "median_ms": 0.01130475,
+      "min_ms": 0.009685,
+      "max_ms": 0.013466500000000001,
+      "payload_bytes_per_expert": 37945
+     },
+     {
+      "method": "column-products",
+      "median_ms": 0.0108095,
+      "min_ms": 0.01072125,
+      "max_ms": 0.010853999999999999,
+      "payload_bytes_per_expert": 74504
+     },
+     {
+      "method": "shared-pairs",
+      "median_ms": 0.054497125,
+      "min_ms": 0.054263250000000006,
+      "max_ms": 0.05554875,
+      "payload_bytes_per_expert": 61832
+     }
+    ],
+    "accuracy_passed": true,
+    "methods_over_tolerance": {},
+    "lossless_storage_bit_identical_to_dense_control": true
+   },
+   {
+    "input": 512,
+    "hidden": 256,
+    "kind": "alphabet-4",
+    "bank": 1,
+    "co_resident_logical_bytes": 3578441,
+    "methods": [
+     {
+      "method": "faer",
+      "median_ms": 0.046489249999999996,
+      "min_ms": 0.04270725,
+      "max_ms": 0.05700475,
+      "payload_bytes_per_expert": 1572864
+     },
+     {
+      "method": "dense-f32-control",
+      "median_ms": 0.041808250000000005,
+      "min_ms": 0.038002249999999994,
+      "max_ms": 0.05292925,
+      "payload_bytes_per_expert": 1572864
+     },
+     {
+      "method": "bf16-inline",
+      "median_ms": 0.036192125000000006,
+      "min_ms": 0.032770249999999994,
+      "max_ms": 0.0411695,
+      "payload_bytes_per_expert": 786432
+     },
+     {
+      "method": "exponent-packed",
+      "median_ms": 0.087581125,
+      "min_ms": 0.08478125,
+      "max_ms": 0.10099475,
+      "payload_bytes_per_expert": 593977
+     },
+     {
+      "method": "column-products",
+      "median_ms": 0.10324975,
+      "min_ms": 0.10148975,
+      "max_ms": 0.10946775,
+      "payload_bytes_per_expert": 402440
+     },
+     {
+      "method": "shared-pairs",
+      "median_ms": 0.0882185,
+      "min_ms": 0.08464474999999999,
+      "max_ms": 0.1007545,
+      "payload_bytes_per_expert": 222728
+     }
+    ],
+    "accuracy_passed": true,
+    "methods_over_tolerance": {},
+    "lossless_storage_bit_identical_to_dense_control": true
+   },
+   {
+    "input": 512,
+    "hidden": 256,
+    "kind": "broad-bf16",
+    "bank": 1,
+    "co_resident_logical_bytes": 5550817,
+    "methods": [
+     {
+      "method": "faer",
+      "median_ms": 0.047415125,
+      "min_ms": 0.04492325,
+      "max_ms": 0.054023249999999995,
+      "payload_bytes_per_expert": 1572864
+     },
+     {
+      "method": "dense-f32-control",
+      "median_ms": 0.042380375,
+      "min_ms": 0.0389775,
+      "max_ms": 0.04945375,
+      "payload_bytes_per_expert": 1572864
+     },
+     {
+      "method": "bf16-inline",
+      "median_ms": 0.03539375,
+      "min_ms": 0.033445499999999996,
+      "max_ms": 0.038599249999999995,
+      "payload_bytes_per_expert": 786432
+     },
+     {
+      "method": "exponent-packed",
+      "median_ms": 0.098044875,
+      "min_ms": 0.0945735,
+      "max_ms": 0.10607725,
+      "payload_bytes_per_expert": 599107
+     },
+     {
+      "method": "column-products",
+      "median_ms": 0.14703275,
+      "min_ms": 0.13970475,
+      "max_ms": 0.15688424999999998,
+      "payload_bytes_per_expert": 1411386
+     },
+     {
+      "method": "shared-pairs",
+      "median_ms": 0.8751597499999999,
+      "min_ms": 0.862642,
+      "max_ms": 0.8832570000000001,
+      "payload_bytes_per_expert": 1181028
+     }
+    ],
+    "accuracy_passed": true,
+    "methods_over_tolerance": {},
+    "lossless_storage_bit_identical_to_dense_control": true
+   },
+   {
+    "input": 512,
+    "hidden": 256,
+    "kind": "shared-pairs",
+    "bank": 1,
+    "co_resident_logical_bytes": 3572297,
+    "methods": [
+     {
+      "method": "faer",
+      "median_ms": 0.0471265,
+      "min_ms": 0.044421,
+      "max_ms": 0.049994000000000004,
+      "payload_bytes_per_expert": 1572864
+     },
+     {
+      "method": "dense-f32-control",
+      "median_ms": 0.04165,
+      "min_ms": 0.03970375,
+      "max_ms": 0.04383,
+      "payload_bytes_per_expert": 1572864
+     },
+     {
+      "method": "bf16-inline",
+      "median_ms": 0.033346,
+      "min_ms": 0.03261425,
+      "max_ms": 0.034809,
+      "payload_bytes_per_expert": 786432
+     },
+     {
+      "method": "exponent-packed",
+      "median_ms": 0.086708,
+      "min_ms": 0.0853725,
+      "max_ms": 0.089474,
+      "payload_bytes_per_expert": 593977
+     },
+     {
+      "method": "column-products",
+      "median_ms": 0.106736625,
+      "min_ms": 0.10426275,
+      "max_ms": 0.10902324999999999,
+      "payload_bytes_per_expert": 408584
+     },
+     {
+      "method": "shared-pairs",
+      "median_ms": 0.063695625,
+      "min_ms": 0.06091075,
+      "max_ms": 0.0661785,
+      "payload_bytes_per_expert": 210440
+     }
+    ],
+    "accuracy_passed": true,
+    "methods_over_tolerance": {},
+    "lossless_storage_bit_identical_to_dense_control": true
+   },
+   {
+    "input": 512,
+    "hidden": 256,
+    "kind": "unique-column",
+    "bank": 1,
+    "co_resident_logical_bytes": 5710409,
+    "methods": [
+     {
+      "method": "faer",
+      "median_ms": 0.045144,
+      "min_ms": 0.04161725,
+      "max_ms": 0.051276999999999996,
+      "payload_bytes_per_expert": 1572864
+     },
+     {
+      "method": "dense-f32-control",
+      "median_ms": 0.042381249999999995,
+      "min_ms": 0.03852225,
+      "max_ms": 0.04796525,
+      "payload_bytes_per_expert": 1572864
+     },
+     {
+      "method": "bf16-inline",
+      "median_ms": 0.035429625,
+      "min_ms": 0.03324875,
+      "max_ms": 0.04112075,
+      "payload_bytes_per_expert": 786432
+     },
+     {
+      "method": "exponent-packed",
+      "median_ms": 0.09113987500000001,
+      "min_ms": 0.08700125,
+      "max_ms": 0.09679075,
+      "payload_bytes_per_expert": 593977
+     },
+     {
+      "method": "column-products",
+      "median_ms": 0.153900625,
+      "min_ms": 0.15165,
+      "max_ms": 0.16068225,
+      "payload_bytes_per_expert": 1575944
+     },
+     {
+      "method": "shared-pairs",
+      "median_ms": 0.8497661249999999,
+      "min_ms": 0.844755,
+      "max_ms": 0.8534955,
+      "payload_bytes_per_expert": 1181192
+     }
+    ],
+    "accuracy_passed": true,
+    "methods_over_tolerance": {},
+    "lossless_storage_bit_identical_to_dense_control": true
+   },
+   {
+    "input": 2048,
+    "hidden": 1024,
+    "kind": "alphabet-4",
+    "bank": 1,
+    "co_resident_logical_bytes": 56780873,
+    "methods": [
+     {
+      "method": "faer",
+      "median_ms": 0.78798325,
+      "min_ms": 0.75385775,
+      "max_ms": 1.2225762500000001,
+      "payload_bytes_per_expert": 25165824
+     },
+     {
+      "method": "dense-f32-control",
+      "median_ms": 0.738071625,
+      "min_ms": 0.7215625,
+      "max_ms": 1.19750825,
+      "payload_bytes_per_expert": 25165824
+     },
+     {
+      "method": "bf16-inline",
+      "median_ms": 0.70716825,
+      "min_ms": 0.49673399999999995,
+      "max_ms": 0.78456925,
+      "payload_bytes_per_expert": 12582912
+     },
+     {
+      "method": "exponent-packed",
+      "median_ms": 1.1738241249999999,
+      "min_ms": 1.1044235,
+      "max_ms": 1.2172845,
+      "payload_bytes_per_expert": 9453625
+     },
+     {
+      "method": "column-products",
+      "median_ms": 1.582010375,
+      "min_ms": 1.5551115,
+      "max_ms": 1.60349575,
+      "payload_bytes_per_expert": 6328328
+     },
+     {
+      "method": "shared-pairs",
+      "median_ms": 0.9606475000000001,
+      "min_ms": 0.9519535,
+      "max_ms": 0.98242325,
+      "payload_bytes_per_expert": 3250184
+     }
+    ],
+    "accuracy_passed": true,
+    "methods_over_tolerance": {},
+    "lossless_storage_bit_identical_to_dense_control": true
+   },
+   {
+    "input": 2048,
+    "hidden": 1024,
+    "kind": "broad-bf16",
+    "bank": 1,
+    "co_resident_logical_bytes": 84289938,
+    "methods": [
+     {
+      "method": "faer",
+      "median_ms": 0.8322557500000001,
+      "min_ms": 0.735923,
+      "max_ms": 1.42674525,
+      "payload_bytes_per_expert": 25165824
+     },
+     {
+      "method": "dense-f32-control",
+      "median_ms": 0.7345587499999999,
+      "min_ms": 0.7205882499999999,
+      "max_ms": 1.4022299999999999,
+      "payload_bytes_per_expert": 25165824
+     },
+     {
+      "method": "bf16-inline",
+      "median_ms": 0.782773875,
+      "min_ms": 0.48863750000000006,
+      "max_ms": 0.8430365,
+      "payload_bytes_per_expert": 12582912
+     },
+     {
+      "method": "exponent-packed",
+      "median_ms": 1.312081375,
+      "min_ms": 1.224307,
+      "max_ms": 1.3387225,
+      "payload_bytes_per_expert": 9544882
+     },
+     {
+      "method": "column-products",
+      "median_ms": 2.1184872500000003,
+      "min_ms": 1.9027657500000001,
+      "max_ms": 2.1361427500000003,
+      "payload_bytes_per_expert": 18127668
+     },
+     {
+      "method": "shared-pairs",
+      "median_ms": 13.94440575,
+      "min_ms": 13.798813749999999,
+      "max_ms": 13.97503875,
+      "payload_bytes_per_expert": 18868652
+     }
+    ],
+    "accuracy_passed": false,
+    "methods_over_tolerance": {
+     "bf16-inline": {
+      "vs_serial_reference": 1.2295026666363886,
+      "vs_faer": 0.06389037887562588,
+      "vs_f64_oracle": 0.1294784636984168
+     },
+     "column-products": {
+      "vs_serial_reference": 0.0,
+      "vs_faer": 1.279911792644242,
+      "vs_f64_oracle": 1.2773591192388953
+     },
+     "dense-f32-control": {
+      "vs_serial_reference": 1.2295026666363886,
+      "vs_faer": 0.06389037887562588,
+      "vs_f64_oracle": 0.1294784636984168
+     },
+     "exponent-packed": {
+      "vs_serial_reference": 1.2295026666363886,
+      "vs_faer": 0.06389037887562588,
+      "vs_f64_oracle": 0.1294784636984168
+     },
+     "faer": {
+      "vs_serial_reference": 1.2795842416521275,
+      "vs_faer": 0.0,
+      "vs_f64_oracle": 0.1328099389908892
+     },
+     "shared-pairs": {
+      "vs_serial_reference": 1.7206598273264562,
+      "vs_faer": 1.1956339347211873,
+      "vs_f64_oracle": 1.0628557541442833
+     }
+    },
+    "lossless_storage_bit_identical_to_dense_control": true
+   },
+   {
+    "input": 2048,
+    "hidden": 1024,
+    "kind": "shared-pairs",
+    "bank": 1,
+    "co_resident_logical_bytes": 56756297,
+    "methods": [
+     {
+      "method": "faer",
+      "median_ms": 0.788971125,
+      "min_ms": 0.74394375,
+      "max_ms": 1.4420570000000001,
+      "payload_bytes_per_expert": 25165824
+     },
+     {
+      "method": "dense-f32-control",
+      "median_ms": 0.767890375,
+      "min_ms": 0.71584725,
+      "max_ms": 1.38767325,
+      "payload_bytes_per_expert": 25165824
+     },
+     {
+      "method": "bf16-inline",
+      "median_ms": 0.8073305,
+      "min_ms": 0.48521274999999997,
+      "max_ms": 0.8758674999999999,
+      "payload_bytes_per_expert": 12582912
+     },
+     {
+      "method": "exponent-packed",
+      "median_ms": 1.2171073749999999,
+      "min_ms": 1.12420925,
+      "max_ms": 1.2446172500000001,
+      "payload_bytes_per_expert": 9453625
+     },
+     {
+      "method": "column-products",
+      "median_ms": 1.616166625,
+      "min_ms": 1.57083175,
+      "max_ms": 1.63121775,
+      "payload_bytes_per_expert": 6352904
+     },
+     {
+      "method": "shared-pairs",
+      "median_ms": 0.87955825,
+      "min_ms": 0.85190025,
+      "max_ms": 0.89656775,
+      "payload_bytes_per_expert": 3201032
+     }
+    ],
+    "accuracy_passed": true,
+    "methods_over_tolerance": {},
+    "lossless_storage_bit_identical_to_dense_control": true
+   },
+   {
+    "input": 2048,
+    "hidden": 1024,
+    "kind": "unique-column",
+    "bank": 1,
+    "co_resident_logical_bytes": 91261001,
+    "methods": [
+     {
+      "method": "faer",
+      "median_ms": 1.0367705,
+      "min_ms": 0.74374575,
+      "max_ms": 1.45334375,
+      "payload_bytes_per_expert": 25165824
+     },
+     {
+      "method": "dense-f32-control",
+      "median_ms": 0.7580446249999999,
+      "min_ms": 0.7356585,
+      "max_ms": 1.4484922500000001,
+      "payload_bytes_per_expert": 25165824
+     },
+     {
+      "method": "bf16-inline",
+      "median_ms": 0.850805,
+      "min_ms": 0.48611150000000003,
+      "max_ms": 0.87566025,
+      "payload_bytes_per_expert": 12582912
+     },
+     {
+      "method": "exponent-packed",
+      "median_ms": 1.229402875,
+      "min_ms": 1.12479925,
+      "max_ms": 1.24617,
+      "payload_bytes_per_expert": 9453625
+     },
+     {
+      "method": "column-products",
+      "median_ms": 2.812222875,
+      "min_ms": 2.51284175,
+      "max_ms": 2.90343275,
+      "payload_bytes_per_expert": 25178120
+     },
+     {
+      "method": "shared-pairs",
+      "median_ms": 13.229244375,
+      "min_ms": 13.121278499999999,
+      "max_ms": 13.339113999999999,
+      "payload_bytes_per_expert": 18880520
+     }
+    ],
+    "accuracy_passed": true,
+    "methods_over_tolerance": {},
+    "lossless_storage_bit_identical_to_dense_control": true
+   },
+   {
+    "input": 2048,
+    "hidden": 1024,
+    "kind": "broad-bf16",
+    "bank": 4,
+    "co_resident_logical_bytes": 337169071,
+    "methods": [
+     {
+      "method": "faer",
+      "median_ms": 1.7394358749999999,
+      "min_ms": 1.57931175,
+      "max_ms": 1.8058017499999999,
+      "payload_bytes_per_expert": 25165824
+     },
+     {
+      "method": "dense-f32-control",
+      "median_ms": 1.71855725,
+      "min_ms": 1.5911625,
+      "max_ms": 1.81756475,
+      "payload_bytes_per_expert": 25165824
+     },
+     {
+      "method": "bf16-inline",
+      "median_ms": 1.08423775,
+      "min_ms": 1.039615,
+      "max_ms": 1.166634,
+      "payload_bytes_per_expert": 12582912
+     },
+     {
+      "method": "exponent-packed",
+      "median_ms": 1.36419425,
+      "min_ms": 1.3461942500000001,
+      "max_ms": 1.38702525,
+      "payload_bytes_per_expert": 9544882
+     },
+     {
+      "method": "column-products",
+      "median_ms": 2.3134425,
+      "min_ms": 2.30466,
+      "max_ms": 2.32979425,
+      "payload_bytes_per_expert": 18127668
+     },
+     {
+      "method": "shared-pairs",
+      "median_ms": 14.037111875,
+      "min_ms": 14.03108275,
+      "max_ms": 14.0640385,
+      "payload_bytes_per_expert": 18868652
+     }
+    ],
+    "accuracy_passed": false,
+    "methods_over_tolerance": {
+     "bf16-inline": {
+      "vs_serial_reference": 2.7211111161388253,
+      "vs_faer": 0.2720843057108163,
+      "vs_f64_oracle": 0.5395987067284747
+     },
+     "column-products": {
+      "vs_serial_reference": 0.0,
+      "vs_faer": 2.9948252723175206,
+      "vs_f64_oracle": 2.836610083478439
+     },
+     "dense-f32-control": {
+      "vs_serial_reference": 2.7211111161388253,
+      "vs_faer": 0.2720843057108163,
+      "vs_f64_oracle": 0.5395987067284747
+     },
+     "exponent-packed": {
+      "vs_serial_reference": 2.7211111161388253,
+      "vs_faer": 0.2720843057108163,
+      "vs_f64_oracle": 0.5395987067284747
+     },
+     "faer": {
+      "vs_serial_reference": 2.9930325504129516,
+      "vs_faer": 0.0,
+      "vs_f64_oracle": 0.5840955163433761
+     },
+     "shared-pairs": {
+      "vs_serial_reference": 3.4062551836470596,
+      "vs_faer": 2.5542563652860637,
+      "vs_f64_oracle": 2.4670291888199074
+     }
+    },
+    "lossless_storage_bit_identical_to_dense_control": true
+   },
+   {
+    "input": 2048,
+    "hidden": 1024,
+    "kind": "shared-pairs",
+    "bank": 4,
+    "co_resident_logical_bytes": 227025188,
+    "methods": [
+     {
+      "method": "faer",
+      "median_ms": 1.759870875,
+      "min_ms": 1.6252345000000001,
+      "max_ms": 1.7918655,
+      "payload_bytes_per_expert": 25165824
+     },
+     {
+      "method": "dense-f32-control",
+      "median_ms": 1.7403602500000002,
+      "min_ms": 1.6611615,
+      "max_ms": 1.87296775,
+      "payload_bytes_per_expert": 25165824
+     },
+     {
+      "method": "bf16-inline",
+      "median_ms": 1.09549325,
+      "min_ms": 1.0510005,
+      "max_ms": 1.11095425,
+      "payload_bytes_per_expert": 12582912
+     },
+     {
+      "method": "exponent-packed",
+      "median_ms": 1.2977370000000001,
+      "min_ms": 1.2629805,
+      "max_ms": 1.34245525,
+      "payload_bytes_per_expert": 9453625
+     },
+     {
+      "method": "column-products",
+      "median_ms": 1.672004875,
+      "min_ms": 1.65990725,
+      "max_ms": 1.69231325,
+      "payload_bytes_per_expert": 6352904
+     },
+     {
+      "method": "shared-pairs",
+      "median_ms": 0.9172685,
+      "min_ms": 0.91040975,
+      "max_ms": 0.9296325,
+      "payload_bytes_per_expert": 3201032
+     }
+    ],
+    "accuracy_passed": true,
+    "methods_over_tolerance": {},
+    "lossless_storage_bit_identical_to_dense_control": true
+   }
+  ]
+ },
+ "lossless_memory_bound": {
+  "exit_code": 1,
+  "wall_seconds": 13.239414403000012,
+  "explicit_avx2_fma": true,
+  "rounds": 5,
+  "iterations": 4,
+  "source_sha256": "726dfc26ddfd041410de5537af50b037f724bab2e2ed218c29aa52db2ebb5f85",
+  "cases": [
+   {
+    "input": 2048,
+    "hidden": 1024,
+    "kind": "broad-bf16",
+    "bank": 16,
+    "co_resident_logical_bytes": 1348686859,
+    "methods": [
+     {
+      "method": "faer",
+      "median_ms": 1.7742033750000001,
+      "min_ms": 1.60503775,
+      "max_ms": 1.85127475,
+      "payload_bytes_per_expert": 25165824
+     },
+     {
+      "method": "dense-f32-control",
+      "median_ms": 1.7352159999999999,
+      "min_ms": 1.63554375,
+      "max_ms": 1.88764375,
+      "payload_bytes_per_expert": 25165824
+     },
+     {
+      "method": "bf16-inline",
+      "median_ms": 1.035804875,
+      "min_ms": 0.9555422499999999,
+      "max_ms": 1.0613389999999998,
+      "payload_bytes_per_expert": 12582912
+     },
+     {
+      "method": "exponent-packed",
+      "median_ms": 1.392997625,
+      "min_ms": 1.3595115,
+      "max_ms": 1.4178505,
+      "payload_bytes_per_expert": 9544882
+     },
+     {
+      "method": "column-products",
+      "median_ms": 2.29962675,
+      "min_ms": 2.2760817500000003,
+      "max_ms": 2.3196175,
+      "payload_bytes_per_expert": 18127668
+     },
+     {
+      "method": "shared-pairs",
+      "median_ms": 13.994437875,
+      "min_ms": 13.97183975,
+      "max_ms": 14.0180885,
+      "payload_bytes_per_expert": 18868652
+     }
+    ],
+    "accuracy_passed": false,
+    "methods_over_tolerance": {
+     "bf16-inline": {
+      "vs_serial_reference": 2.7211111161388253,
+      "vs_faer": 0.8788064363248083,
+      "vs_f64_oracle": 1.0258966837503998
+     },
+     "column-products": {
+      "vs_serial_reference": 0.0,
+      "vs_faer": 2.9948252723175206,
+      "vs_f64_oracle": 2.836610083478439
+     },
+     "dense-f32-control": {
+      "vs_serial_reference": 2.7211111161388253,
+      "vs_faer": 0.8788064363248083,
+      "vs_f64_oracle": 1.0258966837503998
+     },
+     "exponent-packed": {
+      "vs_serial_reference": 2.7211111161388253,
+      "vs_faer": 0.8788064363248083,
+      "vs_f64_oracle": 1.0258966837503998
+     },
+     "faer": {
+      "vs_serial_reference": 2.9930325504129516,
+      "vs_faer": 0.0,
+      "vs_f64_oracle": 1.1268130248309198
+     },
+     "shared-pairs": {
+      "vs_serial_reference": 3.599562997995777,
+      "vs_faer": 3.409278268838755,
+      "vs_f64_oracle": 3.3480456560823857
+     }
+    },
+    "lossless_storage_bit_identical_to_dense_control": true
+   }
+  ]
+ }
+}

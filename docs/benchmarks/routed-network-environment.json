@@ -1,0 +1,25 @@
+{
+  "utc": "2026-10-23T18:17:46.1400026Z",
+  "destination": "203.0.113.20",
+  "route": [
+    {
+      "IPAddress": "198.51.100.10",
+      "InterfaceAlias": "Ethernet 2",
+      "NextHop": null
+    },
+    {
+      "IPAddress": null,
+      "InterfaceAlias": "Ethernet 2",
+      "NextHop": "0.0.0.0"
+    }
+  ],
+  "adapter": [
+    {
+      "Name": "Ethernet 2",
+      "InterfaceDescription": "Windows virtual network adapter",
+      "Status": "Up",
+      "LinkSpeed": "2 Gbps"
+    }
+  ],
+  "limitations": "Adapter link speed is virtual, not measured physical bandwidth. Tunnel endpoint, physical route and underlying link unknown. Inventory taken during sized experiment; no probes or configuration changes."
+}

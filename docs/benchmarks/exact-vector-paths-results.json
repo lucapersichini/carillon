@@ -1,0 +1,130 @@
+{
+ "schema": "mesh-exact-vector-paths-results-v1",
+ "date": "2026-11-03",
+ "kit_revision": "82bada4",
+ "binaries_built_from": "82bada4",
+ "topology": "sixteen non-interruptible 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD EPYC 9R14, four cores, DDR5), an owner and a possible session peer on each; every expert on two owners (128 a node), the query, key and value rows from the first 8 owners, the output projection on the session peer, the profile of the phases on",
+ "method": {
+  "settings": "the side-by-side paths (new), the reference arithmetic (MESH_LAB_SCALAR_REFERENCE), the new paths again; the owners restart between settings",
+  "speed": "one user, 8 generations of 32 tokens, three repetitions on nodes 0, 1 and 2 with prompts 0, 1 and 2; the new paths against the reference in the same campaign",
+  "rule": {
+   "min_gain": 1.05,
+   "no_repetition_below": 1.0
+  }
+ },
+ "minutes_launch_to_cleanup": 26.7,
+ "launches": 1,
+ "compute_disks_endpoints_upper_bound_usd": 2.33,
+ "prompt_step_per_generation_ms": {
+  "reference": 117.9,
+  "new": 107.0
+ },
+ "tokens_per_second": {
+  "exact": [
+   42.35,
+   40.86,
+   42.59
+  ],
+  "reference": [
+   38.02,
+   35.6,
+   38.54
+  ],
+  "exact-again": [
+   41.64,
+   40.81,
+   42.57
+  ]
+ },
+ "new_over_reference": {
+  "by_repetition": [
+   1.1045,
+   1.1471,
+   1.1049
+  ],
+  "mean": 1.1188
+ },
+ "drift_between_the_two_new_runs": [
+  0.9831,
+  0.9989,
+  0.9996
+ ],
+ "logits_equal_to_earlier_runs_everywhere": true,
+ "decode_step_ms": {
+  "new": 21.21,
+  "reference": 23.803,
+  "saved": 2.592
+ },
+ "phases_ms": {
+  "route": {
+   "reference": 1.761,
+   "new": 0.553,
+   "saved": 1.208
+  },
+  "qk_norm_rope": {
+   "reference": 0.745,
+   "new": 0.215,
+   "saved": 0.53
+  },
+  "attend": {
+   "reference": 1.096,
+   "new": 0.778,
+   "saved": 0.318
+  },
+  "experts": {
+   "reference": 9.772,
+   "new": 9.457,
+   "saved": 0.315
+  },
+  "combine": {
+   "reference": 0.469,
+   "new": 0.155,
+   "saved": 0.314
+  },
+  "residual_post_norm": {
+   "reference": 0.144,
+   "new": 0.142,
+   "saved": 0.001
+  },
+  "input_norm": {
+   "reference": 0.094,
+   "new": 0.093,
+   "saved": 0.0
+  },
+  "argmax": {
+   "reference": 0.027,
+   "new": 0.027,
+   "saved": 0.0
+  },
+  "embed": {
+   "reference": 0.003,
+   "new": 0.003,
+   "saved": -0.0
+  },
+  "observe": {
+   "reference": 0.341,
+   "new": 0.343,
+   "saved": -0.002
+  },
+  "head": {
+   "reference": 1.319,
+   "new": 1.333,
+   "saved": -0.014
+  },
+  "qkv": {
+   "reference": 5.026,
+   "new": 5.051,
+   "saved": -0.025
+  },
+  "out_projection": {
+   "reference": 2.812,
+   "new": 2.863,
+   "saved": -0.051
+  }
+ },
+ "verdict": {
+  "adopted": true,
+  "exact": true,
+  "text": "the side-by-side paths are adopted as the default"
+ }
+}

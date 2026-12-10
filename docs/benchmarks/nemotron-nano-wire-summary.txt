@@ -1,0 +1,27 @@
+THE PRODUCT (integer stack of the base, 4 texts of 1,024 tokens, 2026-11-26):
+what each wire adds to the integer stack (paired difference against the 4-byte wire), and the sum with the own cost of the stack against the BF16 model where it was measured
+wire   text      adds       SE     upper        KL  top same |    in all     upper rule
+f16       0   -0.0005   0.0027   +0.0048   0.00223     98.5% |   +0.0020   +0.0156 inside
+q8        0   -0.0058   0.0036   +0.0012   0.00388     97.9% |   -0.0033   +0.0110 inside
+f16       1   +0.0023   0.0041   +0.0104   0.00420     97.8% |   +0.0186   +0.0391 inside
+q8        1   -0.0010   0.0059   +0.0106   0.00695     97.4% |   +0.0153   +0.0374 inside
+f16       2   -0.0021   0.0030   +0.0038   0.00343     97.1% |
+q8        2   +0.0036   0.0040   +0.0114   0.00667     95.5% |
+f16       3   -0.0022   0.0036   +0.0050   0.00304     97.9% |
+q8        3   +0.0047   0.0058   +0.0161   0.00757     97.7% |
+
+the mean over the texts of what each wire adds (the standard error of the mean of the own errors of the texts)
+f16   4 texts: adds -0.0006 (SE 0.0017, upper +0.0027), KL 0.00322, top token the same 97.8%
+q8    4 texts: adds +0.0004 (SE 0.0025, upper +0.0052), KL 0.00627, top token the same 97.1%
+
+FIRST RUN, on the BF16 shares by mistake (2 texts):
+what each wire adds to the integer stack (paired difference against the 4-byte wire), and the sum with the own cost of the stack against the BF16 model where it was measured
+wire   text      adds       SE     upper        KL  top same |    in all     upper rule
+f16       0   +0.0002   0.0009   +0.0021   0.00035     99.7% |   +0.0027   +0.0154 inside
+q8        0   +0.0011   0.0030   +0.0070   0.00333     97.8% |   +0.0036   +0.0175 inside
+f16       1   +0.0004   0.0016   +0.0035   0.00059     99.2% |   +0.0167   +0.0358 inside
+q8        1   +0.0101   0.0049   +0.0197   0.00665     97.1% |   +0.0264   +0.0475 inside
+
+the mean over the texts of what each wire adds (the standard error of the mean of the own errors of the texts)
+f16   2 texts: adds +0.0003 (SE 0.0009, upper +0.0021), KL 0.00047, top token the same 99.5%
+q8    2 texts: adds +0.0056 (SE 0.0029, upper +0.0112), KL 0.00499, top token the same 97.4%

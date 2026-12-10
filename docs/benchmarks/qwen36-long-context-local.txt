@@ -1,0 +1,176 @@
+PERF-260: one node of 16 of Qwen3.6-35B-A3B at its real widths with random weights (qwen36-share-check --speed-only --int --more --down --threads 2), Windows 11, i7-1355U, affinity 5 (two fast cores), other programs running (an antivirus among them).
+Harness: crates/mesh-model/examples/qwen36-share-check.rs (--attention-threads, --compact-cache); the isolated probe of the cache sizes: qwen36-attention-cache-probe.rs.
+O: built from f98f775, before the change. A: new, one attention thread, float32 cache. B: two threads, float32. C: one thread, BF16. D: two threads, BF16. In the order run.
+
+== the final code (scores written with vector instructions, the values left to the compiler)
+start 2026-11-29T00:07:08.1835901+01:00
+== O context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 15.2 ms (three medians of 20 passes: 15.2, 15.5, 15.4)
+    per token: mixers 9.87 ms, experts 3.82 ms (the mean of every pass)
+== A context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 14.6 ms (three medians of 20 passes: 14.8, 15.1, 14.6)
+    attention over the context: threads 1, cache float32
+    per token: mixers 9.59 ms, experts 3.75 ms (the mean of every pass)
+== B context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 13.6 ms (three medians of 20 passes: 13.8, 13.6, 13.6)
+    attention over the context: threads 2, cache float32
+    per token: mixers 8.14 ms, experts 3.79 ms (the mean of every pass)
+== C context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 13.0 ms (three medians of 20 passes: 13.2, 13.1, 13.0)
+    attention over the context: threads 1, cache BF16
+    per token: mixers 7.58 ms, experts 3.71 ms (the mean of every pass)
+== D context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 12.5 ms (three medians of 20 passes: 12.7, 12.5, 12.8)
+    attention over the context: threads 2, cache BF16
+    per token: mixers 7.26 ms, experts 3.83 ms (the mean of every pass)
+== D context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 12.5 ms (three medians of 20 passes: 12.5, 12.6, 12.5)
+    attention over the context: threads 2, cache BF16
+    per token: mixers 6.91 ms, experts 3.72 ms (the mean of every pass)
+== C context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 13.1 ms (three medians of 20 passes: 13.3, 13.1, 13.4)
+    attention over the context: threads 1, cache BF16
+    per token: mixers 7.72 ms, experts 3.75 ms (the mean of every pass)
+== B context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 13.4 ms (three medians of 20 passes: 13.4, 13.7, 13.9)
+    attention over the context: threads 2, cache float32
+    per token: mixers 8.20 ms, experts 3.83 ms (the mean of every pass)
+== A context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 14.7 ms (three medians of 20 passes: 14.7, 14.8, 15.2)
+    attention over the context: threads 1, cache float32
+    per token: mixers 9.70 ms, experts 3.80 ms (the mean of every pass)
+== O context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 16.5 ms (three medians of 20 passes: 17.1, 16.5, 17.0)
+    per token: mixers 11.40 ms, experts 3.73 ms (the mean of every pass)
+== O context 0
+one node of 16, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 10.0 ms (three medians of 20 passes: 10.7, 10.3, 10.0)
+    per token: mixers 4.86 ms, experts 4.04 ms (the mean of every pass)
+== D context 0
+one node of 16, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 9.3 ms (three medians of 20 passes: 9.7, 9.4, 9.3)
+    attention over the context: threads 2, cache BF16
+    per token: mixers 4.55 ms, experts 3.74 ms (the mean of every pass)
+== D context 0
+one node of 16, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 10.4 ms (three medians of 20 passes: 10.4, 10.6, 10.9)
+    attention over the context: threads 2, cache BF16
+    per token: mixers 4.87 ms, experts 4.01 ms (the mean of every pass)
+== O context 0
+one node of 16, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 10.5 ms (three medians of 20 passes: 10.6, 10.5, 11.4)
+    per token: mixers 5.21 ms, experts 4.05 ms (the mean of every pass)
+end 2026-11-29T00:23:46.0234818+01:00
+
+== an earlier build: both kernels as the compiler vectorised them (A to D only)
+start 2026-11-28T23:17:33.9321456+01:00
+== A context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 14.7 ms (three medians of 20 passes: 14.7, 15.0, 14.7)
+    attention over the context: threads 1, cache float32
+    per token: mixers 9.70 ms, experts 3.86 ms (the mean of every pass)
+== B context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 13.3 ms (three medians of 20 passes: 13.5, 13.6, 13.3)
+    attention over the context: threads 2, cache float32
+    per token: mixers 8.04 ms, experts 3.74 ms (the mean of every pass)
+== C context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 13.0 ms (three medians of 20 passes: 13.8, 13.0, 13.1)
+    attention over the context: threads 1, cache BF16
+    per token: mixers 8.11 ms, experts 3.53 ms (the mean of every pass)
+== D context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 12.5 ms (three medians of 20 passes: 12.7, 12.7, 12.5)
+    attention over the context: threads 2, cache BF16
+    per token: mixers 7.27 ms, experts 3.68 ms (the mean of every pass)
+== D context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 12.6 ms (three medians of 20 passes: 12.6, 12.7, 12.7)
+    attention over the context: threads 2, cache BF16
+    per token: mixers 7.37 ms, experts 3.68 ms (the mean of every pass)
+== C context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 14.2 ms (three medians of 20 passes: 14.2, 14.3, 14.5)
+    attention over the context: threads 1, cache BF16
+    per token: mixers 9.07 ms, experts 3.64 ms (the mean of every pass)
+== B context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 13.4 ms (three medians of 20 passes: 13.4, 13.8, 13.4)
+    attention over the context: threads 2, cache float32
+    per token: mixers 8.22 ms, experts 3.77 ms (the mean of every pass)
+== A context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 17.3 ms (three medians of 20 passes: 17.3, 17.4, 17.7)
+    attention over the context: threads 1, cache float32
+    per token: mixers 12.01 ms, experts 3.91 ms (the mean of every pass)
+== A context 0
+one node of 16, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 9.6 ms (three medians of 20 passes: 16.2, 15.2, 9.6)
+    attention over the context: threads 1, cache float32
+    per token: mixers 8.97 ms, experts 8.14 ms (the mean of every pass)
+== D context 0
+one node of 16, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 9.8 ms (three medians of 20 passes: 9.9, 9.9, 9.8)
+    attention over the context: threads 2, cache BF16
+    per token: mixers 4.43 ms, experts 3.84 ms (the mean of every pass)
+== D context 0
+one node of 16, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 9.2 ms (three medians of 20 passes: 9.7, 9.3, 9.2)
+    attention over the context: threads 2, cache BF16
+    per token: mixers 4.79 ms, experts 3.67 ms (the mean of every pass)
+== A context 0
+one node of 16, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 10.1 ms (three medians of 20 passes: 10.1, 10.1, 10.1)
+    attention over the context: threads 1, cache float32
+    per token: mixers 4.63 ms, experts 3.88 ms (the mean of every pass)
+end 2026-11-28T23:31:14.2786192+01:00
+
+== an earlier build: both kernels written with vector instructions (A to D only)
+start 2026-11-28T23:35:37.3935616+01:00
+== A context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 15.8 ms (three medians of 20 passes: 16.1, 15.9, 15.8)
+    attention over the context: threads 1, cache float32
+    per token: mixers 10.62 ms, experts 3.90 ms (the mean of every pass)
+== B context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 14.2 ms (three medians of 20 passes: 14.3, 14.4, 14.2)
+    attention over the context: threads 2, cache float32
+    per token: mixers 8.91 ms, experts 3.75 ms (the mean of every pass)
+== C context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 12.9 ms (three medians of 20 passes: 13.2, 12.9, 12.9)
+    attention over the context: threads 1, cache BF16
+    per token: mixers 7.61 ms, experts 3.72 ms (the mean of every pass)
+== D context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 12.8 ms (three medians of 20 passes: 12.8, 12.8, 13.2)
+    attention over the context: threads 2, cache BF16
+    per token: mixers 7.33 ms, experts 3.78 ms (the mean of every pass)
+== D context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 12.3 ms (three medians of 20 passes: 12.3, 12.6, 12.5)
+    attention over the context: threads 2, cache BF16
+    per token: mixers 7.15 ms, experts 3.67 ms (the mean of every pass)
+== C context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 12.5 ms (three medians of 20 passes: 12.5, 12.6, 12.7)
+    attention over the context: threads 1, cache BF16
+    per token: mixers 7.42 ms, experts 3.62 ms (the mean of every pass)
+== B context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 14.6 ms (three medians of 20 passes: 14.6, 15.0, 15.1)
+    attention over the context: threads 2, cache float32
+    per token: mixers 9.19 ms, experts 4.00 ms (the mean of every pass)
+== A context 4000
+one node of 16, a pass of 1 token(s) after 4000 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 16.7 ms (three medians of 20 passes: 16.7, 16.7, 17.0)
+    attention over the context: threads 1, cache float32
+    per token: mixers 11.06 ms, experts 4.13 ms (the mean of every pass)
+== A context 0
+one node of 16, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 9.7 ms (three medians of 20 passes: 9.7, 9.7, 9.8)
+    attention over the context: threads 1, cache float32
+    per token: mixers 5.20 ms, experts 4.26 ms (the mean of every pass)
+== D context 0
+one node of 16, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 10.0 ms (three medians of 20 passes: 10.0, 10.3, 10.1)
+    attention over the context: threads 2, cache BF16
+    per token: mixers 4.59 ms, experts 3.98 ms (the mean of every pass)
+== D context 0
+one node of 16, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 9.7 ms (three medians of 20 passes: 9.7, 10.1, 9.9)
+    attention over the context: threads 2, cache BF16
+    per token: mixers 4.51 ms, experts 3.90 ms (the mean of every pass)
+== A context 0
+one node of 16, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 10.1 ms (three medians of 20 passes: 10.1, 10.1, 10.2)
+    attention over the context: threads 1, cache float32
+    per token: mixers 4.71 ms, experts 3.98 ms (the mean of every pass)
+end 2026-11-28T23:49:16.0799161+01:00
+
+== the two styles of kernel in one process, one CPU, best of 40, three runs (10 layers of 4,000 positions, ms)
+float32: scores auto 2.81 explicit 2.49; values auto 1.82 explicit 2.46
+BF16: scores auto 2.21 explicit 1.27; values auto 1.02 explicit 1.22
+float32: scores auto 4.38 explicit 2.44; values auto 1.86 explicit 2.49
+BF16: scores auto 2.54 explicit 1.47; values auto 1.27 explicit 1.41
+float32: scores auto 4.39 explicit 2.51; values auto 1.89 explicit 2.43
+BF16: scores auto 2.89 explicit 1.56; values auto 1.33 explicit 1.51
+
+== the isolated probe (qwen36-attention-cache-probe.rs), one CPU, best of 7, ms a token
+positions 500:   float32 0.37 (scores 0.24, values 0.11); BF16 0.13; reading the float32 caches alone 0.21 (49.0 GB/s)
+positions 4000:  float32 3.97 (scores 2.31, values 1.71); BF16 2.07; reading the float32 caches alone 2.96 (27.7 GB/s)
+positions 16000: float32 16.33 (scores 8.78, values 7.23); BF16 8.56; reading the float32 caches alone 12.35 (26.5 GB/s)

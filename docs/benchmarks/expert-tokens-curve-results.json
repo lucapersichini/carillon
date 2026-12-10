@@ -1,0 +1,635 @@
+{
+ "schema": "mesh-expert-tokens-curve-results-v1",
+ "date": "2026-11-03",
+ "adr": "0096",
+ "kit_revision": "0b07ee7",
+ "bench": "split12-bench --expert-tokens (musl, sha256 86b343d0b306...)",
+ "nodes": 3,
+ "node_cpu": "model name\t: AMD EPYC 9R14 | 4 | avx512f:1 avx2:1 | 6.18.56-125.164.amzn2023.x86_64 | ",
+ "rounds": 31,
+ "experts_of_the_real_shape": {
+  "input": 2048,
+  "hidden": 1024,
+  "layout": "split12"
+ },
+ "prediction_before_the_run": {
+  "call_ms_4_threads_bank16": {
+   "1": 0.36,
+   "2": 0.36,
+   "4": 0.63,
+   "8": 1.23,
+   "12": 1.83
+  },
+  "second_token_ratio_at_most": 1.25,
+  "second_token_ratio_probability": 0.55,
+  "groups_3_and_4_within_8_percent_of_group_2_probability": 0.8
+ },
+ "launches": [
+  {
+   "outcome": "stopped before the cloud: one node in the plan, the pilot allows 3, 4, 8 or 16",
+   "cost_usd": 0.0
+  },
+  {
+   "minutes_launch_to_cleanup": 10.6,
+   "minutes_role_to_cleanup": 11.5,
+   "compute_disks_endpoints_upper_bound_usd": 0.17
+  }
+ ],
+ "credit_gate": {
+  "remaining_usd": 99.96,
+  "unposted_usd": 44.06,
+  "envelope_usd": 4.01
+ },
+ "cleanup": {
+  "supervisor_record": "verified-deleted",
+  "separate_read": "no instance, volume, endpoint or stack; temporary role absent"
+ },
+ "curves": {
+  "bank16_threads1": [
+   {
+    "tokens": 1,
+    "plain_ms_per_call": 0.402,
+    "split12_group2_ms_per_call": {
+     "median": 0.3512,
+     "min": 0.3437,
+     "max": 0.3601
+    },
+    "split12_group3_ms_per_call": {
+     "median": 0.3503,
+     "min": 0.343,
+     "max": 0.3593
+    },
+    "split12_group4_ms_per_call": {
+     "median": 0.3506,
+     "min": 0.3429,
+     "max": 0.359
+    }
+   },
+   {
+    "tokens": 2,
+    "plain_ms_per_call": 0.7154,
+    "split12_group2_ms_per_call": {
+     "median": 0.581,
+     "min": 0.5424,
+     "max": 0.6024
+    },
+    "split12_group3_ms_per_call": {
+     "median": 0.5796,
+     "min": 0.5406,
+     "max": 0.602
+    },
+    "split12_group4_ms_per_call": {
+     "median": 0.5797,
+     "min": 0.5376,
+     "max": 0.6025
+    }
+   },
+   {
+    "tokens": 4,
+    "plain_ms_per_call": 1.885,
+    "split12_group2_ms_per_call": {
+     "median": 1.1155,
+     "min": 0.9994,
+     "max": 1.1331
+    },
+    "split12_group3_ms_per_call": {
+     "median": 1.416,
+     "min": 1.3533,
+     "max": 1.424
+    },
+    "split12_group4_ms_per_call": {
+     "median": 1.5599,
+     "min": 1.4063,
+     "max": 1.5653
+    }
+   },
+   {
+    "tokens": 8,
+    "plain_ms_per_call": 3.6083,
+    "split12_group2_ms_per_call": {
+     "median": 2.1506,
+     "min": 1.9119,
+     "max": 2.195
+    },
+    "split12_group3_ms_per_call": {
+     "median": 2.618,
+     "min": 2.4365,
+     "max": 2.6339
+    },
+    "split12_group4_ms_per_call": {
+     "median": 3.0842,
+     "min": 2.7659,
+     "max": 3.0937
+    }
+   },
+   {
+    "tokens": 12,
+    "plain_ms_per_call": 5.029,
+    "split12_group2_ms_per_call": {
+     "median": 3.2166,
+     "min": 2.8379,
+     "max": 3.2586
+    },
+    "split12_group3_ms_per_call": {
+     "median": 4.1642,
+     "min": 3.9014,
+     "max": 4.1785
+    },
+    "split12_group4_ms_per_call": {
+     "median": 4.6368,
+     "min": 4.1312,
+     "max": 4.6666
+    }
+   }
+  ],
+  "bank16_threads2": [
+   {
+    "tokens": 1,
+    "plain_ms_per_call": 0.3754,
+    "split12_group2_ms_per_call": {
+     "median": 0.2811,
+     "min": 0.28,
+     "max": 0.2844
+    },
+    "split12_group3_ms_per_call": {
+     "median": 0.2724,
+     "min": 0.2689,
+     "max": 0.2751
+    },
+    "split12_group4_ms_per_call": {
+     "median": 0.2683,
+     "min": 0.2669,
+     "max": 0.2719
+    }
+   },
+   {
+    "tokens": 2,
+    "plain_ms_per_call": 0.46,
+    "split12_group2_ms_per_call": {
+     "median": 0.4074,
+     "min": 0.4045,
+     "max": 0.4079
+    },
+    "split12_group3_ms_per_call": {
+     "median": 0.4029,
+     "min": 0.4027,
+     "max": 0.4072
+    },
+    "split12_group4_ms_per_call": {
+     "median": 0.4023,
+     "min": 0.402,
+     "max": 0.405
+    }
+   },
+   {
+    "tokens": 4,
+    "plain_ms_per_call": 1.0392,
+    "split12_group2_ms_per_call": {
+     "median": 0.6977,
+     "min": 0.674,
+     "max": 0.7068
+    },
+    "split12_group3_ms_per_call": {
+     "median": 0.8089,
+     "min": 0.8069,
+     "max": 1.7459
+    },
+    "split12_group4_ms_per_call": {
+     "median": 0.8568,
+     "min": 0.8482,
+     "max": 1.6409
+    }
+   },
+   {
+    "tokens": 8,
+    "plain_ms_per_call": 2.0478,
+    "split12_group2_ms_per_call": {
+     "median": 1.369,
+     "min": 1.3567,
+     "max": 1.4051
+    },
+    "split12_group3_ms_per_call": {
+     "median": 1.5741,
+     "min": 1.5702,
+     "max": 3.5326
+    },
+    "split12_group4_ms_per_call": {
+     "median": 1.7636,
+     "min": 1.7595,
+     "max": 3.3958
+    }
+   },
+   {
+    "tokens": 12,
+    "plain_ms_per_call": 2.9286,
+    "split12_group2_ms_per_call": {
+     "median": 2.0723,
+     "min": 2.0643,
+     "max": 2.1287
+    },
+    "split12_group3_ms_per_call": {
+     "median": 2.5189,
+     "min": 2.5123,
+     "max": 6.51
+    },
+    "split12_group4_ms_per_call": {
+     "median": 2.685,
+     "min": 2.6821,
+     "max": 5.1734
+    }
+   }
+  ],
+  "bank16_threads4": [
+   {
+    "tokens": 1,
+    "plain_ms_per_call": 0.3756,
+    "split12_group2_ms_per_call": {
+     "median": 0.2804,
+     "min": 0.2786,
+     "max": 0.2815
+    },
+    "split12_group3_ms_per_call": {
+     "median": 0.2696,
+     "min": 0.2683,
+     "max": 0.27
+    },
+    "split12_group4_ms_per_call": {
+     "median": 0.2654,
+     "min": 0.2639,
+     "max": 0.2658
+    }
+   },
+   {
+    "tokens": 2,
+    "plain_ms_per_call": 0.4367,
+    "split12_group2_ms_per_call": {
+     "median": 0.3528,
+     "min": 0.3504,
+     "max": 0.3547
+    },
+    "split12_group3_ms_per_call": {
+     "median": 0.3442,
+     "min": 0.3435,
+     "max": 0.3449
+    },
+    "split12_group4_ms_per_call": {
+     "median": 0.3414,
+     "min": 0.3394,
+     "max": 0.3423
+    }
+   },
+   {
+    "tokens": 4,
+    "plain_ms_per_call": 0.6632,
+    "split12_group2_ms_per_call": {
+     "median": 0.5154,
+     "min": 0.5132,
+     "max": 0.5182
+    },
+    "split12_group3_ms_per_call": {
+     "median": 0.5392,
+     "min": 0.5363,
+     "max": 0.5401
+    },
+    "split12_group4_ms_per_call": {
+     "median": 0.5511,
+     "min": 0.5476,
+     "max": 0.5621
+    }
+   },
+   {
+    "tokens": 8,
+    "plain_ms_per_call": 1.2194,
+    "split12_group2_ms_per_call": {
+     "median": 0.9276,
+     "min": 0.9248,
+     "max": 0.942
+    },
+    "split12_group3_ms_per_call": {
+     "median": 0.9912,
+     "min": 0.9819,
+     "max": 0.9957
+    },
+    "split12_group4_ms_per_call": {
+     "median": 1.0812,
+     "min": 1.0668,
+     "max": 1.1032
+    }
+   },
+   {
+    "tokens": 12,
+    "plain_ms_per_call": 1.7889,
+    "split12_group2_ms_per_call": {
+     "median": 1.395,
+     "min": 1.3941,
+     "max": 1.442
+    },
+    "split12_group3_ms_per_call": {
+     "median": 1.5823,
+     "min": 1.5814,
+     "max": 1.6038
+    },
+    "split12_group4_ms_per_call": {
+     "median": 1.6689,
+     "min": 1.66,
+     "max": 1.714
+    }
+   }
+  ],
+  "bank1_threads1": [
+   {
+    "tokens": 1,
+    "plain_ms_per_call": 0.3517,
+    "split12_group2_ms_per_call": {
+     "median": 0.3041,
+     "min": 0.3002,
+     "max": 0.3087
+    },
+    "split12_group3_ms_per_call": {
+     "median": 0.3041,
+     "min": 0.2926,
+     "max": 0.3119
+    },
+    "split12_group4_ms_per_call": {
+     "median": 0.2994,
+     "min": 0.2965,
+     "max": 0.3074
+    }
+   },
+   {
+    "tokens": 2,
+    "plain_ms_per_call": 0.6828,
+    "split12_group2_ms_per_call": {
+     "median": 0.4541,
+     "min": 0.4372,
+     "max": 0.4753
+    },
+    "split12_group3_ms_per_call": {
+     "median": 0.4722,
+     "min": 0.3913,
+     "max": 0.4809
+    },
+    "split12_group4_ms_per_call": {
+     "median": 0.45,
+     "min": 0.415,
+     "max": 0.4585
+    }
+   },
+   {
+    "tokens": 4,
+    "plain_ms_per_call": 1.3897,
+    "split12_group2_ms_per_call": {
+     "median": 0.9888,
+     "min": 0.8275,
+     "max": 0.9893
+    },
+    "split12_group3_ms_per_call": {
+     "median": 1.2466,
+     "min": 1.2083,
+     "max": 1.2527
+    },
+    "split12_group4_ms_per_call": {
+     "median": 1.4677,
+     "min": 1.2491,
+     "max": 1.477
+    }
+   },
+   {
+    "tokens": 8,
+    "plain_ms_per_call": 3.0268,
+    "split12_group2_ms_per_call": {
+     "median": 1.9369,
+     "min": 1.8009,
+     "max": 1.9469
+    },
+    "split12_group3_ms_per_call": {
+     "median": 2.4995,
+     "min": 2.2072,
+     "max": 2.5114
+    },
+    "split12_group4_ms_per_call": {
+     "median": 2.9014,
+     "min": 2.6553,
+     "max": 2.9069
+    }
+   },
+   {
+    "tokens": 12,
+    "plain_ms_per_call": 4.5461,
+    "split12_group2_ms_per_call": {
+     "median": 2.9733,
+     "min": 2.7628,
+     "max": 2.9752
+    },
+    "split12_group3_ms_per_call": {
+     "median": 4.0461,
+     "min": 3.6455,
+     "max": 4.0516
+    },
+    "split12_group4_ms_per_call": {
+     "median": 4.4068,
+     "min": 4.0408,
+     "max": 4.4157
+    }
+   }
+  ],
+  "bank1_threads2": [
+   {
+    "tokens": 1,
+    "plain_ms_per_call": 0.2239,
+    "split12_group2_ms_per_call": {
+     "median": 0.2152,
+     "min": 0.2132,
+     "max": 0.2161
+    },
+    "split12_group3_ms_per_call": {
+     "median": 0.2139,
+     "min": 0.2127,
+     "max": 0.214
+    },
+    "split12_group4_ms_per_call": {
+     "median": 0.2138,
+     "min": 0.212,
+     "max": 0.2154
+    }
+   },
+   {
+    "tokens": 2,
+    "plain_ms_per_call": 0.4096,
+    "split12_group2_ms_per_call": {
+     "median": 0.3107,
+     "min": 0.305,
+     "max": 0.3264
+    },
+    "split12_group3_ms_per_call": {
+     "median": 0.3099,
+     "min": 0.3098,
+     "max": 0.31
+    },
+    "split12_group4_ms_per_call": {
+     "median": 0.3082,
+     "min": 0.3064,
+     "max": 0.3181
+    }
+   },
+   {
+    "tokens": 4,
+    "plain_ms_per_call": 0.7703,
+    "split12_group2_ms_per_call": {
+     "median": 0.5603,
+     "min": 0.5601,
+     "max": 0.5821
+    },
+    "split12_group3_ms_per_call": {
+     "median": 0.7275,
+     "min": 0.7213,
+     "max": 0.7305
+    },
+    "split12_group4_ms_per_call": {
+     "median": 0.8014,
+     "min": 0.7751,
+     "max": 0.8204
+    }
+   },
+   {
+    "tokens": 8,
+    "plain_ms_per_call": 1.7008,
+    "split12_group2_ms_per_call": {
+     "median": 1.2197,
+     "min": 1.2029,
+     "max": 1.2661
+    },
+    "split12_group3_ms_per_call": {
+     "median": 1.4395,
+     "min": 1.4253,
+     "max": 1.5009
+    },
+    "split12_group4_ms_per_call": {
+     "median": 1.6846,
+     "min": 1.6755,
+     "max": 1.7472
+    }
+   },
+   {
+    "tokens": 12,
+    "plain_ms_per_call": 2.6184,
+    "split12_group2_ms_per_call": {
+     "median": 1.8494,
+     "min": 1.8466,
+     "max": 2.0124
+    },
+    "split12_group3_ms_per_call": {
+     "median": 2.4617,
+     "min": 2.4304,
+     "max": 2.4639
+    },
+    "split12_group4_ms_per_call": {
+     "median": 2.5097,
+     "min": 2.499,
+     "max": 2.7019
+    }
+   }
+  ],
+  "bank1_threads4": [
+   {
+    "tokens": 1,
+    "plain_ms_per_call": 0.1704,
+    "split12_group2_ms_per_call": {
+     "median": 0.1606,
+     "min": 0.16,
+     "max": 0.1623
+    },
+    "split12_group3_ms_per_call": {
+     "median": 0.1594,
+     "min": 0.1569,
+     "max": 0.1628
+    },
+    "split12_group4_ms_per_call": {
+     "median": 0.1628,
+     "min": 0.1619,
+     "max": 0.1678
+    }
+   },
+   {
+    "tokens": 2,
+    "plain_ms_per_call": 0.2834,
+    "split12_group2_ms_per_call": {
+     "median": 0.2281,
+     "min": 0.2081,
+     "max": 0.2422
+    },
+    "split12_group3_ms_per_call": {
+     "median": 0.2264,
+     "min": 0.2075,
+     "max": 0.2316
+    },
+    "split12_group4_ms_per_call": {
+     "median": 0.2253,
+     "min": 0.2129,
+     "max": 0.2322
+    }
+   },
+   {
+    "tokens": 4,
+    "plain_ms_per_call": 0.5003,
+    "split12_group2_ms_per_call": {
+     "median": 0.391,
+     "min": 0.3872,
+     "max": 0.4029
+    },
+    "split12_group3_ms_per_call": {
+     "median": 0.4646,
+     "min": 0.4599,
+     "max": 0.4695
+    },
+    "split12_group4_ms_per_call": {
+     "median": 0.51,
+     "min": 0.5034,
+     "max": 0.5151
+    }
+   },
+   {
+    "tokens": 8,
+    "plain_ms_per_call": 1.0548,
+    "split12_group2_ms_per_call": {
+     "median": 0.8101,
+     "min": 0.7438,
+     "max": 0.8227
+    },
+    "split12_group3_ms_per_call": {
+     "median": 0.9176,
+     "min": 0.8903,
+     "max": 0.9326
+    },
+    "split12_group4_ms_per_call": {
+     "median": 1.0541,
+     "min": 0.9934,
+     "max": 1.0731
+    }
+   },
+   {
+    "tokens": 12,
+    "plain_ms_per_call": 1.5972,
+    "split12_group2_ms_per_call": {
+     "median": 1.271,
+     "min": 1.261,
+     "max": 1.2798
+    },
+    "split12_group3_ms_per_call": {
+     "median": 1.4939,
+     "min": 1.4887,
+     "max": 1.5361
+    },
+    "split12_group4_ms_per_call": {
+     "median": 1.6145,
+     "min": 1.6117,
+     "max": 1.6709
+    }
+   }
+  ]
+ },
+ "derived": {
+  "second_token_ratio_4_threads_bank16": 1.258,
+  "second_token_ratio_1_thread_bank16": 1.654
+ }
+}

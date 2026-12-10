@@ -1,0 +1,14 @@
+# PERF-341: qwen36-drafted-lanes-local.py, four processes on one Windows laptop, two compute threads each, the 4-layer stand-in.
+u2-plain     tokens a pass 2.00, drafts verified 0 taken 0
+u2-drafts    tokens a pass 2.00, drafts verified 0 taken 0
+u2-forced    tokens a pass 2.00, drafts verified 46 taken 0
+u2-nolanes   tokens a pass 2.00, drafts verified 46 taken 0
+u3-plain     tokens a pass 3.00, drafts verified 0 taken 0
+u3-drafts    tokens a pass 3.00, drafts verified 0 taken 0
+u3-forced    tokens a pass 3.00, drafts verified 69 taken 0
+u3-nolanes   tokens a pass 3.00, drafts verified 69 taken 0
+join-plain
+join-drafts
+join-forced
+join-nolanes
+ok: every node the same tokens, with and without drafts the same tokens

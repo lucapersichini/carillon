@@ -1,0 +1,25 @@
+{
+  "workspace_tests": 254,
+  "real_model_library_tests": 98,
+  "overlap_between_suites": true,
+  "commands": [
+    "cargo fmt --all -- --check",
+    "cargo build --workspace --locked",
+    "cargo test --workspace --locked",
+    "cargo clippy --workspace --all-targets --locked -- -D warnings",
+    "cargo test -p mesh-peer --lib --features real-model --locked",
+    "cargo clippy -p mesh-peer --all-targets --features real-model --locked -- -D warnings"
+  ],
+  "status": "passed",
+  "additional_checks": [
+    "PowerShell parse of all benchmark scripts",
+    "Python syntax compilation",
+    "Legacy TLS and QUIC evidence validation",
+    "First-layer Rust/PyTorch numerical comparison",
+    "Same-host natural expert TLS/QUIC in both provider directions",
+    "Natural guest TLS/QUIC evidence validated with explicit workload fixture",
+    "Windows PowerShell 5.1 natural evidence validation",
+    "Wrong oracle hash and duplicate expert routes rejected",
+    "Independent final VM ownership/Off/cleanup audit; both supervisors exited"
+  ]
+}

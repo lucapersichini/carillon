@@ -1,0 +1,27 @@
+PERF-327, 2026-12-03 evening: long sums alone between two processes of qwen-ring-node on one laptop (stand-in of 8 layers at the real widths; a 1,024-row sum on the 4-bit wire is 1.31 MB each way).
+Harness: qwen36-sums-long-local.py. On Windows the binary of the working tree; in Linux (WSL2) the static binary of commit 76ce0cc. Other work ran on the laptop.
+
+-- Windows, loopback --
+card-1g: a sum of 256 row(s) alone takes 25296 us on the 8-bit wire and 15058 us on the 4-bit one
+card-1g: a sum of 1024 row(s) alone takes 111524 us on the 8-bit wire and 84761 us on the 4-bit one
+loopback-1436: a sum of 256 row(s) alone takes 27051 us on the 8-bit wire and 17320 us on the 4-bit one
+loopback-1436: a sum of 1024 row(s) alone takes 65964 us on the 8-bit wire and 54250 us on the 4-bit one
+loopback-8192: a sum of 256 row(s) alone takes 8626 us on the 8-bit wire and 7120 us on the 4-bit one
+loopback-8192: a sum of 1024 row(s) alone takes 36875 us on the 8-bit wire and 31095 us on the 4-bit one
+
+-- Linux (WSL2), loopback (the 8,192-byte way did not finish in the run's time) --
+card-1g: a sum of 256 row(s) alone takes 29283 us on the 8-bit wire and 17353 us on the 4-bit one
+card-1g: a sum of 1024 row(s) alone takes 108235 us on the 8-bit wire and 73556 us on the 4-bit one
+loopback-1436: a sum of 256 row(s) alone takes 25188 us on the 8-bit wire and 16876 us on the 4-bit one
+loopback-1436: a sum of 1024 row(s) alone takes 99907 us on the 8-bit wire and 69029 us on the 4-bit one
+
+-- Windows, a second run with a temporary change that also profiles a sum of 256 rows (the loop over 1 and 4 rows given 256 too, 100 sums; not kept in the program) --
+card-1g: a sum of 256 row(s) alone takes 24277 us on the 8-bit wire and 15014 us on the 4-bit one
+card-1g: a sum of 1024 row(s) alone takes 95694 us on the 8-bit wire and 71004 us on the 4-bit one
+loopback-1436: a sum of 256 row(s) alone takes 13340 us on the 8-bit wire and 9291 us on the 4-bit one
+loopback-1436: a sum of 1024 row(s) alone takes 96875 us on the 8-bit wire and 74953 us on the 4-bit one
+loopback-8192: a sum of 256 row(s) alone takes 9367 us on the 8-bit wire and 7517 us on the 4-bit one
+loopback-8192: a sum of 1024 row(s) alone takes 43858 us on the 8-bit wire and 36409 us on the 4-bit one
+card-1g: a sum of 256 row(s) on the 4-bit wire takes 24015.3 us; of it seal 449.8 us in 275.3 calls, send 16334.4 us in 82.4 calls, receive 1135.6 us in 275.2 calls, empty poll 296.1 us in 166.5 calls, open 337.4 us in 275.2 calls, yield 27.0 us in 25.3 calls, unpack 869.5 us in 1.0 calls
+loopback-1436: a sum of 256 row(s) on the 4-bit wire takes 17205.1 us; of it seal 390.4 us in 239.6 calls, send 10851.7 us in 45.9 calls, receive 821.1 us in 239.7 calls, empty poll 367.7 us in 171.4 calls, open 240.2 us in 239.7 calls, yield 27.3 us in 6.8 calls, unpack 723.1 us in 1.0 calls
+loopback-8192: a sum of 256 row(s) on the 4-bit wire takes 13348.2 us; of it seal 436.6 us in 41.9 calls, send 5465.2 us in 20.1 calls, receive 374.7 us in 45.1 calls, empty poll 370.5 us in 96.6 calls, open 272.7 us in 45.1 calls, yield 104.0 us in 19.7 calls, unpack 1055.0 us in 1.0 calls

@@ -1,0 +1,31 @@
+pass of ONE row, ms, and tokens a second without a draft
+  earlier derivation (owner 9.1 ms, UDP 53 us a step, no wait)     24.1 ms   41.4 tok/s
+  measured, optimistic ends                                        32.7 ms   30.6 tok/s
+  measured, pessimistic ends                                       45.4 ms   22.0 tok/s
+  before the work (1 thread, TCP bench path 141 us a step)         65.8 ms   15.2 tok/s
+
+exact (no overlap, 4-byte wire): best tokens a second (rows of the pass) by per-position acceptance p
+  p            earlier derivation     measured optimistic    measured pessimistic  
+  0.78          62.0 (R=4)          41.7 (R=3)          30.0 (R=3)         
+  0.9           77.0 (R=6)          50.0 (R=5)          35.9 (R=5)         
+  0.95          89.1 (R=8)          56.7 (R=8)          40.7 (R=8)         
+  1.0          105.8 (R=8)          67.3 (R=8)          48.4 (R=8)         
+
++ overlap of compute and exchange (assumed perfect, needs a free core): best tokens a second (rows of the pass) by per-position acceptance p
+  p            earlier derivation     measured optimistic    measured pessimistic  
+  0.78          80.0 (R=4)          49.6 (R=3)          35.6 (R=3)         
+  0.9           99.3 (R=6)          59.7 (R=5)          42.9 (R=5)         
+  0.95         114.9 (R=8)          67.8 (R=8)          48.9 (R=8)         
+  1.0          136.5 (R=8)          80.6 (R=8)          58.1 (R=8)         
+
++ overlap + 2-byte wire (the owner's call; per-row terms halved): best tokens a second (rows of the pass) by per-position acceptance p
+  p            earlier derivation     measured optimistic    measured pessimistic  
+  0.78          85.9 (R=4)          51.9 (R=3)          37.3 (R=4)         
+  0.9          108.7 (R=6)          63.7 (R=6)          45.9 (R=6)         
+  0.95         127.3 (R=8)          73.2 (R=8)          52.9 (R=8)         
+  1.0          151.3 (R=8)          87.0 (R=8)          62.9 (R=8)         
+
+smallest p that reaches 70 tokens a second (None: not even with perfect guesses)
+  exact                      earlier 0.856 | optimistic None | pessimistic None
+  + overlap                  earlier 0.669 | optimistic 0.960 | pessimistic None
+  + overlap + 2-byte wire    earlier 0.614 | optimistic 0.937 | pessimistic None

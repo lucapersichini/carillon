@@ -1,0 +1,158 @@
+PERF-188 - the reliable authenticated UDP link (apps/mesh-peer/src/udp_link.rs) on the loopback of an i7-1355U, Windows 11, release, one thread a node, 2026-11-20.
+Command: cargo test --release -p mesh-peer --example sync-bench -- tests::link_lines --exact --ignored --nocapture (twice, machine at 8 to 22 percent, the owner's WSL project idle).
+Line: link_n{nodes}_t{tokens of 10,752 bytes}_{shape}_loss{permille of datagrams dropped before sending} p50 p99 mean (microseconds a round of the whole plan, node 0) retransmissions (all nodes, whole run).
+The link: AES-128-GCM of every datagram, sequence numbers, acknowledgements on the next messages, retransmission, a non-blocking socket polled by the waiting node. loss1 = 0.1 percent, loss10 = 1, loss50 = 5.
+
+== A. Minimum retransmit timeout 1 ms (the first final build), run 1 then run 2
+link1 load_before=22 vmmemwsl=0 done 2026-11-20T00:30:17.4026544+01:00
+link2 load_before=19 vmmemwsl=0 done 2026-11-20T00:30:40.9089819+01:00
+-- link1
+udp_timeout_2ms_took_ms min 2.03 p50 16.26 p90 17.05 max 18.65
+link_n2_t1_butterfly_loss0 31.6 92.3 36.2 0
+link_n2_t1_butterfly_loss1 35.6 118.6 43.9 0
+link_n2_t1_butterfly_loss10 45.3 1106.5 70.4 32
+link_n2_t1_butterfly_loss50 38.2 1217.0 166.9 154
+link_n2_t3_butterfly_loss0 50.7 149.5 58.8 0
+link_n2_t3_butterfly_loss1 44.7 132.5 49.7 0
+link_n2_t3_butterfly_loss10 44.3 1080.2 74.3 32
+link_n2_t3_butterfly_loss50 61.2 1272.6 189.4 154
+link_n4_t1_butterfly_loss0 149.9 240.1 154.8 0
+link_n4_t1_butterfly_loss1 139.6 247.8 149.3 23
+link_n4_t1_butterfly_loss10 135.0 1317.9 230.2 414
+link_n4_t1_butterfly_loss50 161.7 3375.8 540.5 1487
+link_n4_t1_radix4_loss0 228.7 417.1 236.1 0
+link_n4_t1_radix4_loss1 200.0 326.7 215.4 29
+link_n4_t1_radix4_loss10 196.7 1391.8 307.1 560
+link_n4_t1_radix4_loss50 235.2 4176.5 800.7 2130
+link_n4_t3_butterfly_loss0 219.1 333.0 225.7 0
+link_n4_t3_butterfly_loss1 206.7 352.5 217.0 25
+link_n4_t3_butterfly_loss10 217.3 1571.4 316.0 408
+link_n4_t3_butterfly_loss50 217.2 3205.6 568.2 1567
+link_n4_t3_radix4_loss0 272.4 386.1 279.5 0
+link_n4_t3_radix4_loss1 306.4 713.5 321.9 56
+link_n4_t3_radix4_loss10 339.6 1707.5 459.1 672
+link_n4_t3_radix4_loss50 405.8 7727.5 1112.3 2299
+link_n8_t1_butterfly_loss0 280.9 412.8 287.1 0
+link_n8_t1_butterfly_loss1 288.9 1361.2 314.5 245
+link_n8_t1_butterfly_loss10 345.9 2504.9 607.0 3106
+link_n8_t1_butterfly_loss50 1504.1 19803.9 3251.3 7726
+link_n8_t3_butterfly_loss0 472.5 664.4 477.9 0
+link_n8_t3_butterfly_loss1 506.0 1935.0 607.6 610
+link_n8_t3_butterfly_loss10 591.3 3826.0 964.5 3179
+link_n8_t3_butterfly_loss50 1622.6 13875.6 2758.9 7822
+-- link2
+udp_timeout_2ms_took_ms min 2.09 p50 16.16 p90 16.83 max 17.10
+link_n2_t1_butterfly_loss0 51.0 113.7 55.4 0
+link_n2_t1_butterfly_loss1 36.2 61.4 37.7 0
+link_n2_t1_butterfly_loss10 39.2 1087.0 68.8 32
+link_n2_t1_butterfly_loss50 52.9 1255.9 179.9 154
+link_n2_t3_butterfly_loss0 54.6 133.8 62.6 0
+link_n2_t3_butterfly_loss1 48.4 122.3 51.8 0
+link_n2_t3_butterfly_loss10 78.2 1133.8 103.1 32
+link_n2_t3_butterfly_loss50 99.7 1275.5 230.0 154
+link_n4_t1_butterfly_loss0 189.3 319.9 197.6 0
+link_n4_t1_butterfly_loss1 169.6 298.5 180.3 24
+link_n4_t1_butterfly_loss10 177.4 1423.1 271.1 384
+link_n4_t1_butterfly_loss50 203.9 3141.0 561.3 1443
+link_n4_t1_radix4_loss0 226.7 393.8 233.8 0
+link_n4_t1_radix4_loss1 207.1 346.4 219.8 30
+link_n4_t1_radix4_loss10 231.2 1622.6 339.4 559
+link_n4_t1_radix4_loss50 351.4 6884.5 992.5 2192
+link_n4_t3_butterfly_loss0 256.3 388.7 260.4 0
+link_n4_t3_butterfly_loss1 261.0 416.8 273.0 24
+link_n4_t3_butterfly_loss10 263.4 2103.7 397.9 376
+link_n4_t3_butterfly_loss50 366.4 3696.3 766.8 1538
+link_n4_t3_radix4_loss0 430.8 705.6 437.9 12
+link_n4_t3_radix4_loss1 487.6 779.5 501.3 48
+link_n4_t3_radix4_loss10 520.7 2945.6 730.6 745
+link_n4_t3_radix4_loss50 689.9 13284.0 2080.3 2379
+link_n8_t1_butterfly_loss0 333.1 473.7 339.4 0
+link_n8_t1_butterfly_loss1 332.9 1714.6 384.2 341
+link_n8_t1_butterfly_loss10 466.6 4414.2 915.6 3039
+link_n8_t1_butterfly_loss50 1880.5 32864.6 4444.1 7610
+link_n8_t3_butterfly_loss0 595.2 1752.6 739.7 928
+link_n8_t3_butterfly_loss1 616.8 1830.2 744.4 829
+link_n8_t3_butterfly_loss10 684.8 4521.3 1151.1 3077
+link_n8_t3_butterfly_loss50 2559.8 29242.8 4963.0 7541
+
+== B. Minimum retransmit timeout 300 us (the constant now in the source), run 1 then run 2
+link1 load_before=9 vmmemwsl=0 done 2026-11-20T00:31:52.8059653+01:00
+link2 load_before=8 vmmemwsl=0 done 2026-11-20T00:32:08.8390530+01:00
+-- link1
+udp_timeout_2ms_took_ms min 2.19 p50 15.91 p90 17.32 max 18.05
+link_n2_t1_butterfly_loss0 27.9 57.3 27.6 0
+link_n2_t1_butterfly_loss1 27.3 52.4 28.5 0
+link_n2_t1_butterfly_loss10 29.4 349.6 40.4 32
+link_n2_t1_butterfly_loss50 31.7 415.2 73.1 154
+link_n2_t3_butterfly_loss0 64.5 199.7 69.5 0
+link_n2_t3_butterfly_loss1 40.8 97.2 46.0 0
+link_n2_t3_butterfly_loss10 41.4 365.3 53.1 32
+link_n2_t3_butterfly_loss50 44.3 554.1 87.8 154
+link_n4_t1_butterfly_loss0 123.9 215.8 129.1 13
+link_n4_t1_butterfly_loss1 123.6 328.5 132.7 44
+link_n4_t1_butterfly_loss10 136.1 619.9 177.1 404
+link_n4_t1_butterfly_loss50 141.3 1194.0 287.7 1423
+link_n4_t1_radix4_loss0 185.8 287.8 191.4 20
+link_n4_t1_radix4_loss1 187.1 417.0 200.5 88
+link_n4_t1_radix4_loss10 191.8 1121.4 267.6 627
+link_n4_t1_radix4_loss50 283.9 3871.4 752.3 2361
+link_n4_t3_butterfly_loss0 221.9 416.9 231.1 208
+link_n4_t3_butterfly_loss1 180.3 362.5 189.5 42
+link_n4_t3_butterfly_loss10 206.3 857.9 257.1 508
+link_n4_t3_butterfly_loss50 209.6 1759.4 373.6 1565
+link_n4_t3_radix4_loss0 286.6 451.2 296.9 30
+link_n4_t3_radix4_loss1 262.5 642.7 286.4 76
+link_n4_t3_radix4_loss10 295.3 1617.1 409.5 758
+link_n4_t3_radix4_loss50 322.9 4760.8 840.0 2197
+link_n8_t1_butterfly_loss0 281.3 680.4 329.9 2836
+link_n8_t1_butterfly_loss1 266.0 908.0 305.7 1030
+link_n8_t1_butterfly_loss10 292.3 1455.7 429.2 3220
+link_n8_t1_butterfly_loss50 862.6 12277.7 1867.2 7689
+link_n8_t3_butterfly_loss0 451.0 758.2 463.8 506
+link_n8_t3_butterfly_loss1 446.5 1097.9 473.9 446
+link_n8_t3_butterfly_loss10 480.8 2153.6 674.3 3342
+link_n8_t3_butterfly_loss50 1399.4 13001.3 2511.2 7655
+-- link2
+udp_timeout_2ms_took_ms min 2.11 p50 15.79 p90 17.48 max 18.28
+link_n2_t1_butterfly_loss0 28.3 69.9 29.3 0
+link_n2_t1_butterfly_loss1 30.0 85.3 33.0 0
+link_n2_t1_butterfly_loss10 30.3 354.3 39.6 32
+link_n2_t1_butterfly_loss50 31.7 432.1 73.7 154
+link_n2_t3_butterfly_loss0 42.0 106.5 44.7 0
+link_n2_t3_butterfly_loss1 41.8 115.9 46.0 0
+link_n2_t3_butterfly_loss10 41.3 367.8 51.8 32
+link_n2_t3_butterfly_loss50 46.4 431.5 86.9 154
+link_n4_t1_butterfly_loss0 130.8 284.0 138.5 64
+link_n4_t1_butterfly_loss1 128.5 375.7 137.8 57
+link_n4_t1_butterfly_loss10 125.0 563.1 159.7 382
+link_n4_t1_butterfly_loss50 139.4 1172.5 283.4 1481
+link_n4_t1_radix4_loss0 184.9 506.0 201.0 319
+link_n4_t1_radix4_loss1 226.0 527.9 238.3 96
+link_n4_t1_radix4_loss10 224.0 1127.5 295.5 592
+link_n4_t1_radix4_loss50 252.8 2981.4 613.8 2222
+link_n4_t3_butterfly_loss0 183.9 370.0 196.2 132
+link_n4_t3_butterfly_loss1 176.9 401.2 187.1 65
+link_n4_t3_butterfly_loss10 184.9 911.5 234.3 557
+link_n4_t3_butterfly_loss50 200.0 1435.9 357.0 1502
+link_n4_t3_radix4_loss0 272.5 408.0 279.4 44
+link_n4_t3_radix4_loss1 265.6 604.5 279.3 91
+link_n4_t3_radix4_loss10 289.4 1652.7 393.4 737
+link_n4_t3_radix4_loss50 310.5 4395.9 857.8 2329
+link_n8_t1_butterfly_loss0 301.2 764.3 332.8 1671
+link_n8_t1_butterfly_loss1 309.1 1024.9 346.2 872
+link_n8_t1_butterfly_loss10 339.4 1851.5 506.2 3325
+link_n8_t1_butterfly_loss50 1106.5 14968.1 2221.7 7870
+link_n8_t3_butterfly_loss0 507.9 959.7 526.3 682
+link_n8_t3_butterfly_loss1 498.8 1610.8 553.5 839
+link_n8_t3_butterfly_loss10 557.6 2828.5 790.2 3322
+link_n8_t3_butterfly_loss50 1656.9 18846.0 3063.6 7697
+
+== C. The link against the raw UDP exchange (blocking read, no encryption) in the same machine state, build B, two runs a size
+Command: tests::link_vs_raw_lines. Line: link_vs_raw_n{n}_t1_butterfly link_p50 link_mean raw_first raw_mean (microseconds a round).
+link_vs_raw_n2_t1_butterfly 28.3 30.0 25.3 25.3
+link_vs_raw_n2_t1_butterfly 28.7 30.8 25.1 25.1
+link_vs_raw_n4_t1_butterfly 121.9 128.2 108.5 108.5
+link_vs_raw_n4_t1_butterfly 121.0 128.3 126.8 125.4
+link_vs_raw_n8_t1_butterfly 244.4 256.9 263.7 262.4
+link_vs_raw_n8_t1_butterfly 249.8 257.3 264.6 264.7
+(measured with the 1 ms timeout build and a service of the other links every 100 us; the raw exchange is `direct_exchange(n, 1, 1500, "butterfly", udp = true)`)

@@ -1,0 +1,445 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.10s
+     Running unittests src\main.rs (target\debug\deps\mesh_cli-beea38c2698a1ed4.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\cli.rs (target\debug\deps\cli-6df5e590454c2bd6.exe)
+
+running 5 tests
+test deterministic_local_output ... ok
+test backend_benchmarks_emit_metrics ... ok
+test prepare_and_execute_cached_model ... ok
+test cached_trace_is_bounded_reproducible_and_partition_creation_is_explicit ... ok
+test invalid_arguments_fail ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.92s
+
+     Running unittests src\lib.rs (target\debug\deps\mesh_discovery-ecd9fdebbed864ad.exe)
+
+running 24 tests
+test identity::tests::malformed_private_keys_are_rejected_without_accepting_trailing_fields ... ok
+test node::tests::explicit_cancel_preserves_snapshot_and_invalid_start_resets_it ... ok
+test node::tests::incremental_terminal_error_is_retained_and_finish_resets_admission ... ok
+test node::tests::incremental_candidates_survive_other_query_events_and_deduplicate_across_takes ... ok
+test identity::tests::deterministic_sign_decode_and_reload_stability ... ok
+test node::tests::provider_deadline_records_failure_and_reclaims_query_without_stale_snapshot ... ok
+test node::tests::cumulative_peer_and_address_limits_use_canonical_identities ... ok
+test node::tests::provider_cap_bounds_total_seen_and_queue_even_between_drains ... ok
+test node::tests::buffered_hint_precedes_retained_query_error ... ok
+test identity::tests::verify_any_authenticates_signer_and_rejects_weak_key_forgery ... ok
+test policy::tests::bootstrap_requires_single_terminal_peer_and_preserves_base ... ok
+test identity::tests::expiry_clock_skew_wrong_identity_and_overflow ... ok
+test policy::tests::dns_nonloopback_wildcard_and_extra_protocols_are_rejected ... ok
+test identity::tests::endpoint_validation_and_ipv6_roundtrip ... ok
+test policy::tests::literal_loopback_tcp_and_port_policy ... ok
+test store::tests::catalog_rejects_empty_duplicate_excess_and_invalid_ttl ... ok
+test node::tests::routing_update_prunes_internally_accumulated_addresses ... ok
+test identity::tests::tls_certificate_rotation_does_not_rotate_node_identity ... ok
+test node::tests::provider_admission_failure_resets_stale_diagnostics ... ok
+test store::tests::expired_providers_are_hidden_and_replaced_without_sleep ... ok
+test store::tests::providers_are_whitelisted_bounded_and_have_capped_expiry ... ok
+test store::tests::binding_key_publisher_signature_and_endpoint_are_validated ... ok
+test identity::tests::every_tampered_byte_truncation_and_trailing_data_is_rejected ... ok
+test store::tests::expired_records_release_capacity_and_are_not_returned ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.50s
+
+     Running unittests src\lib.rs (target\debug\deps\mesh_engine-7f6155f958819c46.exe)
+
+running 17 tests
+test matrix::tests::analytic_ffn ... ok
+test matrix::tests::invalid_input_and_arithmetic ... ok
+test fingerprint_tests::fingerprint_includes_router_and_all_expert_tensors ... ok
+test tests::analytic_ffn ... ok
+test synthetic::tests::single_expert_and_router_match_full_model_with_lower_budget ... ok
+test fingerprint_tests::fingerprint_is_stable_and_excludes_memory_budget ... ok
+test tests::budget_checked_before_allocation ... ok
+test tests::invalid_config_inputs_tensors ... ok
+test tests::backend_output_validated ... ok
+test tests::router_top_k_ties_and_softmax ... ok
+test tests::splitmix_reference_vectors ... ok
+test tests::weighted_aggregation ... ok
+test tests::seed_reproduces_weights_routes_outputs ... ok
+test tests::zero_input_and_k_boundaries ... ok
+test synthetic::tests::bounded_trace_is_reproducible_and_routes_across_the_bank ... ok
+test tests::backends_match_multiple_shapes ... ok
+test matrix::tests::matches_every_expert_and_model ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.33s
+
+     Running unittests src\lib.rs (target\debug\deps\mesh_peer-28265f5ecef50c44.exe)
+
+running 91 tests
+test adaptive::tests::changed_transport_domain_cannot_reuse_seeded_costs ... ok
+test adaptive::tests::policy_wrong_profile_and_unoffered_lanes_never_dispatch ... ok
+test adaptive::tests::refresh_does_not_reset_existing_assignment_history ... ok
+test adaptive::tests::policy_failed_verification_charges_attempt_and_exhaustion_never_dispatches ... ok
+test adaptive::tests::failed_dispatch_and_wrong_profile_do_not_import_partial_work ... ok
+test adaptive::tests::refresh_checks_profile_route_and_advertisement_before_dispatch ... ok
+test adaptive::tests::policy_refresh_selects_missing_remote_and_cooldown_skips_without_work ... ok
+test adaptive::tests::refresh_failed_verification_consumes_shared_interval_without_feedback ... ok
+test adaptive::tests::refresh_recovers_expired_alternative_without_changing_other_lanes ... ok
+test adaptive::tests::refresh_transport_failure_is_not_retried_and_preserves_estimate ... ok
+test adaptive::tests::accepted_selected_jobs_update_only_their_own_lanes ... ok
+test adaptive::tests::stale_calibration_is_rejected_without_minting_fresh_timestamps ... ok
+test advertised_tests::selected_metadata_is_revalidated_before_any_dispatch ... ok
+test advertised_tests::selected_metadata_executes_once_per_route_without_second_describe ... ok
+test adaptive::tests::verifier_failure_keeps_observations_and_previous_plan_uncommitted ... ok
+test adaptive::tests::refresh_over_real_loopback_transport_matches_expert_reference ... ok
+test quic::tests::reused_correlation_mismatch_drops_session ... ok
+test adaptive::tests::refresh_verifier_over_deadline_commits_no_observation ... ok
+test cached_tests::cached_advertisement_and_rejections_do_not_materialize_weights ... ok
+test quic::tests::runtime_drop_inside_async_context_is_safe_and_busy_admission_is_bounded ... ok
+test quic::tests::malformed_and_truncated_responses_discard_connection_without_retry ... ok
+test quic::tests::near_expiry_caps_reused_request_deadline ... ok
+test quic::tests::quic_requires_client_certificate ... ok
+test cached_tests::missing_and_corrupt_weights_fail_then_recover_and_pinning_is_explicit ... ok
+test cached_tests::memory_and_cached_peers_share_model_identity ... ok
+test replica::tests::compatibility_requires_all_model_metadata_and_first_route ... ok
+test replica::tests::deduplication_uses_both_endpoint_and_certificate ... ok
+test replica::tests::candidate_cap_invalid_input_timeout_and_elapsed_deadline_fail_before_io ... ok
+test replica::tests::health_capacity_evicts_oldest_failure_with_deterministic_ties ... ok
+test replica::tests::health_cooldown_expires_at_exact_boundary_without_sleep ... ok
+test replica::tests::health_ignores_protocol_authentication_and_metadata_errors ... ok
+test replica::tests::health_isolates_certificate_endpoint_model_and_first_expert ... ok
+test replica::tests::health_success_removes_only_its_record_and_failure_refreshes_it ... ok
+test replica::tests::duplicate_keeps_freshest_lease_without_changing_endpoint_priority ... ok
+test replica::tests::prepared_execution_rechecks_lease_and_trust_before_network_io ... ok
+test replica::tests::selection_order_follows_trust_flags_then_original_bindings ... ok
+test replica::tests::trust_expiry_and_endpoint_filters_precede_even_expired_health_records ... ok
+test replica::tests::untrusted_expired_and_invalid_endpoints_are_filtered_without_probing ... ok
+test replica::prepared_tests::prepared_selection_only_describes_and_never_sends_activations ... ok
+test scheduled::tests::explicit_assignment_cannot_bypass_current_eligibility ... ok
+test scheduled::tests::both_lanes_start_before_either_finishes_and_are_joined ... ok
+test scheduled::tests::dispatch_failure_is_propagated_without_replay ... ok
+test replica::prepared_tests::prepared_execution_failure_never_probes_or_replays_on_healthy_alternate ... ok
+test replica::prepared_tests::lease_expiring_after_prepare_is_rejected_before_execute ... ok
+test scheduled::tests::metadata_costs_and_availability_are_rechecked_before_dispatch ... ok
+test quic::tests::explicit_trust_pool_accepts_two_quic_clients_and_rejects_unlisted_client ... ok
+test scheduled::tests::local_remote_and_split_plans_preserve_reference_and_dispatch_counts ... ok
+test quic::tests::trusted_key_with_different_leaf_still_requires_exact_pin ... ok
+test service::tests::shutdown_interrupts_authenticated_client_stalling_before_request ... ok
+test session::tests::concurrency_is_rejected_without_waiting_and_plaintext_stays_local ... ok
+test service::tests::failed_tls_counts_toward_limit_and_valid_session_still_works ... ok
+test session::tests::expired_connection_is_replaced_without_replaying ... ok
+test cached_tests::distributed_output_matches_with_complementary_missing_files ... ok
+test session::tests::correlation_error_drops_connection_and_next_explicit_request_reconnects ... ok
+test session::tests::reuse_resets_each_operation_deadline ... ok
+test scheduled::tests::late_remote_completion_is_rejected_and_no_next_expert_is_sent ... ok
+test session::tests::malformed_reused_reply_discards_stream ... ok
+test quic::tests::trusted_quic_matches_and_reuses_connection ... ok
+test cached_tests::scheduled_manifest_only_requester_uses_remote_weights_with_one_expert_cache ... ok
+test service::tests::polling_preserves_absolute_read_deadline ... ok
+test tests::mismatched_response_id_rejected ... ok
+test tests::non_loopback_rejected ... ok
+test quic::tests::wrong_alpn_and_untrusted_client_are_rejected ... ok
+test tests::model_mismatch_rejected_before_execute ... ok
+test tests::subsets_and_model_identity_enforced ... ok
+test tests::advertised_subset_routes_and_empty_subset_runs_locally ... ok
+test tests::request_ids_are_unique_under_concurrency_and_reject_wrap ... ok
+test tls::tests::client_certificate_is_mandatory ... ok
+test tls::tests::authenticated_server_cannot_advertise_a_different_identity ... ok
+test tls::tests::different_leaf_signed_with_trusted_key_is_rejected_by_exact_pin ... ok
+test tls::tests::tls_server_requires_identity_binding_and_matching_keys ... ok
+test tls::tests::mutual_tls_executes_identical_outputs_and_binds_advertisement ... ok
+test quic::tests::malformed_or_stalled_requests_release_server_for_next_connection ... ok
+test service::tests::idle_shutdown_is_prompt_and_idempotent ... ok
+test service::tests::stop_and_drop_interrupt_stalled_handshakes ... ok
+test tls::tests::trust_pool_caps_and_malformed_der_are_rejected ... ok
+test session::tests::shorter_server_idle_timeout_fails_once_without_replay_then_recovers ... ok
+test tls::tests::trust_pool_rejects_different_client_leaf_signed_by_allowed_key ... ok
+test tls::tests::untrusted_client_is_rejected_and_service_recovers ... ok
+test tls::tests::untrusted_server_is_rejected ... ok
+test tls::tests::trust_pool_outbound_target_is_strict_even_when_other_leaf_is_in_pool ... ok
+test tls::tests::trickling_handshake_does_not_reset_server_deadline ... ok
+test tests::stalled_describe_times_out ... ok
+test tls::tests::trust_pool_accepts_two_clients_rejects_unknown_and_preserves_priority ... ok
+test session::tests::reused_connection_timeout_discards_stream ... ok
+test tls::tests::plaintext_does_not_fall_back_and_failed_handshake_is_bounded ... ok
+test tls::tests::trust_pool_load_bounds_files_and_rejects_same_contents_under_different_paths ... ok
+test tls::tests::wrong_san_and_expired_server_are_rejected ... ok
+test service::tests::limits_and_identity_are_checked_before_starting ... ok
+test tls::identity_file_tests::oversized_and_empty_identity_files_are_rejected ... ok
+test tls::identity_file_tests::identity_is_persistent_owner_protected_and_never_overwritten ... ok
+
+test result: ok. 91 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.72s
+
+     Running unittests src\main.rs (target\debug\deps\mesh_peer-a56cb0e586055667.exe)
+
+running 4 tests
+test benchmark::tests::output_validation_rejects_truncation_nonfinite_and_wrong_values ... ok
+test discovery::early::tests::expired_pipeline_deadline_still_drains_stalled_describe_worker ... ok
+test discovery::early::interleaving::real_dht_hint_arriving_during_describe_survives_and_executes_alternate ... ok
+test discovery::early::interleaving::real_dht_hint_during_stalled_describe_cannot_execute_after_deadline ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.15s
+
+     Running tests\discovery.rs (target\debug\deps\discovery-6bae662fbdf3ee36.exe)
+
+running 2 tests
+test stable_node_identity_reopens_and_corrupt_key_is_never_regenerated ... ok
+2026-10-23T19:14:03.609604Z  INFO local_peer_id=12D3KooWHJAQZRhHcem3FCzkHWpmakiza9EAaK4RTTyViF2KLGhg
+2026-10-23T19:14:03.707442Z  INFO local_peer_id=12D3KooWHKST3iUGwia1PdEzC6swYJTzwUGxygEVvEVoF9FTUNnd
+2026-10-23T19:14:03.804429Z  INFO local_peer_id=12D3KooWMCrpxzCsWUr9PJAJFcCZsCYCBEruymZewqYtxqWgQDV7
+2026-10-23T19:14:03.901001Z  INFO local_peer_id=12D3KooWS4CgcAwiCwUFFDz5sHae1d45P26dx9kuZZmC9JPUJ8FH
+2026-10-23T19:14:04.870547Z  INFO execute advertised expert request_id=2 expert=15
+2026-10-23T19:14:04.883973Z  INFO execute advertised expert request_id=3 expert=10
+test multihop_discovery_executes_cached_experts_with_explicit_tls_trust ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.42s
+
+     Running tests\node.rs (target\debug\deps\node-96582e4e5c74e97f.exe)
+
+running 8 tests
+mesh-peer: invalid peer certificate: BadEncoding
+mesh-peer: node is loopback-only
+2026-10-23T19:14:12.652188Z  INFO local_peer_id=12D3KooWSvbBjEbmkFT6Y7tu2v7dnbisKqvdzrk3S7BnTmbWpPp5
+2026-10-23T19:14:12.691923Z  INFO local_peer_id=12D3KooWHkeTAuAAsWNPbRetDdgFSw5XuGCDJ5Wg2dbjAVpjPXfz
+2026-10-23T19:14:12.727528Z  INFO local_peer_id=12D3KooWCRzjyEuzRfQZLh3cADT9HzR9gPy33AZVbuBoydxLaiNj
+mesh-peer: Only one usage of each socket address (protocol/network address/port) is normally permitted. (os error 10048)
+2026-10-23T19:14:12.783467Z  INFO local_peer_id=12D3KooWE82MuJ6dzkmGohpu69ns5Pr5cB7uqVHZMsAx1QaJL7Gc
+2026-10-23T19:14:12.814836Z  INFO execute advertised expert request_id=41 expert=0
+2026-10-23T19:14:12.815292Z  INFO local_peer_id=12D3KooWP51jVeLZRbbYAtRUzorY97TvLyjjFjU2S2etFowxhdTN
+2026-10-23T19:14:12.841086Z  INFO local_peer_id=12D3KooWSgdPMmDPRSTxZENwDGRooY1aZEE4cxbsV3bwQhX2CbL9
+mesh-peer: offered expert storage failed; node stopped
+mesh-peer: The system cannot find the file specified. (os error 2)
+mesh-peer: expert file length mismatch
+test startup_validation_fails_before_ready_or_publication ... ok
+2026-10-23T19:14:13.217745Z  WARN Failed to trigger bootstrap: No known peers.
+2026-10-23T19:14:13.329147Z  WARN Failed to trigger bootstrap: No known peers.
+2026-10-23T19:14:13.360561Z  WARN Failed to trigger bootstrap: No known peers.
+2026-10-23T19:14:13.360757Z  WARN Failed to trigger bootstrap: No known peers.
+2026-10-23T19:14:13.621269Z  INFO local_peer_id=12D3KooWGtaMec8Ksi3KJospZasdZ4665zU2nvfq66Hdfot6apG4
+2026-10-23T19:14:13.687209Z  INFO local_peer_id=12D3KooWFa3CiwpjuXBDKt7Cjkt2puUMxnTar3y4JmiZGFAAKDwY
+2026-10-23T19:14:13.743248Z  INFO local_peer_id=12D3KooWETvYuxtAd34ZdoP1JKj2zLsorf49KgsSqDq6BP3KYtas
+2026-10-23T19:14:13.811779Z  INFO local_peer_id=12D3KooWKkTPq32qdrcphEKQFPCdHBLFvMma6ZytvBw9oSFPYMRt
+2026-10-23T19:14:13.994071Z  INFO local_peer_id=12D3KooWSgdPMmDPRSTxZENwDGRooY1aZEE4cxbsV3bwQhX2CbL9
+2026-10-23T19:14:14.033808Z  INFO local_peer_id=12D3KooWKv1PTFdTFB4Psr1bqCHpPpxdskaP4SoMYWG2TXL2YSbB
+2026-10-23T19:14:14.184427Z  INFO local_peer_id=12D3KooWFqauZVT8Vs5e7iNRBpqNpXyg7UmuQx3ytr458HpK3Vwn
+2026-10-23T19:14:14.192875Z  INFO DHT lookup completed lookup_us=165245.5 lookup_phases={"setup_us":15131.4,"providers_us":99975.59999999999,"bindings_us":47578.9,"shutdown_us":1533.4,"first_provider_us":51610,"provider_tail_us":47832.8,"provider_requests":2,"provider_successes":2,"provider_failures":0,"provider_pending":0,"provider_terminal_event":true,"provider_cap":false,"binding_attempts":[{"elapsed_us":47561.899999999994,"success":true}],"overlapped":false,"metadata_us":0,"metadata_rounds":0,"provider_cancelled":false,"providers_seen":1,"provider_failed":false,"providers_during_metadata":0}
+2026-10-23T19:14:14.296155Z  INFO local_peer_id=12D3KooWJHnyyL3mxfgMA7s87gyXhBmE2HdkmvJ9Lyx7BUZSqBvB
+2026-10-23T19:14:14.350770Z  INFO DHT lookup completed lookup_us=170447.80000000002 lookup_phases={"setup_us":26357.6,"providers_us":88944.7,"bindings_us":50683.600000000006,"shutdown_us":3481.1,"first_provider_us":44619,"provider_tail_us":43775.70000000001,"provider_requests":2,"provider_successes":2,"provider_failures":0,"provider_pending":0,"provider_terminal_event":true,"provider_cap":false,"binding_attempts":[{"elapsed_us":50667.9,"success":true}],"overlapped":false,"metadata_us":0,"metadata_rounds":0,"provider_cancelled":false,"providers_seen":1,"provider_failed":false,"providers_during_metadata":0}
+2026-10-23T19:14:14.357797Z  INFO local_peer_id=12D3KooWKv1PTFdTFB4Psr1bqCHpPpxdskaP4SoMYWG2TXL2YSbB
+2026-10-23T19:14:14.419911Z  INFO DHT lookup completed lookup_us=126583.1 lookup_phases={"setup_us":18899.3,"providers_us":48999.6,"bindings_us":55627.1,"shutdown_us":1999.2,"first_provider_us":48256.7,"provider_tail_us":59.5,"provider_requests":1,"provider_successes":1,"provider_failures":0,"provider_pending":0,"provider_terminal_event":true,"provider_cap":false,"binding_attempts":[{"elapsed_us":55613.9,"success":true}],"overlapped":false,"metadata_us":0,"metadata_rounds":0,"provider_cancelled":false,"providers_seen":1,"provider_failed":false,"providers_during_metadata":0}
+2026-10-23T19:14:14.490051Z  INFO execute advertised expert request_id=2 expert=15
+mesh-peer: remote expert error 1
+mesh-peer: offered expert storage failed; node stopped
+2026-10-23T19:14:14.524342Z  WARN Failed to trigger bootstrap: No known peers.
+2026-10-23T19:14:14.547067Z  INFO DHT lookup completed lookup_us=204131.2 lookup_phases={"setup_us":50466.5,"providers_us":98713.3,"bindings_us":52192.299999999996,"shutdown_us":1716.2,"first_provider_us":52464.6,"provider_tail_us":45662.6,"provider_requests":2,"provider_successes":2,"provider_failures":0,"provider_pending":0,"provider_terminal_event":true,"provider_cap":false,"binding_attempts":[{"elapsed_us":52151.700000000004,"success":true}],"overlapped":false,"metadata_us":0,"metadata_rounds":0,"provider_cancelled":false,"providers_seen":1,"provider_failed":false,"providers_during_metadata":0}
+2026-10-23T19:14:14.625128Z  INFO execute advertised expert request_id=2 expert=15
+2026-10-23T19:14:14.655806Z  INFO execute advertised expert request_id=3 expert=10
+test universal_node_serves_discovered_experts_in_one_process ... ok
+2026-10-23T19:14:14.814687Z  INFO local_peer_id=12D3KooWSaRX2XegEEUPrLJ8ZcS4GRR7Ah13AhEMVX8YLQhTZZjZ
+2026-10-23T19:14:14.929413Z  INFO DHT lookup completed lookup_us=131327.30000000002 lookup_phases={"setup_us":29281.600000000002,"providers_us":52233.6,"bindings_us":47817.7,"shutdown_us":1012.0000000000001,"first_provider_us":51418.5,"provider_tail_us":68.90000000000146,"provider_requests":1,"provider_successes":1,"provider_failures":0,"provider_pending":0,"provider_terminal_event":true,"provider_cap":false,"binding_attempts":[{"elapsed_us":47807,"success":true}],"overlapped":false,"metadata_us":0,"metadata_rounds":0,"provider_cancelled":false,"providers_seen":1,"provider_failed":false,"providers_during_metadata":0}
+2026-10-23T19:14:15.057478Z  INFO local_peer_id=12D3KooWSaRX2XegEEUPrLJ8ZcS4GRR7Ah13AhEMVX8YLQhTZZjZ
+test idle_shutdown_is_bounded_and_restart_preserves_identity ... ok
+2026-10-23T19:14:15.203151Z  INFO DHT lookup completed lookup_us=149354.7 lookup_phases={"setup_us":22452.6,"providers_us":123261.9,"bindings_us":2.4,"shutdown_us":2787.8,"first_provider_us":null,"provider_tail_us":null,"provider_requests":1,"provider_successes":1,"provider_failures":0,"provider_pending":0,"provider_terminal_event":true,"provider_cap":false,"binding_attempts":[],"overlapped":false,"metadata_us":0,"metadata_rounds":0,"provider_cancelled":false,"providers_seen":0,"provider_failed":false,"providers_during_metadata":0}
+mesh-peer: connection timed out
+test last_allowed_connection_storage_failure_is_not_reported_as_clean_shutdown ... ok
+2026-10-23T19:14:16.089823Z  INFO local_peer_id=12D3KooWM5xE3K3D5jkD8zKesKJXnmD6wQHwpe8AF35xpfgaqthf
+2026-10-23T19:14:16.603436Z  WARN Failed to trigger bootstrap: No known peers.
+mesh-peer: connection timed out
+mesh-peer: connection timed out
+2026-10-23T19:14:17.129978Z  INFO local_peer_id=12D3KooWKkTPq32qdrcphEKQFPCdHBLFvMma6ZytvBw9oSFPYMRt
+test offered_weight_corruption_after_ready_stops_node_and_closes_inference ... ok
+mesh-peer: connection timed out
+test connection_limit_stops_both_runtime_services ... ok
+2026-10-23T19:14:17.965510Z  INFO local_peer_id=12D3KooWSaRX2XegEEUPrLJ8ZcS4GRR7Ah13AhEMVX8YLQhTZZjZ
+2026-10-23T19:14:18.077991Z  INFO DHT lookup completed lookup_us=115609.0 lookup_phases={"setup_us":15715,"providers_us":52218.100000000006,"bindings_us":45203.2,"shutdown_us":1025.4,"first_provider_us":51459,"provider_tail_us":125.80000000000291,"provider_requests":1,"provider_successes":1,"provider_failures":0,"provider_pending":0,"provider_terminal_event":true,"provider_cap":false,"binding_attempts":[{"elapsed_us":45187.5,"success":true}],"overlapped":false,"metadata_us":0,"metadata_rounds":0,"provider_cancelled":false,"providers_seen":1,"provider_failed":false,"providers_during_metadata":0}
+2026-10-23T19:14:18.170559Z  INFO local_peer_id=12D3KooWSaRX2XegEEUPrLJ8ZcS4GRR7Ah13AhEMVX8YLQhTZZjZ
+2026-10-23T19:14:18.234020Z  INFO DHT lookup completed lookup_us=66403.59999999999 lookup_phases={"setup_us":13487.7,"providers_us":50577.1,"bindings_us":2.8,"shutdown_us":1102.6,"first_provider_us":null,"provider_tail_us":null,"provider_requests":1,"provider_successes":1,"provider_failures":0,"provider_pending":0,"provider_terminal_event":true,"provider_cap":false,"binding_attempts":[],"overlapped":false,"metadata_us":0,"metadata_rounds":0,"provider_cancelled":false,"providers_seen":0,"provider_failed":false,"providers_during_metadata":0}
+test subsets_match_tls_advertisement_and_omit_unserved_experts ... ok
+2026-10-23T19:14:19.406583Z  INFO local_peer_id=12D3KooWFqauZVT8Vs5e7iNRBpqNpXyg7UmuQx3ytr458HpK3Vwn
+2026-10-23T19:14:19.655570Z  INFO DHT lookup completed lookup_us=252765.00000000003 lookup_phases={"setup_us":18711.7,"providers_us":188310.7,"bindings_us":42954.1,"shutdown_us":1492,"first_provider_us":67086.59999999999,"provider_tail_us":120686.3,"provider_requests":2,"provider_successes":2,"provider_failures":0,"provider_pending":0,"provider_terminal_event":true,"provider_cap":false,"binding_attempts":[{"elapsed_us":42940.8,"success":true}],"overlapped":false,"metadata_us":0,"metadata_rounds":0,"provider_cancelled":false,"providers_seen":1,"provider_failed":false,"providers_during_metadata":0}
+2026-10-23T19:14:19.759554Z  INFO local_peer_id=12D3KooWFqauZVT8Vs5e7iNRBpqNpXyg7UmuQx3ytr458HpK3Vwn
+2026-10-23T19:14:19.916413Z  INFO DHT lookup completed lookup_us=160626.7 lookup_phases={"setup_us":15548.9,"providers_us":93766.9,"bindings_us":48865,"shutdown_us":1408.3,"first_provider_us":47650.3,"provider_tail_us":45525.29999999999,"provider_requests":2,"provider_successes":2,"provider_failures":0,"provider_pending":0,"provider_terminal_event":true,"provider_cap":false,"binding_attempts":[{"elapsed_us":48853.2,"success":true}],"overlapped":false,"metadata_us":0,"metadata_rounds":0,"provider_cancelled":false,"providers_seen":1,"provider_failed":false,"providers_during_metadata":0}
+2026-10-23T19:14:19.984654Z  INFO execute advertised expert request_id=2 expert=15
+2026-10-23T19:14:20.022726Z  INFO execute advertised expert request_id=3 expert=10
+test restart::crashed_provider_republishes_new_endpoint_with_persistent_identity ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.24s
+
+     Running tests\processes.rs (target\debug\deps\processes-937c9e16b8ee8e62.exe)
+
+running 23 tests
+test cached::invalid_cache_options_fail_before_listening ... ok
+test cached::all_selected_experts_can_be_remote_without_local_weight_files ... ok
+test cached::corrupted_remote_weight_propagates_failure_without_output ... ok
+test cached::persistent_request_limit_rolls_over_without_lost_or_duplicate_work ... ok
+test benchmark_rejects_plaintext_and_invalid_deadlines_before_dialing ... ok
+test cached::quic_partial_stores_match_reference_and_reuse_authenticated_connection ... ok
+test cached::persistent_partial_stores_reuse_one_plaintext_or_tls_connection ... ok
+test cached::quic_rollover_preserves_all_inferences ... ok
+test benchmark_stalled_tls_obeys_configured_deadline_without_success_rows ... ok
+test cached::separate_partial_stores_execute_plaintext_and_mutual_tls ... ok
+test cached::persistent_tls_rejects_untrusted_server_before_loading_experts ... ok
+test partial_tls_configuration_is_an_error_without_plaintext_fallback ... ok
+test online_options_are_bounded_and_not_silently_ignored_by_other_commands ... ok
+test incompatible_model_between_processes_is_rejected ... ok
+test cached::varying_trace_matches_external_oracle_on_complementary_stores ... ok
+test calibrated_scheduler_compares_three_paths_over_authenticated_processes ... ok
+test inspect_reports_actual_serving_subset ... ok
+test cached::quic_untrusted_server_never_loads_experts_and_options_are_explicit ... ok
+test authenticated_independent_processes_can_swap_requesting_and_serving_roles ... ok
+test benchmark_validates_each_authenticated_sample_and_persistent_reuse ... ok
+test independent_processes_match_and_disconnection_fails ... ok
+test online_scheduler_updates_only_selected_observations_over_tls ... ok
+test explicit_refresh_then_inference_match_reference_between_tls_processes ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.89s
+
+     Running tests\replicas.rs (target\debug\deps\replicas-e491904d7dccc14a.exe)
+
+running 6 tests
+test invalid_batch_configuration_is_rejected_before_identity_or_network ... ok
+2026-10-23T19:14:38.191230Z  INFO local_peer_id=12D3KooWMjaEEiX5m5CamTwMYMj4EkxkM7TEvGKYvEYaTNLShcRz
+2026-10-23T19:14:38.417558Z  INFO local_peer_id=12D3KooWAgsApqGDiCErH5rUd5rQZVXGWnpNkBfFSzPrpHvfLbVF
+2026-10-23T19:14:38.449967Z  INFO local_peer_id=12D3KooWQ16ifndqWViMdXGSkKs8HgQiAeNkexHQohhyCRSqnJxK
+2026-10-23T19:14:38.454881Z  INFO local_peer_id=12D3KooWGxbB668sTDRjCvko4mqDY6Fi3SypnNE9V9UDmxZw614Z
+2026-10-23T19:14:38.603463Z  INFO local_peer_id=12D3KooWEgLRj5MZknueuVo7A66uEMnyFuL59TuzocJ2ugyfTitU
+2026-10-23T19:14:38.624622Z  INFO local_peer_id=12D3KooWQsowRQPQNS3CQ8YwJFhSYHVRvAxaN5GoWLWz69boqyKz
+2026-10-23T19:14:38.651547Z  INFO local_peer_id=12D3KooWSnCXfZHuCJZWMyT1tB1DemGWjwbFKjM3dfxno96HxAdD
+2026-10-23T19:14:38.728642Z  WARN Failed to trigger bootstrap: No known peers.
+2026-10-23T19:14:39.005870Z  INFO local_peer_id=12D3KooWGysGjmiScBwMHQCRpbAdofmBAgd4WisvpbWrHx9LY83K
+2026-10-23T19:14:39.070650Z  INFO local_peer_id=12D3KooWNA49Do4gAnRrpyabKc2CRRaAh8VJmJ9VP8V9KHojob6T
+2026-10-23T19:14:39.161578Z  INFO local_peer_id=12D3KooWPVdY1AhCHakYupTuU83PVgL5ekobxodGTf2jy1MyoTH6
+2026-10-23T19:14:39.442492Z  INFO local_peer_id=12D3KooWPTDRfs4HL88UUTU3KyFuego97j7YPeFXdLcBAj2aHCKP
+2026-10-23T19:14:39.527630Z  INFO local_peer_id=12D3KooWKZ62ZMjvoySHbuwwiz6nbAj7kA5h9HUhMpoWCSfPQHL1
+2026-10-23T19:14:39.614430Z  INFO local_peer_id=12D3KooWSxTRhpUqrBfZUqGnu2gNu91sSnCa8xiLRsmFq7r138et
+2026-10-23T19:14:39.689794Z  INFO DHT lookup completed lookup_us=250688.39999999997 lookup_phases={"setup_us":32388.100000000002,"providers_us":106880.9,"bindings_us":107785.90000000001,"shutdown_us":2658.9,"first_provider_us":51601.1,"provider_tail_us":54661.50000000001,"provider_requests":3,"provider_successes":3,"provider_failures":0,"provider_pending":0,"provider_terminal_event":true,"provider_cap":false,"binding_attempts":[{"elapsed_us":50634.1,"success":true},{"elapsed_us":57112.4,"success":true}],"overlapped":false,"metadata_us":0,"metadata_rounds":0,"provider_cancelled":false,"providers_seen":2,"provider_failed":false,"providers_during_metadata":0}
+2026-10-23T19:14:39.866055Z  INFO DHT lookup completed lookup_us=341443.2 lookup_phases={"setup_us":13891.1,"providers_us":150647.9,"bindings_us":120365.9,"shutdown_us":681.1999999999999,"first_provider_us":59364.5,"provider_tail_us":90634.20000000001,"provider_requests":3,"provider_successes":3,"provider_failures":0,"provider_pending":0,"provider_terminal_event":true,"provider_cap":false,"binding_attempts":[{"elapsed_us":48788.7,"success":true},{"elapsed_us":71550.4,"success":true}],"overlapped":false,"metadata_us":0,"metadata_rounds":0,"provider_cancelled":false,"providers_seen":2,"provider_failed":false,"providers_during_metadata":0}
+2026-10-23T19:14:39.903553Z  INFO local_peer_id=12D3KooWPTDRfs4HL88UUTU3KyFuego97j7YPeFXdLcBAj2aHCKP
+2026-10-23T19:14:39.913795Z  INFO DHT lookup completed lookup_us=302207.0 lookup_phases={"setup_us":25646.5,"providers_us":151578.3,"bindings_us":118210.8,"shutdown_us":2104.5,"first_provider_us":65409.90000000001,"provider_tail_us":85438.90000000001,"provider_requests":3,"provider_successes":3,"provider_failures":0,"provider_pending":0,"provider_terminal_event":true,"provider_cap":false,"binding_attempts":[{"elapsed_us":47936,"success":true},{"elapsed_us":70249,"success":true}],"overlapped":false,"metadata_us":0,"metadata_rounds":0,"provider_cancelled":false,"providers_seen":2,"provider_failed":false,"providers_during_metadata":0}
+2026-10-23T19:14:40.002715Z  WARN managed authenticated peer request failed error=invalid peer certificate: BadSignature
+mesh-peer: received fatal alert: DecryptError
+2026-10-23T19:14:40.031478Z  INFO execute advertised expert request_id=2 expert=15
+mesh-peer: remote expert error 1
+mesh-peer: offered expert storage failed; node stopped
+test two_paired_requesters_are_accepted_and_unpaired_requester_is_rejected ... ok
+2026-10-23T19:14:40.140912Z  INFO local_peer_id=12D3KooWKZ62ZMjvoySHbuwwiz6nbAj7kA5h9HUhMpoWCSfPQHL1
+2026-10-23T19:14:40.302605Z  INFO DHT lookup completed lookup_us=402703.0 lookup_phases={"setup_us":89944.7,"providers_us":307638.10000000003,"bindings_us":142328.90000000002,"shutdown_us":3342.2,"first_provider_us":58013.299999999996,"provider_tail_us":249624.80000000005,"provider_requests":3,"provider_successes":2,"provider_failures":0,"provider_pending":1,"provider_terminal_event":false,"provider_cap":false,"binding_attempts":[{"elapsed_us":56537.5,"success":true},{"elapsed_us":85791.40000000001,"success":true}],"overlapped":true,"metadata_us":102686.79999999999,"metadata_rounds":1,"provider_cancelled":true,"providers_seen":2,"provider_failed":false,"providers_during_metadata":0}
+2026-10-23T19:14:40.322266Z  INFO execute advertised expert request_id=2 expert=15
+2026-10-23T19:14:40.353302Z  INFO execute advertised expert request_id=3 expert=10
+2026-10-23T19:14:40.602745Z  INFO DHT lookup completed lookup_us=467183.2 lookup_phases={"setup_us":19067.7,"providers_us":279858.80000000005,"bindings_us":165362.3,"shutdown_us":1734.7,"first_provider_us":69011.3,"provider_tail_us":210215.60000000003,"provider_requests":3,"provider_successes":3,"provider_failures":0,"provider_pending":0,"provider_terminal_event":true,"provider_cap":false,"binding_attempts":[{"elapsed_us":118333.5,"success":true},{"elapsed_us":47017.200000000004,"success":true}],"overlapped":false,"metadata_us":0,"metadata_rounds":0,"provider_cancelled":false,"providers_seen":2,"provider_failed":false,"providers_during_metadata":0}
+2026-10-23T19:14:40.684332Z  INFO execute advertised expert request_id=2 expert=15
+2026-10-23T19:14:40.717335Z  INFO execute advertised expert request_id=3 expert=10
+2026-10-23T19:14:40.865117Z  INFO local_peer_id=12D3KooWKZ62ZMjvoySHbuwwiz6nbAj7kA5h9HUhMpoWCSfPQHL1
+test expert_failure_is_not_replayed_to_a_second_trusted_replica ... ok
+test early_discovery_ignores_untrusted_replica_without_contacting_it ... ok
+2026-10-23T19:14:43.081591Z  INFO DHT lookup completed lookup_us=2219891.6999999997 lookup_phases={"setup_us":16709.2,"providers_us":2094962.3000000003,"bindings_us":105581.40000000001,"shutdown_us":1590.3,"first_provider_us":46526.6,"provider_tail_us":2047785.5999999999,"provider_requests":3,"provider_successes":2,"provider_failures":1,"provider_pending":0,"provider_terminal_event":true,"provider_cap":false,"binding_attempts":[{"elapsed_us":55811.8,"success":true},{"elapsed_us":49751.200000000004,"success":true}],"overlapped":false,"metadata_us":0,"metadata_rounds":0,"provider_cancelled":false,"providers_seen":2,"provider_failed":false,"providers_during_metadata":0}
+mesh-peer: duplicate trusted certificate pin
+mesh-peer: invalid peer certificate: BadEncoding
+mesh-peer: unknown node option: --unknown-option
+mesh-peer: at most 8 trusted certificates
+2026-10-23T19:14:44.098102Z  INFO local_peer_id=12D3KooWDdQr6xqKZndVYyNJ9XVvfUJritvi6yDYA9LxiEGWEii1
+mesh-peer: dht-infer requires explicit --trusted-cert
+test trust_configuration_is_required_valid_unique_and_bounded_before_readiness ... ok
+2026-10-23T19:14:45.091103Z  WARN replica Describe failed peer=12D3KooWSnCXfZHuCJZWMyT1tB1DemGWjwbFKjM3dfxno96HxAdD address=127.0.0.1:62495 error=connection timed out probe_us=2009165.7999999998 cooldown_cached=true
+2026-10-23T19:14:45.160961Z  INFO execute advertised expert request_id=3 expert=15
+2026-10-23T19:14:45.195470Z  INFO execute advertised expert request_id=4 expert=10
+2026-10-23T19:14:45.260720Z  INFO execute advertised expert request_id=6 expert=15
+2026-10-23T19:14:45.285751Z  INFO execute advertised expert request_id=7 expert=10
+2026-10-23T19:14:45.345003Z  INFO execute advertised expert request_id=9 expert=15
+2026-10-23T19:14:45.377489Z  INFO execute advertised expert request_id=10 expert=10
+2026-10-23T19:14:45.495781Z  INFO local_peer_id=12D3KooWKZ62ZMjvoySHbuwwiz6nbAj7kA5h9HUhMpoWCSfPQHL1
+2026-10-23T19:14:47.685201Z  WARN replica Describe failed peer=12D3KooWSnCXfZHuCJZWMyT1tB1DemGWjwbFKjM3dfxno96HxAdD address=127.0.0.1:62495 error=connection timed out probe_us=2015060.2000000002 cooldown_cached=true
+2026-10-23T19:14:47.722160Z  INFO DHT lookup completed lookup_us=2230329.0 lookup_phases={"setup_us":19314.600000000002,"providers_us":2075215,"bindings_us":100303.6,"shutdown_us":2636.4,"first_provider_us":41142.6,"provider_tail_us":2034072.4,"provider_requests":3,"provider_successes":2,"provider_failures":1,"provider_pending":0,"provider_terminal_event":true,"provider_cap":false,"binding_attempts":[{"elapsed_us":53876.9,"success":true},{"elapsed_us":46426.700000000004,"success":true}],"overlapped":true,"metadata_us":2050428.5000000002,"metadata_rounds":1,"provider_cancelled":false,"providers_seen":2,"provider_failed":false,"providers_during_metadata":0}
+2026-10-23T19:14:47.749436Z  INFO execute advertised expert request_id=3 expert=15
+2026-10-23T19:14:47.779552Z  INFO execute advertised expert request_id=4 expert=10
+2026-10-23T19:14:47.897586Z  INFO local_peer_id=12D3KooWKZ62ZMjvoySHbuwwiz6nbAj7kA5h9HUhMpoWCSfPQHL1
+2026-10-23T19:14:50.081566Z  WARN replica Describe failed peer=12D3KooWSnCXfZHuCJZWMyT1tB1DemGWjwbFKjM3dfxno96HxAdD address=127.0.0.1:62495 error=connection timed out probe_us=2013506.8 cooldown_cached=true
+2026-10-23T19:14:52.096160Z  WARN replica Describe failed peer=12D3KooWNA49Do4gAnRrpyabKc2CRRaAh8VJmJ9VP8V9KHojob6T address=127.0.0.1:62500 error=connection timed out probe_us=2014283.2 cooldown_cached=true
+2026-10-23T19:14:52.111794Z  WARN early discovery/selection failed error=no live provider matches explicit TLS trust and compatible expert metadata phases={"setup_us":14780.3,"providers_us":2090894.5,"bindings_us":99696.2,"shutdown_us":0,"first_provider_us":47210.200000000004,"provider_tail_us":2043684.3,"provider_requests":3,"provider_successes":1,"provider_failures":2,"provider_pending":0,"provider_terminal_event":true,"provider_cap":false,"binding_attempts":[{"elapsed_us":51519.6,"success":true},{"elapsed_us":48176.6,"success":true}],"overlapped":true,"metadata_us":4044587,"metadata_rounds":1,"provider_cancelled":false,"providers_seen":2,"provider_failed":false,"providers_during_metadata":0} probes=2 failures=2
+mesh-peer: no live provider matches explicit TLS trust and compatible expert metadata
+test ordered_explicit_trust_selects_live_replica_then_fails_over_before_execution ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.86s
+
+     Running unittests src\lib.rs (target\debug\deps\mesh_protocol-aa42e15f7af542c9.exe)
+
+running 7 tests
+test tests::rejects_invalid_advertisements ... ok
+test tests::rejects_invalid_vectors ... ok
+test tests::rejects_oversized_prefix_before_reading_body ... ok
+test tests::rejects_malformed_frames ... ok
+test tests::rejects_previous_version ... ok
+test tests::round_trips ... ok
+test tests::session_eof_and_consecutive_frames ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\mesh_scheduler-1d82a4e2e7767059.exe)
+
+running 17 tests
+test online::tests::exact_expiry_and_delayed_ingestion_do_not_refresh_old_work ... ok
+test online::tests::hard_availability_overrides_margin_and_context_or_routes_reset_history ... ok
+test online::tests::relative_margin_is_repriced_and_its_exact_boundary_holds ... ok
+test online::tests::contexts_experts_and_lanes_are_isolated_and_capacity_is_bounded ... ok
+test online::tests::weighted_observations_include_variability_without_unbounded_history ... ok
+test online::tests::hysteresis_holds_small_changes_then_accepts_material_improvement ... ok
+test refresh::tests::attempt_budget_pending_guard_and_remaining_deadline ... ok
+test online::tests::invalid_future_duplicate_and_old_samples_leave_estimate_unchanged ... ok
+test refresh::tests::configuration_bounds ... ok
+test refresh::tests::deterministic_ties_and_exact_age_boundary ... ok
+test refresh::tests::invalid_inputs_and_clock_do_not_consume_budget ... ok
+test refresh::tests::time_budget_charges_overrun_and_resets_only_at_window_boundary ... ok
+test refresh::tests::missing_first_then_oldest_without_repeating_failed_targets ... ok
+test tests::critical_path_can_prefer_more_total_work_than_individually_cheapest_choices ... ok
+test tests::invalid_tasks_and_overflow_are_bounded_errors ... ok
+test tests::queues_and_unavailable_lanes_change_assignment ... ok
+test tests::transfer_rounding_and_checked_components ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src\lib.rs (target\debug\deps\mesh_storage-9e1ebb457b2b6ff3.exe)
+
+running 8 tests
+test tests::invalid_subsets_reject_before_files_are_created ... ok
+test tests::pinning_weak_upgrade_and_budget ... ok
+test tests::least_recently_used_is_evicted ... ok
+test tests::concurrent_load_is_single_flight ... ok
+test tests::cached_matches_reference_and_warm_hits ... ok
+test tests::manifest_validation_and_creation_limits ... ok
+test tests::corrupt_truncated_oversized_and_nonfinite_fail_without_budget_leak ... ok
+test tests::disjoint_materialization_matches_full_identity_with_a_smaller_disk_budget ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+   Doc-tests mesh_discovery
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mesh_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mesh_peer
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mesh_protocol
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mesh_scheduler
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mesh_storage
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,92 @@
+[   16.3 s] files of 16 nodes: 3.24 GB, in the folder of pc-0
+[   20.0 s] their SHA-256 made here with Python, for what the program's list is compared with
+1. qwen-ring-setup: new-ring on the first PC, join on the second
+   new ring secret (fingerprint c186-261b): <work folder>\home-0\ring-secret
+   new builder's key (fingerprint 9dc0abb90f9eae73): its secret half is <work folder>\home-0\builder-key and signs the list of the node files, so it stays on this PC alone; its public half goes to the others in the join file
+   configuration written: <work folder>\home-0\ring.json
+   join file written: <work folder>\join.json
+   
+   It holds the ring's secret: anyone who has it can join the ring. Carry it to each other PC by a USB stick or another way you trust (not by e-mail or chat), run
+       qwen-ring-setup join <the file>
+   there, and delete the file afterwards. Each PC shows the fingerprint c186-261b: it is the same on every PC of this ring.
+   
+   Once the 16 node files are built, on this PC: qwen-ring-setup sign --files <their folder>. Until the list is signed no PC of this ring holds a node file (the others take the list from this PC).
+   
+   Next, on this PC: qwen-ring-setup check, then qwen-ring-setup install
+  ok   new-ring ended well
+  ok   the builder's secret key is kept in the first PC's home
+  ok   the join file holds a public builder's key of 64 hexadecimal digits
+  ok   the join file does not hold the builder's secret key
+  ok   the first PC's configuration has the builder's public key
+[   28.0 s] check on the first PC, before any list is signed:
+   ok   the node files are held to a list signed by this ring's builder (key 9dc0abb90f9eae73)
+   warn no signed list of the node files is here yet: no file is held until one comes from another PC, or `qwen-ring-setup sign` makes one on the PC that built the files
+   ok   this PC holds the builder's secret key (it signs the list with `sign`; keep that key on this PC alone)
+  ok   check says that no signed list is here yet
+  ok   join ended well
+  ok   the second PC's configuration has the same public key and it holds no builder's secret key
+2. a supervisor with the builder's key and no list
+  ok   no file is held (the 16 files are whole and have no seal or any other fault)
+  ok   it said that no list is here and that no file is held until one comes
+  ok   it read nothing and sealed nothing
+3. qwen-ring-sign: the first PC signs the list of its 16 files
+   
+   signed in 2 s: the list of the 16 files (made at unix time 1796588411, the builder's key 9dc0abb90f9eae73) is kept as <work folder>\pc-0\node-files.manifest
+   the other PCs take it from this one by copy (their supervisors ask for it); a list made later replaces it, and a file that is not what the list says is set aside as .damaged and copied again
+  ok   sign ended well
+[   55.9 s] sign: 1.9 s for 3.24 GB (reading the 16 files and signing; the supervisor runs beside it)
+  ok   the list has 16 entries and each is the SHA-256 and the length Python made
+  ok   the list names the builder's public key and carries a signature of 128 hexadecimal digits
+[   60.8 s] pc-0 holds all 16 files 4.8 s after sign ended (the supervisor reads each file once to find it is what the list says)
+  ok   each file was said to be what the signed list says
+  ok   each seal is the SHA-256 and the length of its file
+4. a second PC with the builder's key and nothing else
+[   63.1 s] pc-1 took the list 2.1 s after its start
+  ok   the list on the second PC is the same bytes as the builder's
+  ok   a ring of the two stands
+  ok   the second PC holds its half of the files: 8 of the 16
+  ok   the files on the second PC are those it holds, and each is the original, byte for byte (SHA-256)
+[  116.9 s] pc-1 took the list and copied 8 files (1.62 GB) over loopback in 39.4 s, each checked against the list; the ring of two stood 53.7 s after its start
+  ok   every copy was said and none refused
+5. the list signed again, later
+  ok   sign ended well again
+  ok   the new list is made later and is not the old text
+[  125.1 s] pc-1 has the new list 2.4 s after it was signed (its supervisor asks a PC every 30 s)
+  ok   both PCs still hold what they held (16 and the half) and nothing was set aside
+6. file 5 changed by a byte, its time put back, its seal made again to match, verified.json removed
+  ok   (the file is changed and its seal says what it is now)
+[  133.8 s] pc-0 set file 5 aside 4.1 s after its start (it read all 16 files again) and holds 15
+  ok   it said that the file is not what the signed list says
+  ok   the file is set aside as .damaged with no seal and 5 is not among the held
+[  137.9 s] pc-0 holds 16 again 2.5 s after the file was put back
+  ok   the mended file is the original
+7. a PC with no key holds tampered copies of files 5 and 13 with their own seals; a PC with no key and a PC with the key and the list ask it
+  ok   (pc-2's files 5 and 13 are not the originals)
+[  151.5 s] control: pc-4, with no builder's key, took a tampered file from pc-2 7.7 s after its start: its seal and the copy checks are those of an accident, they do not say who built it
+  ok   control: without a builder's key a tampered file is taken
+  ok   pc-3 refused a tampered file and said it is not the file the signed list says
+  ok   pc-3 holds neither file (not under its name and not half-copied)
+  ok   pc-3 holds no file at all
+[  254.6 s] pc-3 was refused 8 times in 111 s since its start: [4, 4] by each of 2 PCs (a try every 12.5 s from one giver, as before, would be about 8 each)
+  ok   pc-3 asked each giver less and less often (fewer times than every 12.5 s) and said so
+   the builder's PC and pc-3 (which still asks pc-2 too)
+[  325.5 s] pc-3 holds an original file 66.1 s after its start; no tampered file is among what it holds
+  ok   every node file pc-3 holds is the original (7 files)
+8. a list signed by another builder, and one changed after signing, put on pc-3 (the builder's PC being the other)
+  ok   another builder made a ring of its own
+  ok   and signed the list of the same 16 files
+  ok   the list (signed by another builder) was refused and the line says why
+  ok   the builder's list was taken from the other PC 2.0 s later
+  ok   the refusal came before the taking, and nothing was said to be what a list says in between
+  ok   the list (changed after signing) was refused and the line says why
+  ok   the builder's list was taken from the other PC 2.0 s later
+  ok   the refusal came before the taking, and nothing was said to be what a list says in between
+9. files 0, 1 and 2 sealed by a supervisor with no builder's key (file 1 tampered before it was first seen), then the builder's key and its list
+  ok   with no key the tampered file was sealed as it was and held (trust on first use)
+[  361.4 s] pc-5 set file 1 aside 2.1 s after its start, by what verified.json remembered of it
+  ok   it said that file 1 is not what the signed list says
+  ok   files 0 and 2 are held and are the originals, file 1 is not held
+
+RESULTS {"sign_seconds": 1.9, "first_pc_held_after_sign_seconds": 4.9, "list_taken_seconds": 2.1, "ring_of_two_stood_seconds": 53.7, "share_copy_seconds": 39.4, "new_list_reaches_other_pc_seconds": 2.4}
+46 of 46 checks passed
+exit=0

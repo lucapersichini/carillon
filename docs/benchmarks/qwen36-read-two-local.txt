@@ -1,0 +1,23 @@
+PERF-330, 2026-12-03 evening: two processes of qwen-ring-node on one laptop read a prompt of 2,048 tokens (harness qwen36-read-two-local.py; a stand-in of 8 layers, emulated 1 Gbit/s, 4-bit wire, no draft head).
+The two nodes' four computing threads and their exchange threads share a laptop of two fast and eight slow cores, with other work: not a ring.
+
+before-0           83.1 tokens a second | a pass of 1024 rows: total  12316 ms, mixer  8197, experts  3955, waiting    83, in the sums  3155 (32 of them)
+signed-0           82.5 tokens a second | a pass of 1024 rows: total  12410 ms, mixer  8030, experts  3883, waiting   406, in the sums  5719 (32 of them)
+signed-lanes-0     86.2 tokens a second | a pass of 1024 rows: total  11876 ms, mixer  6118, experts  3431, waiting  1445, in the sums  6776 (64 of them)
+signed-lanes-1     89.1 tokens a second | a pass of 1024 rows: total  11496 ms, mixer  6517, experts  3430, waiting   651, in the sums  3683 (64 of them)
+signed-1           91.0 tokens a second | a pass of 1024 rows: total  11253 ms, mixer  7250, experts  3512, waiting   407, in the sums  4383 (32 of them)
+before-1           86.2 tokens a second | a pass of 1024 rows: total  11883 ms, mixer  7712, experts  3885, waiting   209, in the sums  4781 (32 of them)
+before-2           86.6 tokens a second | a pass of 1024 rows: total  11824 ms, mixer  7333, experts  4078, waiting   331, in the sums  4085 (32 of them)
+signed-2           90.9 tokens a second | a pass of 1024 rows: total  11259 ms, mixer  7473, experts  3527, waiting   175, in the sums  3933 (32 of them)
+signed-lanes-2     87.8 tokens a second | a pass of 1024 rows: total  11655 ms, mixer  5951, experts  3217, waiting  1515, in the sums  6781 (64 of them)
+ok: every way the same token on both nodes
+
+Long sums with a window of 256 datagrams and an acknowledgement every 64, against 64 and 16 (--time-sums, two processes, one run, the harness of PERF-327 with those two ways):
+card-w64: a sum of 256 row(s) alone takes 13999 us on the 8-bit wire and 9937 us on the 4-bit one
+card-w64: a sum of 1024 row(s) alone takes 67617 us on the 8-bit wire and 54981 us on the 4-bit one
+card-w256: a sum of 256 row(s) alone takes 9840 us on the 8-bit wire and 6551 us on the 4-bit one
+card-w256: a sum of 1024 row(s) alone takes 53793 us on the 8-bit wire and 39880 us on the 4-bit one
+loop-w64: a sum of 256 row(s) alone takes 16750 us on the 8-bit wire and 11811 us on the 4-bit one
+loop-w64: a sum of 1024 row(s) alone takes 50457 us on the 8-bit wire and 31419 us on the 4-bit one
+loop-w256: a sum of 256 row(s) alone takes 13524 us on the 8-bit wire and 9939 us on the 4-bit one
+loop-w256: a sum of 1024 row(s) alone takes 41509 us on the 8-bit wire and 27530 us on the 4-bit one

@@ -1,0 +1,1838 @@
+{
+  "utc": "2026-10-22T22:56:34.1424114Z",
+  "source_head": "cf3217f5e11f2c8210e9d800622d73a7d3654b71",
+  "source_dirty": true,
+  "source_status": [
+    " M README.md",
+    " M apps/mesh-peer/src/discovery.rs",
+    " M apps/mesh-peer/src/replica.rs",
+    " M apps/mesh-peer/src/tls.rs",
+    " M apps/mesh-peer/tests/replicas.rs",
+    " M crates/mesh-discovery/src/node.rs",
+    "?? apps/mesh-peer/src/discovery/",
+    "?? apps/mesh-peer/src/replica/",
+    "?? benchmarks/early-discovery.ps1",
+    "?? docs/adr/0012-incremental-verified-discovery.md",
+    "?? docs/benchmarks/early-discovery.md"
+  ],
+  "peer_binary_sha256": "d357b4deb9e13dc8de7e3c9b6ccfe314a28bd65a3e1d11bd67902aa0f307e8cd",
+  "cargo_lock_sha256": "8c148e48ed96333bf067bbae6cd4d62086827f73529ab87d6cff9b68d2460a31",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+  "ram_bytes": 34029125632,
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "rust": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "profile": "release",
+  "backend": "reference-rust-f32",
+  "quantization": "none",
+  "network": "loopback TCP/Noise DHT; one-shot mutual TLS; bootstrap A, providers B/C, fresh requester process E per sample",
+  "trust_order": "B then C among currently known bindings; early can select C before B is discovered",
+  "provider_ttl_seconds": 120,
+  "experts": 16,
+  "top_k": 2,
+  "input_size": 8,
+  "hidden_size": 16,
+  "seed": 42,
+  "iterations_per_mode_per_case": 5,
+  "health_cache": "off",
+  "cache_budget_mib": 1,
+  "warmup": "Both providers selected weights warmed before measurement",
+  "page_cache": "uncontrolled",
+  "local_reference_us": 14.1,
+  "initial_lookup": {
+    "command": "dht-lookup",
+    "expert": 0,
+    "provider_count": 2,
+    "claims": [
+      {
+        "node_id": "12D3KooWBuvB1otFpKLsbmseupuSiZPBGnAPrxJrBFe8JtpNjPxM",
+        "tls_id": "7bd601fcc3265fb62a27c17c9d85c6999f8c26870a67350e008d5923b6ebe56f",
+        "inference_address": "127.0.0.1:49285",
+        "expires_at": 1792709880
+      },
+      {
+        "node_id": "12D3KooWLaEwVD5zESUfEyyMPVHT2h3vgHikMCAcBmuX8Cw2UfZy",
+        "tls_id": "b45e6da19bac3d5e13885df0300922b983c36c2bb1f231149f3068e758b34109",
+        "inference_address": "127.0.0.1:49283",
+        "expires_at": 1792709879
+      }
+    ],
+    "lookup_us": 22871.1,
+    "lookup_phases": {
+      "setup_us": 5689.5,
+      "providers_us": 12206.6,
+      "bindings_us": 3358.6000000000004,
+      "shutdown_us": 1022.3000000000001,
+      "first_provider_us": 5754.099999999999,
+      "provider_tail_us": 6341.8,
+      "provider_requests": 3,
+      "provider_successes": 3,
+      "provider_failures": 0,
+      "provider_pending": 0,
+      "provider_terminal_event": true,
+      "provider_cap": false,
+      "binding_attempts": [
+        {
+          "elapsed_us": 1505.7,
+          "success": true
+        },
+        {
+          "elapsed_us": 1845,
+          "success": true
+        }
+      ],
+      "overlapped": false,
+      "metadata_us": 0,
+      "metadata_rounds": 0,
+      "provider_cancelled": false,
+      "providers_seen": 2,
+      "provider_failed": false
+    },
+    "binding_failures": 0,
+    "binding_lookup_truncated": false,
+    "stats": {
+      "queries": 3,
+      "query_errors": 0,
+      "publications": 0,
+      "rejected_records": 0,
+      "connections": 3
+    }
+  },
+  "samples": [
+    {
+      "case": "both-live",
+      "mode": "full",
+      "sample": 1,
+      "cli_wall_us": 189986.4,
+      "max_abs_error": 0.0,
+      "raw_jsonl": "C:\\Users\\developer\\mesh-moe\\target\\early-discovery-ed4e83904bb445c8b341e44261c9c9be\\both-live-full-1.jsonl",
+      "result": {
+        "command": "dht-infer",
+        "discovery_mode": "full",
+        "request_us": 117738.8,
+        "iteration": 1,
+        "health_cache": false,
+        "lookup_reused": false,
+        "provider": "12D3KooWLaEwVD5zESUfEyyMPVHT2h3vgHikMCAcBmuX8Cw2UfZy",
+        "lookup_us": 37292.4,
+        "lookup_phases": {
+          "setup_us": 9572,
+          "providers_us": 19814.9,
+          "bindings_us": 5908.5,
+          "shutdown_us": 1073,
+          "first_provider_us": 9712.3,
+          "provider_tail_us": 9874.600000000002,
+          "provider_requests": 3,
+          "provider_successes": 3,
+          "provider_failures": 0,
+          "provider_pending": 0,
+          "provider_terminal_event": true,
+          "provider_cap": false,
+          "binding_attempts": [
+            {
+              "elapsed_us": 2830.7,
+              "success": true
+            },
+            {
+              "elapsed_us": 3068.8,
+              "success": true
+            }
+          ],
+          "overlapped": false,
+          "metadata_us": 0,
+          "metadata_rounds": 0,
+          "provider_cancelled": false,
+          "providers_seen": 2,
+          "provider_failed": false
+        },
+        "inference_us": 80340.90000000001,
+        "binding_failures": 0,
+        "binding_lookup_truncated": false,
+        "selection": {
+          "candidates": 2,
+          "untrusted": 0,
+          "expired": 0,
+          "duplicate_endpoints": 0,
+          "invalid_endpoints": 0,
+          "probe_attempts": 1,
+          "probe_failures": 0,
+          "incompatible": 0,
+          "cooldown_skips": 0,
+          "probe_us": 11639.6,
+          "selection_us": 11653.1
+        },
+        "remote_experts": 2,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "loads": 0,
+          "load_errors": 0,
+          "evictions": 0,
+          "busy": 0,
+          "bytes_read": 0,
+          "resident_bytes": 0,
+          "peak_payload_bytes": 0
+        },
+        "output": [
+          -0.06668447,
+          -0.058249854,
+          0.04880894,
+          0.04680996,
+          0.05035112,
+          0.025947172,
+          0.00012818631,
+          -0.02094329
+        ]
+      }
+    },
+    {
+      "case": "both-live",
+      "mode": "early",
+      "sample": 1,
+      "cli_wall_us": 166662.7,
+      "max_abs_error": 0.0,
+      "raw_jsonl": "C:\\Users\\developer\\mesh-moe\\target\\early-discovery-ed4e83904bb445c8b341e44261c9c9be\\both-live-early-1.jsonl",
+      "result": {
+        "command": "dht-infer",
+        "discovery_mode": "early",
+        "request_us": 92116.1,
+        "iteration": 1,
+        "health_cache": false,
+        "lookup_reused": false,
+        "provider": "12D3KooWLaEwVD5zESUfEyyMPVHT2h3vgHikMCAcBmuX8Cw2UfZy",
+        "lookup_us": 50452.299999999996,
+        "lookup_phases": {
+          "setup_us": 9148.800000000001,
+          "providers_us": 33568.2,
+          "bindings_us": 5953,
+          "shutdown_us": 1358.8999999999999,
+          "first_provider_us": 7476.3,
+          "provider_tail_us": 26091.899999999998,
+          "provider_requests": 3,
+          "provider_successes": 3,
+          "provider_failures": 0,
+          "provider_pending": 0,
+          "provider_terminal_event": true,
+          "provider_cap": false,
+          "binding_attempts": [
+            {
+              "elapsed_us": 2956.1,
+              "success": true
+            },
+            {
+              "elapsed_us": 2996.8999999999996,
+              "success": true
+            }
+          ],
+          "overlapped": true,
+          "metadata_us": 22192,
+          "metadata_rounds": 1,
+          "provider_cancelled": false,
+          "providers_seen": 2,
+          "provider_failed": false
+        },
+        "inference_us": 41471,
+        "binding_failures": 0,
+        "binding_lookup_truncated": false,
+        "selection": {
+          "candidates": 2,
+          "untrusted": 0,
+          "expired": 0,
+          "duplicate_endpoints": 0,
+          "invalid_endpoints": 0,
+          "probe_attempts": 1,
+          "probe_failures": 0,
+          "incompatible": 0,
+          "cooldown_skips": 0,
+          "probe_us": 12374.8,
+          "selection_us": 12389.900000000001
+        },
+        "remote_experts": 2,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "loads": 0,
+          "load_errors": 0,
+          "evictions": 0,
+          "busy": 0,
+          "bytes_read": 0,
+          "resident_bytes": 0,
+          "peak_payload_bytes": 0
+        },
+        "output": [
+          -0.06668447,
+          -0.058249854,
+          0.04880894,
+          0.04680996,
+          0.05035112,
+          0.025947172,
+          0.00012818631,
+          -0.02094329
+        ]
+      }
+    },
+    {
+      "case": "both-live",
+      "mode": "early",
+      "sample": 2,
+      "cli_wall_us": 152709.4,
+      "max_abs_error": 0.0,
+      "raw_jsonl": "C:\\Users\\developer\\mesh-moe\\target\\early-discovery-ed4e83904bb445c8b341e44261c9c9be\\both-live-early-2.jsonl",
+      "result": {
+        "command": "dht-infer",
+        "discovery_mode": "early",
+        "request_us": 78518.7,
+        "iteration": 1,
+        "health_cache": false,
+        "lookup_reused": false,
+        "provider": "12D3KooWLaEwVD5zESUfEyyMPVHT2h3vgHikMCAcBmuX8Cw2UfZy",
+        "lookup_us": 44435.799999999996,
+        "lookup_phases": {
+          "setup_us": 8570,
+          "providers_us": 20178.100000000002,
+          "bindings_us": 6624.3,
+          "shutdown_us": 777.6,
+          "first_provider_us": 10234.9,
+          "provider_tail_us": 9943.200000000003,
+          "provider_requests": 3,
+          "provider_successes": 3,
+          "provider_failures": 0,
+          "provider_pending": 0,
+          "provider_terminal_event": true,
+          "provider_cap": false,
+          "binding_attempts": [
+            {
+              "elapsed_us": 3760.5,
+              "success": true
+            },
+            {
+              "elapsed_us": 2863.8,
+              "success": true
+            }
+          ],
+          "overlapped": true,
+          "metadata_us": 17395.600000000002,
+          "metadata_rounds": 1,
+          "provider_cancelled": false,
+          "providers_seen": 2,
+          "provider_failed": false
+        },
+        "inference_us": 34029.299999999996,
+        "binding_failures": 0,
+        "binding_lookup_truncated": false,
+        "selection": {
+          "candidates": 2,
+          "untrusted": 0,
+          "expired": 0,
+          "duplicate_endpoints": 0,
+          "invalid_endpoints": 0,
+          "probe_attempts": 1,
+          "probe_failures": 0,
+          "incompatible": 0,
+          "cooldown_skips": 0,
+          "probe_us": 10427.199999999999,
+          "selection_us": 10486
+        },
+        "remote_experts": 2,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "loads": 0,
+          "load_errors": 0,
+          "evictions": 0,
+          "busy": 0,
+          "bytes_read": 0,
+          "resident_bytes": 0,
+          "peak_payload_bytes": 0
+        },
+        "output": [
+          -0.06668447,
+          -0.058249854,
+          0.04880894,
+          0.04680996,
+          0.05035112,
+          0.025947172,
+          0.00012818631,
+          -0.02094329
+        ]
+      }
+    },
+    {
+      "case": "both-live",
+      "mode": "full",
+      "sample": 2,
+      "cli_wall_us": 157033.7,
+      "max_abs_error": 0.0,
+      "raw_jsonl": "C:\\Users\\developer\\mesh-moe\\target\\early-discovery-ed4e83904bb445c8b341e44261c9c9be\\both-live-full-2.jsonl",
+      "result": {
+        "command": "dht-infer",
+        "discovery_mode": "full",
+        "request_us": 92114.7,
+        "iteration": 1,
+        "health_cache": false,
+        "lookup_reused": false,
+        "provider": "12D3KooWLaEwVD5zESUfEyyMPVHT2h3vgHikMCAcBmuX8Cw2UfZy",
+        "lookup_us": 41345.5,
+        "lookup_phases": {
+          "setup_us": 8043.8,
+          "providers_us": 26628.3,
+          "bindings_us": 4970.4,
+          "shutdown_us": 1060.9,
+          "first_provider_us": 8261.5,
+          "provider_tail_us": 18197.3,
+          "provider_requests": 3,
+          "provider_successes": 3,
+          "provider_failures": 0,
+          "provider_pending": 0,
+          "provider_terminal_event": true,
+          "provider_cap": false,
+          "binding_attempts": [
+            {
+              "elapsed_us": 2658,
+              "success": true
+            },
+            {
+              "elapsed_us": 2269.4,
+              "success": true
+            }
+          ],
+          "overlapped": false,
+          "metadata_us": 0,
+          "metadata_rounds": 0,
+          "provider_cancelled": false,
+          "providers_seen": 2,
+          "provider_failed": false
+        },
+        "inference_us": 50671.4,
+        "binding_failures": 0,
+        "binding_lookup_truncated": false,
+        "selection": {
+          "candidates": 2,
+          "untrusted": 0,
+          "expired": 0,
+          "duplicate_endpoints": 0,
+          "invalid_endpoints": 0,
+          "probe_attempts": 1,
+          "probe_failures": 0,
+          "incompatible": 0,
+          "cooldown_skips": 0,
+          "probe_us": 5064.599999999999,
+          "selection_us": 5074.099999999999
+        },
+        "remote_experts": 2,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "loads": 0,
+          "load_errors": 0,
+          "evictions": 0,
+          "busy": 0,
+          "bytes_read": 0,
+          "resident_bytes": 0,
+          "peak_payload_bytes": 0
+        },
+        "output": [
+          -0.06668447,
+          -0.058249854,
+          0.04880894,
+          0.04680996,
+          0.05035112,
+          0.025947172,
+          0.00012818631,
+          -0.02094329
+        ]
+      }
+    },
+    {
+      "case": "both-live",
+      "mode": "full",
+      "sample": 3,
+      "cli_wall_us": 125249.6,
+      "max_abs_error": 0.0,
+      "raw_jsonl": "C:\\Users\\developer\\mesh-moe\\target\\early-discovery-ed4e83904bb445c8b341e44261c9c9be\\both-live-full-3.jsonl",
+      "result": {
+        "command": "dht-infer",
+        "discovery_mode": "full",
+        "request_us": 67627.7,
+        "iteration": 1,
+        "health_cache": false,
+        "lookup_reused": false,
+        "provider": "12D3KooWLaEwVD5zESUfEyyMPVHT2h3vgHikMCAcBmuX8Cw2UfZy",
+        "lookup_us": 28330,
+        "lookup_phases": {
+          "setup_us": 7345.8,
+          "providers_us": 15198.3,
+          "bindings_us": 4364.5,
+          "shutdown_us": 535.9,
+          "first_provider_us": 7133.3,
+          "provider_tail_us": 7890.099999999999,
+          "provider_requests": 3,
+          "provider_successes": 3,
+          "provider_failures": 0,
+          "provider_pending": 0,
+          "provider_terminal_event": true,
+          "provider_cap": false,
+          "binding_attempts": [
+            {
+              "elapsed_us": 2081.7000000000003,
+              "success": true
+            },
+            {
+              "elapsed_us": 2270.9,
+              "success": true
+            }
+          ],
+          "overlapped": false,
+          "metadata_us": 0,
+          "metadata_rounds": 0,
+          "provider_cancelled": false,
+          "providers_seen": 2,
+          "provider_failed": false
+        },
+        "inference_us": 39214,
+        "binding_failures": 0,
+        "binding_lookup_truncated": false,
+        "selection": {
+          "candidates": 2,
+          "untrusted": 0,
+          "expired": 0,
+          "duplicate_endpoints": 0,
+          "invalid_endpoints": 0,
+          "probe_attempts": 1,
+          "probe_failures": 0,
+          "incompatible": 0,
+          "cooldown_skips": 0,
+          "probe_us": 5334.8,
+          "selection_us": 5344.200000000001
+        },
+        "remote_experts": 2,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "loads": 0,
+          "load_errors": 0,
+          "evictions": 0,
+          "busy": 0,
+          "bytes_read": 0,
+          "resident_bytes": 0,
+          "peak_payload_bytes": 0
+        },
+        "output": [
+          -0.06668447,
+          -0.058249854,
+          0.04880894,
+          0.04680996,
+          0.05035112,
+          0.025947172,
+          0.00012818631,
+          -0.02094329
+        ]
+      }
+    },
+    {
+      "case": "both-live",
+      "mode": "early",
+      "sample": 3,
+      "cli_wall_us": 176348.3,
+      "max_abs_error": 0.0,
+      "raw_jsonl": "C:\\Users\\developer\\mesh-moe\\target\\early-discovery-ed4e83904bb445c8b341e44261c9c9be\\both-live-early-3.jsonl",
+      "result": {
+        "command": "dht-infer",
+        "discovery_mode": "early",
+        "request_us": 107804,
+        "iteration": 1,
+        "health_cache": false,
+        "lookup_reused": false,
+        "provider": "12D3KooWLaEwVD5zESUfEyyMPVHT2h3vgHikMCAcBmuX8Cw2UfZy",
+        "lookup_us": 69441.1,
+        "lookup_phases": {
+          "setup_us": 10663.7,
+          "providers_us": 29452.699999999997,
+          "bindings_us": 5949.4,
+          "shutdown_us": 1382.1000000000001,
+          "first_provider_us": 18526,
+          "provider_tail_us": 10926.699999999997,
+          "provider_requests": 3,
+          "provider_successes": 3,
+          "provider_failures": 0,
+          "provider_pending": 0,
+          "provider_terminal_event": true,
+          "provider_cap": false,
+          "binding_attempts": [
+            {
+              "elapsed_us": 3637.9,
+              "success": true
+            },
+            {
+              "elapsed_us": 2311.5,
+              "success": true
+            }
+          ],
+          "overlapped": true,
+          "metadata_us": 28246.1,
+          "metadata_rounds": 1,
+          "provider_cancelled": false,
+          "providers_seen": 2,
+          "provider_failed": false
+        },
+        "inference_us": 38291.7,
+        "binding_failures": 0,
+        "binding_lookup_truncated": false,
+        "selection": {
+          "candidates": 2,
+          "untrusted": 0,
+          "expired": 0,
+          "duplicate_endpoints": 0,
+          "invalid_endpoints": 0,
+          "probe_attempts": 1,
+          "probe_failures": 0,
+          "incompatible": 0,
+          "cooldown_skips": 0,
+          "probe_us": 15368.8,
+          "selection_us": 15392
+        },
+        "remote_experts": 2,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "loads": 0,
+          "load_errors": 0,
+          "evictions": 0,
+          "busy": 0,
+          "bytes_read": 0,
+          "resident_bytes": 0,
+          "peak_payload_bytes": 0
+        },
+        "output": [
+          -0.06668447,
+          -0.058249854,
+          0.04880894,
+          0.04680996,
+          0.05035112,
+          0.025947172,
+          0.00012818631,
+          -0.02094329
+        ]
+      }
+    },
+    {
+      "case": "both-live",
+      "mode": "early",
+      "sample": 4,
+      "cli_wall_us": 163224.4,
+      "max_abs_error": 0.0,
+      "raw_jsonl": "C:\\Users\\developer\\mesh-moe\\target\\early-discovery-ed4e83904bb445c8b341e44261c9c9be\\both-live-early-4.jsonl",
+      "result": {
+        "command": "dht-infer",
+        "discovery_mode": "early",
+        "request_us": 87278.8,
+        "iteration": 1,
+        "health_cache": false,
+        "lookup_reused": false,
+        "provider": "12D3KooWLaEwVD5zESUfEyyMPVHT2h3vgHikMCAcBmuX8Cw2UfZy",
+        "lookup_us": 51187.299999999996,
+        "lookup_phases": {
+          "setup_us": 8450.1,
+          "providers_us": 17839,
+          "bindings_us": 5889.1,
+          "shutdown_us": 1149,
+          "first_provider_us": 8474.8,
+          "provider_tail_us": 9364.2,
+          "provider_requests": 3,
+          "provider_successes": 3,
+          "provider_failures": 0,
+          "provider_pending": 0,
+          "provider_terminal_event": true,
+          "provider_cap": false,
+          "binding_attempts": [
+            {
+              "elapsed_us": 3056.2,
+              "success": true
+            },
+            {
+              "elapsed_us": 2832.9,
+              "success": true
+            }
+          ],
+          "overlapped": true,
+          "metadata_us": 24470.7,
+          "metadata_rounds": 1,
+          "provider_cancelled": false,
+          "providers_seen": 2,
+          "provider_failed": false
+        },
+        "inference_us": 36004.8,
+        "binding_failures": 0,
+        "binding_lookup_truncated": false,
+        "selection": {
+          "candidates": 2,
+          "untrusted": 0,
+          "expired": 0,
+          "duplicate_endpoints": 0,
+          "invalid_endpoints": 0,
+          "probe_attempts": 1,
+          "probe_failures": 0,
+          "incompatible": 0,
+          "cooldown_skips": 0,
+          "probe_us": 13408.2,
+          "selection_us": 13421.1
+        },
+        "remote_experts": 2,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "loads": 0,
+          "load_errors": 0,
+          "evictions": 0,
+          "busy": 0,
+          "bytes_read": 0,
+          "resident_bytes": 0,
+          "peak_payload_bytes": 0
+        },
+        "output": [
+          -0.06668447,
+          -0.058249854,
+          0.04880894,
+          0.04680996,
+          0.05035112,
+          0.025947172,
+          0.00012818631,
+          -0.02094329
+        ]
+      }
+    },
+    {
+      "case": "both-live",
+      "mode": "full",
+      "sample": 4,
+      "cli_wall_us": 144204.6,
+      "max_abs_error": 0.0,
+      "raw_jsonl": "C:\\Users\\developer\\mesh-moe\\target\\early-discovery-ed4e83904bb445c8b341e44261c9c9be\\both-live-full-4.jsonl",
+      "result": {
+        "command": "dht-infer",
+        "discovery_mode": "full",
+        "request_us": 86956.09999999999,
+        "iteration": 1,
+        "health_cache": false,
+        "lookup_reused": false,
+        "provider": "12D3KooWLaEwVD5zESUfEyyMPVHT2h3vgHikMCAcBmuX8Cw2UfZy",
+        "lookup_us": 37292.4,
+        "lookup_phases": {
+          "setup_us": 10665.7,
+          "providers_us": 19159.2,
+          "bindings_us": 5824.5,
+          "shutdown_us": 700.3,
+          "first_provider_us": 8927.199999999999,
+          "provider_tail_us": 10049.500000000002,
+          "provider_requests": 3,
+          "provider_successes": 3,
+          "provider_failures": 0,
+          "provider_pending": 0,
+          "provider_terminal_event": true,
+          "provider_cap": false,
+          "binding_attempts": [
+            {
+              "elapsed_us": 2709.3,
+              "success": true
+            },
+            {
+              "elapsed_us": 3099.2,
+              "success": true
+            }
+          ],
+          "overlapped": false,
+          "metadata_us": 0,
+          "metadata_rounds": 0,
+          "provider_cancelled": false,
+          "providers_seen": 2,
+          "provider_failed": false
+        },
+        "inference_us": 49581.9,
+        "binding_failures": 0,
+        "binding_lookup_truncated": false,
+        "selection": {
+          "candidates": 2,
+          "untrusted": 0,
+          "expired": 0,
+          "duplicate_endpoints": 0,
+          "invalid_endpoints": 0,
+          "probe_attempts": 1,
+          "probe_failures": 0,
+          "incompatible": 0,
+          "cooldown_skips": 0,
+          "probe_us": 15644.3,
+          "selection_us": 15654.6
+        },
+        "remote_experts": 2,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "loads": 0,
+          "load_errors": 0,
+          "evictions": 0,
+          "busy": 0,
+          "bytes_read": 0,
+          "resident_bytes": 0,
+          "peak_payload_bytes": 0
+        },
+        "output": [
+          -0.06668447,
+          -0.058249854,
+          0.04880894,
+          0.04680996,
+          0.05035112,
+          0.025947172,
+          0.00012818631,
+          -0.02094329
+        ]
+      }
+    },
+    {
+      "case": "both-live",
+      "mode": "full",
+      "sample": 5,
+      "cli_wall_us": 149820.5,
+      "max_abs_error": 0.0,
+      "raw_jsonl": "C:\\Users\\developer\\mesh-moe\\target\\early-discovery-ed4e83904bb445c8b341e44261c9c9be\\both-live-full-5.jsonl",
+      "result": {
+        "command": "dht-infer",
+        "discovery_mode": "full",
+        "request_us": 88387.59999999999,
+        "iteration": 1,
+        "health_cache": false,
+        "lookup_reused": false,
+        "provider": "12D3KooWLaEwVD5zESUfEyyMPVHT2h3vgHikMCAcBmuX8Cw2UfZy",
+        "lookup_us": 34644.5,
+        "lookup_phases": {
+          "setup_us": 10076.4,
+          "providers_us": 17482.7,
+          "bindings_us": 5150,
+          "shutdown_us": 953.1,
+          "first_provider_us": 7740.6,
+          "provider_tail_us": 9555.999999999998,
+          "provider_requests": 3,
+          "provider_successes": 3,
+          "provider_failures": 0,
+          "provider_pending": 0,
+          "provider_terminal_event": true,
+          "provider_cap": false,
+          "binding_attempts": [
+            {
+              "elapsed_us": 2600.6,
+              "success": true
+            },
+            {
+              "elapsed_us": 2538.7999999999997,
+              "success": true
+            }
+          ],
+          "overlapped": false,
+          "metadata_us": 0,
+          "metadata_rounds": 0,
+          "provider_cancelled": false,
+          "providers_seen": 2,
+          "provider_failed": false
+        },
+        "inference_us": 53633.7,
+        "binding_failures": 0,
+        "binding_lookup_truncated": false,
+        "selection": {
+          "candidates": 2,
+          "untrusted": 0,
+          "expired": 0,
+          "duplicate_endpoints": 0,
+          "invalid_endpoints": 0,
+          "probe_attempts": 1,
+          "probe_failures": 0,
+          "incompatible": 0,
+          "cooldown_skips": 0,
+          "probe_us": 17001.8,
+          "selection_us": 17014.600000000002
+        },
+        "remote_experts": 2,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "loads": 0,
+          "load_errors": 0,
+          "evictions": 0,
+          "busy": 0,
+          "bytes_read": 0,
+          "resident_bytes": 0,
+          "peak_payload_bytes": 0
+        },
+        "output": [
+          -0.06668447,
+          -0.058249854,
+          0.04880894,
+          0.04680996,
+          0.05035112,
+          0.025947172,
+          0.00012818631,
+          -0.02094329
+        ]
+      }
+    },
+    {
+      "case": "both-live",
+      "mode": "early",
+      "sample": 5,
+      "cli_wall_us": 193337.9,
+      "max_abs_error": 0.0,
+      "raw_jsonl": "C:\\Users\\developer\\mesh-moe\\target\\early-discovery-ed4e83904bb445c8b341e44261c9c9be\\both-live-early-5.jsonl",
+      "result": {
+        "command": "dht-infer",
+        "discovery_mode": "early",
+        "request_us": 107760.8,
+        "iteration": 1,
+        "health_cache": false,
+        "lookup_reused": false,
+        "provider": "12D3KooWLaEwVD5zESUfEyyMPVHT2h3vgHikMCAcBmuX8Cw2UfZy",
+        "lookup_us": 71743.6,
+        "lookup_phases": {
+          "setup_us": 13573.6,
+          "providers_us": 24531.5,
+          "bindings_us": 5345.9,
+          "shutdown_us": 1735.1000000000001,
+          "first_provider_us": 12090.9,
+          "provider_tail_us": 12440.6,
+          "provider_requests": 3,
+          "provider_successes": 3,
+          "provider_failures": 0,
+          "provider_pending": 0,
+          "provider_terminal_event": true,
+          "provider_cap": false,
+          "binding_attempts": [
+            {
+              "elapsed_us": 3063.7,
+              "success": true
+            },
+            {
+              "elapsed_us": 2282.2,
+              "success": true
+            }
+          ],
+          "overlapped": true,
+          "metadata_us": 29515,
+          "metadata_rounds": 1,
+          "provider_cancelled": false,
+          "providers_seen": 2,
+          "provider_failed": false
+        },
+        "inference_us": 35852,
+        "binding_failures": 0,
+        "binding_lookup_truncated": false,
+        "selection": {
+          "candidates": 2,
+          "untrusted": 0,
+          "expired": 0,
+          "duplicate_endpoints": 0,
+          "invalid_endpoints": 0,
+          "probe_attempts": 1,
+          "probe_failures": 0,
+          "incompatible": 0,
+          "cooldown_skips": 0,
+          "probe_us": 19533.600000000002,
+          "selection_us": 19549.3
+        },
+        "remote_experts": 2,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "loads": 0,
+          "load_errors": 0,
+          "evictions": 0,
+          "busy": 0,
+          "bytes_read": 0,
+          "resident_bytes": 0,
+          "peak_payload_bytes": 0
+        },
+        "output": [
+          -0.06668447,
+          -0.058249854,
+          0.04880894,
+          0.04680996,
+          0.05035112,
+          0.025947172,
+          0.00012818631,
+          -0.02094329
+        ]
+      }
+    },
+    {
+      "case": "preferred-dead",
+      "mode": "full",
+      "sample": 1,
+      "cli_wall_us": 4232300.6,
+      "max_abs_error": 0.0,
+      "raw_jsonl": "C:\\Users\\developer\\mesh-moe\\target\\early-discovery-ed4e83904bb445c8b341e44261c9c9be\\preferred-dead-full-1.jsonl",
+      "result": {
+        "command": "dht-infer",
+        "discovery_mode": "full",
+        "request_us": 4174214.9,
+        "iteration": 1,
+        "health_cache": false,
+        "lookup_reused": false,
+        "provider": "12D3KooWBuvB1otFpKLsbmseupuSiZPBGnAPrxJrBFe8JtpNjPxM",
+        "lookup_us": 2088875.3000000003,
+        "lookup_phases": {
+          "setup_us": 9077.3,
+          "providers_us": 2077359.8,
+          "bindings_us": 1844.6000000000001,
+          "shutdown_us": 250.99999999999997,
+          "first_provider_us": 7109.7,
+          "provider_tail_us": 2070084.5000000002,
+          "provider_requests": 3,
+          "provider_successes": 2,
+          "provider_failures": 1,
+          "provider_pending": 0,
+          "provider_terminal_event": true,
+          "provider_cap": false,
+          "binding_attempts": [
+            {
+              "elapsed_us": 1025.8000000000002,
+              "success": true
+            },
+            {
+              "elapsed_us": 814.7,
+              "success": true
+            }
+          ],
+          "overlapped": false,
+          "metadata_us": 0,
+          "metadata_rounds": 0,
+          "provider_cancelled": false,
+          "providers_seen": 2,
+          "provider_failed": false
+        },
+        "inference_us": 2085309.3,
+        "binding_failures": 0,
+        "binding_lookup_truncated": false,
+        "selection": {
+          "candidates": 2,
+          "untrusted": 0,
+          "expired": 0,
+          "duplicate_endpoints": 0,
+          "invalid_endpoints": 0,
+          "probe_attempts": 2,
+          "probe_failures": 1,
+          "incompatible": 0,
+          "cooldown_skips": 0,
+          "probe_us": 2032593.4,
+          "selection_us": 2032649.4999999998
+        },
+        "remote_experts": 2,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "loads": 0,
+          "load_errors": 0,
+          "evictions": 0,
+          "busy": 0,
+          "bytes_read": 0,
+          "resident_bytes": 0,
+          "peak_payload_bytes": 0
+        },
+        "output": [
+          -0.06668447,
+          -0.058249854,
+          0.04880894,
+          0.04680996,
+          0.05035112,
+          0.025947172,
+          0.00012818631,
+          -0.02094329
+        ]
+      }
+    },
+    {
+      "case": "preferred-dead",
+      "mode": "early",
+      "sample": 1,
+      "cli_wall_us": 2146515.6,
+      "max_abs_error": 0.0,
+      "raw_jsonl": "C:\\Users\\developer\\mesh-moe\\target\\early-discovery-ed4e83904bb445c8b341e44261c9c9be\\preferred-dead-early-1.jsonl",
+      "result": {
+        "command": "dht-infer",
+        "discovery_mode": "early",
+        "request_us": 2107385.7,
+        "iteration": 1,
+        "health_cache": false,
+        "lookup_reused": false,
+        "provider": "12D3KooWBuvB1otFpKLsbmseupuSiZPBGnAPrxJrBFe8JtpNjPxM",
+        "lookup_us": 2073102.8,
+        "lookup_phases": {
+          "setup_us": 6668.3,
+          "providers_us": 2065644.4999999998,
+          "bindings_us": 4469.4,
+          "shutdown_us": 379.1,
+          "first_provider_us": 4881.400000000001,
+          "provider_tail_us": 2060763.0999999999,
+          "provider_requests": 3,
+          "provider_successes": 2,
+          "provider_failures": 1,
+          "provider_pending": 0,
+          "provider_terminal_event": false,
+          "provider_cap": false,
+          "binding_attempts": [
+            {
+              "elapsed_us": 2063.6,
+              "success": true
+            },
+            {
+              "elapsed_us": 2405.8,
+              "success": true
+            }
+          ],
+          "overlapped": true,
+          "metadata_us": 2051062,
+          "metadata_rounds": 1,
+          "provider_cancelled": true,
+          "providers_seen": 2,
+          "provider_failed": false
+        },
+        "inference_us": 34247.600000000006,
+        "binding_failures": 0,
+        "binding_lookup_truncated": false,
+        "selection": {
+          "candidates": 2,
+          "untrusted": 0,
+          "expired": 0,
+          "duplicate_endpoints": 0,
+          "invalid_endpoints": 0,
+          "probe_attempts": 2,
+          "probe_failures": 1,
+          "incompatible": 0,
+          "cooldown_skips": 0,
+          "probe_us": 2031626.4000000001,
+          "selection_us": 2031701.3
+        },
+        "remote_experts": 2,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "loads": 0,
+          "load_errors": 0,
+          "evictions": 0,
+          "busy": 0,
+          "bytes_read": 0,
+          "resident_bytes": 0,
+          "peak_payload_bytes": 0
+        },
+        "output": [
+          -0.06668447,
+          -0.058249854,
+          0.04880894,
+          0.04680996,
+          0.05035112,
+          0.025947172,
+          0.00012818631,
+          -0.02094329
+        ]
+      }
+    },
+    {
+      "case": "preferred-dead",
+      "mode": "early",
+      "sample": 2,
+      "cli_wall_us": 2137098.5999999996,
+      "max_abs_error": 0.0,
+      "raw_jsonl": "C:\\Users\\developer\\mesh-moe\\target\\early-discovery-ed4e83904bb445c8b341e44261c9c9be\\preferred-dead-early-2.jsonl",
+      "result": {
+        "command": "dht-infer",
+        "discovery_mode": "early",
+        "request_us": 2102368.3000000003,
+        "iteration": 1,
+        "health_cache": false,
+        "lookup_reused": false,
+        "provider": "12D3KooWBuvB1otFpKLsbmseupuSiZPBGnAPrxJrBFe8JtpNjPxM",
+        "lookup_us": 2068709.8,
+        "lookup_phases": {
+          "setup_us": 5711.8,
+          "providers_us": 2046683.2,
+          "bindings_us": 2346.2,
+          "shutdown_us": 396.59999999999997,
+          "first_provider_us": 4452.6,
+          "provider_tail_us": 2042230.5999999999,
+          "provider_requests": 3,
+          "provider_successes": 2,
+          "provider_failures": 1,
+          "provider_pending": 0,
+          "provider_terminal_event": true,
+          "provider_cap": false,
+          "binding_attempts": [
+            {
+              "elapsed_us": 1481.3999999999999,
+              "success": true
+            },
+            {
+              "elapsed_us": 864.8,
+              "success": true
+            }
+          ],
+          "overlapped": true,
+          "metadata_us": 2043697.5999999999,
+          "metadata_rounds": 1,
+          "provider_cancelled": false,
+          "providers_seen": 2,
+          "provider_failed": false
+        },
+        "inference_us": 33622.2,
+        "binding_failures": 0,
+        "binding_lookup_truncated": false,
+        "selection": {
+          "candidates": 2,
+          "untrusted": 0,
+          "expired": 0,
+          "duplicate_endpoints": 0,
+          "invalid_endpoints": 0,
+          "probe_attempts": 2,
+          "probe_failures": 1,
+          "incompatible": 0,
+          "cooldown_skips": 0,
+          "probe_us": 2029475.6,
+          "selection_us": 2029547.0999999999
+        },
+        "remote_experts": 2,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "loads": 0,
+          "load_errors": 0,
+          "evictions": 0,
+          "busy": 0,
+          "bytes_read": 0,
+          "resident_bytes": 0,
+          "peak_payload_bytes": 0
+        },
+        "output": [
+          -0.06668447,
+          -0.058249854,
+          0.04880894,
+          0.04680996,
+          0.05035112,
+          0.025947172,
+          0.00012818631,
+          -0.02094329
+        ]
+      }
+    },
+    {
+      "case": "preferred-dead",
+      "mode": "full",
+      "sample": 2,
+      "cli_wall_us": 4156796.9000000004,
+      "max_abs_error": 0.0,
+      "raw_jsonl": "C:\\Users\\developer\\mesh-moe\\target\\early-discovery-ed4e83904bb445c8b341e44261c9c9be\\preferred-dead-full-2.jsonl",
+      "result": {
+        "command": "dht-infer",
+        "discovery_mode": "full",
+        "request_us": 4105720.2,
+        "iteration": 1,
+        "health_cache": false,
+        "lookup_reused": false,
+        "provider": "12D3KooWBuvB1otFpKLsbmseupuSiZPBGnAPrxJrBFe8JtpNjPxM",
+        "lookup_us": 2042780,
+        "lookup_phases": {
+          "setup_us": 7198.900000000001,
+          "providers_us": 2032764.9000000001,
+          "bindings_us": 2261.7000000000003,
+          "shutdown_us": 219.4,
+          "first_provider_us": 5947.5,
+          "provider_tail_us": 2026455,
+          "provider_requests": 3,
+          "provider_successes": 2,
+          "provider_failures": 1,
+          "provider_pending": 0,
+          "provider_terminal_event": true,
+          "provider_cap": false,
+          "binding_attempts": [
+            {
+              "elapsed_us": 1392.1999999999998,
+              "success": true
+            },
+            {
+              "elapsed_us": 865.6,
+              "success": true
+            }
+          ],
+          "overlapped": false,
+          "metadata_us": 0,
+          "metadata_rounds": 0,
+          "provider_cancelled": false,
+          "providers_seen": 2,
+          "provider_failed": false
+        },
+        "inference_us": 2062903.5999999999,
+        "binding_failures": 0,
+        "binding_lookup_truncated": false,
+        "selection": {
+          "candidates": 2,
+          "untrusted": 0,
+          "expired": 0,
+          "duplicate_endpoints": 0,
+          "invalid_endpoints": 0,
+          "probe_attempts": 2,
+          "probe_failures": 1,
+          "incompatible": 0,
+          "cooldown_skips": 0,
+          "probe_us": 2029568.7999999998,
+          "selection_us": 2029626.8
+        },
+        "remote_experts": 2,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "loads": 0,
+          "load_errors": 0,
+          "evictions": 0,
+          "busy": 0,
+          "bytes_read": 0,
+          "resident_bytes": 0,
+          "peak_payload_bytes": 0
+        },
+        "output": [
+          -0.06668447,
+          -0.058249854,
+          0.04880894,
+          0.04680996,
+          0.05035112,
+          0.025947172,
+          0.00012818631,
+          -0.02094329
+        ]
+      }
+    },
+    {
+      "case": "preferred-dead",
+      "mode": "full",
+      "sample": 3,
+      "cli_wall_us": 4167454.9,
+      "max_abs_error": 0.0,
+      "raw_jsonl": "C:\\Users\\developer\\mesh-moe\\target\\early-discovery-ed4e83904bb445c8b341e44261c9c9be\\preferred-dead-full-3.jsonl",
+      "result": {
+        "command": "dht-infer",
+        "discovery_mode": "full",
+        "request_us": 4115436.2000000007,
+        "iteration": 1,
+        "health_cache": false,
+        "lookup_reused": false,
+        "provider": "12D3KooWBuvB1otFpKLsbmseupuSiZPBGnAPrxJrBFe8JtpNjPxM",
+        "lookup_us": 2046482.0999999999,
+        "lookup_phases": {
+          "setup_us": 5603.900000000001,
+          "providers_us": 2032926.9000000001,
+          "bindings_us": 6229.099999999999,
+          "shutdown_us": 755.2,
+          "first_provider_us": 7369.299999999999,
+          "provider_tail_us": 2025410.5,
+          "provider_requests": 3,
+          "provider_successes": 2,
+          "provider_failures": 1,
+          "provider_pending": 0,
+          "provider_terminal_event": true,
+          "provider_cap": false,
+          "binding_attempts": [
+            {
+              "elapsed_us": 3588.6,
+              "success": true
+            },
+            {
+              "elapsed_us": 2583.2,
+              "success": true
+            }
+          ],
+          "overlapped": false,
+          "metadata_us": 0,
+          "metadata_rounds": 0,
+          "provider_cancelled": false,
+          "providers_seen": 2,
+          "provider_failed": false
+        },
+        "inference_us": 2068867.9,
+        "binding_failures": 0,
+        "binding_lookup_truncated": false,
+        "selection": {
+          "candidates": 2,
+          "untrusted": 0,
+          "expired": 0,
+          "duplicate_endpoints": 0,
+          "invalid_endpoints": 0,
+          "probe_attempts": 2,
+          "probe_failures": 1,
+          "incompatible": 0,
+          "cooldown_skips": 0,
+          "probe_us": 2024687.4,
+          "selection_us": 2024770.0000000002
+        },
+        "remote_experts": 2,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "loads": 0,
+          "load_errors": 0,
+          "evictions": 0,
+          "busy": 0,
+          "bytes_read": 0,
+          "resident_bytes": 0,
+          "peak_payload_bytes": 0
+        },
+        "output": [
+          -0.06668447,
+          -0.058249854,
+          0.04880894,
+          0.04680996,
+          0.05035112,
+          0.025947172,
+          0.00012818631,
+          -0.02094329
+        ]
+      }
+    },
+    {
+      "case": "preferred-dead",
+      "mode": "early",
+      "sample": 3,
+      "cli_wall_us": 2165681.2,
+      "max_abs_error": 0.0,
+      "raw_jsonl": "C:\\Users\\developer\\mesh-moe\\target\\early-discovery-ed4e83904bb445c8b341e44261c9c9be\\preferred-dead-early-3.jsonl",
+      "result": {
+        "command": "dht-infer",
+        "discovery_mode": "early",
+        "request_us": 2094515.5,
+        "iteration": 1,
+        "health_cache": false,
+        "lookup_reused": false,
+        "provider": "12D3KooWBuvB1otFpKLsbmseupuSiZPBGnAPrxJrBFe8JtpNjPxM",
+        "lookup_us": 2064400,
+        "lookup_phases": {
+          "setup_us": 7411.2,
+          "providers_us": 2040431.5999999999,
+          "bindings_us": 7023,
+          "shutdown_us": 493.1,
+          "first_provider_us": 9078.900000000001,
+          "provider_tail_us": 2031352.7,
+          "provider_requests": 3,
+          "provider_successes": 2,
+          "provider_failures": 1,
+          "provider_pending": 0,
+          "provider_terminal_event": true,
+          "provider_cap": false,
+          "binding_attempts": [
+            {
+              "elapsed_us": 3298.8,
+              "success": true
+            },
+            {
+              "elapsed_us": 3724.2,
+              "success": true
+            }
+          ],
+          "overlapped": true,
+          "metadata_us": 2038264.2,
+          "metadata_rounds": 1,
+          "provider_cancelled": false,
+          "providers_seen": 2,
+          "provider_failed": false
+        },
+        "inference_us": 30023.5,
+        "binding_failures": 0,
+        "binding_lookup_truncated": false,
+        "selection": {
+          "candidates": 2,
+          "untrusted": 0,
+          "expired": 0,
+          "duplicate_endpoints": 0,
+          "invalid_endpoints": 0,
+          "probe_attempts": 2,
+          "probe_failures": 1,
+          "incompatible": 0,
+          "cooldown_skips": 0,
+          "probe_us": 2024235.6,
+          "selection_us": 2024308.0999999999
+        },
+        "remote_experts": 2,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "loads": 0,
+          "load_errors": 0,
+          "evictions": 0,
+          "busy": 0,
+          "bytes_read": 0,
+          "resident_bytes": 0,
+          "peak_payload_bytes": 0
+        },
+        "output": [
+          -0.06668447,
+          -0.058249854,
+          0.04880894,
+          0.04680996,
+          0.05035112,
+          0.025947172,
+          0.00012818631,
+          -0.02094329
+        ]
+      }
+    },
+    {
+      "case": "preferred-dead",
+      "mode": "early",
+      "sample": 4,
+      "cli_wall_us": 2155140.8000000003,
+      "max_abs_error": 0.0,
+      "raw_jsonl": "C:\\Users\\developer\\mesh-moe\\target\\early-discovery-ed4e83904bb445c8b341e44261c9c9be\\preferred-dead-early-4.jsonl",
+      "result": {
+        "command": "dht-infer",
+        "discovery_mode": "early",
+        "request_us": 2113800.8,
+        "iteration": 1,
+        "health_cache": false,
+        "lookup_reused": false,
+        "provider": "12D3KooWBuvB1otFpKLsbmseupuSiZPBGnAPrxJrBFe8JtpNjPxM",
+        "lookup_us": 2079119.5,
+        "lookup_phases": {
+          "setup_us": 4554.7,
+          "providers_us": 2057772.8,
+          "bindings_us": 3679.5,
+          "shutdown_us": 271,
+          "first_provider_us": 4109.599999999999,
+          "provider_tail_us": 2053663.2,
+          "provider_requests": 3,
+          "provider_successes": 2,
+          "provider_failures": 1,
+          "provider_pending": 0,
+          "provider_terminal_event": true,
+          "provider_cap": false,
+          "binding_attempts": [
+            {
+              "elapsed_us": 1768.5,
+              "success": true
+            },
+            {
+              "elapsed_us": 1911,
+              "success": true
+            }
+          ],
+          "overlapped": true,
+          "metadata_us": 2043645.6,
+          "metadata_rounds": 1,
+          "provider_cancelled": false,
+          "providers_seen": 2,
+          "provider_failed": false
+        },
+        "inference_us": 34654.1,
+        "binding_failures": 0,
+        "binding_lookup_truncated": false,
+        "selection": {
+          "candidates": 2,
+          "untrusted": 0,
+          "expired": 0,
+          "duplicate_endpoints": 0,
+          "invalid_endpoints": 0,
+          "probe_attempts": 2,
+          "probe_failures": 1,
+          "incompatible": 0,
+          "cooldown_skips": 0,
+          "probe_us": 2028523.5,
+          "selection_us": 2028584.0999999999
+        },
+        "remote_experts": 2,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "loads": 0,
+          "load_errors": 0,
+          "evictions": 0,
+          "busy": 0,
+          "bytes_read": 0,
+          "resident_bytes": 0,
+          "peak_payload_bytes": 0
+        },
+        "output": [
+          -0.06668447,
+          -0.058249854,
+          0.04880894,
+          0.04680996,
+          0.05035112,
+          0.025947172,
+          0.00012818631,
+          -0.02094329
+        ]
+      }
+    },
+    {
+      "case": "preferred-dead",
+      "mode": "full",
+      "sample": 4,
+      "cli_wall_us": 4120633.3000000003,
+      "max_abs_error": 0.0,
+      "raw_jsonl": "C:\\Users\\developer\\mesh-moe\\target\\early-discovery-ed4e83904bb445c8b341e44261c9c9be\\preferred-dead-full-4.jsonl",
+      "result": {
+        "command": "dht-infer",
+        "discovery_mode": "full",
+        "request_us": 4092319.5000000005,
+        "iteration": 1,
+        "health_cache": false,
+        "lookup_reused": false,
+        "provider": "12D3KooWBuvB1otFpKLsbmseupuSiZPBGnAPrxJrBFe8JtpNjPxM",
+        "lookup_us": 2033157.6,
+        "lookup_phases": {
+          "setup_us": 4785.700000000001,
+          "providers_us": 2025726.7,
+          "bindings_us": 2195.4,
+          "shutdown_us": 168.9,
+          "first_provider_us": 3421.2000000000003,
+          "provider_tail_us": 2022185.5,
+          "provider_requests": 3,
+          "provider_successes": 2,
+          "provider_failures": 1,
+          "provider_pending": 0,
+          "provider_terminal_event": true,
+          "provider_cap": false,
+          "binding_attempts": [
+            {
+              "elapsed_us": 1305,
+              "success": true
+            },
+            {
+              "elapsed_us": 887.8,
+              "success": true
+            }
+          ],
+          "overlapped": false,
+          "metadata_us": 0,
+          "metadata_rounds": 0,
+          "provider_cancelled": false,
+          "providers_seen": 2,
+          "provider_failed": false
+        },
+        "inference_us": 2059133.0999999999,
+        "binding_failures": 0,
+        "binding_lookup_truncated": false,
+        "selection": {
+          "candidates": 2,
+          "untrusted": 0,
+          "expired": 0,
+          "duplicate_endpoints": 0,
+          "invalid_endpoints": 0,
+          "probe_attempts": 2,
+          "probe_failures": 1,
+          "incompatible": 0,
+          "cooldown_skips": 0,
+          "probe_us": 2027084.7999999998,
+          "selection_us": 2027156.4999999998
+        },
+        "remote_experts": 2,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "loads": 0,
+          "load_errors": 0,
+          "evictions": 0,
+          "busy": 0,
+          "bytes_read": 0,
+          "resident_bytes": 0,
+          "peak_payload_bytes": 0
+        },
+        "output": [
+          -0.06668447,
+          -0.058249854,
+          0.04880894,
+          0.04680996,
+          0.05035112,
+          0.025947172,
+          0.00012818631,
+          -0.02094329
+        ]
+      }
+    },
+    {
+      "case": "preferred-dead",
+      "mode": "full",
+      "sample": 5,
+      "cli_wall_us": 4122164.1,
+      "max_abs_error": 0.0,
+      "raw_jsonl": "C:\\Users\\developer\\mesh-moe\\target\\early-discovery-ed4e83904bb445c8b341e44261c9c9be\\preferred-dead-full-5.jsonl",
+      "result": {
+        "command": "dht-infer",
+        "discovery_mode": "full",
+        "request_us": 4095653.6000000006,
+        "iteration": 1,
+        "health_cache": false,
+        "lookup_reused": false,
+        "provider": "12D3KooWBuvB1otFpKLsbmseupuSiZPBGnAPrxJrBFe8JtpNjPxM",
+        "lookup_us": 2050475.9,
+        "lookup_phases": {
+          "setup_us": 4828.4,
+          "providers_us": 2042717,
+          "bindings_us": 2422.5,
+          "shutdown_us": 268.5,
+          "first_provider_us": 3572.6,
+          "provider_tail_us": 2039064.1,
+          "provider_requests": 3,
+          "provider_successes": 2,
+          "provider_failures": 1,
+          "provider_pending": 0,
+          "provider_terminal_event": true,
+          "provider_cap": false,
+          "binding_attempts": [
+            {
+              "elapsed_us": 1541.5,
+              "success": true
+            },
+            {
+              "elapsed_us": 879.6,
+              "success": true
+            }
+          ],
+          "overlapped": false,
+          "metadata_us": 0,
+          "metadata_rounds": 0,
+          "provider_cancelled": false,
+          "providers_seen": 2,
+          "provider_failed": false
+        },
+        "inference_us": 2045142.3000000003,
+        "binding_failures": 0,
+        "binding_lookup_truncated": false,
+        "selection": {
+          "candidates": 2,
+          "untrusted": 0,
+          "expired": 0,
+          "duplicate_endpoints": 0,
+          "invalid_endpoints": 0,
+          "probe_attempts": 2,
+          "probe_failures": 1,
+          "incompatible": 0,
+          "cooldown_skips": 0,
+          "probe_us": 2013547.1999999997,
+          "selection_us": 2013594.5
+        },
+        "remote_experts": 2,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "loads": 0,
+          "load_errors": 0,
+          "evictions": 0,
+          "busy": 0,
+          "bytes_read": 0,
+          "resident_bytes": 0,
+          "peak_payload_bytes": 0
+        },
+        "output": [
+          -0.06668447,
+          -0.058249854,
+          0.04880894,
+          0.04680996,
+          0.05035112,
+          0.025947172,
+          0.00012818631,
+          -0.02094329
+        ]
+      }
+    },
+    {
+      "case": "preferred-dead",
+      "mode": "early",
+      "sample": 5,
+      "cli_wall_us": 2168003.5,
+      "max_abs_error": 0.0,
+      "raw_jsonl": "C:\\Users\\developer\\mesh-moe\\target\\early-discovery-ed4e83904bb445c8b341e44261c9c9be\\preferred-dead-early-5.jsonl",
+      "result": {
+        "command": "dht-infer",
+        "discovery_mode": "early",
+        "request_us": 2123340.7,
+        "iteration": 1,
+        "health_cache": false,
+        "lookup_reused": false,
+        "provider": "12D3KooWBuvB1otFpKLsbmseupuSiZPBGnAPrxJrBFe8JtpNjPxM",
+        "lookup_us": 2061495.5,
+        "lookup_phases": {
+          "setup_us": 5808.5,
+          "providers_us": 2054172.4000000001,
+          "bindings_us": 4726,
+          "shutdown_us": 897.6,
+          "first_provider_us": 7053.099999999999,
+          "provider_tail_us": 2047119.3,
+          "provider_requests": 3,
+          "provider_successes": 2,
+          "provider_failures": 0,
+          "provider_pending": 1,
+          "provider_terminal_event": false,
+          "provider_cap": false,
+          "binding_attempts": [
+            {
+              "elapsed_us": 2290,
+              "success": true
+            },
+            {
+              "elapsed_us": 2436,
+              "success": true
+            }
+          ],
+          "overlapped": true,
+          "metadata_us": 2038187.8000000003,
+          "metadata_rounds": 1,
+          "provider_cancelled": true,
+          "providers_seen": 2,
+          "provider_failed": false
+        },
+        "inference_us": 61784.2,
+        "binding_failures": 0,
+        "binding_lookup_truncated": false,
+        "selection": {
+          "candidates": 2,
+          "untrusted": 0,
+          "expired": 0,
+          "duplicate_endpoints": 0,
+          "invalid_endpoints": 0,
+          "probe_attempts": 2,
+          "probe_failures": 1,
+          "incompatible": 0,
+          "cooldown_skips": 0,
+          "probe_us": 2016362.9000000004,
+          "selection_us": 2016423.3
+        },
+        "remote_experts": 2,
+        "cache": {
+          "hits": 0,
+          "misses": 0,
+          "loads": 0,
+          "load_errors": 0,
+          "evictions": 0,
+          "busy": 0,
+          "bytes_read": 0,
+          "resident_bytes": 0,
+          "peak_payload_bytes": 0
+        },
+        "output": [
+          -0.06668447,
+          -0.058249854,
+          0.04880894,
+          0.04680996,
+          0.05035112,
+          0.025947172,
+          0.00012818631,
+          -0.02094329
+        ]
+      }
+    }
+  ],
+  "common_metric": "request_us: DHT setup through numerical output ready, excluding identity/TLS/runtime/Peer construction; cli_wall_us includes full requester process",
+  "phase_warning": "Early lookup includes metadata selection and early inference_us is execution only; full lookup precedes selection+execution. Do not compare unlike phases or sum overlapping nested timers.",
+  "control_traffic_bytes": null,
+  "rss_bytes": null,
+  "storage_inventory": [
+    {
+      "FriendlyName": "NVMe 2400A NVMe Micron 512GB",
+      "MediaType": "SSD",
+      "BusType": "NVMe"
+    },
+    {
+      "FriendlyName": "KIOXIA-E XCERIA SATA SSD",
+      "MediaType": "SSD",
+      "BusType": "USB"
+    }
+  ]
+}

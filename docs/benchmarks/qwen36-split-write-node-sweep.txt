@@ -1,0 +1,16 @@
+PERF-332, one node's share of the stand-in checkpoint (8 layers of the real widths, vocabulary 4,096), qwen36-node-read --sweep --context N --tokens N+64 --reps 3 --threads 2 --wire-int4,
+pinned to two fast cores of a Windows 11 laptop, the sums silent (nothing sent): time a row by the rows of a pass, after N rows read. Beyond 8,192 rows the attention is split. 2026-12-03.
+
+context 4000
+passes of   1 row(s): 1.719 ms a row; mixer 1.018, experts 0.558, sums' work 0.134
+passes of   2 row(s): 1.265 ms a row; mixer 0.706, experts 0.415, sums' work 0.135
+passes of   4 row(s): 1.029 ms a row; mixer 0.561, experts 0.316, sums' work 0.143
+passes of   8 row(s): 0.953 ms a row; mixer 0.525, experts 0.267, sums' work 0.152
+passes of  16 row(s): 0.879 ms a row; mixer 0.451, experts 0.269, sums' work 0.151
+passes of  32 row(s): 0.856 ms a row; mixer 0.424, experts 0.271, sums' work 0.151
+passes of 128 row(s): 0.841 ms a row; mixer 0.414, experts 0.266, sums' work 0.152
+passes of 512 row(s): 0.883 ms a row; mixer 0.441, experts 0.273, sums' work 0.158
+context 16000
+passes of   1 row(s): 2.547 ms a row; mixer 1.817, experts 0.573, sums' work 0.148
+passes of   2 row(s): 1.750 ms a row; mixer 1.155, experts 0.437, sums' work 0.150
+passes of   4 row(s): 1.587 ms a row; mixer 1.007, experts 0.382, sums' work 0.186

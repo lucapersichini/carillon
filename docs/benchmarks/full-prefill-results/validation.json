@@ -1,0 +1,93 @@
+{
+  "status": "passed_with_declared_full_depth_error_budget",
+  "workspace_tests": 275,
+  "real_model_tests": 98,
+  "text_feature_library_tests": 33,
+  "suites_overlap": true,
+  "new_rust_unit_tests": 0,
+  "offline_python_tests": 2,
+  "checks": [
+    {
+      "check": "format",
+      "exit_code": 0,
+      "seconds": 3.4881299
+    },
+    {
+      "check": "build",
+      "exit_code": 0,
+      "seconds": 5.0868001
+    },
+    {
+      "check": "test",
+      "exit_code": 0,
+      "seconds": 62.5367513
+    },
+    {
+      "check": "clippy",
+      "exit_code": 0,
+      "seconds": 3.3394074
+    },
+    {
+      "check": "real-model-test",
+      "exit_code": 0,
+      "seconds": 9.2942874
+    },
+    {
+      "check": "real-model-clippy",
+      "exit_code": 0,
+      "seconds": 5.1742654
+    },
+    {
+      "check": "text-test",
+      "exit_code": 0,
+      "seconds": 45.988056
+    },
+    {
+      "check": "text-clippy",
+      "exit_code": 0,
+      "seconds": 2.4487271
+    }
+  ],
+  "comparison_command": {
+    "check": "full-depth-one-token-comparison",
+    "exit_code": 0,
+    "seconds": 68.3383002
+  },
+  "regression_command": {
+    "check": "shared-loader-default-regression",
+    "exit_code": 0,
+    "seconds": 14.2071667
+  },
+  "range_tests": {
+    "check": "workspace-offline-range-journal-tests",
+    "exit_code": 0,
+    "seconds": 1.9849651
+  },
+  "offline_replay": {
+    "check": "offline-reference-replay",
+    "exit_code": 0,
+    "seconds": 59.6099614
+  },
+  "corrected_shared_loader_build": {
+    "check": "corrected-clippy-release",
+    "exit_code": 0,
+    "seconds": 22.2224243
+  },
+  "final_example_build": {
+    "check": "full-depth-error-budget-build",
+    "exit_code": 0,
+    "seconds": 21.3066405
+  },
+  "checked_intermediate_values": 32768,
+  "checked_logits": 201216,
+  "expert_invocations": 640,
+  "intermediate_tolerance": "2e-5 + 2e-4*abs(reference)",
+  "full_depth_logit_tolerance": "1e-4 + 2e-4*abs(reference)",
+  "original_final_logit_violations_per_run": 27,
+  "first_greedy_id": 806,
+  "preparation_overlapped_development_checks": true,
+  "final_comparison_overlapped_own_checks": false,
+  "vm_started": false,
+  "cloud_resources": false,
+  "network_runtime_changed": false
+}

@@ -1,0 +1,26 @@
+PERF-346 texts (measured: copies with / without the brake, against the head alone)
+case         measured                     now          no brake           match 8          match 10        start at 3      rest 2 to 32  after a miss: 10  after a miss: 12  after a miss: 16  miss 12, no rest
+records      0.94 / 0.90                0.91x             0.82x             0.92x             1.00x             0.93x             0.92x             0.98x             0.96x             0.96x             0.96x
+table        0.98 / 1.00                0.98x             0.98x             1.00x             1.00x             0.99x             0.98x             1.00x             1.00x             1.00x             1.00x
+cases        0.91 / 0.80                0.94x             0.82x             0.96x             0.97x             0.94x             0.96x             0.97x             0.97x             0.99x             0.97x
+rewrite      1.29 / 1.31                1.29x             1.29x             1.28x             1.27x             1.27x             1.29x             1.29x             1.29x             1.26x             1.29x
+edit         1.15 / 1.13                1.16x             1.14x             1.17x             1.15x             1.17x             1.16x             1.19x             1.17x             1.14x             1.17x
+long16       1.57 / -                   1.49x             1.49x             1.47x             1.46x             1.47x             1.49x             1.51x             1.50x             1.49x             1.50x
+long32       1.38 / -                   1.33x             1.33x             1.31x             1.28x             1.32x             1.33x             1.30x             1.32x             1.30x             1.32x
+
+PERF-344 texts (measured: copies without a brake) and texts made to miss
+case         measured                     now          no brake           match 8          match 10        start at 3      rest 2 to 32  after a miss: 10  after a miss: 12  after a miss: 16  miss 12, no rest
+rewrite-a    1.32                       1.27x             1.27x             1.26x             1.25x             1.26x             1.27x             1.27x             1.27x             1.24x             1.27x
+rewrite-b    1.28                       1.30x             1.30x             1.31x             1.31x             1.31x             1.30x             1.31x             1.31x             1.31x             1.31x
+edit         1.17                       1.19x             1.17x             1.20x             1.18x             1.20x             1.19x             1.22x             1.20x             1.17x             1.20x
+edit-think   1.12                       1.21x             1.21x             1.20x             1.19x             1.19x             1.21x             1.19x             1.18x             1.18x             1.18x
+long         1.13                       1.20x             1.20x             1.19x             1.20x             1.19x             1.20x             1.19x             1.22x             1.17x             1.20x
+explain      0.98                       0.99x             0.99x             1.00x             1.00x             1.00x             0.99x             0.99x             0.99x             0.99x             0.99x
+new          1.01                       0.99x             0.99x             0.99x             1.00x             1.00x             0.99x             0.99x             0.99x             0.99x             0.99x
+commit       1.00                       1.00x             1.00x             1.00x             1.00x             1.00x             1.00x             1.00x             1.00x             1.00x             1.00x
+miss K=7     -                          0.94x             0.68x             1.00x             1.00x             0.97x             0.96x             1.00x             1.00x             1.00x             1.00x
+miss K=8     -                          0.94x             0.69x             1.00x             1.00x             0.89x             0.96x             1.00x             1.00x             1.00x             1.00x
+miss K=9     -                          0.94x             0.77x             0.94x             1.00x             0.93x             0.97x             1.00x             1.00x             1.00x             1.00x
+miss K=10    -                          0.92x             0.84x             0.93x             0.95x             0.94x             0.94x             0.95x             1.00x             1.00x             1.00x
+miss K=12    -                          1.00x             1.00x             0.88x             0.94x             0.78x             1.00x             1.00x             1.00x             1.00x             1.00x
+table rows   -                          0.94x             0.84x             0.94x             1.00x             0.94x             0.98x             1.00x             1.00x             1.00x             1.00x

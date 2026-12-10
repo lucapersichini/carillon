@@ -1,0 +1,170 @@
+PERF-329, 2026-12-03 evening: a long pass read by two lanes against the pass in two parts, one node (qwen36-node-read --lanes: node 0 of 16 of the stand-in, the sums answered with zeros but made on their thread,
+2,048 tokens, 2 computing threads, 12 pairs in turn). One laptop (i7-1355U), other work ran; "affinity" is the logical processors the program was bound to (5: the two fast cores, one thread each; 15: those and a slow one; FFF: any).
+
+== first design: a lane every other part, both lanes at the same stage -- affinity 5 (kept: not better) ==
+rep 0, in two parts: 2048 tokens in 1.96 s alone; mixer 1077 ms, experts 741 ms, exchange 17 ms, total 1963 ms
+rep 0, by lanes: 2048 tokens in 1.86 s alone; mixer 611 ms, experts 658 ms, exchange 39 ms, total 1854 ms
+rep 1, by lanes: 2048 tokens in 1.82 s alone; mixer 610 ms, experts 642 ms, exchange 35 ms, total 1820 ms
+rep 1, in two parts: 2048 tokens in 1.93 s alone; mixer 1035 ms, experts 712 ms, exchange 25 ms, total 1924 ms
+rep 2, in two parts: 2048 tokens in 2.92 s alone; mixer 1506 ms, experts 1149 ms, exchange 21 ms, total 2917 ms
+rep 2, by lanes: 2048 tokens in 3.60 s alone; mixer 1225 ms, experts 1153 ms, exchange 70 ms, total 3600 ms
+rep 3, by lanes: 2048 tokens in 2.78 s alone; mixer 959 ms, experts 912 ms, exchange 60 ms, total 2779 ms
+rep 3, in two parts: 2048 tokens in 2.98 s alone; mixer 1600 ms, experts 1147 ms, exchange 21 ms, total 2981 ms
+rep 4, in two parts: 2048 tokens in 2.93 s alone; mixer 1549 ms, experts 1113 ms, exchange 12 ms, total 2929 ms
+rep 4, by lanes: 2048 tokens in 3.75 s alone; mixer 1255 ms, experts 1328 ms, exchange 54 ms, total 3745 ms
+rep 5, by lanes: 2048 tokens in 3.21 s alone; mixer 1019 ms, experts 1189 ms, exchange 78 ms, total 3208 ms
+rep 5, in two parts: 2048 tokens in 3.00 s alone; mixer 1634 ms, experts 1157 ms, exchange 23 ms, total 3002 ms
+rep 6, in two parts: 2048 tokens in 3.34 s alone; mixer 1850 ms, experts 1252 ms, exchange 14 ms, total 3337 ms
+rep 6, by lanes: 2048 tokens in 2.93 s alone; mixer 1041 ms, experts 952 ms, exchange 64 ms, total 2923 ms
+rep 7, by lanes: 2048 tokens in 2.65 s alone; mixer 899 ms, experts 870 ms, exchange 57 ms, total 2649 ms
+rep 7, in two parts: 2048 tokens in 3.96 s alone; mixer 2071 ms, experts 1505 ms, exchange 25 ms, total 3952 ms
+rep 8, in two parts: 2048 tokens in 2.76 s alone; mixer 1479 ms, experts 1087 ms, exchange 22 ms, total 2755 ms
+rep 8, by lanes: 2048 tokens in 3.00 s alone; mixer 969 ms, experts 1063 ms, exchange 25 ms, total 2998 ms
+rep 9, by lanes: 2048 tokens in 2.65 s alone; mixer 940 ms, experts 886 ms, exchange 57 ms, total 2648 ms
+rep 9, in two parts: 2048 tokens in 2.71 s alone; mixer 1422 ms, experts 1062 ms, exchange 24 ms, total 2709 ms
+rep 10, in two parts: 2048 tokens in 3.04 s alone; mixer 1675 ms, experts 1116 ms, exchange 29 ms, total 3042 ms
+rep 10, by lanes: 2048 tokens in 2.68 s alone; mixer 890 ms, experts 919 ms, exchange 66 ms, total 2673 ms
+rep 11, by lanes: 2048 tokens in 2.54 s alone; mixer 866 ms, experts 850 ms, exchange 47 ms, total 2541 ms
+rep 11, in two parts: 2048 tokens in 2.52 s alone; mixer 1410 ms, experts 952 ms, exchange 20 ms, total 2516 ms
+in two parts: best 1.93 s, middle 2.93 s
+by lanes: best 1.82 s, middle 2.78 s
+
+== first design, affinity 15 ==
+rep 0, in two parts: 2048 tokens in 2.83 s alone; mixer 1600 ms, experts 1070 ms, exchange 22 ms, total 2831 ms
+rep 0, by lanes: 2048 tokens in 3.09 s alone; mixer 1121 ms, experts 1031 ms, exchange 118 ms, total 3089 ms
+rep 1, by lanes: 2048 tokens in 3.17 s alone; mixer 1135 ms, experts 1063 ms, exchange 101 ms, total 3167 ms
+rep 1, in two parts: 2048 tokens in 2.69 s alone; mixer 1462 ms, experts 1052 ms, exchange 42 ms, total 2689 ms
+rep 2, in two parts: 2048 tokens in 2.78 s alone; mixer 1548 ms, experts 1067 ms, exchange 29 ms, total 2780 ms
+rep 2, by lanes: 2048 tokens in 2.88 s alone; mixer 1058 ms, experts 942 ms, exchange 167 ms, total 2878 ms
+rep 3, by lanes: 2048 tokens in 3.47 s alone; mixer 1332 ms, experts 1115 ms, exchange 154 ms, total 3465 ms
+rep 3, in two parts: 2048 tokens in 3.65 s alone; mixer 1983 ms, experts 1403 ms, exchange 48 ms, total 3644 ms
+rep 4, in two parts: 2048 tokens in 3.13 s alone; mixer 1772 ms, experts 1182 ms, exchange 26 ms, total 3129 ms
+rep 4, by lanes: 2048 tokens in 2.86 s alone; mixer 1148 ms, experts 892 ms, exchange 144 ms, total 2856 ms
+rep 5, by lanes: 2048 tokens in 2.48 s alone; mixer 931 ms, experts 862 ms, exchange 138 ms, total 2480 ms
+rep 5, in two parts: 2048 tokens in 2.78 s alone; mixer 1540 ms, experts 1081 ms, exchange 28 ms, total 2783 ms
+rep 6, in two parts: 2048 tokens in 2.79 s alone; mixer 1595 ms, experts 1040 ms, exchange 26 ms, total 2787 ms
+rep 6, by lanes: 2048 tokens in 3.41 s alone; mixer 1212 ms, experts 1180 ms, exchange 85 ms, total 3404 ms
+rep 7, by lanes: 2048 tokens in 2.84 s alone; mixer 1095 ms, experts 879 ms, exchange 141 ms, total 2837 ms
+rep 7, in two parts: 2048 tokens in 2.76 s alone; mixer 1512 ms, experts 1089 ms, exchange 20 ms, total 2755 ms
+rep 8, in two parts: 2048 tokens in 2.75 s alone; mixer 1577 ms, experts 1019 ms, exchange 26 ms, total 2745 ms
+rep 8, by lanes: 2048 tokens in 2.48 s alone; mixer 958 ms, experts 828 ms, exchange 119 ms, total 2478 ms
+rep 9, by lanes: 2048 tokens in 2.72 s alone; mixer 981 ms, experts 928 ms, exchange 137 ms, total 2714 ms
+rep 9, in two parts: 2048 tokens in 3.32 s alone; mixer 1894 ms, experts 1253 ms, exchange 29 ms, total 3320 ms
+rep 10, in two parts: 2048 tokens in 2.83 s alone; mixer 1553 ms, experts 1101 ms, exchange 26 ms, total 2824 ms
+rep 10, by lanes: 2048 tokens in 2.66 s alone; mixer 1005 ms, experts 875 ms, exchange 134 ms, total 2656 ms
+rep 11, by lanes: 2048 tokens in 3.04 s alone; mixer 1108 ms, experts 975 ms, exchange 185 ms, total 3038 ms
+rep 11, in two parts: 2048 tokens in 2.62 s alone; mixer 1392 ms, experts 1055 ms, exchange 43 ms, total 2613 ms
+in two parts: best 2.62 s, middle 2.79 s
+by lanes: best 2.48 s, middle 2.88 s
+
+== first design, any processor ==
+rep 0, in two parts: 2048 tokens in 4.35 s alone; mixer 2437 ms, experts 1716 ms, exchange 45 ms, total 4351 ms
+rep 0, by lanes: 2048 tokens in 4.47 s alone; mixer 1806 ms, experts 1364 ms, exchange 158 ms, total 4465 ms
+rep 1, by lanes: 2048 tokens in 4.29 s alone; mixer 1663 ms, experts 1322 ms, exchange 175 ms, total 4287 ms
+rep 1, in two parts: 2048 tokens in 4.47 s alone; mixer 2568 ms, experts 1674 ms, exchange 49 ms, total 4464 ms
+rep 2, in two parts: 2048 tokens in 4.77 s alone; mixer 2739 ms, experts 1812 ms, exchange 49 ms, total 4769 ms
+rep 2, by lanes: 2048 tokens in 4.85 s alone; mixer 1855 ms, experts 1605 ms, exchange 148 ms, total 4848 ms
+rep 3, by lanes: 2048 tokens in 5.24 s alone; mixer 2047 ms, experts 1604 ms, exchange 311 ms, total 5239 ms
+rep 3, in two parts: 2048 tokens in 5.06 s alone; mixer 2887 ms, experts 1936 ms, exchange 46 ms, total 5056 ms
+rep 4, in two parts: 2048 tokens in 4.21 s alone; mixer 2429 ms, experts 1568 ms, exchange 48 ms, total 4209 ms
+rep 4, by lanes: 2048 tokens in 4.29 s alone; mixer 1718 ms, experts 1375 ms, exchange 134 ms, total 4287 ms
+rep 5, by lanes: 2048 tokens in 4.54 s alone; mixer 1828 ms, experts 1415 ms, exchange 175 ms, total 4538 ms
+rep 5, in two parts: 2048 tokens in 3.90 s alone; mixer 2241 ms, experts 1468 ms, exchange 38 ms, total 3893 ms
+rep 6, in two parts: 2048 tokens in 3.80 s alone; mixer 2174 ms, experts 1443 ms, exchange 34 ms, total 3801 ms
+rep 6, by lanes: 2048 tokens in 3.56 s alone; mixer 1279 ms, experts 1141 ms, exchange 178 ms, total 3559 ms
+rep 7, by lanes: 2048 tokens in 3.70 s alone; mixer 1470 ms, experts 1087 ms, exchange 204 ms, total 3701 ms
+rep 7, in two parts: 2048 tokens in 3.88 s alone; mixer 2255 ms, experts 1439 ms, exchange 30 ms, total 3878 ms
+rep 8, in two parts: 2048 tokens in 3.47 s alone; mixer 1929 ms, experts 1354 ms, exchange 43 ms, total 3468 ms
+rep 8, by lanes: 2048 tokens in 3.64 s alone; mixer 1466 ms, experts 1111 ms, exchange 165 ms, total 3636 ms
+rep 9, by lanes: 2048 tokens in 4.03 s alone; mixer 1543 ms, experts 1254 ms, exchange 210 ms, total 4027 ms
+rep 9, in two parts: 2048 tokens in 4.05 s alone; mixer 2327 ms, experts 1523 ms, exchange 38 ms, total 4042 ms
+rep 10, in two parts: 2048 tokens in 3.67 s alone; mixer 2006 ms, experts 1475 ms, exchange 38 ms, total 3667 ms
+rep 10, by lanes: 2048 tokens in 4.79 s alone; mixer 1903 ms, experts 1546 ms, exchange 130 ms, total 4791 ms
+rep 11, by lanes: 2048 tokens in 4.79 s alone; mixer 1910 ms, experts 1512 ms, exchange 154 ms, total 4787 ms
+rep 11, in two parts: 2048 tokens in 4.39 s alone; mixer 2534 ms, experts 1638 ms, exchange 48 ms, total 4385 ms
+in two parts: best 3.47 s, middle 4.21 s
+by lanes: best 3.56 s, middle 4.47 s
+
+== built: each lane a run of the parts, the second a stage behind -- affinity 5 ==
+rep 0, in two parts: 2048 tokens in 2.93 s alone; mixer 1656 ms, experts 1052 ms, exchange 12 ms, total 2928 ms
+rep 0, by lanes: 2048 tokens in 2.43 s alone; mixer 965 ms, experts 899 ms, exchange 178 ms, total 2423 ms
+rep 1, by lanes: 2048 tokens in 2.32 s alone; mixer 963 ms, experts 856 ms, exchange 159 ms, total 2320 ms
+rep 1, in two parts: 2048 tokens in 2.83 s alone; mixer 1544 ms, experts 1072 ms, exchange 20 ms, total 2831 ms
+rep 2, in two parts: 2048 tokens in 2.68 s alone; mixer 1515 ms, experts 991 ms, exchange 31 ms, total 2679 ms
+rep 2, by lanes: 2048 tokens in 2.46 s alone; mixer 989 ms, experts 947 ms, exchange 150 ms, total 2456 ms
+rep 3, by lanes: 2048 tokens in 2.53 s alone; mixer 1020 ms, experts 948 ms, exchange 189 ms, total 2523 ms
+rep 3, in two parts: 2048 tokens in 2.72 s alone; mixer 1524 ms, experts 1023 ms, exchange 22 ms, total 2714 ms
+rep 4, in two parts: 2048 tokens in 2.83 s alone; mixer 1549 ms, experts 1067 ms, exchange 36 ms, total 2829 ms
+rep 4, by lanes: 2048 tokens in 2.49 s alone; mixer 1017 ms, experts 921 ms, exchange 218 ms, total 2491 ms
+rep 5, by lanes: 2048 tokens in 2.51 s alone; mixer 1045 ms, experts 911 ms, exchange 172 ms, total 2510 ms
+rep 5, in two parts: 2048 tokens in 2.75 s alone; mixer 1472 ms, experts 1036 ms, exchange 22 ms, total 2750 ms
+rep 6, in two parts: 2048 tokens in 2.78 s alone; mixer 1518 ms, experts 1063 ms, exchange 21 ms, total 2774 ms
+rep 6, by lanes: 2048 tokens in 2.60 s alone; mixer 1055 ms, experts 942 ms, exchange 255 ms, total 2597 ms
+rep 7, by lanes: 2048 tokens in 2.49 s alone; mixer 1024 ms, experts 899 ms, exchange 195 ms, total 2483 ms
+rep 7, in two parts: 2048 tokens in 2.84 s alone; mixer 1521 ms, experts 1061 ms, exchange 21 ms, total 2839 ms
+rep 8, in two parts: 2048 tokens in 2.75 s alone; mixer 1470 ms, experts 1087 ms, exchange 18 ms, total 2746 ms
+rep 8, by lanes: 2048 tokens in 2.45 s alone; mixer 933 ms, experts 933 ms, exchange 185 ms, total 2448 ms
+rep 9, by lanes: 2048 tokens in 2.53 s alone; mixer 1073 ms, experts 893 ms, exchange 196 ms, total 2532 ms
+rep 9, in two parts: 2048 tokens in 2.78 s alone; mixer 1565 ms, experts 1032 ms, exchange 20 ms, total 2783 ms
+rep 10, in two parts: 2048 tokens in 2.79 s alone; mixer 1496 ms, experts 1065 ms, exchange 30 ms, total 2786 ms
+rep 10, by lanes: 2048 tokens in 2.44 s alone; mixer 1016 ms, experts 857 ms, exchange 185 ms, total 2434 ms
+rep 11, by lanes: 2048 tokens in 2.46 s alone; mixer 987 ms, experts 946 ms, exchange 165 ms, total 2461 ms
+rep 11, in two parts: 2048 tokens in 2.69 s alone; mixer 1490 ms, experts 1018 ms, exchange 23 ms, total 2683 ms
+in two parts: best 2.68 s, middle 2.78 s
+by lanes: best 2.32 s, middle 2.49 s
+
+== built, affinity 15 ==
+rep 0, in two parts: 2048 tokens in 2.95 s alone; mixer 1662 ms, experts 1103 ms, exchange 25 ms, total 2945 ms
+rep 0, by lanes: 2048 tokens in 2.65 s alone; mixer 1102 ms, experts 962 ms, exchange 256 ms, total 2643 ms
+rep 1, by lanes: 2048 tokens in 2.53 s alone; mixer 1110 ms, experts 882 ms, exchange 234 ms, total 2524 ms
+rep 1, in two parts: 2048 tokens in 3.19 s alone; mixer 1742 ms, experts 1232 ms, exchange 36 ms, total 3186 ms
+rep 2, in two parts: 2048 tokens in 3.18 s alone; mixer 1722 ms, experts 1258 ms, exchange 21 ms, total 3177 ms
+rep 2, by lanes: 2048 tokens in 2.56 s alone; mixer 1080 ms, experts 938 ms, exchange 242 ms, total 2560 ms
+rep 3, by lanes: 2048 tokens in 2.85 s alone; mixer 1194 ms, experts 1047 ms, exchange 352 ms, total 2843 ms
+rep 3, in two parts: 2048 tokens in 2.78 s alone; mixer 1526 ms, experts 1091 ms, exchange 17 ms, total 2779 ms
+rep 4, in two parts: 2048 tokens in 2.79 s alone; mixer 1523 ms, experts 1062 ms, exchange 11 ms, total 2789 ms
+rep 4, by lanes: 2048 tokens in 2.46 s alone; mixer 1033 ms, experts 891 ms, exchange 211 ms, total 2454 ms
+rep 5, by lanes: 2048 tokens in 2.61 s alone; mixer 1097 ms, experts 1000 ms, exchange 214 ms, total 2610 ms
+rep 5, in two parts: 2048 tokens in 2.61 s alone; mixer 1451 ms, experts 988 ms, exchange 27 ms, total 2606 ms
+rep 6, in two parts: 2048 tokens in 2.78 s alone; mixer 1569 ms, experts 1045 ms, exchange 34 ms, total 2781 ms
+rep 6, by lanes: 2048 tokens in 2.47 s alone; mixer 1049 ms, experts 920 ms, exchange 218 ms, total 2472 ms
+rep 7, by lanes: 2048 tokens in 2.57 s alone; mixer 1115 ms, experts 987 ms, exchange 234 ms, total 2565 ms
+rep 7, in two parts: 2048 tokens in 2.89 s alone; mixer 1623 ms, experts 1090 ms, exchange 21 ms, total 2885 ms
+rep 8, in two parts: 2048 tokens in 2.94 s alone; mixer 1650 ms, experts 1115 ms, exchange 22 ms, total 2938 ms
+rep 8, by lanes: 2048 tokens in 2.80 s alone; mixer 1073 ms, experts 1149 ms, exchange 306 ms, total 2791 ms
+rep 9, by lanes: 2048 tokens in 3.21 s alone; mixer 1347 ms, experts 1071 ms, exchange 469 ms, total 3203 ms
+rep 9, in two parts: 2048 tokens in 3.12 s alone; mixer 1711 ms, experts 1230 ms, exchange 26 ms, total 3118 ms
+rep 10, in two parts: 2048 tokens in 2.83 s alone; mixer 1570 ms, experts 1075 ms, exchange 49 ms, total 2827 ms
+rep 10, by lanes: 2048 tokens in 2.37 s alone; mixer 1002 ms, experts 908 ms, exchange 208 ms, total 2371 ms
+rep 11, by lanes: 2048 tokens in 2.68 s alone; mixer 1085 ms, experts 983 ms, exchange 310 ms, total 2679 ms
+rep 11, in two parts: 2048 tokens in 3.32 s alone; mixer 1898 ms, experts 1249 ms, exchange 24 ms, total 3320 ms
+in two parts: best 2.61 s, middle 2.94 s
+by lanes: best 2.37 s, middle 2.61 s
+
+== built, any processor ==
+rep 0, in two parts: 2048 tokens in 4.35 s alone; mixer 2566 ms, experts 1580 ms, exchange 41 ms, total 4345 ms
+rep 0, by lanes: 2048 tokens in 4.43 s alone; mixer 2042 ms, experts 1578 ms, exchange 349 ms, total 4431 ms
+rep 1, by lanes: 2048 tokens in 3.82 s alone; mixer 1819 ms, experts 1297 ms, exchange 354 ms, total 3817 ms
+rep 1, in two parts: 2048 tokens in 4.88 s alone; mixer 2803 ms, experts 1839 ms, exchange 58 ms, total 4880 ms
+rep 2, in two parts: 2048 tokens in 4.03 s alone; mixer 2371 ms, experts 1444 ms, exchange 48 ms, total 4031 ms
+rep 2, by lanes: 2048 tokens in 4.00 s alone; mixer 1822 ms, experts 1472 ms, exchange 346 ms, total 3998 ms
+rep 3, by lanes: 2048 tokens in 4.26 s alone; mixer 2004 ms, experts 1439 ms, exchange 365 ms, total 4262 ms
+rep 3, in two parts: 2048 tokens in 4.39 s alone; mixer 2523 ms, experts 1651 ms, exchange 42 ms, total 4385 ms
+rep 4, in two parts: 2048 tokens in 4.27 s alone; mixer 2388 ms, experts 1656 ms, exchange 48 ms, total 4266 ms
+rep 4, by lanes: 2048 tokens in 4.12 s alone; mixer 1929 ms, experts 1465 ms, exchange 340 ms, total 4113 ms
+rep 5, by lanes: 2048 tokens in 4.22 s alone; mixer 1895 ms, experts 1513 ms, exchange 358 ms, total 4222 ms
+rep 5, in two parts: 2048 tokens in 4.54 s alone; mixer 2623 ms, experts 1707 ms, exchange 38 ms, total 4535 ms
+rep 6, in two parts: 2048 tokens in 4.69 s alone; mixer 2644 ms, experts 1827 ms, exchange 44 ms, total 4689 ms
+rep 6, by lanes: 2048 tokens in 4.35 s alone; mixer 1911 ms, experts 1570 ms, exchange 374 ms, total 4343 ms
+rep 7, by lanes: 2048 tokens in 4.59 s alone; mixer 2120 ms, experts 1702 ms, exchange 314 ms, total 4583 ms
+rep 7, in two parts: 2048 tokens in 3.94 s alone; mixer 2218 ms, experts 1518 ms, exchange 45 ms, total 3941 ms
+rep 8, in two parts: 2048 tokens in 3.02 s alone; mixer 1683 ms, experts 1199 ms, exchange 20 ms, total 3017 ms
+rep 8, by lanes: 2048 tokens in 2.50 s alone; mixer 1206 ms, experts 960 ms, exchange 141 ms, total 2501 ms
+rep 9, by lanes: 2048 tokens in 3.29 s alone; mixer 1511 ms, experts 1283 ms, exchange 188 ms, total 3286 ms
+rep 9, in two parts: 2048 tokens in 3.35 s alone; mixer 1956 ms, experts 1245 ms, exchange 20 ms, total 3349 ms
+rep 10, in two parts: 2048 tokens in 3.22 s alone; mixer 1810 ms, experts 1264 ms, exchange 28 ms, total 3221 ms
+rep 10, by lanes: 2048 tokens in 2.74 s alone; mixer 1207 ms, experts 1021 ms, exchange 253 ms, total 2734 ms
+rep 11, by lanes: 2048 tokens in 3.36 s alone; mixer 1595 ms, experts 1299 ms, exchange 185 ms, total 3362 ms
+rep 11, in two parts: 2048 tokens in 3.57 s alone; mixer 1974 ms, experts 1430 ms, exchange 29 ms, total 3569 ms
+in two parts: best 3.02 s, middle 4.27 s
+by lanes: best 2.50 s, middle 4.12 s

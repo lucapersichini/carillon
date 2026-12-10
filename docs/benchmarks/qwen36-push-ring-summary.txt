@@ -1,0 +1,60 @@
+16 nodes
+nodes disagree: none
+one user, chat: all ways the same tokens: True
+u1-old-a   1 user    70.8 tok/s | pass  39.0 ms mixer  14.1 experts  14.8 exchange   7.8
+u1-new-a   1 user    68.1 tok/s | pass  40.7 ms mixer  14.1 experts  15.1 exchange   9.3
+u1-hot-a   1 user    77.4 tok/s | pass  35.1 ms mixer  13.0 experts  11.8 exchange   8.1
+u1-code-a  1 user    66.2 tok/s | pass  30.0 ms mixer   9.8 experts   8.5 exchange   9.8
+u1-hot-b   1 user    81.2 tok/s | pass  33.3 ms mixer  13.8 experts  12.6 exchange   4.7
+u1-new-b   1 user    78.7 tok/s | pass  34.6 ms mixer  13.6 experts  12.4 exchange   6.5
+u1-old-b   1 user    73.1 tok/s | pass  37.9 ms mixer  13.5 experts  12.4 exchange   9.7
+u8-old-a    8 users together   97.8 each  12.2 | pass   85.5 ms mixer  30.7 experts  24.2 waiting  14.8 head  3.3 kept  7.7 | experts over nodes 23.8/24.8/25.8 | every user as in the first way: True
+u8-new-a    8 users together  127.9 each  16.0 | pass   66.2 ms mixer  26.9 experts  23.6 waiting   7.6 head  3.2 kept  0.1 | experts over nodes 23.6/24.8/25.8 | every user as in the first way: True
+u8-hot-a    8 users together  126.8 each  15.8 | pass   66.8 ms mixer  27.4 experts  24.8 waiting   6.7 head  3.2 kept  0.1 | experts over nodes 23.9/25.3/25.9 | every user as in the first way: True
+u8-p2-a     8 users together   99.2 each  12.4 | pass   84.3 ms mixer  20.1 experts  27.6 waiting  25.2 head  3.3 kept  0.1 | experts over nodes 26.5/27.2/28.2 | every user as in the first way: True
+u8-p2s-a    8 users together   96.0 each  12.0 | pass   86.9 ms mixer  24.3 experts  30.7 waiting  20.2 head  3.3 kept  0.1 | experts over nodes 29.0/32.0/35.5 | 0 of 8 users the same stream as without shares
+u8-p2sh-a   8 users together  103.5 each  12.9 | pass   80.9 ms mixer  24.8 experts  31.6 waiting  13.7 head  3.3 kept  0.1 | experts over nodes 29.6/32.2/33.7 | 0 of 8 users the same stream as without shares
+u8-p1s-a    8 users together   98.9 each  12.4 | pass   84.5 ms mixer  17.3 experts  19.8 waiting  39.6 head  3.3 kept  0.1 | experts over nodes 18.6/19.3/20.8 | 0 of 8 users the same stream as without shares
+u8-p1s-b    8 users together  100.9 each  12.6 | pass   82.9 ms mixer  17.3 experts  19.6 waiting  38.1 head  3.3 kept  0.1 | experts over nodes 18.6/18.9/19.6 | 0 of 8 users the same stream as without shares
+u8-p2sh-b   8 users together   97.8 each  12.2 | pass   85.4 ms mixer  25.3 experts  33.7 waiting  15.4 head  3.3 kept  0.1 | experts over nodes 28.9/32.3/37.8 | 0 of 8 users the same stream as without shares
+u8-p2s-b    8 users together  106.0 each  13.3 | pass   79.0 ms mixer  23.7 experts  30.9 waiting  12.6 head  3.3 kept  0.1 | experts over nodes 28.8/31.0/31.8 | 0 of 8 users the same stream as without shares
+u8-p2-b     8 users together   98.9 each  12.4 | pass   84.5 ms mixer  20.8 experts  28.7 waiting  23.1 head  3.2 kept  0.1 | experts over nodes 28.1/28.7/29.3 | every user as in the first way: True
+u8-hot-b    8 users together  123.3 each  15.4 | pass   68.6 ms mixer  28.7 experts  25.7 waiting   6.2 head  3.4 kept  0.1 | experts over nodes 24.7/26.0/26.9 | every user as in the first way: True
+u8-new-b    8 users together  124.0 each  15.5 | pass   68.2 ms mixer  29.6 experts  25.0 waiting   5.4 head  3.3 kept  0.1 | experts over nodes 23.9/25.0/25.7 | every user as in the first way: True
+u8-old-b    8 users together   98.6 each  12.3 | pass   84.9 ms mixer  32.0 experts  25.2 waiting  14.3 head  3.3 kept  5.3 | experts over nodes 24.5/25.3/27.6 | every user as in the first way: True
+u4-new-a    4 users together  108.3 each  27.1 | pass   38.8 ms mixer  15.5 experts  13.6 waiting   5.5 head  1.7 kept  0.0 | experts over nodes 13.3/13.7/16.9 | every user as in the first way: True
+u4-hot-a    4 users together  105.4 each  26.3 | pass   39.8 ms mixer  16.0 experts  14.2 waiting   5.4 head  1.6 kept  0.0 | experts over nodes 13.6/13.9/15.1 | every user as in the first way: True
+u4-p2s-a    4 users together   97.6 each  24.4 | pass   42.8 ms mixer  10.1 experts  14.8 waiting  13.8 head  1.6 kept  0.0 | experts over nodes 14.5/14.8/16.6 | 0 of 4 users the same stream as without shares
+u4-p1s-a    4 users together   71.3 each  17.8 | pass   57.9 ms mixer  10.6 experts  13.6 waiting  28.4 head  1.6 kept  0.0 | experts over nodes 13.0/13.2/13.6 | 0 of 4 users the same stream as without shares
+u4-p1s-b    4 users together   66.0 each  16.5 | pass   62.4 ms mixer  10.7 experts  14.0 waiting  32.4 head  1.6 kept  0.0 | experts over nodes 13.0/13.6/16.7 | 0 of 4 users the same stream as without shares
+u4-p2s-b    4 users together   91.8 each  23.0 | pass   45.3 ms mixer  11.2 experts  16.3 waiting  13.9 head  1.6 kept  0.0 | experts over nodes 14.7/15.6/16.3 | 0 of 4 users the same stream as without shares
+u4-hot-b    4 users together   97.1 each  24.3 | pass   43.1 ms mixer  16.9 experts  14.4 waiting   7.6 head  1.7 kept  0.0 | experts over nodes 13.6/13.9/17.0 | every user as in the first way: True
+u4-new-b    4 users together  108.4 each  27.1 | pass   38.8 ms mixer  16.2 experts  14.7 waiting   3.7 head  1.7 kept  0.0 | experts over nodes 13.7/13.9/14.7 | every user as in the first way: True
+u16-new-a  16 users together  125.7 each   7.9 | pass  132.9 ms mixer  58.3 experts  54.1 waiting   7.6 head  4.7 kept  0.2 | experts over nodes 52.1/53.6/54.7 | every user as in the first way: True
+u16-p2s-a  16 users together  146.5 each   9.2 | pass  114.3 ms mixer  42.6 experts  51.6 waiting   8.2 head  4.8 kept  0.2 | experts over nodes 48.6/50.6/51.6 | 0 of 16 users the same stream as without shares
+u16-p4s-a  16 users together  102.7 each   6.4 | pass  161.0 ms mixer  53.7 experts  61.4 waiting  25.4 head  4.8 kept  0.2 | experts over nodes 56.1/60.5/67.9 | 0 of 16 users the same stream as without shares
+u16-p4s-b  16 users together  102.5 each   6.4 | pass  161.2 ms mixer  57.8 experts  66.7 waiting  16.4 head  4.8 kept  0.2 | experts over nodes 54.0/63.2/66.7 | 0 of 16 users the same stream as without shares
+u16-p2s-b  16 users together  147.2 each   9.2 | pass  113.8 ms mixer  42.1 experts  51.6 waiting   8.1 head  4.8 kept  0.2 | experts over nodes 48.3/50.2/51.6 | 0 of 16 users the same stream as without shares
+u16-new-b  16 users together  130.9 each   8.2 | pass  127.7 ms mixer  53.8 experts  51.7 waiting   9.5 head  4.8 kept  0.2 | experts over nodes 50.8/51.7/53.6 | every user as in the first way: True
+8 users: user 0 as the chat alone True, user 1 as the code alone True
+4 users: user 0 as the chat alone True, user 1 as the code alone True
+16 users: user 0 as the chat alone True, user 1 as the code alone True
+
+mean of the two runs of each way:
+   8 users old   together   98.2 tok/s, each  12.3  (97.8, 98.6) | pass   85.2 mixer  31.4 experts  24.7 waiting  14.6
+   8 users new   together  126.0 tok/s, each  15.7  (127.9, 124.0) | pass   67.2 mixer  28.3 experts  24.3 waiting   6.5
+   8 users hot   together  125.0 tok/s, each  15.6  (126.8, 123.3) | pass   67.7 mixer  28.0 experts  25.2 waiting   6.4
+   8 users p2    together   99.0 tok/s, each  12.4  (99.2, 98.9) | pass   84.4 mixer  20.5 experts  28.1 waiting  24.2
+   8 users p2s   together  101.0 tok/s, each  12.6  (96.0, 106.0) | pass   83.0 mixer  24.0 experts  30.8 waiting  16.4
+   8 users p2sh  together  100.6 tok/s, each  12.6  (103.5, 97.8) | pass   83.1 mixer  25.1 experts  32.7 waiting  14.6
+   8 users p1s   together   99.9 tok/s, each  12.5  (98.9, 100.9) | pass   83.7 mixer  17.3 experts  19.7 waiting  38.9
+   4 users new   together  108.3 tok/s, each  27.1  (108.3, 108.4) | pass   38.8 mixer  15.8 experts  14.1 waiting   4.6
+   4 users hot   together  101.2 tok/s, each  25.3  (105.4, 97.1) | pass   41.5 mixer  16.5 experts  14.3 waiting   6.5
+   4 users p2s   together   94.7 tok/s, each  23.7  (97.6, 91.8) | pass   44.1 mixer  10.7 experts  15.5 waiting  13.8
+   4 users p1s   together   68.7 tok/s, each  17.2  (71.3, 66.0) | pass   60.1 mixer  10.7 experts  13.8 waiting  30.4
+  16 users new   together  128.3 tok/s, each   8.0  (125.7, 130.9) | pass  130.3 mixer  56.0 experts  52.9 waiting   8.5
+  16 users p2s   together  146.9 tok/s, each   9.2  (146.5, 147.2) | pass  114.1 mixer  42.4 experts  51.6 waiting   8.2
+  16 users p4s   together  102.6 tok/s, each   6.4  (102.7, 102.5) | pass  161.1 mixer  55.7 experts  64.0 waiting  20.9
+   1 user  old     72.0 tok/s (70.8, 73.1)
+   1 user  new     73.4 tok/s (68.1, 78.7)
+   1 user  hot     79.3 tok/s (77.4, 81.2)

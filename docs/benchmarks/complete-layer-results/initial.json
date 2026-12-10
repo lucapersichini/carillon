@@ -1,0 +1,93 @@
+{
+  "execution_dtype": "F32",
+  "initialization_ms": 171.7631,
+  "samples": [
+    {
+      "modes": [
+        {
+          "cache_initialization_ms": 0.0,
+          "cache_payload_bytes": 0,
+          "calls": 40,
+          "comparison": {
+            "max_abs_error": 4.76837158203125e-07,
+            "values": 10240
+          },
+          "mode": "full",
+          "wall_ms": 3127.8923,
+          "workspace_bound_bytes": 427156
+        },
+        {
+          "cache_initialization_ms": 0.0987,
+          "cache_payload_bytes": 81920,
+          "calls": 40,
+          "comparison": {
+            "max_abs_error": 4.76837158203125e-07,
+            "values": 10240
+          },
+          "mode": "tokenwise",
+          "wall_ms": 3232.5852,
+          "workspace_bound_bytes": 99476
+        },
+        {
+          "cache_initialization_ms": 0.061500000000000006,
+          "cache_payload_bytes": 81920,
+          "calls": 40,
+          "comparison": {
+            "max_abs_error": 4.76837158203125e-07,
+            "values": 10240
+          },
+          "mode": "mixed",
+          "wall_ms": 2806.069,
+          "workspace_bound_bytes": 181384
+        }
+      ],
+      "name": "text-a",
+      "tokens": 5
+    },
+    {
+      "modes": [
+        {
+          "cache_initialization_ms": 0.0,
+          "cache_payload_bytes": 0,
+          "calls": 64,
+          "comparison": {
+            "max_abs_error": 3.2782554626464844e-07,
+            "values": 16384
+          },
+          "mode": "full",
+          "wall_ms": 4215.325,
+          "workspace_bound_bytes": 672928
+        },
+        {
+          "cache_initialization_ms": 0.0838,
+          "cache_payload_bytes": 131072,
+          "calls": 64,
+          "comparison": {
+            "max_abs_error": 3.2782554626464844e-07,
+            "values": 16384
+          },
+          "mode": "tokenwise",
+          "wall_ms": 3536.6991,
+          "workspace_bound_bytes": 99488
+        },
+        {
+          "cache_initialization_ms": 0.08310000000000001,
+          "cache_payload_bytes": 131072,
+          "calls": 64,
+          "comparison": {
+            "max_abs_error": 3.2782554626464844e-07,
+            "values": 16384
+          },
+          "mode": "mixed",
+          "wall_ms": 2831.9559,
+          "workspace_bound_bytes": 181384
+        }
+      ],
+      "name": "text-b",
+      "tokens": 8
+    }
+  ],
+  "schema": "complete-layer-check-v1",
+  "scope": "first complete decoder layer, all supplied tokens; no generation",
+  "source_dtype": "BF16"
+}

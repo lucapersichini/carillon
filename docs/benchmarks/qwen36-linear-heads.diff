@@ -1,0 +1,167 @@
+diff --git a/crates/mesh-engine/src/qwen36.rs b/crates/mesh-engine/src/qwen36.rs
+index ae6d306..76ad93f 100644
+--- a/crates/mesh-engine/src/qwen36.rs
++++ b/crates/mesh-engine/src/qwen36.rs
+@@ -486,42 +486,105 @@ fn each(count: usize, threads: usize, f: &(dyn Fn(usize) + Sync)) {
+     );
+ }
+ 
+-/// One key head of the linear attention for one row, with its value heads: their channels of the causal convolution over the last inputs (`past`) and this row's (`input`), q and k to unit length (q divided by the root
+-/// of its width), then each value head's update of its `state` and its gated, normed read into `read`.
+-fn linear_head(cfg: &Qwen36Config, g: usize, (input, z, rate): (&[f32], &[f32], &[f32]), (conv, past): (&[f32], &[f32]), (a_log, dt_bias, out_norm): (&[f32], &[f32], &[f32]), state: &mut [f32], read: &mut [f32]) {
+-    let (channels, kw, kd, vd, taps, ratio) = (cfg.conv_channels(), cfg.key_width(), cfg.key_dim, cfg.value_dim, cfg.conv_kernel, cfg.value_heads / cfg.key_heads);
++/// What key head `g` takes from one row, which depends on the inputs alone: its channels of the causal convolution over the last inputs (`past(i)`, oldest first) and this row's (`input`) — q and k to unit length (q divided
++/// by the root of its width) and its value heads' values — written into `out` (`2 * key_dim + ratio * value_dim`: q, k, the values).
++fn linear_inputs<'a>(cfg: &Qwen36Config, g: usize, input: &[f32], past: impl Fn(usize) -> &'a [f32], conv: &[f32], out: &mut [f32]) {
++    let (kw, kd, vd, taps, ratio) = (cfg.key_width(), cfg.key_dim, cfg.value_dim, cfg.conv_kernel, cfg.value_heads / cfg.key_heads);
+     let convolved = |c: usize| {
+         let weights = &conv[c * taps..(c + 1) * taps];
+         let mut sum = 0_f32;
+-        for i in 0..taps - 1 {
+-            sum += weights[i] * past[i * channels + c];
++        for (i, weight) in weights.iter().enumerate().take(taps - 1) {
++            sum += weight * past(i)[c];
+         }
+         sum += weights[taps - 1] * input[c];
+         silu(sum)
+     };
+-    let mut query: Vec<f32> = (g * kd..(g + 1) * kd).map(convolved).collect();
+-    let mut key: Vec<f32> = (kw + g * kd..kw + (g + 1) * kd).map(convolved).collect();
+-    let values: Vec<f32> = (2 * kw + g * ratio * vd..2 * kw + (g + 1) * ratio * vd).map(convolved).collect();
+-    for head in [&mut query, &mut key] {
++    let (query, rest) = out.split_at_mut(kd);
++    let (key, values) = rest.split_at_mut(kd);
++    for (head, first) in [(&mut *query, g * kd), (&mut *key, kw + g * kd)] {
++        head.iter_mut().enumerate().for_each(|(i, v)| *v = convolved(first + i));
+         let scale = 1. / (head.iter().map(|v| v * v).sum::<f32>() + 1e-6).sqrt();
+         head.iter_mut().for_each(|v| *v *= scale);
+     }
+     let query_scale = 1. / (kd as f32).sqrt();
+     query.iter_mut().for_each(|v| *v *= query_scale);
+-    let mut memory = vec![0_f32; vd];
+-    for t in 0..ratio {
+-        let j = g * ratio + t;
+-        let beta = sigmoid(rate[cfg.value_heads + j]);
+-        let decay = (-a_log[j].exp() * softplus(rate[j] + dt_bias[j])).exp();
+-        let o = &mut read[t * vd..(t + 1) * vd];
+-        delta_step(&mut state[t * kd * vd..(t + 1) * kd * vd], (&key, &query, &values[t * vd..(t + 1) * vd]), (beta, decay), &mut memory, o);
+-        let mean = o.iter().map(|v| v * v).sum::<f32>() / vd as f32;
+-        let scale = 1. / (mean + cfg.eps).sqrt();
+-        let gate = &z[j * vd..(j + 1) * vd];
+-        for n in 0..vd {
+-            o[n] = out_norm[n] * (o[n] * scale) * silu(gate[n]);
++    values.iter_mut().enumerate().take(ratio * vd).for_each(|(i, v)| *v = convolved(2 * kw + g * ratio * vd + i));
++}
++
++/// Value head `j` for one row: the update of its `state` by the delta rule and its gated, normed read into `out`. `kqv`: q, k and this head's value, from `linear_inputs`; `rate`, `z`: the row's.
++fn linear_value_head(cfg: &Qwen36Config, j: usize, (query, key, value): (&[f32], &[f32], &[f32]), (rate, z): (&[f32], &[f32]), (a_log, dt_bias, out_norm): (&[f32], &[f32], &[f32]), state: &mut [f32], memory: &mut [f32], out: &mut [f32]) {
++    let vd = cfg.value_dim;
++    let beta = sigmoid(rate[cfg.value_heads + j]);
++    let decay = (-a_log[j].exp() * softplus(rate[j] + dt_bias[j])).exp();
++    delta_step(state, (key, query, value), (beta, decay), memory, out);
++    let mean = out.iter().map(|v| v * v).sum::<f32>() / vd as f32;
++    let scale = 1. / (mean + cfg.eps).sqrt();
++    let gate = &z[j * vd..(j + 1) * vd];
++    for n in 0..vd {
++        out[n] = out_norm[n] * (out[n] * scale) * silu(gate[n]);
++    }
++}
++
++/// The rows a thread takes at a time of what the linear attention's rows take from the inputs.
++const LINEAR_ROWS: usize = 16;
++
++/// The linear attention of a pass: `projected` holds per row the convolution's channels and then the output gate's values, `rates` the decays' and the rates'. First what depends on the inputs alone, rows side by side; then
++/// value head by value head, side by side too, the delta rule over the rows in order. `history` is left holding the pass's last inputs and `state` the state after the last row. Returns `rows * value_width` values: the
++/// bits of a row at a time, for any number of rows and threads.
++fn linear_rows(cfg: &Qwen36Config, (projected, rates): (&[f32], &[f32]), (conv, a_log, dt_bias, out_norm): (&[f32], &[f32], &[f32], &[f32]), (history, state): (&mut [f32], &mut [f32]), threads: usize) -> Vec<f32> {
++    let (channels, vw, kd, vd) = (cfg.conv_channels(), cfg.value_width(), cfg.key_dim, cfg.value_dim);
++    let (taps, ratio, heads) = (cfg.conv_kernel, cfg.value_heads / cfg.key_heads, cfg.value_heads);
++    let width = channels + vw;
++    let rows = projected.len() / width;
++    // a few rows are not worth waking a thread for, unless the share has several heads to compute side by side
++    let threads = if rows >= LINEAR_ROWS || cfg.key_heads > 1 { threads } else { 1 };
++    // the inputs in order: the `taps - 1` kept from before, then the pass's
++    let before: &[f32] = history;
++    let input = |at: usize| match at.checked_sub(taps - 1) {
++        None => &before[at * channels..(at + 1) * channels],
++        Some(r) => &projected[r * width..r * width + channels],
++    };
++    let one = 2 * kd + ratio * vd;
++    let mut taken = vec![0_f32; rows * cfg.key_heads * one];
++    {
++        let parts: Vec<Mutex<&mut [f32]>> = taken.chunks_mut(one).map(Mutex::new).collect();
++        let take = |r: usize, g: usize| linear_inputs(cfg, g, input(r + taps - 1), |tap| input(r + tap), conv, &mut parts[r * cfg.key_heads + g].lock().expect("a head's inputs"));
++        // many rows side by side, or, in a pass of few, the key heads
++        if rows >= LINEAR_ROWS {
++            each(rows.div_ceil(LINEAR_ROWS), threads, &|c| (c * LINEAR_ROWS..rows.min((c + 1) * LINEAR_ROWS)).for_each(|r| (0..cfg.key_heads).for_each(|g| take(r, g))));
++        } else {
++            each(cfg.key_heads, threads, &|g| (0..rows).for_each(|r| take(r, g)));
++        }
++    }
++    // the last `taps - 1` inputs for the next pass
++    if taps > 1 {
++        let kept: Vec<f32> = (rows..rows + taps - 1).flat_map(|at| input(at).iter().copied()).collect();
++        history.copy_from_slice(&kept);
++    }
++    let mut reads = vec![0_f32; heads * rows * vd];
++    {
++        let parts: Vec<Mutex<(&mut [f32], &mut [f32])>> = state.chunks_exact_mut(kd * vd).zip(reads.chunks_exact_mut((rows * vd).max(1))).map(Mutex::new).collect();
++        each(parts.len(), threads, &|j| {
++            let mut part = parts[j].lock().expect("a value head's part");
++            let (state, reads) = &mut *part;
++            let (g, t) = (j / ratio, j % ratio);
++            let mut memory = vec![0_f32; vd];
++            for (r, out) in reads.chunks_exact_mut(vd).enumerate() {
++                let taken = &taken[(r * cfg.key_heads + g) * one..(r * cfg.key_heads + g + 1) * one];
++                let (query, rest) = taken.split_at(kd);
++                let (key, values) = rest.split_at(kd);
++                let row = (&rates[r * 2 * heads..(r + 1) * 2 * heads], &projected[r * width + channels..(r + 1) * width]);
++                linear_value_head(cfg, j, (query, key, &values[t * vd..(t + 1) * vd]), row, (a_log, dt_bias, out_norm), state, &mut memory, out);
++            }
++        });
++    }
++    let mut context = vec![0_f32; rows * vw];
++    for (r, row) in context.chunks_exact_mut(vw).enumerate() {
++        for (j, out) in row.chunks_exact_mut(vd).enumerate() {
++            out.copy_from_slice(&reads[(j * rows + r) * vd..(j * rows + r + 1) * vd]);
+         }
+     }
++    context
+ }
+ 
+ /// The sizes of what one node of `nodes` computes: its heads, the neurons of every expert it holds. The hidden width, the vocabulary and the experts' count are the model's.
+@@ -1334,32 +1397,12 @@ impl Layer {
+         let h = cfg.hidden;
+         match &mut self.mixer {
+                 Mixer::Linear { inputs, decays, conv, a_log, dt_bias, out_norm, out, history, state } => {
+-                    let (channels, vw, kd, vd) = (cfg.conv_channels(), cfg.value_width(), cfg.key_dim, cfg.value_dim);
+-                    let (taps, ratio) = (cfg.conv_kernel, cfg.value_heads / cfg.key_heads);
++                    let (channels, vw) = (cfg.conv_channels(), cfg.value_width());
+                     // per row: the channels of the convolution and then the output gate's values (`width` in all); the decay's values and then the rate's
+                     let width = channels + vw;
+                     let projected = inputs.project_rows(h, width, x, rows, threads)?;
+                     let rates = project_words(decays, h, 2 * cfg.value_heads, x, rows, 1);
+-                    let mut context = vec![0_f32; rows * vw];
+-                    let heads = cfg.value_heads;
+-                    // one row after the other (each grows the state), and in a row the key heads, each with its value heads, side by side: they share nothing they write
+-                    for r in 0..rows {
+-                        let (input, z) = projected[r * width..(r + 1) * width].split_at(channels);
+-                        let rate = &rates[r * 2 * heads..(r + 1) * 2 * heads];
+-                        let parts: Vec<Mutex<(&mut [f32], &mut [f32])>> = state.chunks_exact_mut(ratio * kd * vd).zip(context[r * vw..(r + 1) * vw].chunks_exact_mut(ratio * vd)).map(Mutex::new).collect();
+-                        let past: &[f32] = history;
+-                        each(cfg.key_heads, threads, &|g| {
+-                            let mut part = parts[g].lock().expect("a head's part");
+-                            let (state, read) = &mut *part;
+-                            linear_head(cfg, g, (input, z, rate), (conv, past), (a_log, dt_bias, out_norm), state, read);
+-                        });
+-                        drop(parts);
+-                        if taps > 1 {
+-                            history.copy_within(channels.., 0);
+-                            let last = (taps - 2) * channels;
+-                            history[last..].copy_from_slice(input);
+-                        }
+-                    }
++                    let context = linear_rows(cfg, (&projected, &rates), (conv, a_log, dt_bias, out_norm), (history, state), threads);
+                     out.project_rows(vw, h, &context, rows, threads)
+                 }
+                 Mixer::Full { q, k, v, o, q_norm, k_norm, kv_of, keys, values, split } => {

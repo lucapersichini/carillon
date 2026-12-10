@@ -1,0 +1,40 @@
+{
+  "schema": "shared-remote-development-events-v1",
+  "initial_compile": [
+    "missing SessionTransport lifetime corrected with borrowed operator-owned TLS transport",
+    "Clippy manual_is_multiple_of corrected"
+  ],
+  "initial_compile_walls_ms": null,
+  "early_quic_attempts": [
+    {
+      "result": "failed before worker readiness",
+      "error": "Windows socket permission error 10013",
+      "fix": "reserve an ephemeral UDP port for QUIC rather than a TCP port",
+      "wall_ms": null
+    },
+    {
+      "result": "both first predictions returned mismatch before lazy connection fix",
+      "cause": "eager Describe followed by dense model initialization consumes QUIC two-second idle allowance; inferred from implementation and successful lazy rerun",
+      "wall_ms": null
+    }
+  ],
+  "earlier_passes": [
+    {
+      "transport": "tls",
+      "generation_ms": 25475.1605,
+      "failure_checks": false
+    },
+    {
+      "transport": "tls",
+      "generation_ms": 24764.2025,
+      "failure_checks": true
+    },
+    {
+      "transport": "persistent",
+      "generation_ms": 24305.1979,
+      "failure_checks": true
+    }
+  ],
+  "documentation_edit": "one local Python syntax error before any file write, corrected; wall unmeasured",
+  "scope": "raw private logs preserved; no host/network configuration changes"
+}

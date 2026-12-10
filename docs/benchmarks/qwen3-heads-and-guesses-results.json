@@ -1,0 +1,331 @@
+{
+ "rounds": {},
+ "control": {
+  "tokens_per_second": 14.002,
+  "step_ms_median": 63.51,
+  "logits_equal_to_step_5": true,
+  "step_7_exact_reading": 14.26,
+  "prediction_14_to_15": "inside",
+  "heads_plain": {
+   "tokens_per_second": 16.941,
+   "step_ms_median": 49.49,
+   "over_control": 1.21,
+   "prediction_26_to_30": "below",
+   "text_equals_the_controls": true,
+   "logits_bit_equal": false
+  }
+ },
+ "exactness": {
+  "heads/plain completion/K5": {
+   "text_equals_the_plain_heads": true,
+   "logits_bit_equal_between_generations": true
+  },
+  "heads/plain completion/K2/replay": {
+   "text_equals_the_plain_heads": true,
+   "logits_bit_equal_between_generations": true
+  },
+  "heads/plain completion/K4/replay": {
+   "text_equals_the_plain_heads": true,
+   "logits_bit_equal_between_generations": true
+  },
+  "heads/plain completion/K8/replay": {
+   "text_equals_the_plain_heads": true,
+   "logits_bit_equal_between_generations": true
+  },
+  "heads/plain completion/K15/replay": {
+   "text_equals_the_plain_heads": true,
+   "logits_bit_equal_between_generations": true
+  },
+  "heads/code/K5": {
+   "text_equals_the_plain_heads": true,
+   "logits_bit_equal_between_generations": true
+  },
+  "heads/code/K8": {
+   "text_equals_the_plain_heads": true,
+   "logits_bit_equal_between_generations": true
+  },
+  "heads/list/K5": {
+   "text_equals_the_plain_heads": true,
+   "logits_bit_equal_between_generations": true
+  },
+  "heads/quotation/K5": {
+   "text_equals_the_plain_heads": true,
+   "logits_bit_equal_between_generations": true
+  },
+  "heads/prose/K5": {
+   "text_equals_the_plain_heads": true,
+   "logits_bit_equal_between_generations": true
+  },
+  "both/code/K5": {
+   "text_equals_the_plain_heads": true,
+   "logits_bit_equal_between_generations": true
+  },
+  "both/code/K5/replay": {
+   "text_equals_the_plain_heads": true,
+   "logits_bit_equal_between_generations": true
+  }
+ },
+ "guesses_by_kind": {
+  "plain completion": {
+   "tokens_per_pass": 1.48,
+   "confirmed_share": 0.278,
+   "drafted": 288,
+   "tokens_per_second": 15.755,
+   "plain_heads_tokens_per_second": 16.941,
+   "speed_over_plain_heads": 0.93,
+   "plain_heads_decode_step_ms": 49.5,
+   "plain_heads_decode_only_tokens_per_second": 20.2,
+   "reaches_70": false
+  },
+  "code": {
+   "tokens_per_pass": 1.72,
+   "confirmed_share": 0.228,
+   "drafted": 456,
+   "tokens_per_second": 9.609,
+   "plain_heads_tokens_per_second": 9.805,
+   "speed_over_plain_heads": 0.98,
+   "plain_heads_decode_step_ms": 50.9,
+   "plain_heads_decode_only_tokens_per_second": 19.6,
+   "reaches_70": false,
+   "prediction_3_or_more_tokens_per_pass_and_60_or_more": "below"
+  },
+  "list": {
+   "tokens_per_pass": 1.24,
+   "confirmed_share": 0.105,
+   "drafted": 456,
+   "tokens_per_second": 9.869,
+   "plain_heads_tokens_per_second": 12.115,
+   "speed_over_plain_heads": 0.815,
+   "plain_heads_decode_step_ms": 50.5,
+   "plain_heads_decode_only_tokens_per_second": 19.8,
+   "reaches_70": false,
+   "prediction_3_or_more_tokens_per_pass_and_60_or_more": "below"
+  },
+  "quotation": {
+   "tokens_per_pass": 5.17,
+   "confirmed_share": 1.0,
+   "drafted": 200,
+   "tokens_per_second": 16.036,
+   "plain_heads_tokens_per_second": 9.825,
+   "speed_over_plain_heads": 1.632,
+   "plain_heads_decode_step_ms": 50.7,
+   "plain_heads_decode_only_tokens_per_second": 19.7,
+   "reaches_70": false,
+   "prediction_3_or_more_tokens_per_pass_and_60_or_more": "below"
+  },
+  "prose": {
+   "tokens_per_pass": 1.07,
+   "confirmed_share": 0.118,
+   "drafted": 136,
+   "tokens_per_second": 15.049,
+   "plain_heads_tokens_per_second": 16.484,
+   "speed_over_plain_heads": 0.913,
+   "plain_heads_decode_step_ms": 50.6,
+   "plain_heads_decode_only_tokens_per_second": 19.8,
+   "reaches_70": false,
+   "prediction_tokens_per_pass_1.3_to_1.8": "below",
+   "prediction_tokens_per_second_28_to_40": "below"
+  },
+  "code at K = 8": {
+   "tokens_per_pass": 1.72,
+   "tokens_per_second": 8.427,
+   "speed_over_plain_heads": 0.86,
+   "reaches_70": false
+  }
+ },
+ "pass_cost": {
+  "3 rows": {
+   "pass_ms_from_the_generations": 91.2,
+   "pass_ms_p95_of_step_ms_check": 102.0,
+   "over_single_token_step": 1.84,
+   "per_extra_row_ms": 20.9,
+   "attention_us_per_layer_call": 776.0,
+   "replay_confirmed_share": 1.0,
+   "replay_tokens_per_pass": 2.82,
+   "ceiling_tokens_per_second": 30.9,
+   "prediction_ms": null,
+   "against_prediction": "none written"
+  },
+  "5 rows": {
+   "pass_ms_from_the_generations": 119.5,
+   "pass_ms_p95_of_step_ms_check": 139.5,
+   "over_single_token_step": 2.41,
+   "per_extra_row_ms": 17.5,
+   "attention_us_per_layer_call": 941.0,
+   "replay_confirmed_share": 1.0,
+   "replay_tokens_per_pass": 4.43,
+   "ceiling_tokens_per_second": 37.1,
+   "prediction_ms": [
+    45,
+    55
+   ],
+   "against_prediction": "above",
+   "rule_a_experts_dominate_if_over_1.6": true
+  },
+  "9 rows": {
+   "pass_ms_from_the_generations": 179.2,
+   "pass_ms_p95_of_step_ms_check": 211.4,
+   "over_single_token_step": 3.62,
+   "per_extra_row_ms": 16.2,
+   "attention_us_per_layer_call": 1263.0,
+   "replay_confirmed_share": 1.0,
+   "replay_tokens_per_pass": 7.75,
+   "ceiling_tokens_per_second": 43.2,
+   "prediction_ms": [
+    56,
+    65
+   ],
+   "against_prediction": "above"
+  },
+  "16 rows": {
+   "pass_ms_from_the_generations": 302.5,
+   "pass_ms_p95_of_step_ms_check": 312.7,
+   "over_single_token_step": 6.11,
+   "per_extra_row_ms": 16.9,
+   "attention_us_per_layer_call": 1497.0,
+   "replay_confirmed_share": 1.0,
+   "replay_tokens_per_pass": 15.5,
+   "ceiling_tokens_per_second": 51.2,
+   "prediction_ms": [
+    90,
+    null
+   ],
+   "against_prediction": "inside"
+  },
+  "single_token_step_ms": 49.49,
+  "6 rows with the copies": {
+   "pass_ms_from_the_generations": 82.6,
+   "replay_tokens_per_pass": 5.17,
+   "ceiling_tokens_per_second": 62.6,
+   "single_token_step_ms_with_the_copies": 42.88
+  }
+ },
+ "exchange": {
+  "heads": {
+   "round_trip_us_per_layer_call_one_token": 721.7,
+   "from_prompt": "plain heads, prompt 8",
+   "owner_arithmetic_us_per_call_whole_block": 299.1,
+   "exchange_without_the_owners_arithmetic_us": 422.6,
+   "rule_c_network_if_over_250_us": true
+  },
+  "both": {
+   "round_trip_us_per_layer_call_one_token": 696.5,
+   "from_prompt": "plain heads, prompt 8",
+   "owner_arithmetic_us_per_call_whole_block": 315.4,
+   "exchange_without_the_owners_arithmetic_us": 381.1
+  }
+ },
+ "eight_users": {
+  "heads": {
+   "tokens_per_second_each": 7.433,
+   "aggregate": 59.5,
+   "step_7_aggregate_E_and_CD": [
+    54.6,
+    100.7
+   ],
+   "prediction_aggregate_100_to_120": "below",
+   "not_below_step_7_CD": false
+  },
+  "both": {
+   "tokens_per_second_each": 9.337,
+   "aggregate": 74.7,
+   "step_7_aggregate_E_and_CD": [
+    54.6,
+    100.7
+   ],
+   "prediction_aggregate_100_to_120": "below",
+   "not_below_step_7_CD": false
+  }
+ },
+ "owners": {
+  "control": {
+   "anonymous_gib": [
+    5.18,
+    5.34
+   ],
+   "cgroup_peak_gib_max": 8.79
+  },
+  "heads": {
+   "anonymous_gib": [
+    5.6,
+    5.75
+   ],
+   "cgroup_peak_gib_max": 5.78,
+   "attention_calls_per_owner": [
+    214224,
+    214224
+   ],
+   "rows_per_call": 2.68,
+   "owner_arithmetic_us_per_call_mean": 299.1,
+   "owner_arithmetic_us_per_row": 111.8
+  },
+  "both": {
+   "anonymous_gib": [
+    2.93,
+    3.27
+   ],
+   "cgroup_peak_gib_max": 3.28,
+   "attention_calls_per_owner": [
+    113472,
+    113472
+   ],
+   "rows_per_call": 2.79,
+   "owner_arithmetic_us_per_call_mean": 315.4,
+   "owner_arithmetic_us_per_row": 112.9,
+   "experts_copy_bytes": [
+    2239758336,
+    2239758336
+   ]
+  }
+ },
+ "best": {
+  "heads/plain completion": {
+   "K": 5,
+   "tokens_per_second": 15.8,
+   "reaches_70": false
+  },
+  "heads/code": {
+   "K": 5,
+   "tokens_per_second": 9.6,
+   "reaches_70": false
+  },
+  "heads/list": {
+   "K": 5,
+   "tokens_per_second": 9.9,
+   "reaches_70": false
+  },
+  "heads/quotation": {
+   "K": 5,
+   "tokens_per_second": 16.0,
+   "reaches_70": false
+  },
+  "heads/prose": {
+   "K": 5,
+   "tokens_per_second": 15.0,
+   "reaches_70": false
+  },
+  "both/code": {
+   "K": 5,
+   "tokens_per_second": 9.8,
+   "reaches_70": false
+  },
+  "both/prose": {
+   "K": 5,
+   "tokens_per_second": 14.3,
+   "reaches_70": false
+  }
+ },
+ "problems": [],
+ "verdict": {
+  "text_of_the_heads_equals_the_control": true,
+  "guessed_tokens_never_changed_the_text": true,
+  "target_70_reached_with_the_exact_model_heads_block": false,
+  "target_70_reached_with_the_copies": false,
+  "rule_a_experts_dominate_the_pass_of_5_rows": true,
+  "rule_b_fewer_than_2_tokens_a_pass_on_prose": true,
+  "rule_c_exchange_over_250_us": true,
+  "rule_d_owner_arithmetic_over_100_us_with_the_copies": true,
+  "eight_users_not_below_step_7": false
+ },
+ "_about": "Output of .local-lab/qwen-ring16-heads/summarize.py on the 22 rounds of the launch of 2026-11-07 (ADR 0100). The pass time is derived from the generations' wall time; step_ms of a run with guesses is not used."
+}

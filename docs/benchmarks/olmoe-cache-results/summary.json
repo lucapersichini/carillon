@@ -1,0 +1,387 @@
+{
+  "scope": "two artificial inputs repeated four times, three rotated fresh-process trials",
+  "records": [
+    {
+      "trial": 0,
+      "variant": "stream",
+      "cache_mib": 0,
+      "process_seconds": 2.737218700000085,
+      "result_file": "trial-0-stream.json",
+      "metrics": null,
+      "sample_wall_ms": [
+        323.36809999999997,
+        331.416,
+        330.4019,
+        331.2747,
+        336.3508,
+        339.83750000000003,
+        341.2211,
+        341.66639999999995
+      ],
+      "warm_portion_wall_ms": [
+        330.4019,
+        331.2747,
+        336.3508,
+        339.83750000000003,
+        341.2211,
+        341.66639999999995
+      ],
+      "verified_output_elements": 16384,
+      "source_payload_bytes": 805337600,
+      "observed_loads": 64,
+      "max_abs_error": 3.91155481338501e-08
+    },
+    {
+      "trial": 0,
+      "variant": "cache96",
+      "cache_mib": 96,
+      "process_seconds": 2.9463423000006514,
+      "result_file": "trial-0-cache96.json",
+      "metrics": {
+        "admission_rejections": 0,
+        "evictions": 60,
+        "hits": 0,
+        "load_attempts": 64,
+        "load_failures": 0,
+        "misses": 64,
+        "peak_resident_bytes": 100663296,
+        "resident_bytes": 100663296
+      },
+      "sample_wall_ms": [
+        306.51869999999997,
+        307.7851,
+        331.22040000000004,
+        326.7111,
+        342.386,
+        336.31149999999997,
+        507.58599999999996,
+        441.576
+      ],
+      "warm_portion_wall_ms": [
+        331.22040000000004,
+        326.7111,
+        342.386,
+        336.31149999999997,
+        507.58599999999996,
+        441.576
+      ],
+      "verified_output_elements": 16384,
+      "source_payload_bytes": 805337600,
+      "observed_loads": 64,
+      "max_abs_error": 3.91155481338501e-08
+    },
+    {
+      "trial": 0,
+      "variant": "cache336",
+      "cache_mib": 336,
+      "process_seconds": 1.0125036999997974,
+      "result_file": "trial-0-cache336.json",
+      "metrics": {
+        "admission_rejections": 0,
+        "evictions": 0,
+        "hits": 50,
+        "load_attempts": 14,
+        "load_failures": 0,
+        "misses": 14,
+        "peak_resident_bytes": 352321536,
+        "resident_bytes": 352321536
+      },
+      "sample_wall_ms": [
+        373.66490000000005,
+        303.4307,
+        40.4202,
+        38.818400000000004,
+        41.5506,
+        49.251400000000004,
+        46.627500000000005,
+        39.358
+      ],
+      "warm_portion_wall_ms": [
+        40.4202,
+        38.818400000000004,
+        41.5506,
+        49.251400000000004,
+        46.627500000000005,
+        39.358
+      ],
+      "verified_output_elements": 16384,
+      "source_payload_bytes": 176167600,
+      "observed_loads": 14,
+      "max_abs_error": 3.91155481338501e-08
+    },
+    {
+      "trial": 1,
+      "variant": "cache96",
+      "cache_mib": 96,
+      "process_seconds": 3.890606399999342,
+      "result_file": "trial-1-cache96.json",
+      "metrics": {
+        "admission_rejections": 0,
+        "evictions": 60,
+        "hits": 0,
+        "load_attempts": 64,
+        "load_failures": 0,
+        "misses": 64,
+        "peak_resident_bytes": 100663296,
+        "resident_bytes": 100663296
+      },
+      "sample_wall_ms": [
+        318.913,
+        317.67240000000004,
+        320.4381,
+        483.2265,
+        591.2231,
+        594.2784,
+        598.8763,
+        618.0597
+      ],
+      "warm_portion_wall_ms": [
+        320.4381,
+        483.2265,
+        591.2231,
+        594.2784,
+        598.8763,
+        618.0597
+      ],
+      "verified_output_elements": 16384,
+      "source_payload_bytes": 805337600,
+      "observed_loads": 64,
+      "max_abs_error": 3.91155481338501e-08
+    },
+    {
+      "trial": 1,
+      "variant": "cache336",
+      "cache_mib": 336,
+      "process_seconds": 1.4086013999994975,
+      "result_file": "trial-1-cache336.json",
+      "metrics": {
+        "admission_rejections": 0,
+        "evictions": 0,
+        "hits": 50,
+        "load_attempts": 14,
+        "load_failures": 0,
+        "misses": 14,
+        "peak_resident_bytes": 352321536,
+        "resident_bytes": 352321536
+      },
+      "sample_wall_ms": [
+        557.7878,
+        352.6436,
+        92.1194,
+        68.6525,
+        67.04119999999999,
+        65.0308,
+        75.2036,
+        47.928900000000006
+      ],
+      "warm_portion_wall_ms": [
+        92.1194,
+        68.6525,
+        67.04119999999999,
+        65.0308,
+        75.2036,
+        47.928900000000006
+      ],
+      "verified_output_elements": 16384,
+      "source_payload_bytes": 176167600,
+      "observed_loads": 14,
+      "max_abs_error": 3.91155481338501e-08
+    },
+    {
+      "trial": 1,
+      "variant": "stream",
+      "cache_mib": 0,
+      "process_seconds": 3.4878115999999864,
+      "result_file": "trial-1-stream.json",
+      "metrics": null,
+      "sample_wall_ms": [
+        466.8257,
+        477.30420000000004,
+        424.5352,
+        435.84430000000003,
+        393.4391,
+        403.61760000000004,
+        391.3491,
+        448.5921
+      ],
+      "warm_portion_wall_ms": [
+        424.5352,
+        435.84430000000003,
+        393.4391,
+        403.61760000000004,
+        391.3491,
+        448.5921
+      ],
+      "verified_output_elements": 16384,
+      "source_payload_bytes": 805337600,
+      "observed_loads": 64,
+      "max_abs_error": 3.91155481338501e-08
+    },
+    {
+      "trial": 2,
+      "variant": "cache336",
+      "cache_mib": 336,
+      "process_seconds": 0.8734676999993098,
+      "result_file": "trial-2-cache336.json",
+      "metrics": {
+        "admission_rejections": 0,
+        "evictions": 0,
+        "hits": 50,
+        "load_attempts": 14,
+        "load_failures": 0,
+        "misses": 14,
+        "peak_resident_bytes": 352321536,
+        "resident_bytes": 352321536
+      },
+      "sample_wall_ms": [
+        316.8364,
+        245.9082,
+        37.9619,
+        38.520199999999996,
+        41.516999999999996,
+        44.4533,
+        39.434799999999996,
+        41.937200000000004
+      ],
+      "warm_portion_wall_ms": [
+        37.9619,
+        38.520199999999996,
+        41.516999999999996,
+        44.4533,
+        39.434799999999996,
+        41.937200000000004
+      ],
+      "verified_output_elements": 16384,
+      "source_payload_bytes": 176167600,
+      "observed_loads": 14,
+      "max_abs_error": 3.91155481338501e-08
+    },
+    {
+      "trial": 2,
+      "variant": "stream",
+      "cache_mib": 0,
+      "process_seconds": 2.4368013000002975,
+      "result_file": "trial-2-stream.json",
+      "metrics": null,
+      "sample_wall_ms": [
+        310.00899999999996,
+        289.5263,
+        288.4905,
+        312.3226,
+        313.2394,
+        295.9078,
+        300.3979,
+        296.4251
+      ],
+      "warm_portion_wall_ms": [
+        288.4905,
+        312.3226,
+        313.2394,
+        295.9078,
+        300.3979,
+        296.4251
+      ],
+      "verified_output_elements": 16384,
+      "source_payload_bytes": 805337600,
+      "observed_loads": 64,
+      "max_abs_error": 3.91155481338501e-08
+    },
+    {
+      "trial": 2,
+      "variant": "cache96",
+      "cache_mib": 96,
+      "process_seconds": 2.399239899999884,
+      "result_file": "trial-2-cache96.json",
+      "metrics": {
+        "admission_rejections": 0,
+        "evictions": 60,
+        "hits": 0,
+        "load_attempts": 64,
+        "load_failures": 0,
+        "misses": 64,
+        "peak_resident_bytes": 100663296,
+        "resident_bytes": 100663296
+      },
+      "sample_wall_ms": [
+        291.37960000000004,
+        287.6185,
+        312.4134,
+        295.36560000000003,
+        287.71619999999996,
+        297.3239,
+        298.5027,
+        298.4591
+      ],
+      "warm_portion_wall_ms": [
+        312.4134,
+        295.36560000000003,
+        287.71619999999996,
+        297.3239,
+        298.5027,
+        298.4591
+      ],
+      "verified_output_elements": 16384,
+      "source_payload_bytes": 805337600,
+      "observed_loads": 64,
+      "max_abs_error": 3.91155481338501e-08
+    }
+  ],
+  "summaries": {
+    "stream": {
+      "sample_count": 24,
+      "mean_ms": 355.1401,
+      "repeated_portion_mean_ms": 351.3840611111111
+    },
+    "cache96": {
+      "sample_count": 24,
+      "mean_ms": 379.6483875,
+      "repeated_portion_mean_ms": 404.5374444444445
+    },
+    "cache336": {
+      "sample_count": 24,
+      "mean_ms": 127.75410416666666,
+      "repeated_portion_mean_ms": 50.87927222222222
+    }
+  },
+  "verified_output_elements": 147456,
+  "date": "2026-10-24",
+  "cpu": "Intel Core i7-1355U",
+  "os": "Windows 11",
+  "rustc": "1.98.1 (48a229cea 2026-09-01)",
+  "model": "allenai/OLMoE-1B-7B-0924",
+  "revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5",
+  "precision": "BF16 source promoted to F32, same real weights/reference as PERF-033",
+  "cache_scope": "decoded weight payload, not process RSS; each trial starts with empty decoded cache",
+  "verified_route_weights": 576,
+  "expert_invocations": 576,
+  "validation": {
+    "passed": 244,
+    "failed": 0,
+    "stages": [
+      {
+        "stage": "fmt",
+        "command": "cargo fmt --all -- --check",
+        "exit_code": 0,
+        "seconds": 0.9376464
+      },
+      {
+        "stage": "build",
+        "command": "cargo build --workspace --offline",
+        "exit_code": 0,
+        "seconds": 1.8634433
+      },
+      {
+        "stage": "test",
+        "command": "cargo test --workspace --offline",
+        "exit_code": 0,
+        "seconds": 55.9808392
+      },
+      {
+        "stage": "clippy",
+        "command": "cargo clippy --workspace --all-targets --offline -- -D warnings",
+        "exit_code": 0,
+        "seconds": 2.1208085
+      }
+    ]
+  }
+}

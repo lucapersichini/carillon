@@ -1,0 +1,318 @@
+{
+ "schema": "mesh-lowbit-quality-speed-results-v1",
+ "date": "2026-11-04",
+ "adr": "0097",
+ "kit_revision": "d13ef21",
+ "topology": "four non-interruptible 4 vCPU / 32 GiB (AMD EPYC 9R14), every expert on two owners, glibc set; OLMoE original BF16 in the split layout; five owner settings (exact, 4, 3, 2 bits, exact again); each: 2,240 positions scored (PERF-118 text) and three speed runs of one user (8 x 32 tokens, prompts 0, 1, 2)",
+ "launch": {
+  "minutes_launch_to_cleanup": 39.2,
+  "compute_disks_endpoints_upper_bound_usd": 0.86,
+  "failed_launches_before": [
+   {
+    "cause": "chmod of two binaries not shipped",
+    "minutes": 10.5,
+    "usd": 0.23
+   },
+   {
+    "cause": "init sent without the musl set",
+    "minutes": 10.1,
+    "usd": 0.22
+   },
+   {
+    "cause": "members list in the old place of the prepare output",
+    "minutes": 18.0,
+    "usd": 0.39
+   },
+   {
+    "cause": "stopped by me: the owner asked for the current kit with glibc",
+    "minutes": 4.8,
+    "usd": 0.11
+   }
+  ]
+ },
+ "credit_gate": {
+  "remaining_usd": 93.97,
+  "unposted_usd": 51.16,
+  "envelope_usd": 5.67
+ },
+ "cleanup": {
+  "supervisor_record": "verified-deleted",
+  "separate_read": "no instance, volume or stack; temporary role absent"
+ },
+ "result": {
+  "positions": 2240,
+  "chunks": 40,
+  "settings": {
+   "exact": {
+    "bits": null,
+    "mean_cost_per_word": 5.68186,
+    "perplexity": 293.494,
+    "paired_cost_difference_to_exact": {
+     "mean": 0.0,
+     "standard_error": 0.0,
+     "interval95": [
+      0.0,
+      0.0
+     ]
+    },
+    "perplexity_ratio_to_exact": 1.0,
+    "top_choice_is_the_next_word": 0.1866,
+    "top_choice_equals_exact_top_choice": 1.0,
+    "scoring_window_seconds": 60.8,
+    "tokens_per_second": [
+     37.23,
+     35.45,
+     36.61
+    ],
+    "tokens_per_second_mean": 36.43,
+    "speed_over_exact": 0.999,
+    "owners": [
+     {
+      "bytes": null,
+      "calls_after_ready": 0
+     },
+     {
+      "bytes": null,
+      "calls_after_ready": 0
+     },
+     {
+      "bytes": null,
+      "calls_after_ready": 0
+     },
+     {
+      "bytes": null,
+      "calls_after_ready": 0
+     }
+    ],
+    "costs_sha256": "5f980e17d0e1f231",
+    "keeps_the_model": false
+   },
+   "lowbit4": {
+    "bits": 4,
+    "mean_cost_per_word": 5.74531,
+    "perplexity": 312.7204,
+    "paired_cost_difference_to_exact": {
+     "mean": 0.06345,
+     "standard_error": 0.01452,
+     "interval95": [
+      0.03498,
+      0.09192
+     ]
+    },
+    "perplexity_ratio_to_exact": 1.0655,
+    "top_choice_is_the_next_word": 0.1821,
+    "top_choice_equals_exact_top_choice": 0.8237,
+    "scoring_window_seconds": 47.2,
+    "tokens_per_second": [
+     48.22,
+     45.15,
+     47.14
+    ],
+    "tokens_per_second_mean": 46.84,
+    "speed_over_exact": 1.285,
+    "owners": [
+     {
+      "bytes": 1811939328,
+      "calls_after_ready": 108013
+     },
+     {
+      "bytes": 1811939328,
+      "calls_after_ready": 106742
+     },
+     {
+      "bytes": 1811939328,
+      "calls_after_ready": 108135
+     },
+     {
+      "bytes": 1811939328,
+      "calls_after_ready": 110262
+     }
+    ],
+    "costs_sha256": "29abc93d60860995",
+    "keeps_the_model": false
+   },
+   "lowbit3": {
+    "bits": 3,
+    "mean_cost_per_word": 5.9029,
+    "perplexity": 366.0977,
+    "paired_cost_difference_to_exact": {
+     "mean": 0.22104,
+     "standard_error": 0.02572,
+     "interval95": [
+      0.17062,
+      0.27146
+     ]
+    },
+    "perplexity_ratio_to_exact": 1.2474,
+    "top_choice_is_the_next_word": 0.1728,
+    "top_choice_equals_exact_top_choice": 0.6848,
+    "scoring_window_seconds": 46.9,
+    "tokens_per_second": [
+     48.67,
+     45.41,
+     47.63
+    ],
+    "tokens_per_second_mean": 47.24,
+    "speed_over_exact": 1.296,
+    "owners": [
+     {
+      "bytes": 1577058304,
+      "calls_after_ready": 107793
+     },
+     {
+      "bytes": 1577058304,
+      "calls_after_ready": 107208
+     },
+     {
+      "bytes": 1577058304,
+      "calls_after_ready": 108070
+     },
+     {
+      "bytes": 1577058304,
+      "calls_after_ready": 110081
+     }
+    ],
+    "costs_sha256": "b86fccd49ad36589",
+    "keeps_the_model": false
+   },
+   "lowbit2": {
+    "bits": 2,
+    "mean_cost_per_word": 6.40995,
+    "perplexity": 607.8634,
+    "paired_cost_difference_to_exact": {
+     "mean": 0.72809,
+     "standard_error": 0.03811,
+     "interval95": [
+      0.65339,
+      0.80279
+     ]
+    },
+    "perplexity_ratio_to_exact": 2.0711,
+    "top_choice_is_the_next_word": 0.1411,
+    "top_choice_equals_exact_top_choice": 0.4299,
+    "scoring_window_seconds": 45.6,
+    "tokens_per_second": [
+     49.9,
+     46.56,
+     48.57
+    ],
+    "tokens_per_second_mean": 48.35,
+    "speed_over_exact": 1.326,
+    "owners": [
+     {
+      "bytes": 1006632960,
+      "calls_after_ready": 108448
+     },
+     {
+      "bytes": 1006632960,
+      "calls_after_ready": 107711
+     },
+     {
+      "bytes": 1006632960,
+      "calls_after_ready": 107366
+     },
+     {
+      "bytes": 1006632960,
+      "calls_after_ready": 109627
+     }
+    ],
+    "costs_sha256": "914d57a0ea6ff74d",
+    "keeps_the_model": false
+   },
+   "exact-again": {
+    "bits": null,
+    "mean_cost_per_word": 5.68186,
+    "perplexity": 293.494,
+    "paired_cost_difference_to_exact": {
+     "mean": 0.0,
+     "standard_error": 0.0,
+     "interval95": [
+      0.0,
+      0.0
+     ]
+    },
+    "perplexity_ratio_to_exact": 1.0,
+    "top_choice_is_the_next_word": 0.1866,
+    "top_choice_equals_exact_top_choice": 1.0,
+    "scoring_window_seconds": 60.6,
+    "tokens_per_second": [
+     37.37,
+     35.54,
+     36.53
+    ],
+    "tokens_per_second_mean": 36.48,
+    "speed_over_exact": 1.001,
+    "owners": [
+     {
+      "bytes": null,
+      "calls_after_ready": 0
+     },
+     {
+      "bytes": null,
+      "calls_after_ready": 0
+     },
+     {
+      "bytes": null,
+      "calls_after_ready": 0
+     },
+     {
+      "bytes": null,
+      "calls_after_ready": 0
+     }
+    ],
+    "costs_sha256": "5f980e17d0e1f231",
+    "keeps_the_model": false
+   }
+  },
+  "exact_runs_identical": true,
+  "exact_equals_perf118": {
+   "same_positions_and_tops": true,
+   "max_cost_gap": 0.0,
+   "mean_cost_gap": 0.0
+  },
+  "exact_speed_runs_equal_to_the_earlier_hashes": {
+   "equal": 6,
+   "of": 6
+  },
+  "exact_speed_drift": 1.001,
+  "exact_speed_mean": 36.45,
+  "prediction": {
+   "quality": {
+    "lowbit4": {
+     "diff": 0.05,
+     "ratio": 1.05,
+     "same_top": 0.82
+    },
+    "lowbit3": {
+     "diff": 0.17,
+     "ratio": 1.19,
+     "same_top": 0.65
+    },
+    "lowbit2": {
+     "diff": 1.5,
+     "ratio": 4.5,
+     "same_top": 0.2
+    },
+    "chance_keeps": {
+     "lowbit4": 0.25,
+     "lowbit3": 0.05
+    }
+   },
+   "speed": {
+    "exact_tokens_per_second": 36.5,
+    "lowbit4": 1.2,
+    "lowbit3": 1.28,
+    "lowbit2": 1.3
+   }
+  },
+  "rules": {
+   "keeps_the_model_if": "paired cost against exact at most +0.03 nats and the upper end of the 95% interval below +0.05",
+   "speed_next_step_if": "a number of bits that keeps the model, at least 1.10 times the exact speed, the two exact runs within 3% of each other"
+  },
+  "verdict": {
+   "keeps_the_model": [],
+   "goes_on_to_the_sixteen_nodes": [],
+   "text": "both exact runs identical; no number of bits keeps the model with the plain quantizer: the next test is a better quantizer; none is both faithful and 1.10 times faster"
+  }
+ }
+}

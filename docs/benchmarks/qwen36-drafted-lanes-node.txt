@@ -1,0 +1,15 @@
+# PERF-341: qwen36-node-read STAND_IN --drafted K --reps 10 --threads 2 --wire-int4, one Windows laptop, two performance cores (affinity mask 5), the stand-in of the real widths (8 layers, random draft head), sums answered with zeros; best of 10 per way.
+== forced drafts 2
+2 conversations, a token each      : a round   4.17 ms: layers   2.78 (1.39 a row of 2.0), draft heads  0.00
+2 conversations, drafting, no lanes: a round  18.22 ms: layers  10.03 (1.67 a row of 6.0), draft heads  3.97
+2 conversations, drafting, lanes   : a round  15.58 ms: layers   8.13 (1.36 a row of 6.0), draft heads  4.29
+3 conversations, a token each      : a round   4.71 ms: layers   3.12 (1.04 a row of 3.0), draft heads  0.00
+3 conversations, drafting, no lanes: a round  20.85 ms: layers  11.24 (1.25 a row of 9.0), draft heads  4.66
+3 conversations, drafting, lanes   : a round  17.53 ms: layers   8.22 (0.91 a row of 9.0), draft heads  4.85
+== forced drafts 1
+2 conversations, a token each      : a round   4.40 ms: layers   2.82 (1.41 a row of 2.0), draft heads  0.00
+2 conversations, drafting, no lanes: a round  12.20 ms: layers   6.95 (1.74 a row of 4.0), draft heads  1.98
+2 conversations, drafting, lanes   : a round  10.45 ms: layers   6.09 (1.52 a row of 4.0), draft heads  2.15
+3 conversations, a token each      : a round   6.41 ms: layers   4.03 (1.34 a row of 3.0), draft heads  0.00
+3 conversations, drafting, no lanes: a round  18.66 ms: layers  11.15 (1.86 a row of 6.0), draft heads  3.65
+3 conversations, drafting, lanes   : a round  16.28 ms: layers   8.29 (1.38 a row of 6.0), draft heads  3.43

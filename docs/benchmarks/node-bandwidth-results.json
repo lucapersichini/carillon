@@ -1,0 +1,357 @@
+{
+  "schema": "mesh-node-bandwidth-results-v1",
+  "date": "2026-10-31",
+  "topology": "four peers, 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD EPYC 9R14, 4 cores without SMT, 32GiB, DDR5), persistent TLS, row-sharded vocabulary head, 32 generated tokens per session",
+  "kit_revision": "36bf588",
+  "configuration": {
+    "coordinator_cpus": 4,
+    "owner_cpus": 4,
+    "expert_threads": 4,
+    "layout": "split12 (default)",
+    "decoded_payload_budget_mib": 2400,
+    "settings": [
+      "single stream, dense threads 2 (default)",
+      "single stream, dense threads 4",
+      "batch of 4 sessions, dense threads 2"
+    ],
+    "repetitions": 4
+  },
+  "rounds": 12,
+  "independent_reference": {
+    "passed": true,
+    "complete_samples": true,
+    "samples": 8,
+    "predictions": 256,
+    "unique_gold_runs": 3,
+    "sha256": "ef01feca366563f430a345ea2d9e42ee635e28cad00918139737111d5ab857ca"
+  },
+  "accuracy_passed": true,
+  "single_stream_logit_hashes_equal_to_the_r6i_campaign": {
+    "equal": 11,
+    "compared": 11
+  },
+  "reference_r6i_xlarge": {
+    "source": "PERF-105 (another launch)",
+    "single_stream_tokens_per_second": 15.64,
+    "single_stream_wall_ms": 2046.7,
+    "batch4_tokens_per_second": 21.42,
+    "batch4_wall_ms": 5975.3
+  },
+  "settings": {
+    "batch4 dense_threads=2": {
+      "rounds": 4,
+      "wall_ms": {
+        "median": 4537.49,
+        "min": 4524.67,
+        "max": 4552.6,
+        "n": 4
+      },
+      "tokens_per_second": {
+        "median": 28.21,
+        "min": 28.12,
+        "max": 28.29,
+        "n": 4
+      },
+      "dispatch_ms": {
+        "median": 2192.49,
+        "min": 2187.05,
+        "max": 2205.02,
+        "n": 4
+      },
+      "head_ms": {
+        "median": 192.61,
+        "min": 187.2,
+        "max": 196.93,
+        "n": 4
+      },
+      "other_ms": {
+        "median": 2151.75,
+        "min": 2145.43,
+        "max": 2156.93,
+        "n": 4
+      },
+      "slowest_lane_ms": {
+        "median": 1573.86,
+        "min": 1566.47,
+        "max": 1586.44,
+        "n": 4
+      },
+      "preload_ms": {
+        "median": 4743.25,
+        "min": 4739.96,
+        "max": 4796.69,
+        "n": 4
+      },
+      "peak_rss_mib": {
+        "median": 3411.43,
+        "min": 3411.34,
+        "max": 3411.62,
+        "n": 4
+      },
+      "against_r6i_reference": 1.317,
+      "identical_to_alone": true
+    },
+    "single dense_threads=2": {
+      "rounds": 4,
+      "wall_ms": {
+        "median": 1419.61,
+        "min": 1402.93,
+        "max": 1450.17,
+        "n": 4
+      },
+      "tokens_per_second": {
+        "median": 22.54,
+        "min": 22.07,
+        "max": 22.81,
+        "n": 4
+      },
+      "dispatch_ms": {
+        "median": 734.14,
+        "min": 730.44,
+        "max": 753.9,
+        "n": 4
+      },
+      "head_ms": {
+        "median": 53.37,
+        "min": 53.0,
+        "max": 53.75,
+        "n": 4
+      },
+      "other_ms": {
+        "median": 632.17,
+        "min": 618.74,
+        "max": 643.12,
+        "n": 4
+      },
+      "slowest_lane_ms": {
+        "median": 468.24,
+        "min": 431.55,
+        "max": 476.49,
+        "n": 4
+      },
+      "preload_ms": {
+        "median": 4744.99,
+        "min": 4737.49,
+        "max": 4750.11,
+        "n": 4
+      },
+      "peak_rss_mib": {
+        "median": 3366.09,
+        "min": 3365.9,
+        "max": 3366.57,
+        "n": 4
+      },
+      "against_r6i_reference": 1.441
+    },
+    "single dense_threads=4": {
+      "rounds": 4,
+      "wall_ms": {
+        "median": 1426.01,
+        "min": 1404.65,
+        "max": 1441.18,
+        "n": 4
+      },
+      "tokens_per_second": {
+        "median": 22.44,
+        "min": 22.2,
+        "max": 22.78,
+        "n": 4
+      },
+      "dispatch_ms": {
+        "median": 748.79,
+        "min": 733.22,
+        "max": 759.08,
+        "n": 4
+      },
+      "head_ms": {
+        "median": 59.78,
+        "min": 54.97,
+        "max": 68.03,
+        "n": 4
+      },
+      "other_ms": {
+        "median": 618.55,
+        "min": 603.4,
+        "max": 624.91,
+        "n": 4
+      },
+      "slowest_lane_ms": {
+        "median": 468.77,
+        "min": 432.98,
+        "max": 473.13,
+        "n": 4
+      },
+      "preload_ms": {
+        "median": 4734.57,
+        "min": 4732.43,
+        "max": 4745.36,
+        "n": 4
+      },
+      "peak_rss_mib": {
+        "median": 3366.28,
+        "min": 3365.73,
+        "max": 3366.47,
+        "n": 4
+      },
+      "against_r6i_reference": 1.435
+    }
+  },
+  "memory": {
+    "owner_shard_resident_bytes": {
+      "min": 2421704644,
+      "max": 2426961904,
+      "logical": 3221225472
+    },
+    "evictions_in_owners": 0
+  },
+  "per_round": [
+    {
+      "round": 0,
+      "sessions": 0,
+      "dense_threads": 2,
+      "wall_ms": 1414.3,
+      "tokens": 32,
+      "tokens_per_second": 22.627,
+      "dispatch_wall_ms": 731.1,
+      "head_wall_ms": 53.0,
+      "preload_ms": 4749,
+      "coordinator_peak_rss_mib": 3366
+    },
+    {
+      "round": 4,
+      "sessions": 0,
+      "dense_threads": 4,
+      "wall_ms": 1441.2,
+      "tokens": 32,
+      "tokens_per_second": 22.204,
+      "dispatch_wall_ms": 759.1,
+      "head_wall_ms": 58.6,
+      "preload_ms": 4734,
+      "coordinator_peak_rss_mib": 3366
+    },
+    {
+      "round": 8,
+      "sessions": 4,
+      "dense_threads": 2,
+      "wall_ms": 4530.8,
+      "tokens": 128,
+      "tokens_per_second": 28.251,
+      "dispatch_wall_ms": 2188.4,
+      "head_wall_ms": 196.9,
+      "preload_ms": 4797,
+      "coordinator_peak_rss_mib": 3411,
+      "identical_to_alone": true
+    },
+    {
+      "round": 10,
+      "sessions": 0,
+      "dense_threads": 2,
+      "wall_ms": 1450.2,
+      "tokens": 32,
+      "tokens_per_second": 22.066,
+      "dispatch_wall_ms": 753.9,
+      "head_wall_ms": 53.1,
+      "preload_ms": 4741,
+      "coordinator_peak_rss_mib": 3367
+    },
+    {
+      "round": 14,
+      "sessions": 0,
+      "dense_threads": 4,
+      "wall_ms": 1404.7,
+      "tokens": 32,
+      "tokens_per_second": 22.781,
+      "dispatch_wall_ms": 733.2,
+      "head_wall_ms": 68.0,
+      "preload_ms": 4745,
+      "coordinator_peak_rss_mib": 3366
+    },
+    {
+      "round": 15,
+      "sessions": 4,
+      "dense_threads": 2,
+      "wall_ms": 4524.7,
+      "tokens": 128,
+      "tokens_per_second": 28.289,
+      "dispatch_wall_ms": 2187.0,
+      "head_wall_ms": 187.2,
+      "preload_ms": 4745,
+      "coordinator_peak_rss_mib": 3412,
+      "identical_to_alone": true
+    },
+    {
+      "round": 20,
+      "sessions": 0,
+      "dense_threads": 2,
+      "wall_ms": 1402.9,
+      "tokens": 32,
+      "tokens_per_second": 22.809,
+      "dispatch_wall_ms": 730.4,
+      "head_wall_ms": 53.8,
+      "preload_ms": 4737,
+      "coordinator_peak_rss_mib": 3366
+    },
+    {
+      "round": 21,
+      "sessions": 0,
+      "dense_threads": 4,
+      "wall_ms": 1419.2,
+      "tokens": 32,
+      "tokens_per_second": 22.548,
+      "dispatch_wall_ms": 744.6,
+      "head_wall_ms": 61.0,
+      "preload_ms": 4736,
+      "coordinator_peak_rss_mib": 3366
+    },
+    {
+      "round": 25,
+      "sessions": 4,
+      "dense_threads": 2,
+      "wall_ms": 4544.2,
+      "tokens": 128,
+      "tokens_per_second": 28.168,
+      "dispatch_wall_ms": 2196.6,
+      "head_wall_ms": 194.6,
+      "preload_ms": 4741,
+      "coordinator_peak_rss_mib": 3411,
+      "identical_to_alone": true
+    },
+    {
+      "round": 27,
+      "sessions": 0,
+      "dense_threads": 2,
+      "wall_ms": 1425.0,
+      "tokens": 32,
+      "tokens_per_second": 22.457,
+      "dispatch_wall_ms": 737.1,
+      "head_wall_ms": 53.6,
+      "preload_ms": 4750,
+      "coordinator_peak_rss_mib": 3366
+    },
+    {
+      "round": 31,
+      "sessions": 0,
+      "dense_threads": 4,
+      "wall_ms": 1432.8,
+      "tokens": 32,
+      "tokens_per_second": 22.333,
+      "dispatch_wall_ms": 753.0,
+      "head_wall_ms": 55.0,
+      "preload_ms": 4732,
+      "coordinator_peak_rss_mib": 3366
+    },
+    {
+      "round": 35,
+      "sessions": 4,
+      "dense_threads": 2,
+      "wall_ms": 4552.6,
+      "tokens": 128,
+      "tokens_per_second": 28.116,
+      "dispatch_wall_ms": 2205.0,
+      "head_wall_ms": 190.6,
+      "preload_ms": 4740,
+      "coordinator_peak_rss_mib": 3412,
+      "identical_to_alone": true
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+nodes with a result: 16 of 16
+
+scenario                 agree plain=   tok/s tok/pass  pass ms |   comp   exch |  retr%
+chatsky-d8192-plain-1      yes    ref    56.3     1.00     17.8 |    8.2    8.2 |   5.21
+chatsky-d2692-plain-1      yes    yes    64.4     1.00     15.5 |    7.3    6.8 |   2.78
+chatsky-d4096-plain-1      yes    yes    53.8     1.00     18.6 |    7.8    9.2 |   3.03
+chatsky-d4096-plain-2      yes    yes    51.6     1.00     19.4 |    7.8   10.0 |   3.01
+chatsky-d2692-plain-2      yes    yes    62.4     1.00     16.0 |    7.7    6.8 |   2.73
+chatsky-d8192-plain-2      yes    yes    58.8     1.00     17.0 |    7.7    7.7 |   5.01
+code-d8192-plain-1         yes    ref    56.5     1.00     17.7 |    8.0    8.1 |   3.95
+code-d2692-plain-1         yes    yes    59.9     1.00     16.7 |    8.3    6.9 |   2.29
+code-d4096-plain-1         yes    yes    47.9     1.00     20.9 |    8.0   11.4 |   2.23
+code-d4096-plain-2         yes    yes    47.4     1.00     21.1 |    8.1   11.5 |   2.11
+code-d2692-plain-2         yes    yes    59.9     1.00     16.7 |    8.1    7.0 |   2.25
+code-d8192-plain-2         yes    yes    53.8     1.00     18.6 |    7.9    9.2 |   4.26
+chatsky-d8192-mtp1-1       yes    yes    63.5     1.90     29.8 |   13.2   10.6 |   5.89
+chatsky-d5380-mtp1-1       yes    yes    66.7     1.90     28.4 |   13.5    9.0 |   5.56
+chatsky-d2692-mtp1-1       yes    yes    60.0     1.90     31.6 |   13.1   12.3 |   3.45
+chatsky-d2692-mtp1-2       yes    yes    58.7     1.90     32.3 |   13.5   12.5 |   3.80
+chatsky-d5380-mtp1-2       yes    yes    65.4     1.90     29.0 |   13.8    9.1 |   6.02
+chatsky-d8192-mtp1-2       yes    yes    63.3     1.90     30.0 |   13.2   10.7 |   5.80
+chatsky-d8192-mtp4-1       yes    yes    56.6     3.63     64.1 |   29.4   16.2 |   5.01
+chatsky-d6724-mtp4-1       yes    yes    57.7     3.63     62.9 |   28.2   16.0 |   5.12
+chatsky-d5380-mtp4-1       yes    yes    54.2     3.63     67.0 |   29.6   18.8 |   2.75
+chatsky-d5380-mtp4-2       yes    yes    54.4     3.63     66.7 |   29.6   18.8 |   2.77
+chatsky-d6724-mtp4-2       yes    yes    58.1     3.63     62.4 |   28.2   15.7 |   4.30
+chatsky-d8192-mtp4-2       yes    yes    57.0     3.63     63.7 |   29.2   16.0 |   4.63
+
+per cell, the mean of the two runs of each datagram payload: pass ms / exchange ms / tokens a second; the change against the control d8192
+  chatsky  plain   d8192  17.4 /   7.9 /  57.6  d2692  15.8 /   6.8 /  63.4 (-1.6 ms, +10.2%)  d4096  19.0 /   9.6 /  52.7 (+1.6 ms, -8.4%)
+  code     plain   d8192  18.1 /   8.6 /  55.2  d2692  16.7 /   6.9 /  59.9 (-1.5 ms, +8.6%)  d4096  21.0 /  11.4 /  47.7 (+2.8 ms, -13.6%)
+  chatsky  mtp1    d8192  29.9 /  10.7 /  63.4  d5380  28.7 /   9.0 /  66.1 (-1.2 ms, +4.2%)  d2692  32.0 /  12.4 /  59.3 (+2.1 ms, -6.4%)
+  chatsky  mtp4    d8192  63.9 /  16.1 /  56.8  d6724  62.7 /  15.8 /  57.9 (-1.2 ms, +2.0%)  d5380  66.8 /  18.8 /  54.3 (+2.9 ms, -4.4%)
+
+the spread inside a pair (the two runs of the same payload) is the noise to compare the change with.
+  chatsky  plain  d8192   pass  17.8 and  17.0 ms   exchange   8.2 and   7.7 ms
+  chatsky  plain  d2692   pass  15.5 and  16.0 ms   exchange   6.8 and   6.8 ms
+  chatsky  plain  d4096   pass  18.6 and  19.4 ms   exchange   9.2 and  10.0 ms
+  code     plain  d8192   pass  17.7 and  18.6 ms   exchange   8.1 and   9.2 ms
+  code     plain  d2692   pass  16.7 and  16.7 ms   exchange   6.9 and   7.0 ms
+  code     plain  d4096   pass  20.9 and  21.1 ms   exchange  11.4 and  11.5 ms
+  chatsky  mtp1   d8192   pass  29.8 and  30.0 ms   exchange  10.6 and  10.7 ms
+  chatsky  mtp1   d5380   pass  28.4 and  29.0 ms   exchange   9.0 and   9.1 ms
+  chatsky  mtp1   d2692   pass  31.6 and  32.3 ms   exchange  12.3 and  12.5 ms
+  chatsky  mtp4   d8192   pass  64.1 and  63.7 ms   exchange  16.2 and  16.0 ms
+  chatsky  mtp4   d6724   pass  62.9 and  62.4 ms   exchange  16.0 and  15.7 ms
+  chatsky  mtp4   d5380   pass  67.0 and  66.7 ms   exchange  18.8 and  18.8 ms
+
+the time of a swap by its place in the butterfly, microseconds (step 0 = the partner at index distance 1, right after the layer's compute; 1, 2, 3 = distance 2, 4, 8), the median over the nodes of each node's mean / p50 / p90
+  chatsky-d8192-plain-1
+      step 0    2688 values  swaps a node  3683   mean   40.6  p50   38.5  p90   65.7
+      step 0    2689 values  swaps a node  2921   mean   37.4  p50   34.6  p90   62.4
+      step 1    2688 values  swaps a node  6604   mean   37.0  p50   34.4  p90   60.1
+      step 2    2688 values  swaps a node  6604   mean   36.0  p50   33.3  p90   61.2
+      step 3    2688 values  swaps a node  6604   mean   36.1  p50   33.3  p90   59.8
+  chatsky-d2692-plain-1
+      step 0    2688 values  swaps a node  3683   mean   32.8  p50   30.1  p90   51.1
+      step 0    2689 values  swaps a node  2921   mean   34.5  p50   30.6  p90   54.4
+      step 1    2688 values  swaps a node  6604   mean   30.4  p50   28.4  p90   47.5
+      step 2    2688 values  swaps a node  6604   mean   30.3  p50   28.0  p90   49.2
+      step 3    2688 values  swaps a node  6604   mean   29.9  p50   27.6  p90   47.8
+  code-d8192-plain-1
+      step 0    2688 values  swaps a node  3683   mean   40.6  p50   39.1  p90   66.1
+      step 0    2689 values  swaps a node  2921   mean   38.8  p50   36.2  p90   62.4
+      step 1    2688 values  swaps a node  6604   mean   36.4  p50   34.5  p90   59.6
+      step 2    2688 values  swaps a node  6604   mean   37.5  p50   34.8  p90   62.3
+      step 3    2688 values  swaps a node  6604   mean   36.2  p50   33.8  p90   59.8
+  code-d2692-plain-1
+      step 0    2688 values  swaps a node  3683   mean   34.9  p50   30.8  p90   55.0
+      step 0    2689 values  swaps a node  2921   mean   34.0  p50   30.0  p90   54.3
+      step 1    2688 values  swaps a node  6604   mean   31.5  p50   28.9  p90   52.0
+      step 2    2688 values  swaps a node  6604   mean   31.3  p50   28.7  p90   50.8
+      step 3    2688 values  swaps a node  6604   mean   30.1  p50   27.0  p90   49.4
+  chatsky-d8192-mtp1-1
+      step 0    5376 values  swaps a node  2123   mean   53.0  p50   50.7  p90   74.2
+      step 0    5378 values  swaps a node  1541   mean   51.0  p50   49.8  p90   72.3
+      step 1    5376 values  swaps a node  3664   mean   45.7  p50   42.3  p90   67.5
+      step 2    5376 values  swaps a node  3664   mean   43.0  p50   39.6  p90   65.3
+      step 3    5376 values  swaps a node  3664   mean   44.2  p50   40.2  p90   66.5
+  chatsky-d5380-mtp1-1
+      step 0    5376 values  swaps a node  2123   mean   46.1  p50   43.9  p90   72.3
+      step 0    5378 values  swaps a node  1541   mean   43.8  p50   41.8  p90   70.1
+      step 1    5376 values  swaps a node  3664   mean   37.4  p50   34.7  p90   59.6
+      step 2    5376 values  swaps a node  3664   mean   35.9  p50   32.7  p90   58.4
+      step 3    5376 values  swaps a node  3664   mean   35.8  p50   33.0  p90   58.0
+  chatsky-d2692-mtp1-1
+      step 0    5376 values  swaps a node  2123   mean   61.9  p50   58.6  p90   86.0
+      step 0    5378 values  swaps a node  1541   mean   61.1  p50   58.2  p90   80.4
+      step 1    5376 values  swaps a node  3664   mean   54.2  p50   49.8  p90   74.7
+      step 2    5376 values  swaps a node  3664   mean   52.0  p50   47.2  p90   75.2
+      step 3    5376 values  swaps a node  3664   mean   50.6  p50   46.1  p90   71.7
+  chatsky-d8192-mtp4-1
+      step 0    2688 values  swaps a node   345   mean   42.1  p50   37.7  p90   68.7
+      step 0   13440 values  swaps a node  1069   mean   82.5  p50   77.8  p90  110.9
+      step 0   13445 values  swaps a node   805   mean   80.1  p50   74.0  p90  103.4
+      step 1    2688 values  swaps a node   345   mean   45.8  p50   40.4  p90   74.1
+      step 1   13440 values  swaps a node  1874   mean   64.1  p50   61.6  p90   90.5
+      step 2    2688 values  swaps a node   345   mean   38.4  p50   34.5  p90   66.6
+      step 2   13440 values  swaps a node  1874   mean   56.6  p50   50.9  p90   82.2
+      step 3    2688 values  swaps a node   345   mean   38.6  p50   35.4  p90   65.7
+      step 3   13440 values  swaps a node  1874   mean   54.2  p50   48.6  p90   80.4
+  chatsky-d6724-mtp4-1
+      step 0    2688 values  swaps a node   345   mean   41.8  p50   38.3  p90   68.1
+      step 0   13440 values  swaps a node  1069   mean   85.2  p50   77.7  p90  118.0
+      step 0   13445 values  swaps a node   805   mean   77.5  p50   71.2  p90  104.1
+      step 1    2688 values  swaps a node   345   mean   44.8  p50   39.6  p90   70.5
+      step 1   13440 values  swaps a node  1874   mean   63.1  p50   61.0  p90   91.4
+      step 2    2688 values  swaps a node   345   mean   38.2  p50   36.3  p90   63.7
+      step 2   13440 values  swaps a node  1874   mean   54.5  p50   47.2  p90   81.5
+      step 3    2688 values  swaps a node   345   mean   38.3  p50   35.3  p90   64.5
+      step 3   13440 values  swaps a node  1874   mean   53.8  p50   47.9  p90   84.8
+  chatsky-d5380-mtp4-1
+      step 0    2688 values  swaps a node   345   mean   41.9  p50   38.3  p90   68.6
+      step 0   13440 values  swaps a node  1069   mean   95.0  p50   89.8  p90  123.3
+      step 0   13445 values  swaps a node   805   mean   90.0  p50   85.0  p90  116.8
+      step 1    2688 values  swaps a node   345   mean   43.0  p50   39.5  p90   70.6
+      step 1   13440 values  swaps a node  1874   mean   77.4  p50   73.3  p90  102.4
+      step 2    2688 values  swaps a node   345   mean   39.9  p50   36.8  p90   69.5
+      step 2   13440 values  swaps a node  1874   mean   72.2  p50   66.4  p90  102.1
+      step 3    2688 values  swaps a node   345   mean   38.6  p50   34.9  p90   69.0
+      step 3   13440 values  swaps a node  1874   mean   66.7  p50   59.9  p90   90.4
+
+the exchange step alone (microseconds, the median over the nodes of each node's median of a swap, both sides sending at once): rows the message in bytes, columns the datagram payload
+  partner at distance 1 (p50 / mean)
+       bytes         d2048         d2688         d3584         d4096         d5376         d6720         d8192   d8192-again   d2688-again
+        5376  34.4 /  34.6  25.3 /  25.8  33.2 /  33.8  31.4 /  31.7  34.5 /  34.8  34.1 /  34.3  34.2 /  34.5  34.2 /  34.7  25.6 /  25.9
+       10752  50.2 /  51.2  33.5 /  34.2  36.8 /  37.6  37.7 /  38.1  29.3 /  29.8  43.6 /  43.8  34.1 /  34.6  34.1 /  34.7  33.7 /  34.2
+       16128  87.8 /  88.7  52.3 /  53.2  52.6 /  53.7  40.6 /  41.7  41.1 /  43.3  46.2 /  46.9  43.0 /  43.3  43.0 /  43.3  52.2 /  53.0
+       26880 126.0 / 127.2 138.2 / 140.0 109.5 / 111.2  85.6 /  87.3  69.1 /  71.1  70.7 /  71.7  43.1 /  43.7  43.3 /  44.1 140.8 / 142.5
+  partner at distance 8 (p50 / mean)
+       bytes         d2048         d2688         d3584         d4096         d5376         d6720         d8192   d8192-again   d2688-again
+        5376  33.4 /  33.4  24.9 /  25.4  32.8 /  33.3  35.5 /  36.0  30.6 /  32.0  33.7 /  34.1  33.6 /  33.7  33.9 /  33.8  28.6 /  28.5
+       10752  49.5 /  50.4  33.1 /  33.6  36.1 /  36.6  37.5 /  39.1  32.5 /  33.1  42.4 /  43.0  33.4 /  33.9  33.7 /  34.2  32.9 /  33.5
+       16128  84.5 /  85.4  51.3 /  52.0  50.7 /  51.9  39.6 /  40.3  43.8 /  44.9  45.1 /  46.9  41.9 /  42.2  42.1 /  42.2  51.1 /  51.9
+       26880 118.4 / 119.6 133.9 / 134.9 104.0 / 105.2  77.6 /  78.9  68.4 /  68.6  62.5 /  63.0  42.6 /  43.3  42.1 /  42.8 134.9 / 136.4

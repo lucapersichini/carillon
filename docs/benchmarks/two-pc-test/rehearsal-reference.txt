@@ -1,0 +1,29 @@
+# PERF-337: one node's computing on the laptop (13th-generation Intel mobile processor), 2 threads, not pinned, the 4-layer stand-in, sums rounded to the 4-bit wire, nothing sent; nothing else of the test running.
+== native Windows
+rep 0: 2048 tokens in 3.20 s alone; mixer 1218 ms, experts 1012 ms, exchange 855 ms, total 3194 ms
+rep 1: 2048 tokens in 4.57 s alone; mixer 1865 ms, experts 1349 ms, exchange 1220 ms, total 4567 ms
+rep 2: 2048 tokens in 4.70 s alone; mixer 1933 ms, experts 1334 ms, exchange 1286 ms, total 4696 ms
+rep 3: 2048 tokens in 4.48 s alone; mixer 1863 ms, experts 1270 ms, exchange 1215 ms, total 4478 ms
+rep 4: 2048 tokens in 4.41 s alone; mixer 1836 ms, experts 1262 ms, exchange 1191 ms, total 4410 ms
+passes of   1 row(s): 1.162 ms a row; mixer 0.591, experts 0.465, sums' work 0.098
+passes of   2 row(s): 3.120 ms a row; mixer 1.412, experts 1.192, sums' work 0.487
+passes of   4 row(s): 2.645 ms a row; mixer 1.194, experts 0.911, sums' work 0.512
+passes of   8 row(s): 2.346 ms a row; mixer 1.076, experts 0.753, sums' work 0.493
+passes of  16 row(s): 2.035 ms a row; mixer 0.838, experts 0.694, sums' work 0.480
+passes of  32 row(s): 2.013 ms a row; mixer 0.810, experts 0.661, sums' work 0.500
+passes of 128 row(s): 2.129 ms a row; mixer 0.824, experts 0.669, sums' work 0.571
+passes of 512 row(s): 2.084 ms a row; mixer 0.799, experts 0.649, sums' work 0.573
+== WSL on the same laptop
+rep 0: 2048 tokens in 2.27 s alone; mixer 1117 ms, experts 733 ms, exchange 370 ms, total 2270 ms
+rep 1: 2048 tokens in 2.18 s alone; mixer 966 ms, experts 736 ms, exchange 421 ms, total 2182 ms
+rep 2: 2048 tokens in 2.95 s alone; mixer 1441 ms, experts 950 ms, exchange 484 ms, total 2948 ms
+rep 3: 2048 tokens in 2.88 s alone; mixer 1425 ms, experts 925 ms, exchange 467 ms, total 2881 ms
+rep 4: 2048 tokens in 2.71 s alone; mixer 1364 ms, experts 832 ms, exchange 430 ms, total 2705 ms
+passes of   1 row(s): 1.704 ms a row; mixer 1.053, experts 0.525, sums' work 0.115
+passes of   2 row(s): 1.133 ms a row; mixer 0.613, experts 0.423, sums' work 0.084
+passes of   4 row(s): 1.166 ms a row; mixer 0.555, experts 0.445, sums' work 0.119
+passes of   8 row(s): 1.075 ms a row; mixer 0.515, experts 0.435, sums' work 0.113
+passes of  16 row(s): 0.950 ms a row; mixer 0.454, experts 0.365, sums' work 0.107
+passes of  32 row(s): 0.910 ms a row; mixer 0.389, experts 0.378, sums' work 0.117
+passes of 128 row(s): 0.766 ms a row; mixer 0.322, experts 0.297, sums' work 0.123
+passes of 512 row(s): 0.715 ms a row; mixer 0.280, experts 0.274, sums' work 0.135

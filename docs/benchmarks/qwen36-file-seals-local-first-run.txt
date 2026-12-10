@@ -1,0 +1,37 @@
+[   23.6 s] files of 16 nodes: 3.24 GB, in the folder of pc-0
+[   28.3 s] their SHA-256 made here with Python, for what the supervisor's seals are compared with
+1. the first start of a folder with no seals
+[   33.2 s] pc-0 holds all 16 files 4.1 s after its start: the first check of 3.24 GB, files in the system's cache
+  ok   every file was said sealed, once
+  ok   every seal is the SHA-256 and the length of its file, as Python made them
+  ok   verified.json remembers the 16 files
+   first check: 4.1 s for 3.24 GB (start to all held; includes the supervisor's own start)
+2. a start again
+  ok   no file was sealed or read again (nothing said of sealing)
+   start again, from verified.json: 0.5 s to hold all 16
+3. verified.json removed
+  ok   the files were found as their seals say, with no word of sealing and none set aside
+   re-reading all 16 files: 4.2 s (0.78 GB/s, start included, files in the cache)
+4. a byte changed in files 3 and 12 (their time of change put back), the second PC started
+  ok   a start takes by their length and time what verified.json remembers: the damage is not seen at once (this is the limit, said)
+[   86.2 s] the first PC set aside file(s) [12]
+  ok   the second PC said that a file is damaged on the first PC and did not take it
+  ok   the first PC said which file is damaged and set it aside
+  ok   the file set aside has no seal and is no longer held
+  ok   what the second PC holds is the original, byte for byte (by SHA-256), and each file has its seal
+  ok   the damaged file nobody asked for is still held (found only by the next full reading)
+[   88.0 s] second PC holds 5 files; first PC: file(s) [12] set aside, file(s) [3] damaged and still held
+5. the files mended by hand, a ring of the two
+Traceback (most recent call last):
+  File "<repo>\docs\benchmarks\qwen36-file-seals-local.py", line 242, in <module>
+    main()
+    ~~~~^^
+  File "<repo>\docs\benchmarks\qwen36-file-seals-local.py", line 231, in main
+    office.until("the two PCs make a ring", lambda: (s := office.status())["ring"]["state"] == "complete" and s["ring"]["nodes"] == 2 and s)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\docs\benchmarks\qwen36-file-seals-local.py", line 130, in until
+    got = good()
+  File "<repo>\docs\benchmarks\qwen36-file-seals-local.py", line 231, in <lambda>
+    office.until("the two PCs make a ring", lambda: (s := office.status())["ring"]["state"] == "complete" and s["ring"]["nodes"] == 2 and s)
+                                                    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable

@@ -1,0 +1,40 @@
+PERF-269, shortcuts for the full attention at a long context. 2026-11-29, one laptop (i7-1355U, Windows 11, about 11 GB free).
+Probe: qwen36-attention-shortcut-probe.rs, built with rustc 1.98.1, opt-level 3, target-cpu=native. One node's share of a token in the ten full-attention layers with the split attention
+(1 position in 8 of one key/value head, its 8 query heads). Random numbers, no projections, no exchange, no causal mask inside the rows. "ms a row": time of one token's row, the fastest of 3 or 7 readings (median in brackets).
+"N rows": N rows go through the cache together, tile by tile.
+
+A. Context 262,144 (32,768 positions a node), 2 threads, three readings of the whole probe (ms a row, fastest)
+
+cache  read a pass   reading  1 row   2 rows  4 rows  8 rows  32 rows  128 rows
+f32    671 MB        1        34.76   27.72   23.22   22.04   21.07    21.28
+f32    671 MB        2        36.92   30.15   27.42   26.51   24.85    24.73
+f32    671 MB        3        40.39   31.63   28.16   27.97   26.88    26.07
+bf16   336 MB        1        31.03   27.97   26.99   26.26   26.44    27.07
+bf16   336 MB        2        33.76   31.47   29.91   29.52   29.57    29.84
+bf16   336 MB        3        34.71   32.75   31.09   30.36   30.00    31.65
+int8   168 MB        1        18.51   18.83   17.86   17.98   17.47    17.93
+int8   168 MB        2        19.61   19.87   19.78   18.79   19.50    19.77
+int8   168 MB        3        20.29   19.87   20.15   19.26   19.50    19.19
+
+B. The same with the values not read (SCORES_ONLY=1): the floor of any way that skips the values of positions whose weight does not matter. Two readings.
+
+cache  reading  1 row   2 rows  4 rows  8 rows  32 rows  128 rows
+f32    1        18.19   14.73   12.89   12.85   12.36    11.98
+f32    2        20.05   18.51   15.51   15.13   13.93    13.52
+bf16   1        16.43   15.81   15.00   15.05   15.15    15.00
+bf16   2        16.79   17.63   16.86   16.37   16.56    16.65
+int8   1         6.17    6.69    6.13    6.25    6.28     6.03
+int8   2         6.91    6.83    7.17    6.88    6.82     6.71
+
+C. 4 threads (the laptop has 2 fast cores): no better. Full: f32 32.02 (1 row), 21.76 (128 rows); int8 17.88, 17.71. Scores only: int8 7.82, 6.66.
+
+D. Context 32,768 (4,096 positions a node), 2 threads, full: f32 4.95 (1 row), 3.08 (128 rows); bf16 3.58, 3.64; int8 2.27, 2.32.
+
+E. The engine's own split attention at the same context on the same laptop, the same hour (cargo test -p mesh-engine --release --lib time_split_attention -- --ignored; 2 layers scaled to ten,
+2 threads, projections of the 8 heads included, integer weights at 6 bits). ms a token, split among 8.
+
+cache  reading 1  reading 2  reading 3
+f32    65.60      59.75      56.03
+bf16   54.40      59.26      68.80
+
+F. The engine with almost no context (64 positions, 10 layers), which is what the projections and the call cost: split among 8, f32 6.18, 6.08, 6.51 ms; bf16 6.41, 6.14, 6.35 ms.

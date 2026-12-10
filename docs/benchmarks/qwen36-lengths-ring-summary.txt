@@ -1,0 +1,48 @@
+16 nodes, kernel vnni512, wall 1235 s
+nodes disagree: none
+length   500: every way the same first 8 tokens: True
+length  2000: every way the same first 8 tokens: True
+length  4000: every way the same first 8 tokens: True
+length  8000: every way the same first 8 tokens: True
+length 16000: every way the same first 8 tokens: True
+length 32000: every way the same first 8 tokens: True
+
+read               tokens read tok/s  seconds | a pass of node 0, ms: mixer experts waiting in-sums rows | write t/s t/round
+warm-up                33      79.4      0.4 |      80     102     228        0    33              |         -       -
+w-chat                 33      83.2      0.4 |      72      94     225        0    33              |      74.3    3.34
+w-code                300     146.2      2.1 |     727     863     419     2016   300              |      73.9    3.45
+w-prose               600     154.4      3.9 |    1351    1654     791     3784   600              |      65.4    2.77
+l500-before           500     165.6      3.0 |    1184    1353     406     2893   500              |         -       -
+l500-new              500     166.2      3.0 |     713    1139    1086     2980   500              |      59.5    2.70
+l2000-before         2000     165.1     12.1 |    2513    2606     789     5597  1000              |         -       -
+l2000-new            2000     173.4     11.5 |    1443    1947    2240     5688  1000              |      44.4    2.40
+l4000-before-a       4000     159.7     25.1 |    2689    2558     870     5640  1000              |         -       -
+l4000-signed-a       4000     160.9     24.9 |    2556    2546     968     5629  1000              |         -       -
+l4000-new-a          4000     166.0     24.1 |    1639    1951    2289     5649  1000              |      37.5    2.70
+l4000-parts4-a       4000     168.1     23.8 |    2610    2561     622     5688  1000              |         -       -
+l4000-parts4-b       4000     168.1     23.8 |    2603    2556     635     5675  1000              |         -       -
+l4000-new-b          4000     165.9     24.1 |    1638    1969    2278     5663  1000              |      37.2    2.65
+l4000-signed-b       4000     160.1     25.0 |    2554    2522    1023     5665  1000              |         -       -
+l4000-before-b       4000     159.0     25.2 |    2684    2548     907     5682  1000              |         -       -
+l8000-new            8000     149.9     53.4 |    2013    1902    2595     5586  1000              |      25.2    2.65
+l8000-before         8000     147.7     54.2 |    3236    2553     831     5600  1000              |         -       -
+l16000-new          16000     134.8    118.7 |    3248    2207    1809     5681  1000              |      20.1    2.19
+l16000-before       16000     132.3    120.9 |    4009    2548     853     5708  1000              |         -       -
+l32000-new          32000     125.9    254.1 |    4047    2341    1400     5725  1000              |      20.9    3.34
+w-chat-again           33      78.4      0.4 |      76      98     241        0    33              |      68.0    3.34
+
+u4-together    4 users: 105.7 tokens a second together, 26.4 each; pass 37.8 ms
+u8-together    8 users: 139.3 tokens a second together, 17.4 each; pass 57.4 ms
+join-pieces    2000 rows joined: read at 44.7 tok/s; users together before 67.2, while read 30.9, after 0.0; longest wait 446 ms
+join-whole     2000 rows joined: read at 153.1 tok/s; users together before 67.4, while read 5.4, after 61.0; longest wait 6038 ms
+
+sum of     1 rows alone: 159 us on the 4-bit wire, 200 on the 8-bit
+sum of     2 rows alone: 285 us on the 4-bit wire, 365 on the 8-bit
+sum of     4 rows alone: 447 us on the 4-bit wire, 723 on the 8-bit
+sum of    32 rows alone: 2132 us on the 4-bit wire, 2661 on the 8-bit
+sum of   256 rows alone: 13655 us on the 4-bit wire, 17785 on the 8-bit
+sum of  1024 rows alone: 56894 us on the 4-bit wire, 69274 on the 8-bit
+l4000-new-a        computing a pass over the nodes: least 3495, middle 3551, most 3651 ms
+l4000-new-b        computing a pass over the nodes: least 3492, middle 3568, most 3638 ms
+l16000-new         computing a pass over the nodes: least 5383, middle 5457, most 5514 ms
+l16000-before      computing a pass over the nodes: least 6438, middle 6541, most 6631 ms

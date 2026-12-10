@@ -1,0 +1,37 @@
+PERF-324, 2026-12-03: turns served together, a long text joining while others write. One laptop, two processes of qwen-ring-node (2 computing threads each), a stand-in of 8 layers at the real widths with random
+weights and a vocabulary of 4,096, an emulated 1 Gbit/s card, the 4-bit wire. Other work ran on the laptop at times. Every conversation wrote, in every run, the tokens it wrote alone.
+
+== qwen36-turns-local.py: two conversations write 400 tokens each through the node's protocol (100 microseconds added to the card), a text of 1,500 tokens joins after the first has written 20 ==
+
+-- run 1 (the laptop busy: everything slower, kept) --
+alone: the long text of 1500 tokens read and its first token written in 12.9 s (117 tokens a second)
+pieces        same tokens | text read in  39.3 s (  38 tokens a second) | writers together, tokens a second: before  24.6, while it was read  14.0, after  21.0 | their longest wait 0.71 s
+whole-passes  same tokens | text read in  12.3 s ( 122 tokens a second) | writers together, tokens a second: before  24.3, while it was read   4.9, after  45.8 | their longest wait 7.58 s
+
+-- run 2: pieces of 32, 64 and 128 rows --
+alone: the long text of 1500 tokens read and its first token written in 10.5 s (143 tokens a second)
+pieces-32     same tokens | text read in  24.6 s (  61 tokens a second) | writers together, tokens a second: before  45.4, while it was read  24.5, after  45.4 | their longest wait 0.42 s
+pieces-64     same tokens | text read in  25.2 s (  59 tokens a second) | writers together, tokens a second: before  48.7, while it was read  21.8, after  43.8 | their longest wait 0.84 s
+pieces-128    same tokens | text read in  21.6 s (  69 tokens a second) | writers together, tokens a second: before  52.7, while it was read  23.9, after  44.0 | their longest wait 1.09 s
+
+-- run 3: pieces of 32 rows and the text read in whole passes, three times, the order turned each time (the third whole-passes run: the laptop busy, kept) --
+alone: the long text of 1500 tokens read and its first token written in 11.0 s (136 tokens a second)
+pieces-32     same tokens | text read in  25.0 s (  60 tokens a second) | writers together, tokens a second: before  40.6, while it was read  23.9, after  43.3 | their longest wait 0.38 s
+whole-passes  same tokens | text read in  12.8 s ( 117 tokens a second) | writers together, tokens a second: before  49.7, while it was read   4.2, after  42.6 | their longest wait 7.88 s
+whole-passes  same tokens | text read in  11.9 s ( 126 tokens a second) | writers together, tokens a second: before  50.8, while it was read   4.9, after  45.1 | their longest wait 7.30 s
+pieces-32     same tokens | text read in  24.7 s (  61 tokens a second) | writers together, tokens a second: before  42.9, while it was read  23.8, after  42.6 | their longest wait 0.35 s
+pieces-32     same tokens | text read in  26.5 s (  57 tokens a second) | writers together, tokens a second: before  50.6, while it was read  21.9, after  40.7 | their longest wait 0.41 s
+whole-passes  same tokens | text read in  20.6 s (  73 tokens a second) | writers together, tokens a second: before  38.0, while it was read   2.2, after  39.5 | their longest wait 13.45 s
+
+== qwen36-join-local.py: the node program's "join" scenario (no delay added, a switch), a text of 600 tokens ==
+
+-- first run, users of 119 tokens: they ENDED before the text was read, and the longest wait counted the time after their end (the measure was wrong, then fixed; kept) --
+join-2        nodes agree; read   59 tok/s in  10.2 s; users tok/s before  34.4 during  22.6 after   0.0; longest wait  1200 ms; steps 127
+join-1        nodes agree; read   59 tok/s in  10.2 s; users tok/s before  30.2 during  19.0 after  50.4; longest wait   588 ms; steps 205
+join-2-whole  nodes agree; read  145 tok/s in   4.1 s; users tok/s before  54.4 during   0.0 after  49.6; longest wait  4143 ms; steps 119
+
+-- second run, users of 319 tokens --
+join-2        nodes agree; read   71 tok/s in   8.5 s; users tok/s before  53.9 during  26.4 after  49.6; longest wait   290 ms; steps 319
+join-1        nodes agree; read   71 tok/s in   8.4 s; users tok/s before  38.3 during  23.2 after  43.7; longest wait   273 ms; steps 319
+join-2-whole  nodes agree; read  142 tok/s in   4.2 s; users tok/s before  52.8 during   0.0 after  50.6; longest wait  4239 ms; steps 319
+ok: the same streams read in pieces and in whole passes

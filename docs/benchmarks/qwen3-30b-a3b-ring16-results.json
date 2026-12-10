@@ -1,0 +1,405 @@
+{
+  "schema": "mesh-qwen3-ring16-v1",
+  "date": "2026-11-06",
+  "model": "Qwen/Qwen3-30B-A3B at the revision of ADR 0098",
+  "nodes": 16,
+  "instance_type": "4 vCPU / 32 GiB (AMD EPYC 9R14)",
+  "experts_per_owner": 768,
+  "started_utc": "2026-11-06T18:53:42.296292+00:00",
+  "finished_utc": "2026-11-06T19:54:50.768491+00:00",
+  "phases": [
+    {
+      "phase": "temporary-role",
+      "at_utc": "2026-11-06T18:53:42.296292+00:00"
+    },
+    {
+      "phase": "preflight",
+      "at_utc": "2026-11-06T18:53:43.230771+00:00"
+    },
+    {
+      "phase": "access-propagation",
+      "at_utc": "2026-11-06T18:53:58.275588+00:00"
+    },
+    {
+      "phase": "launching",
+      "at_utc": "2026-11-06T18:54:43.282855+00:00"
+    },
+    {
+      "phase": "remote-command-readiness",
+      "at_utc": "2026-11-06T18:57:58.353406+00:00"
+    },
+    {
+      "phase": "stage-and-cgroup-preflight",
+      "at_utc": "2026-11-06T19:06:22.091852+00:00"
+    },
+    {
+      "phase": "cloud-source-download",
+      "at_utc": "2026-11-06T19:06:45.092156+00:00"
+    },
+    {
+      "phase": "convert-and-distribute-owned-shards",
+      "at_utc": "2026-11-06T19:09:28.920608+00:00"
+    },
+    {
+      "phase": "remove-unowned-native-payloads",
+      "at_utc": "2026-11-06T19:36:22.163960+00:00"
+    },
+    {
+      "phase": "owners-start",
+      "at_utc": "2026-11-06T19:36:25.036675+00:00"
+    },
+    {
+      "phase": "owners-start",
+      "at_utc": "2026-11-06T19:42:19.667076+00:00"
+    },
+    {
+      "phase": "results-collected",
+      "at_utc": "2026-11-06T19:47:58.703213+00:00"
+    },
+    {
+      "phase": "deleting-owned-stack",
+      "at_utc": "2026-11-06T19:48:00.299520+00:00"
+    },
+    {
+      "phase": "finished",
+      "at_utc": "2026-11-06T19:54:50.768491+00:00"
+    }
+  ],
+  "hashes_equal_per_prompt": true,
+  "mismatches": 0,
+  "sha256_of_logits_hashes_and_tokens_per_prompt": {
+    "0": "1bcf6faceb688ddc917124f8e5d4dc1c41cb4ea14a231fe0cd2a5e9f836cdb7b",
+    "1": "c6178d2eb045ba8ec614ff7e55b4784a3ecb5d171eacdf8b97b97951d7fb379f",
+    "2": "1a9742c1b200dbb4a8a9a3b307891c1d7cb849ba1e71fc71f824eac9df054671"
+  },
+  "runs": 33,
+  "prompts": [
+    "The capital of France is",
+    "Rust is a programming language",
+    "One plus one equals"
+  ],
+  "continuations": {
+    "0": " Paris. The capital of the United Kingdom is London. The capital of Germany is Berlin. The capital of Spain is Madrid. The capital of Italy is Rome.",
+    "1": " that has gained significant traction in recent years due to its focus on safety, performance, and concurrency. It was developed by Mozilla Research and first released in 2",
+    "2": " two. But in the case of a group of people, one plus one can be more than two. This is called the \"synergy effect.\" What is"
+  },
+  "rounds": [
+    {
+      "round": 0,
+      "setting": "block 1, session peer's own attention rows",
+      "users": 1,
+      "tokens_per_user": 256,
+      "tokens_per_second_each": [
+        11.538
+      ],
+      "tokens_per_second_mean": 11.538,
+      "tokens_per_second_all": 11.538,
+      "step_median_ms_mean": 80.29,
+      "node0_ms_per_token": {
+        "token": 86.7,
+        "expert_asks": 25.2,
+        "attention_rows": 0.0,
+        "output_rows": 0.0,
+        "head": 1.7,
+        "rest": 59.7
+      },
+      "node0_average_cpus": 1.46,
+      "peak_rss_gib_max": 4.28
+    },
+    {
+      "round": 1,
+      "setting": "block 1, rows from 8 owners",
+      "users": 1,
+      "tokens_per_user": 256,
+      "tokens_per_second_each": [
+        13.841
+      ],
+      "tokens_per_second_mean": 13.841,
+      "tokens_per_second_all": 13.841,
+      "step_median_ms_mean": 67.01,
+      "node0_ms_per_token": {
+        "token": 72.3,
+        "expert_asks": 24.8,
+        "attention_rows": 11.8,
+        "output_rows": 0.0,
+        "head": 1.7,
+        "rest": 33.9
+      },
+      "node0_average_cpus": 1.24,
+      "peak_rss_gib_max": 4.28
+    },
+    {
+      "round": 2,
+      "setting": "block 1, rows from 8 owners",
+      "users": 1,
+      "tokens_per_user": 256,
+      "tokens_per_second_each": [
+        13.835
+      ],
+      "tokens_per_second_mean": 13.835,
+      "tokens_per_second_all": 13.835,
+      "step_median_ms_mean": 67.0,
+      "node0_ms_per_token": {
+        "token": 72.3,
+        "expert_asks": 24.7,
+        "attention_rows": 11.7,
+        "output_rows": 0.0,
+        "head": 1.8,
+        "rest": 34.0
+      },
+      "node0_average_cpus": 1.24,
+      "peak_rss_gib_max": 4.28
+    },
+    {
+      "round": 3,
+      "setting": "block 1, rows from 8 owners",
+      "users": 2,
+      "tokens_per_user": 256,
+      "tokens_per_second_each": [
+        11.932,
+        11.857
+      ],
+      "tokens_per_second_mean": 11.894,
+      "tokens_per_second_all": 23.789,
+      "step_median_ms_mean": 77.38,
+      "node0_ms_per_token": {
+        "token": 83.8,
+        "expert_asks": 30.3,
+        "attention_rows": 15.0,
+        "output_rows": 0.0,
+        "head": 1.9,
+        "rest": 36.6
+      },
+      "node0_average_cpus": 1.13,
+      "peak_rss_gib_max": 4.28
+    },
+    {
+      "round": 4,
+      "setting": "block 1, rows from 8 owners",
+      "users": 4,
+      "tokens_per_user": 256,
+      "tokens_per_second_each": [
+        9.34,
+        9.271,
+        9.46,
+        9.34
+      ],
+      "tokens_per_second_mean": 9.353,
+      "tokens_per_second_all": 37.411,
+      "step_median_ms_mean": 99.5,
+      "node0_ms_per_token": {
+        "token": 107.1,
+        "expert_asks": 41.1,
+        "attention_rows": 22.4,
+        "output_rows": 0.0,
+        "head": 2.2,
+        "rest": 41.4
+      },
+      "node0_average_cpus": 0.96,
+      "peak_rss_gib_max": 4.28
+    },
+    {
+      "round": 5,
+      "setting": "block 1, rows from 8 owners",
+      "users": 8,
+      "tokens_per_user": 256,
+      "tokens_per_second_each": [
+        6.754,
+        6.73,
+        6.847,
+        6.716,
+        6.712,
+        6.797,
+        6.718,
+        6.714
+      ],
+      "tokens_per_second_mean": 6.748,
+      "tokens_per_second_all": 53.987,
+      "step_median_ms_mean": 137.89,
+      "node0_ms_per_token": {
+        "token": 148.1,
+        "expert_asks": 61.1,
+        "attention_rows": 35.1,
+        "output_rows": 0.0,
+        "head": 2.5,
+        "rest": 49.3
+      },
+      "node0_average_cpus": 0.77,
+      "peak_rss_gib_max": 4.28
+    },
+    {
+      "round": 6,
+      "setting": "block 2, rows from 16 owners, output rows from 8",
+      "users": 1,
+      "tokens_per_user": 256,
+      "tokens_per_second_each": [
+        14.617
+      ],
+      "tokens_per_second_mean": 14.617,
+      "tokens_per_second_all": 14.617,
+      "step_median_ms_mean": 62.71,
+      "node0_ms_per_token": {
+        "token": 68.4,
+        "expert_asks": 24.1,
+        "attention_rows": 14.3,
+        "output_rows": 13.6,
+        "head": 1.9,
+        "rest": 14.6
+      },
+      "node0_average_cpus": 1.14,
+      "peak_rss_gib_max": 4.28
+    },
+    {
+      "round": 7,
+      "setting": "block 2, rows from 16 owners, output rows from 8",
+      "users": 1,
+      "tokens_per_user": 256,
+      "tokens_per_second_each": [
+        14.732
+      ],
+      "tokens_per_second_mean": 14.732,
+      "tokens_per_second_all": 14.732,
+      "step_median_ms_mean": 62.09,
+      "node0_ms_per_token": {
+        "token": 67.9,
+        "expert_asks": 24.0,
+        "attention_rows": 14.1,
+        "output_rows": 13.5,
+        "head": 1.8,
+        "rest": 14.4
+      },
+      "node0_average_cpus": 1.15,
+      "peak_rss_gib_max": 4.28
+    },
+    {
+      "round": 8,
+      "setting": "block 2, rows from 16 owners, output rows from 8",
+      "users": 2,
+      "tokens_per_user": 256,
+      "tokens_per_second_each": [
+        12.632,
+        12.2
+      ],
+      "tokens_per_second_mean": 12.416,
+      "tokens_per_second_all": 24.831,
+      "step_median_ms_mean": 73.51,
+      "node0_ms_per_token": {
+        "token": 79.2,
+        "expert_asks": 29.3,
+        "attention_rows": 15.9,
+        "output_rows": 16.2,
+        "head": 2.0,
+        "rest": 15.7
+      },
+      "node0_average_cpus": 1.03,
+      "peak_rss_gib_max": 4.28
+    },
+    {
+      "round": 9,
+      "setting": "block 2, rows from 16 owners, output rows from 8",
+      "users": 4,
+      "tokens_per_user": 256,
+      "tokens_per_second_each": [
+        9.936,
+        9.681,
+        9.925,
+        9.712
+      ],
+      "tokens_per_second_mean": 9.814,
+      "tokens_per_second_all": 39.255,
+      "step_median_ms_mean": 94.52,
+      "node0_ms_per_token": {
+        "token": 100.6,
+        "expert_asks": 39.6,
+        "attention_rows": 19.3,
+        "output_rows": 22.1,
+        "head": 2.3,
+        "rest": 17.3
+      },
+      "node0_average_cpus": 0.86,
+      "peak_rss_gib_max": 4.28
+    },
+    {
+      "round": 10,
+      "setting": "block 2, rows from 16 owners, output rows from 8",
+      "users": 8,
+      "tokens_per_user": 256,
+      "tokens_per_second_each": [
+        7.004,
+        6.879,
+        6.947,
+        6.845,
+        6.878,
+        6.991,
+        6.94,
+        6.847
+      ],
+      "tokens_per_second_mean": 6.916,
+      "tokens_per_second_all": 55.33,
+      "step_median_ms_mean": 134.6,
+      "node0_ms_per_token": {
+        "token": 142.8,
+        "expert_asks": 58.8,
+        "attention_rows": 25.2,
+        "output_rows": 35.4,
+        "head": 2.7,
+        "rest": 20.6
+      },
+      "node0_average_cpus": 0.68,
+      "peak_rss_gib_max": 4.28
+    }
+  ],
+  "owners": {
+    "block_1": {
+      "owners": 16,
+      "backend": [
+        "OriginalBf16(Auto)"
+      ],
+      "experts_loaded_each": [
+        768
+      ],
+      "load_failures": 0,
+      "resident_bytes": [
+        5459864784,
+        5476364820
+      ],
+      "layout_bytes_saved": [
+        1781066080,
+        1968789532
+      ],
+      "anonymous_gib": [
+        5.18,
+        5.34
+      ],
+      "page_cache_gib_max": 3.42,
+      "cgroup_peak_gib_max": 8.79
+    },
+    "block_2": {
+      "owners": 16,
+      "backend": [
+        "OriginalBf16(Auto)"
+      ],
+      "experts_loaded_each": [
+        768
+      ],
+      "load_failures": 0,
+      "resident_bytes": [
+        5459864784,
+        5476364820
+      ],
+      "layout_bytes_saved": [
+        1943508736,
+        2144529480
+      ],
+      "anonymous_gib": [
+        5.28,
+        5.36
+      ],
+      "page_cache_gib_max": 0.0,
+      "cgroup_peak_gib_max": 5.4
+    }
+  },
+  "session_peer_peak_gib": 4.29,
+  "cleanup": "verified by the run (0 instances, 0 volumes) and twice by hand (no instance, volume, stack, bucket or endpoint left)",
+  "note": "Nothing is scored. Not an invoice: about USD6 by the count of ADR 0098; cloud shows the balance a day or two later."
+}

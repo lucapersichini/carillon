@@ -1,0 +1,9 @@
+rep 0 {'without the head': (99930, 10), 'head reads all': (171452, 46423), 'head, window 2048': (98046, 8052), 'head, window 512': (93167, 1755)} (prompt ms, outside the model's passes ms)
+rep 1 {'head reads all': (179972, 47716), 'head, window 2048': (174913, 10900), 'head, window 512': (149302, 5724), 'without the head': (135827, 10)} (prompt ms, outside the model's passes ms)
+rep 2 {'head, window 2048': (121763, 10165), 'head, window 512': (120346, 2099), 'without the head': (134902, 16), 'head reads all': (164064, 39724)} (prompt ms, outside the model's passes ms)
+rep 3 {'head, window 512': (95028, 2858), 'without the head': (94449, 11), 'head reads all': (130982, 32699), 'head, window 2048': (112180, 13968)} (prompt ms, outside the model's passes ms)
+without the head   prompt of 6200 tokens: median 117416 ms (+0.0% over without the head); outside the model's passes: median 11 ms, 0.0% of the prompt's time
+head reads all     prompt of 6200 tokens: median 167758 ms (+42.9% over without the head); outside the model's passes: median 43073 ms, 25.7% of the prompt's time
+head, window 2048  prompt of 6200 tokens: median 116971 ms (-0.4% over without the head); outside the model's passes: median 10532 ms, 8.3% of the prompt's time
+head, window 512   prompt of 6200 tokens: median 107687 ms (-8.3% over without the head); outside the model's passes: median 2478 ms, 2.4% of the prompt's time
+same tokens in every scenario and run

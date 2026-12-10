@@ -1,0 +1,85 @@
+    Finished `release` profile [optimized] target(s) in 1m 02s
+== run 1 A
+   [2 drafting, no lanes: fresh buffers a round 0.0 (0 KB); head 0.13 kept 0.02 argmax 0.00 embed 0.01 total 16.65]
+   [2 drafting, lanes: fresh buffers a round 24.0 (1608 KB); head 0.12 kept 0.03 argmax 0.00 embed 0.01 total 13.72]
+   [2 a token each: fresh buffers a round 0.0 (0 KB); head 0.08 kept 0.02 argmax 0.00 embed 0.00 total 6.06]
+2 conversations, a token each      : a round   5.56 ms: layers   2.98 (1.49 a row of 2.0), draft heads  0.00
+2 conversations, drafting, no lanes: a round  16.66 ms: layers  10.05 (1.67 a row of 6.0), draft heads  4.11
+2 conversations, drafting, lanes   : a round  13.72 ms: layers   7.45 (1.24 a row of 6.0), draft heads  4.11
+   [3 drafting, no lanes: fresh buffers a round 0.0 (0 KB); head 0.16 kept 0.02 argmax 0.00 embed 0.02 total 24.85]
+   [3 drafting, lanes: fresh buffers a round 24.0 (1608 KB); head 0.16 kept 0.03 argmax 0.00 embed 0.02 total 21.43]
+   [3 a token each: fresh buffers a round 0.0 (0 KB); head 0.10 kept 0.02 argmax 0.00 embed 0.00 total 6.77]
+3 conversations, a token each      : a round   5.17 ms: layers   3.40 (1.13 a row of 3.0), draft heads  0.00
+3 conversations, drafting, no lanes: a round  19.26 ms: layers  11.63 (1.29 a row of 9.0), draft heads  4.97
+3 conversations, drafting, lanes   : a round  16.99 ms: layers   8.15 (0.91 a row of 9.0), draft heads  5.04
+wall 19.11s, minor faults 743994, max rss 478576 KB
+== run 1 B
+   [2 drafting, no lanes: fresh buffers a round 0.0 (0 KB); head 0.15 kept 0.02 argmax 0.00 embed 0.01 total 17.96]
+   [2 drafting, lanes: fresh buffers a round 0.0 (0 KB); head 0.12 kept 0.02 argmax 0.00 embed 0.01 total 13.69]
+   [2 a token each: fresh buffers a round 0.0 (0 KB); head 0.09 kept 0.01 argmax 0.00 embed 0.00 total 6.72]
+2 conversations, a token each      : a round   5.47 ms: layers   2.94 (1.47 a row of 2.0), draft heads  0.00
+2 conversations, drafting, no lanes: a round  16.07 ms: layers   9.60 (1.60 a row of 6.0), draft heads  4.02
+2 conversations, drafting, lanes   : a round  12.60 ms: layers   6.81 (1.14 a row of 6.0), draft heads  3.84
+   [3 drafting, no lanes: fresh buffers a round 0.0 (0 KB); head 0.19 kept 0.02 argmax 0.01 embed 0.02 total 26.31]
+   [3 drafting, lanes: fresh buffers a round 0.0 (0 KB); head 0.20 kept 0.03 argmax 0.01 embed 0.02 total 27.04]
+   [3 a token each: fresh buffers a round 0.0 (0 KB); head 0.12 kept 0.02 argmax 0.00 embed 0.01 total 7.57]
+3 conversations, a token each      : a round   6.42 ms: layers   4.12 (1.37 a row of 3.0), draft heads  0.00
+3 conversations, drafting, no lanes: a round  23.11 ms: layers  13.85 (1.54 a row of 9.0), draft heads  5.99
+3 conversations, drafting, lanes   : a round  20.39 ms: layers   9.80 (1.09 a row of 9.0), draft heads  5.74
+wall 20.95s, minor faults 733311, max rss 478696 KB
+== run 2 A
+   [2 drafting, no lanes: fresh buffers a round 0.0 (0 KB); head 0.15 kept 0.01 argmax 0.00 embed 0.01 total 18.24]
+   [2 drafting, lanes: fresh buffers a round 24.0 (1608 KB); head 0.12 kept 0.03 argmax 0.00 embed 0.01 total 13.86]
+   [2 a token each: fresh buffers a round 0.0 (0 KB); head 0.09 kept 0.01 argmax 0.00 embed 0.00 total 6.22]
+2 conversations, a token each      : a round   5.57 ms: layers   2.88 (1.44 a row of 2.0), draft heads  0.00
+2 conversations, drafting, no lanes: a round  14.74 ms: layers   8.97 (1.49 a row of 6.0), draft heads  3.76
+2 conversations, drafting, lanes   : a round  13.35 ms: layers   7.27 (1.21 a row of 6.0), draft heads  3.97
+   [3 drafting, no lanes: fresh buffers a round 0.0 (0 KB); head 0.18 kept 0.02 argmax 0.01 embed 0.02 total 24.90]
+   [3 drafting, lanes: fresh buffers a round 24.0 (1608 KB); head 0.17 kept 0.03 argmax 0.01 embed 0.02 total 21.63]
+   [3 a token each: fresh buffers a round 0.0 (0 KB); head 0.10 kept 0.02 argmax 0.00 embed 0.00 total 6.80]
+3 conversations, a token each      : a round   5.93 ms: layers   3.84 (1.28 a row of 3.0), draft heads  0.00
+3 conversations, drafting, no lanes: a round  24.21 ms: layers  14.54 (1.62 a row of 9.0), draft heads  6.22
+3 conversations, drafting, lanes   : a round  20.34 ms: layers   9.81 (1.09 a row of 9.0), draft heads  5.71
+wall 21.28s, minor faults 744057, max rss 478452 KB
+== run 2 B
+   [2 drafting, no lanes: fresh buffers a round 0.0 (0 KB); head 0.15 kept 0.02 argmax 0.00 embed 0.01 total 17.87]
+   [2 drafting, lanes: fresh buffers a round 0.0 (0 KB); head 0.14 kept 0.02 argmax 0.00 embed 0.01 total 15.19]
+   [2 a token each: fresh buffers a round 0.0 (0 KB); head 0.07 kept 0.01 argmax 0.00 embed 0.00 total 6.03]
+2 conversations, a token each      : a round   5.54 ms: layers   2.91 (1.46 a row of 2.0), draft heads  0.00
+2 conversations, drafting, no lanes: a round  16.31 ms: layers   9.91 (1.65 a row of 6.0), draft heads  4.06
+2 conversations, drafting, lanes   : a round  13.88 ms: layers   7.64 (1.27 a row of 6.0), draft heads  4.15
+   [3 drafting, no lanes: fresh buffers a round 0.0 (0 KB); head 0.14 kept 0.02 argmax 0.00 embed 0.02 total 19.95]
+   [3 drafting, lanes: fresh buffers a round 0.0 (0 KB); head 0.12 kept 0.02 argmax 0.00 embed 0.02 total 17.67]
+   [3 a token each: fresh buffers a round 0.0 (0 KB); head 0.09 kept 0.01 argmax 0.00 embed 0.00 total 5.49]
+3 conversations, a token each      : a round   5.17 ms: layers   3.41 (1.14 a row of 3.0), draft heads  0.00
+3 conversations, drafting, no lanes: a round  18.80 ms: layers  11.32 (1.26 a row of 9.0), draft heads  4.98
+3 conversations, drafting, lanes   : a round  17.48 ms: layers   8.44 (0.94 a row of 9.0), draft heads  5.11
+wall 19.30s, minor faults 733315, max rss 478612 KB
+== run 3 A
+   [2 drafting, no lanes: fresh buffers a round 0.0 (0 KB); head 0.11 kept 0.01 argmax 0.00 embed 0.01 total 13.27]
+   [2 drafting, lanes: fresh buffers a round 24.0 (1608 KB); head 0.10 kept 0.02 argmax 0.00 embed 0.01 total 11.11]
+   [2 a token each: fresh buffers a round 0.0 (0 KB); head 0.07 kept 0.01 argmax 0.00 embed 0.00 total 4.41]
+2 conversations, a token each      : a round   4.27 ms: layers   2.16 (1.08 a row of 2.0), draft heads  0.00
+2 conversations, drafting, no lanes: a round  12.22 ms: layers   7.27 (1.21 a row of 6.0), draft heads  3.38
+2 conversations, drafting, lanes   : a round  10.78 ms: layers   5.82 (0.97 a row of 6.0), draft heads  3.37
+   [3 drafting, no lanes: fresh buffers a round 0.0 (0 KB); head 0.13 kept 0.02 argmax 0.00 embed 0.02 total 19.31]
+   [3 drafting, lanes: fresh buffers a round 24.0 (1608 KB); head 0.13 kept 0.03 argmax 0.00 embed 0.02 total 18.44]
+   [3 a token each: fresh buffers a round 0.0 (0 KB); head 0.08 kept 0.01 argmax 0.00 embed 0.00 total 5.12]
+3 conversations, a token each      : a round   4.89 ms: layers   3.15 (1.05 a row of 3.0), draft heads  0.00
+3 conversations, drafting, no lanes: a round  18.30 ms: layers  11.11 (1.23 a row of 9.0), draft heads  4.71
+3 conversations, drafting, lanes   : a round  16.54 ms: layers   7.78 (0.86 a row of 9.0), draft heads  4.79
+wall 15.63s, minor faults 744127, max rss 478648 KB
+== run 3 B
+   [2 drafting, no lanes: fresh buffers a round 0.0 (0 KB); head 0.14 kept 0.01 argmax 0.01 embed 0.01 total 17.74]
+   [2 drafting, lanes: fresh buffers a round 0.0 (0 KB); head 0.12 kept 0.02 argmax 0.00 embed 0.01 total 13.85]
+   [2 a token each: fresh buffers a round 0.0 (0 KB); head 0.08 kept 0.01 argmax 0.00 embed 0.00 total 4.95]
+2 conversations, a token each      : a round   4.44 ms: layers   2.26 (1.13 a row of 2.0), draft heads  0.00
+2 conversations, drafting, no lanes: a round  12.66 ms: layers   7.57 (1.26 a row of 6.0), draft heads  3.34
+2 conversations, drafting, lanes   : a round  11.13 ms: layers   5.91 (0.99 a row of 6.0), draft heads  3.42
+   [3 drafting, no lanes: fresh buffers a round 0.0 (0 KB); head 0.13 kept 0.02 argmax 0.00 embed 0.02 total 20.47]
+   [3 drafting, lanes: fresh buffers a round 0.0 (0 KB); head 0.14 kept 0.02 argmax 0.00 embed 0.02 total 18.25]
+   [3 a token each: fresh buffers a round 0.0 (0 KB); head 0.08 kept 0.02 argmax 0.00 embed 0.00 total 5.36]
+3 conversations, a token each      : a round   4.94 ms: layers   3.21 (1.07 a row of 3.0), draft heads  0.00
+3 conversations, drafting, no lanes: a round  18.37 ms: layers  11.09 (1.23 a row of 9.0), draft heads  4.90
+3 conversations, drafting, lanes   : a round  16.99 ms: layers   8.08 (0.90 a row of 9.0), draft heads  5.00
+wall 16.19s, minor faults 733311, max rss 478596 KB

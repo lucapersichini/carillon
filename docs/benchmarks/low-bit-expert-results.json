@@ -1,0 +1,319 @@
+{
+ "schema": "mesh-lowbit-results-v1",
+ "date": "2026-11-03",
+ "adr": "0097",
+ "kit_revision": "afea1a4",
+ "topology": "three non-interruptible 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD EPYC 9R14), lowbit-bench at the same time on each; banks of 16 and 1 experts of 2048x1024 from Gaussian weights; 1, 2, 4 threads; 31 rounds; one token a call",
+ "launch": {
+  "minutes_launch_to_cleanup": 12.6,
+  "compute_disks_endpoints_upper_bound_usd": 0.21
+ },
+ "credit_gate": {
+  "remaining_usd": 93.97,
+  "unposted_usd": 47.5,
+  "envelope_usd": 4.01
+ },
+ "cleanup": {
+  "supervisor_record": "verified-deleted",
+  "separate_read": "no instance, volume or stack; temporary role absent"
+ },
+ "queue_model_if_the_service_of_every_ask_halves": {
+  "source": "benchmarks/mesh-queue-sim.py --quick",
+  "tokens_per_second": {
+   "1 user": [
+    47.4,
+    66.3
+   ],
+   "8 users": [
+    12.7,
+    22.7
+   ]
+  },
+  "note": "the model is pessimistic at 8 users (0.27 of one user against 0.42 measured); the attention rows and the head are still BF16"
+ },
+ "result": {
+  "cpu": "model name\t: AMD EPYC 9R14",
+  "nodes": 3,
+  "prediction": {
+   "bank16_threads4_ms": {
+    "split12": 0.28,
+    "lowbit4": 0.16,
+    "lowbit3": 0.14,
+    "lowbit2": 0.12
+   },
+   "bank1_threads4_lowbit4_ms": 0.08,
+   "error_against_dense": {
+    "lowbit4": 0.08,
+    "lowbit3": 0.17,
+    "lowbit2": 0.35
+   },
+   "chance_3bits_at_least_1_5_times": 0.8,
+   "chance_4bits_at_least_1_5_times": 0.75
+  },
+  "median_ms_per_call": {
+   "bank16_threads1": {
+    "plain": 0.3845,
+    "split12": 0.3472,
+    "lowbit2": 0.265,
+    "lowbit3": 0.3023,
+    "lowbit4": 0.284
+   },
+   "bank16_threads2": {
+    "plain": 0.3542,
+    "split12": 0.2785,
+    "lowbit2": 0.1817,
+    "lowbit3": 0.1985,
+    "lowbit4": 0.1931
+   },
+   "bank16_threads4": {
+    "plain": 0.3557,
+    "split12": 0.28,
+    "lowbit2": 0.1422,
+    "lowbit3": 0.1358,
+    "lowbit4": 0.1547
+   },
+   "bank1_threads1": {
+    "plain": 0.3132,
+    "split12": 0.3129,
+    "lowbit2": 0.2705,
+    "lowbit3": 0.2932,
+    "lowbit4": 0.2749
+   },
+   "bank1_threads2": {
+    "plain": 0.2278,
+    "split12": 0.2207,
+    "lowbit2": 0.1723,
+    "lowbit3": 0.187,
+    "lowbit4": 0.1777
+   },
+   "bank1_threads4": {
+    "plain": 0.162,
+    "split12": 0.1613,
+    "lowbit2": 0.1173,
+    "lowbit3": 0.1274,
+    "lowbit4": 0.1203
+   }
+  },
+  "min_max_over_nodes_ms": {
+   "bank16_threads1": {
+    "plain": [
+     0.3819,
+     0.3866
+    ],
+    "split12": [
+     0.3388,
+     0.351
+    ],
+    "lowbit2": [
+     0.2647,
+     0.2703
+    ],
+    "lowbit3": [
+     0.301,
+     0.3055
+    ],
+    "lowbit4": [
+     0.2834,
+     0.2859
+    ]
+   },
+   "bank16_threads2": {
+    "plain": [
+     0.3443,
+     0.3542
+    ],
+    "split12": [
+     0.2713,
+     0.2803
+    ],
+    "lowbit2": [
+     0.1815,
+     0.1821
+    ],
+    "lowbit3": [
+     0.1976,
+     0.1989
+    ],
+    "lowbit4": [
+     0.193,
+     0.1933
+    ]
+   },
+   "bank16_threads4": {
+    "plain": [
+     0.347,
+     0.3588
+    ],
+    "split12": [
+     0.2727,
+     0.282
+    ],
+    "lowbit2": [
+     0.1419,
+     0.1439
+    ],
+    "lowbit3": [
+     0.1341,
+     0.1391
+    ],
+    "lowbit4": [
+     0.1537,
+     0.1591
+    ]
+   },
+   "bank1_threads1": {
+    "plain": [
+     0.306,
+     0.3145
+    ],
+    "split12": [
+     0.3119,
+     0.3161
+    ],
+    "lowbit2": [
+     0.2699,
+     0.2712
+    ],
+    "lowbit3": [
+     0.2908,
+     0.2937
+    ],
+    "lowbit4": [
+     0.2748,
+     0.2772
+    ]
+   },
+   "bank1_threads2": {
+    "plain": [
+     0.2264,
+     0.2322
+    ],
+    "split12": [
+     0.2202,
+     0.2215
+    ],
+    "lowbit2": [
+     0.1707,
+     0.1745
+    ],
+    "lowbit3": [
+     0.1859,
+     0.189
+    ],
+    "lowbit4": [
+     0.1755,
+     0.1799
+    ]
+   },
+   "bank1_threads4": {
+    "plain": [
+     0.155,
+     0.1723
+    ],
+    "split12": [
+     0.1607,
+     0.1697
+    ],
+    "lowbit2": [
+     0.116,
+     0.1183
+    ],
+    "lowbit3": [
+     0.1261,
+     0.1279
+    ],
+    "lowbit4": [
+     0.1192,
+     0.1219
+    ]
+   }
+  },
+  "speed_over_split12": {
+   "bank16_threads1": {
+    "plain": 0.903,
+    "split12": 1.0,
+    "lowbit2": 1.311,
+    "lowbit3": 1.153,
+    "lowbit4": 1.225
+   },
+   "bank16_threads2": {
+    "plain": 0.788,
+    "split12": 1.0,
+    "lowbit2": 1.533,
+    "lowbit3": 1.4,
+    "lowbit4": 1.442
+   },
+   "bank16_threads4": {
+    "plain": 0.786,
+    "split12": 1.0,
+    "lowbit2": 1.96,
+    "lowbit3": 2.033,
+    "lowbit4": 1.774
+   },
+   "bank1_threads1": {
+    "plain": 1.009,
+    "split12": 1.0,
+    "lowbit2": 1.155,
+    "lowbit3": 1.076,
+    "lowbit4": 1.139
+   },
+   "bank1_threads2": {
+    "plain": 0.969,
+    "split12": 1.0,
+    "lowbit2": 1.281,
+    "lowbit3": 1.18,
+    "lowbit4": 1.242
+   },
+   "bank1_threads4": {
+    "plain": 0.996,
+    "split12": 1.0,
+    "lowbit2": 1.385,
+    "lowbit3": 1.275,
+    "lowbit4": 1.348
+   }
+  },
+  "bytes_per_expert": {
+   "plain": {
+    "bytes": 12582912,
+    "bits_per_weight": 16.0
+   },
+   "split12": {
+    "bytes": 9458200,
+    "bits_per_weight": 12.027
+   },
+   "lowbit2": {
+    "bytes": 1966080,
+    "bits_per_weight": 2.5
+   },
+   "lowbit3": {
+    "bytes": 3080192,
+    "bits_per_weight": 3.917
+   },
+   "lowbit4": {
+    "bytes": 3538944,
+    "bits_per_weight": 4.5
+   }
+  },
+  "same_bits_for_1_2_4_threads": true,
+  "kernel_against_reference_max_relative_rms": 1.2645289874255879e-05,
+  "error_against_dense_relative_rms_min_max": {
+   "2": [
+    0.5865,
+    0.6427
+   ],
+   "3": [
+    0.2922,
+    0.3233
+   ],
+   "4": [
+    0.1527,
+    0.1634
+   ]
+  },
+  "rule": {
+   "go_on_if": "3 or 4 bits at least 1.5 times faster than split12 at 4 threads with the bank of 16, and the thread counts agree bit by bit"
+  },
+  "verdict": "at least 1.5 times faster than split12 and exact across threads: the second test (quality on real weights) is next",
+  "best_of_3_and_4_bits_over_split12": 2.033
+ }
+}

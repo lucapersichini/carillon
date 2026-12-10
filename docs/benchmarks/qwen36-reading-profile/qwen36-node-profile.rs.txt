@@ -1,0 +1,73 @@
+//! Development-only (PERF-299): where ONE node's time goes when a prompt is read, alone on the machine: node 0's share of a ring of sixteen of the stand-in checkpoint (the real widths), its exchange replaced by one that
+//! answers every swap with zeros (so no other node is needed, the sums are the node's own partials and the values stay as large as a stream's): the amount of computing is a node's, the numbers are not the ring's. Needs the
+//! timers of `docs/benchmarks/qwen36-reading-profile/mixer_timers_patch.py` (they are not in the engine). Prints the mixer's parts and the passes' times per repetition.
+//!
+//!     cargo run --release -p mesh-model --example qwen36-node-profile -- CHECKPOINT_DIR [--tokens 2048] [--threads 2] [--reps 3]
+use mesh_engine::allreduce::{Exchange, Wire};
+use mesh_engine::hybrid_owner::IntParts;
+use mesh_engine::qwen36::CacheKind;
+use mesh_engine::qwen36::ring::Qwen36Node;
+use mesh_model::qwen36::load_qwen36_nodes_with;
+use std::path::PathBuf;
+use std::time::Instant;
+
+type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
+
+const NODES: usize = 16;
+const PASS_ROWS: usize = 1024;
+
+/// An exchange whose partners all answer with zeros.
+struct Silent;
+
+impl Exchange for Silent {
+    fn swap(&mut self, _partner: usize, _send: &[f32], recv: &mut [f32]) -> mesh_engine::Result<()> {
+        recv.fill(0.);
+        Ok(())
+    }
+}
+
+fn main() -> Result<()> {
+    let mut it = std::env::args().skip(1);
+    let checkpoint = PathBuf::from(it.next().ok_or("CHECKPOINT_DIR")?);
+    let (mut tokens, mut threads, mut reps) = (2048_usize, 2_usize, 3_usize);
+    while let Some(flag) = it.next() {
+        let value: usize = it.next().ok_or("a flag needs a value")?.parse()?;
+        match flag.as_str() {
+            "--tokens" => tokens = value,
+            "--threads" => threads = value,
+            "--reps" => reps = value,
+            other => return Err(format!("unknown flag {other}").into()),
+        }
+    }
+    let mut node: Qwen36Node = load_qwen36_nodes_with(&checkpoint, NODES, &[0], true)?.pop().ok_or("no node")?;
+    node = node.with_integer_stack(IntParts::BASE)?.with_more_integers(true, true, true)?;
+    node.set_cache_kind(CacheKind::Int8)?;
+    node.set_threads(threads);
+    let mut state = 0x9e37_79b9_u64;
+    let prompt: Vec<u32> = (0..tokens)
+        .map(|_| {
+            state = state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            ((state >> 33) % 4096) as u32
+        })
+        .collect();
+    for rep in 0..reps {
+        node.reset();
+        for slot in mesh_engine::qwen36::MIX_PROF.iter() {
+            slot.store(0, std::sync::atomic::Ordering::Relaxed);
+        }
+        let _ = node.take_times();
+        let began = Instant::now();
+        for chunk in prompt.chunks(PASS_ROWS) {
+            node.forward_read(chunk, &mut Silent, Wire::F32)?;
+        }
+        let wall = began.elapsed().as_secs_f64();
+        let p: Vec<f64> = mesh_engine::qwen36::MIX_PROF.iter().map(|a| a.load(std::sync::atomic::Ordering::Relaxed) as f64 / 1e6).collect();
+        let t = node.take_times();
+        let ms = |d: std::time::Duration| d.as_secs_f64() * 1e3;
+        println!(
+            "rep {rep}: {tokens} tokens in {wall:.2} s alone ({:.0} tok/s for this 8-layer stand-in); mixer {:.0} ms = linear inputs {:.0} + rates {:.0} + rows loop {:.0} (heads {:.0}) + out {:.0} + full qkv {:.0} + attention rows {:.0} + o {:.0}; experts {:.0}; exchange {:.0}; total {:.0}",
+            tokens as f64 / wall, ms(t.mixer), p[0], p[1], p[2], p[8], p[3], p[4], p[5], p[6], ms(t.experts), ms(t.exchange), ms(t.total)
+        );
+    }
+    Ok(())
+}

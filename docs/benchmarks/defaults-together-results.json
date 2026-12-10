@@ -1,0 +1,112 @@
+{
+ "schema": "mesh-defaults-results-v1",
+ "date": "2026-11-03",
+ "adr": "0095",
+ "binaries_built_from": "d9072e9 (committed tree, glibc set)",
+ "topology": "sixteen non-interruptible 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD, Linux), every expert on two owners, one user, three prompts of 8 generations of 32 tokens; settings explicit (libc gnu, qkv_owners 8, prompt_qkv false, expert_threads 4), defaults (no field at all), explicit again",
+ "prediction_before_the_run": {
+  "all_runs_equal_to_the_earlier_hashes_probability": 0.97,
+  "defaults_over_explicit_mean": 1.018,
+  "range": [
+   1.0,
+   1.035
+  ],
+  "no_repetition_below": 0.99,
+  "explicit_runs_within": 0.01
+ },
+ "launch": {
+  "minutes_launch_to_cleanup": 29.5,
+  "minutes_role_to_cleanup": 30.5,
+  "compute_disks_endpoints_upper_bound_usd": 2.58
+ },
+ "credit_gate": {
+  "remaining_usd": 99.96,
+  "unposted_usd": 40.98,
+  "unposted_campaigns": 19,
+  "basis": "campaigns ended after 2026-11-02 07:11 UTC (24 hours before the latest reading of ours that showed another balance), estimate plus USD0.50 each",
+  "envelope_usd": 13.53,
+  "old_count_usd": 73.09,
+  "fitted_posting_lag_hours": 9
+ },
+ "cleanup": {
+  "supervisor_record": "verified-deleted",
+  "separate_read": "no instance, volume, endpoint or stack; temporary role absent"
+ },
+ "unexplained": {
+  "what": "the explicit setting makes 43.5 tokens per second against 47.7 for the same glibc configuration in PERF-134",
+  "lane_wait_us": {
+   "now": "188 to 206",
+   "perf_134_glibc": "168 to 171",
+   "perf_134_musl": "196 to 198"
+  },
+  "differences": [
+   "binaries rebuilt",
+   "step profile on then, off now",
+   "another draw of instances"
+  ]
+ },
+ "result": {
+  "rule": {
+   "mean_at_least": 1.0,
+   "no_repetition_below": 0.99,
+   "predicted_mean": 1.018,
+   "predicted_range": [
+    1.0,
+    1.035
+   ]
+  },
+  "tokens_per_second": {
+   "explicit": [
+    43.67,
+    42.6,
+    44.29
+   ],
+   "defaults": [
+    45.05,
+    44.02,
+    45.36
+   ],
+   "explicit-again": [
+    44.11,
+    42.47,
+    43.82
+   ]
+  },
+  "defaults_over_explicit": {
+   "by_repetition": [
+    1.0264,
+    1.035,
+    1.0296
+   ],
+   "mean": 1.0303
+  },
+  "drift_between_the_two_explicit_runs": [
+   1.0101,
+   0.997,
+   0.9895
+  ],
+  "logits_equal_to_earlier_runs_everywhere": true,
+  "reported": {
+   "expert_threads_of_every_owner": [
+    4
+   ],
+   "attention_rows_from_owners": 8,
+   "prompt_rows_from_owners": {
+    "explicit": false,
+    "defaults": true,
+    "explicit-again": false
+   },
+   "binary_of_every_role": "glibc set, the hash of the build"
+  },
+  "prompt_rows_ms_per_layer_call": {
+   "explicit": 0.0,
+   "defaults": 0.65,
+   "explicit-again": 0.0
+  },
+  "verdict": {
+   "confirmed": true,
+   "exact": true,
+   "text": "the defaults are confirmed together"
+  }
+ }
+}

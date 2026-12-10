@@ -1,0 +1,36 @@
+PERF-279, 2026-11-30. One laptop, two compute threads kept on the two fast cores, random weights at the real widths, node 0 of 16, forty layers and its part of the head, the partners of the exchange faked (compute only).
+qwen36-share-check --speed-only --int --more --down --threads 2 --rows K, K = 1 2 4 8 8 4 2 1 in this order. The program takes whole-vocabulary logits for every row (more than a ring does for a guessed round), so the pass's total is inflated with K: compare the mixers' and experts' time a token. The laptop slowed during the run: readings of the same K differ up to 2.5 times.
+
+one node of 16, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 9.6 ms (three medians of 20 passes: 11.8, 9.6, 10.4)
+    attention over the context: threads 2, cache float32
+    per token: mixers 5.13 ms, experts 4.13 ms (the mean of every pass)
+
+one node of 16, a pass of 2 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 32.5 ms (three medians of 20 passes: 47.6, 39.2, 32.5)
+    attention over the context: threads 2, cache float32
+    per token: mixers 8.26 ms, experts 8.88 ms (the mean of every pass)
+
+one node of 16, a pass of 4 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 37.6 ms (three medians of 20 passes: 37.6, 63.4, 68.3)
+    attention over the context: threads 2, cache float32
+    per token: mixers 4.50 ms, experts 5.22 ms (the mean of every pass)
+
+one node of 16, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 165.1 ms (three medians of 20 passes: 165.1, 170.2, 168.2)
+    attention over the context: threads 2, cache float32
+    per token: mixers 6.57 ms, experts 7.47 ms (the mean of every pass)
+
+one node of 16, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 198.9 ms (three medians of 20 passes: 199.0, 198.9, 199.7)
+    attention over the context: threads 2, cache float32
+    per token: mixers 7.52 ms, experts 8.60 ms (the mean of every pass)
+
+one node of 16, a pass of 4 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 92.7 ms (three medians of 20 passes: 93.6, 92.7, 94.1)
+    attention over the context: threads 2, cache float32
+    per token: mixers 7.53 ms, experts 7.87 ms (the mean of every pass)
+
+one node of 16, a pass of 2 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 30.8 ms (three medians of 20 passes: 31.9, 31.2, 30.8)
+    attention over the context: threads 2, cache float32
+    per token: mixers 6.79 ms, experts 7.37 ms (the mean of every pass)
+
+one node of 16, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), the 40 layers and the head: 16.6 ms (three medians of 20 passes: 17.4, 16.6, 16.9)
+    attention over the context: threads 2, cache float32
+    per token: mixers 8.43 ms, experts 7.11 ms (the mean of every pass)
+
+

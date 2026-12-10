@@ -1,0 +1,349 @@
+{
+  "harness_wall_ms": 218323.781,
+  "outputs": 360,
+  "groups": [
+    {
+      "warm_ping": {
+        "p95_ms": 141.4527,
+        "p50_ms": 58.976699999999994,
+        "count": 57,
+        "mean_ms": 71.11824210526316
+      },
+      "input_size": 32,
+      "warm_inference": {
+        "p95_ms": 395.59260000000006,
+        "p50_ms": 159.243,
+        "count": 57,
+        "mean_ms": 210.25622631578946
+      },
+      "warm_execution": {
+        "p95_ms": 266.5056,
+        "p50_ms": 106.502,
+        "count": 57,
+        "mean_ms": 139.08784912280703
+      },
+      "first_connections": [
+        {
+          "trial": 0,
+          "tcp_connect_ms": 56.99810000000001,
+          "setup_ms": 114.86710000000001,
+          "first_ping_ms": 164.39239999999998,
+          "post_tcp_setup_ms": 57.869
+        },
+        {
+          "trial": 1,
+          "tcp_connect_ms": 62.651399999999995,
+          "setup_ms": 119.4435,
+          "first_ping_ms": 176.88280000000003,
+          "post_tcp_setup_ms": 56.792100000000005
+        },
+        {
+          "trial": 2,
+          "tcp_connect_ms": 61.9319,
+          "setup_ms": 118.2386,
+          "first_ping_ms": 180.9909,
+          "post_tcp_setup_ms": 56.306700000000006
+        }
+      ],
+      "mode": "persistent",
+      "local": {
+        "p95_ms": 0.0606,
+        "p50_ms": 0.0386,
+        "count": 57,
+        "mean_ms": 0.04161929824561404
+      },
+      "warm_describe": {
+        "p95_ms": 151.16859999999997,
+        "p50_ms": 52.6412,
+        "count": 57,
+        "mean_ms": 71.15983684210526
+      }
+    },
+    {
+      "warm_ping": {
+        "p95_ms": 126.11120000000001,
+        "p50_ms": 51.767,
+        "count": 57,
+        "mean_ms": 63.528440350877204
+      },
+      "input_size": 32,
+      "warm_inference": {
+        "p95_ms": 350.51130000000006,
+        "p50_ms": 165.42490000000004,
+        "count": 57,
+        "mean_ms": 197.70753333333337
+      },
+      "warm_execution": {
+        "p95_ms": 260.2359,
+        "p50_ms": 106.35440000000001,
+        "count": 57,
+        "mean_ms": 129.7893
+      },
+      "first_connections": [
+        {
+          "trial": 0,
+          "tcp_connect_ms": null,
+          "setup_ms": 60.638,
+          "first_ping_ms": 118.8274,
+          "post_tcp_setup_ms": null
+        },
+        {
+          "trial": 1,
+          "tcp_connect_ms": null,
+          "setup_ms": 70.0233,
+          "first_ping_ms": 135.2236,
+          "post_tcp_setup_ms": null
+        },
+        {
+          "trial": 2,
+          "tcp_connect_ms": null,
+          "setup_ms": 93.8498,
+          "first_ping_ms": 185.75320000000002,
+          "post_tcp_setup_ms": null
+        }
+      ],
+      "mode": "quic",
+      "local": {
+        "p95_ms": 0.0471,
+        "p50_ms": 0.037,
+        "count": 57,
+        "mean_ms": 0.03736666666666666
+      },
+      "warm_describe": {
+        "p95_ms": 133.93869999999998,
+        "p50_ms": 54.353899999999996,
+        "count": 57,
+        "mean_ms": 67.9110842105263
+      }
+    },
+    {
+      "warm_ping": {
+        "p95_ms": 59.5617,
+        "p50_ms": 55.940599999999996,
+        "count": 57,
+        "mean_ms": 55.90632105263158
+      },
+      "input_size": 256,
+      "warm_inference": {
+        "p95_ms": 181.6421,
+        "p50_ms": 160.551,
+        "count": 57,
+        "mean_ms": 164.9099052631579
+      },
+      "warm_execution": {
+        "p95_ms": 121.2625,
+        "p50_ms": 108.0714,
+        "count": 57,
+        "mean_ms": 111.95369473684212
+      },
+      "first_connections": [
+        {
+          "trial": 0,
+          "tcp_connect_ms": 101.621,
+          "setup_ms": 165.55360000000002,
+          "first_ping_ms": 214.9616,
+          "post_tcp_setup_ms": 63.93260000000001
+        },
+        {
+          "trial": 1,
+          "tcp_connect_ms": 59.40220000000001,
+          "setup_ms": 118.2294,
+          "first_ping_ms": 169.6914,
+          "post_tcp_setup_ms": 58.82719999999999
+        },
+        {
+          "trial": 2,
+          "tcp_connect_ms": 136.80360000000002,
+          "setup_ms": 279.95059999999995,
+          "first_ping_ms": 333.8504,
+          "post_tcp_setup_ms": 143.14699999999996
+        }
+      ],
+      "mode": "persistent",
+      "local": {
+        "p95_ms": 2.8349,
+        "p50_ms": 1.5386,
+        "count": 57,
+        "mean_ms": 1.7356333333333327
+      },
+      "warm_describe": {
+        "p95_ms": 61.912099999999995,
+        "p50_ms": 52.386700000000005,
+        "count": 57,
+        "mean_ms": 52.941263157894724
+      }
+    },
+    {
+      "warm_ping": {
+        "p95_ms": 60.3065,
+        "p50_ms": 55.5525,
+        "count": 57,
+        "mean_ms": 54.773771929824576
+      },
+      "input_size": 256,
+      "warm_inference": {
+        "p95_ms": 217.5315,
+        "p50_ms": 158.5841,
+        "count": 57,
+        "mean_ms": 167.69650877192984
+      },
+      "warm_execution": {
+        "p95_ms": 118.29,
+        "p50_ms": 107.085,
+        "count": 57,
+        "mean_ms": 112.48882631578947
+      },
+      "first_connections": [
+        {
+          "trial": 0,
+          "tcp_connect_ms": null,
+          "setup_ms": 99.1829,
+          "first_ping_ms": 181.60170000000002,
+          "post_tcp_setup_ms": null
+        },
+        {
+          "trial": 1,
+          "tcp_connect_ms": null,
+          "setup_ms": 99.611,
+          "first_ping_ms": 167.7242,
+          "post_tcp_setup_ms": null
+        },
+        {
+          "trial": 2,
+          "tcp_connect_ms": null,
+          "setup_ms": 128.0375,
+          "first_ping_ms": 263.4604,
+          "post_tcp_setup_ms": null
+        }
+      ],
+      "mode": "quic",
+      "local": {
+        "p95_ms": 2.1860999999999997,
+        "p50_ms": 1.5107000000000002,
+        "count": 57,
+        "mean_ms": 1.587328070175439
+      },
+      "warm_describe": {
+        "p95_ms": 75.678,
+        "p50_ms": 51.569700000000005,
+        "count": 57,
+        "mean_ms": 55.19294561403509
+      }
+    },
+    {
+      "warm_ping": {
+        "p95_ms": 153.2953,
+        "p50_ms": 54.07710000000001,
+        "count": 57,
+        "mean_ms": 68.36362105263157
+      },
+      "input_size": 1024,
+      "warm_inference": {
+        "p95_ms": 388.9867,
+        "p50_ms": 198.43340000000003,
+        "count": 57,
+        "mean_ms": 230.6145087719298
+      },
+      "warm_execution": {
+        "p95_ms": 282.862,
+        "p50_ms": 144.2017,
+        "count": 57,
+        "mean_ms": 166.18842982456144
+      },
+      "first_connections": [
+        {
+          "trial": 0,
+          "tcp_connect_ms": 65.5802,
+          "setup_ms": 123.3261,
+          "first_ping_ms": 174.18789999999998,
+          "post_tcp_setup_ms": 57.74589999999998
+        },
+        {
+          "trial": 1,
+          "tcp_connect_ms": 57.592400000000005,
+          "setup_ms": 115.7087,
+          "first_ping_ms": 166.94729999999998,
+          "post_tcp_setup_ms": 58.116299999999995
+        },
+        {
+          "trial": 2,
+          "tcp_connect_ms": 63.7407,
+          "setup_ms": 120.7106,
+          "first_ping_ms": 171.8902,
+          "post_tcp_setup_ms": 56.96990000000001
+        }
+      ],
+      "mode": "persistent",
+      "local": {
+        "p95_ms": 48.4494,
+        "p50_ms": 27.251099999999997,
+        "count": 57,
+        "mean_ms": 32.222078947368416
+      },
+      "warm_describe": {
+        "p95_ms": 109.26219999999999,
+        "p50_ms": 53.6386,
+        "count": 57,
+        "mean_ms": 64.38509473684212
+      }
+    },
+    {
+      "warm_ping": {
+        "p95_ms": 114.367,
+        "p50_ms": 54.751,
+        "count": 57,
+        "mean_ms": 61.8671298245614
+      },
+      "input_size": 1024,
+      "warm_inference": {
+        "p95_ms": 375.2085,
+        "p50_ms": 201.59859999999998,
+        "count": 57,
+        "mean_ms": 234.2721526315789
+      },
+      "warm_execution": {
+        "p95_ms": 239.5019,
+        "p50_ms": 143.8838,
+        "count": 57,
+        "mean_ms": 162.6420473684211
+      },
+      "first_connections": [
+        {
+          "trial": 0,
+          "tcp_connect_ms": null,
+          "setup_ms": 65.9966,
+          "first_ping_ms": 130.9426,
+          "post_tcp_setup_ms": null
+        },
+        {
+          "trial": 1,
+          "tcp_connect_ms": null,
+          "setup_ms": 112.99260000000001,
+          "first_ping_ms": 218.7957,
+          "post_tcp_setup_ms": null
+        },
+        {
+          "trial": 2,
+          "tcp_connect_ms": null,
+          "setup_ms": 61.0795,
+          "first_ping_ms": 129.1695,
+          "post_tcp_setup_ms": null
+        }
+      ],
+      "mode": "quic",
+      "local": {
+        "p95_ms": 45.0873,
+        "p50_ms": 24.168100000000003,
+        "count": 57,
+        "mean_ms": 26.41878421052631
+      },
+      "warm_describe": {
+        "p95_ms": 151.43019999999999,
+        "p50_ms": 56.5986,
+        "count": 57,
+        "mean_ms": 71.5930210526316
+      }
+    }
+  ],
+  "application_cleanup": true
+}

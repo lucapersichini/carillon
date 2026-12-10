@@ -1,0 +1,31 @@
+{
+  "_": "What the agent's bundle takes from outside this repository. The builder (build_bundle.py) refuses anything that is not these.",
+  "python": {
+    "version": "3.13.17",
+    "url": "https://www.python.org/ftp/python/3.13.17/python-3.13.17-embed-amd64.zip",
+    "sha256": "9e35319bffedab8b36ad44d8f377cb4f1733bcec257a0b6d04d94f01486ddb38",
+    "signer": "Python Software Foundation",
+    "license": "PSF-2.0",
+    "note": "sha256 is the digest of the first download (2026-12-09), kept here (python.org lists MD5 and signatures, not SHA-256); python.exe inside must also carry a valid Authenticode signature of the signer named"
+  },
+  "wheels": [
+    {"name": "tokenizers", "version": "0.23.3", "file": "tokenizers-0.23.3-cp310-abi3-win_amd64.whl", "sha256": "1f0823bb00c5fdc98e487354d54dd55a03848d61a1a0bf29a68c77f24f3b26c3", "url": "https://files.pythonhosted.org/packages/d1/6c/24f074c9a0efb98e61b20aafe6b2641922d5db24e447d5d6daffd9e17555/tokenizers-0.23.3-cp310-abi3-win_amd64.whl", "license": "Apache-2.0"},
+    {"name": "jinja2", "version": "3.1.6", "file": "jinja2-3.1.6-py3-none-any.whl", "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67", "url": "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl", "license": "BSD-3-Clause"},
+    {"name": "markupsafe", "version": "3.0.4", "file": "markupsafe-3.0.4-cp313-cp313-win_amd64.whl", "sha256": "1f1f9477e174582b0a1b583d60b66e1f2cf5d3fe12cee985e4aedf44766600e5", "url": "https://files.pythonhosted.org/packages/6f/36/163da64de88a13db79214ef75fa041be7fa13bdb42261cf5b7484de14bfb/markupsafe-3.0.4-cp313-cp313-win_amd64.whl", "license": "BSD-3-Clause"}
+  ],
+  "node": {
+    "version": "22.23.5",
+    "source": "the node.exe of the Node.js installation of the building PC (given with --node); it must carry a valid Authenticode signature of the signer named, and be the version named",
+    "signer": "OpenJS Foundation",
+    "license": "MIT"
+  },
+  "pi": {
+    "version": "1.7.0",
+    "source": "the folder where pi was installed from pi/package.json and pi/package-lock.json with `npm ci --ignore-scripts` (given with --pi-home); its package-lock.json must be this repository's",
+    "license": "MIT"
+  },
+  "model_files": {
+    "source": "tokenizer.json and chat_template.jinja of the model's revision (given with --model); the builder records their SHA-256 in the bundle",
+    "license": "Apache-2.0 (to be read from the publisher's files: ADR 0103)"
+  }
+}

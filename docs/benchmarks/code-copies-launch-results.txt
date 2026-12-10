@@ -1,0 +1,13 @@
+PERF-170 raw summary (read from .local-lab/qwen-ring16-code-attempt4/campaign/rounds.json and results/user-r*-u*-n0.json; one run each, one user, 128 tokens a round, 16 4 vCPU / 32 GiB (AMD EPYC 9R14), launch 2026-11-13 15:11-16:09 UTC, commit 40e9b70, binaries of commit 2258f30)
+round | weights | text (prompt tokens) | K | first token s | decode tokens/s | tokens a pass | passes | confirmed share of the guesses | step ms (plain rounds) | first logits hash (10 hex)
+0 | experts as 4/5 copy, heads exact | code (2071) | plain | 35.5 | 19.1 | - | - | - | 52.3 | 906875dd91
+1 | experts as 4/5 copy, heads exact | code (2071) | 5 | 35.9 | 28.3 | 4.23 | 30 | 0.68 | - | 906875dd91
+2 | experts as 4/5 copy, heads exact | code (2071) | 8 | 36.0 | 24.5 | 5.08 | 25 | 0.53 | - | 906875dd91
+3 | experts as 4/5 copy, heads exact | code (536) | 5 | 8.1 | 37.1 | 4.54 | 28 | 0.74 | - | 48cea12093
+4 | experts as 4/5 copy, heads exact | short code, prompt 8 (53) | 5 | 0.8 | 16.6 | 1.49 | 85 | 0.16 | - | f4ba6dedd2
+5 | experts as 4/5 copy, heads exact | json (2037) | 5 | 35.6 | 23.1 | 3.53 | 36 | 0.51 | - | 841c04623e
+6 | experts as 4/5 copy, heads exact | prose (2053) | 5 | 36.0 | 11.8 | 1.21 | 105 | 0.09 | - | 94ca3f459c
+7 | experts as 4/5 copy, heads exact | prose (2053) | plain | 35.4 | 19.1 | - | - | - | 52.4 | 94ca3f459c
+8 | exact BF16 | code (2071) | plain | 39.6 | 16.8 | - | - | - | 59.7 | 61a54e324b
+9 | exact BF16 | code (2071) | 5 | 40.1 | 25.4 | 4.23 | 30 | 0.68 | - | 61a54e324b
+Same tokens and the same 128 logits hashes as the plain round of the same weights and prompt: code of 2,000 at K = 5 yes, at K = 8 yes, the report at K = 5 yes, the exact weights at K = 5 yes (4 of 4). The copies change the bits against the exact weights (their plain rounds differ), as expected.

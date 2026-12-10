@@ -1,0 +1,723 @@
+{
+  "schema": "mesh-bf16-adapter-validation-v1",
+  "hardware": {
+    "cpu": "Intel Core i7-1355U",
+    "cores": 10,
+    "logical_processors": 12,
+    "l3_cache_bytes": 12582912,
+    "reported_ram_bytes": 34029125632,
+    "os": "Windows build 26300",
+    "rust": "1.98.1",
+    "faer": "0.24.4",
+    "network": "not used",
+    "storage": "authored in RAM; no expert files"
+  },
+  "build": {
+    "seconds": 7.7045652,
+    "flags": "portable build; runtime AVX2/FMA dispatch",
+    "exit_code": 0,
+    "verified_cargo_fingerprint_rustflags": []
+  },
+  "runs": [
+    {
+      "raw": "bf16-adapter-windows-1.json",
+      "raw_sha256": "cdc55dffe3247287a1ebe3bdc324f222d44811b41cb0dc49684efff91527c216",
+      "source_commit": "6e03df1e1a0815eef6e7f6c4309b6621c6d2b1fa",
+      "source_sha256": "850500e5510d93230e31ef6e4bff5cc5c3b7caf086ef70df981ec40d46e19f4b",
+      "benchmark_seconds": 2.0587341,
+      "supervisor": {
+        "exit_code": 1,
+        "polling_ms": 250,
+        "observed_peak_working_set_bytes": 43610112,
+        "seconds": 2.4599196,
+        "affinity_mask": 1
+      },
+      "summary": {
+        "schema": "mesh-bf16-adapter-summary-v1",
+        "adapter_contract_passed": true,
+        "legacy_parity_passed": false,
+        "auto_portable_bits_equal": 96,
+        "strictly_admitted_cases": 20,
+        "timed_calls": 1920,
+        "windows": 480,
+        "cases": [
+          {
+            "input": 128,
+            "hidden": 64,
+            "seed": 42,
+            "outliers": false,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.00275,
+              "faer": 0.0026125
+            },
+            "faer_over_adapter": 0.95
+          },
+          {
+            "input": 128,
+            "hidden": 64,
+            "seed": 59,
+            "outliers": false,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.002725,
+              "faer": 0.0026375
+            },
+            "faer_over_adapter": 0.9678899082568808
+          },
+          {
+            "input": 128,
+            "hidden": 64,
+            "seed": 76,
+            "outliers": false,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.0028,
+              "faer": 0.0026249999999999997
+            },
+            "faer_over_adapter": 0.9374999999999999
+          },
+          {
+            "input": 128,
+            "hidden": 64,
+            "seed": 93,
+            "outliers": false,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.0028875000000000003,
+              "faer": 0.0027
+            },
+            "faer_over_adapter": 0.935064935064935
+          },
+          {
+            "input": 128,
+            "hidden": 64,
+            "seed": 42,
+            "outliers": true,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.0028875000000000003,
+              "faer": 0.0028125
+            },
+            "faer_over_adapter": 0.9740259740259739
+          },
+          {
+            "input": 128,
+            "hidden": 64,
+            "seed": 59,
+            "outliers": true,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.0029375,
+              "faer": 0.0029000000000000002
+            },
+            "faer_over_adapter": 0.9872340425531916
+          },
+          {
+            "input": 128,
+            "hidden": 64,
+            "seed": 76,
+            "outliers": true,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.0029375,
+              "faer": 0.002925
+            },
+            "faer_over_adapter": 0.9957446808510638
+          },
+          {
+            "input": 128,
+            "hidden": 64,
+            "seed": 93,
+            "outliers": true,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.0029874999999999997,
+              "faer": 0.0028250000000000003
+            },
+            "faer_over_adapter": 0.9456066945606696
+          },
+          {
+            "input": 512,
+            "hidden": 256,
+            "seed": 42,
+            "outliers": false,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.0252125,
+              "faer": 0.035275
+            },
+            "faer_over_adapter": 1.3991075855230541
+          },
+          {
+            "input": 512,
+            "hidden": 256,
+            "seed": 59,
+            "outliers": false,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.023837499999999998,
+              "faer": 0.03365
+            },
+            "faer_over_adapter": 1.4116413214472996
+          },
+          {
+            "input": 512,
+            "hidden": 256,
+            "seed": 76,
+            "outliers": false,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.024375,
+              "faer": 0.0344625
+            },
+            "faer_over_adapter": 1.4138461538461538
+          },
+          {
+            "input": 512,
+            "hidden": 256,
+            "seed": 93,
+            "outliers": false,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.024237500000000002,
+              "faer": 0.0351875
+            },
+            "faer_over_adapter": 1.451779267663744
+          },
+          {
+            "input": 512,
+            "hidden": 256,
+            "seed": 42,
+            "outliers": true,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.024112500000000002,
+              "faer": 0.027925
+            },
+            "faer_over_adapter": 1.158113011923276
+          },
+          {
+            "input": 512,
+            "hidden": 256,
+            "seed": 59,
+            "outliers": true,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.0240375,
+              "faer": 0.034862500000000005
+            },
+            "faer_over_adapter": 1.450338013520541
+          },
+          {
+            "input": 512,
+            "hidden": 256,
+            "seed": 76,
+            "outliers": true,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.0245625,
+              "faer": 0.033975000000000005
+            },
+            "faer_over_adapter": 1.3832061068702293
+          },
+          {
+            "input": 512,
+            "hidden": 256,
+            "seed": 93,
+            "outliers": true,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.02395,
+              "faer": 0.029512499999999997
+            },
+            "faer_over_adapter": 1.2322546972860124
+          },
+          {
+            "input": 2048,
+            "hidden": 1024,
+            "seed": 42,
+            "outliers": false,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.5493375,
+              "faer": 0.9621375
+            },
+            "faer_over_adapter": 1.7514506109632055
+          },
+          {
+            "input": 2048,
+            "hidden": 1024,
+            "seed": 59,
+            "outliers": false,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.576925,
+              "faer": 0.9633625
+            },
+            "faer_over_adapter": 1.6698227672574424
+          },
+          {
+            "input": 2048,
+            "hidden": 1024,
+            "seed": 76,
+            "outliers": false,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.5808375,
+              "faer": 0.9740624999999999
+            },
+            "faer_over_adapter": 1.6769965782167988
+          },
+          {
+            "input": 2048,
+            "hidden": 1024,
+            "seed": 93,
+            "outliers": false,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.583,
+              "faer": 0.9765625
+            },
+            "faer_over_adapter": 1.675064322469983
+          },
+          {
+            "input": 2048,
+            "hidden": 1024,
+            "seed": 42,
+            "outliers": true,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": false,
+            "medians_ms": {
+              "adapter": 0.5840125,
+              "faer": 0.98335
+            },
+            "faer_over_adapter": 1.6837824532865304
+          },
+          {
+            "input": 2048,
+            "hidden": 1024,
+            "seed": 59,
+            "outliers": true,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": false,
+            "medians_ms": {
+              "adapter": 0.5855375,
+              "faer": 0.95655
+            },
+            "faer_over_adapter": 1.6336272228507993
+          },
+          {
+            "input": 2048,
+            "hidden": 1024,
+            "seed": 76,
+            "outliers": true,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": false,
+            "medians_ms": {
+              "adapter": 0.571975,
+              "faer": 0.9493125
+            },
+            "faer_over_adapter": 1.6597097775252414
+          },
+          {
+            "input": 2048,
+            "hidden": 1024,
+            "seed": 93,
+            "outliers": true,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": false,
+            "medians_ms": {
+              "adapter": 0.6010375000000001,
+              "faer": 0.9896624999999999
+            },
+            "faer_over_adapter": 1.6465902709897464
+          }
+        ]
+      }
+    },
+    {
+      "raw": "bf16-adapter-windows-2.json",
+      "raw_sha256": "7345741034ed93edad6989fbf229cb7b48e09ef2d590d3083946c2f31fae7f3c",
+      "source_commit": "6e03df1e1a0815eef6e7f6c4309b6621c6d2b1fa",
+      "source_sha256": "850500e5510d93230e31ef6e4bff5cc5c3b7caf086ef70df981ec40d46e19f4b",
+      "benchmark_seconds": 1.8826741,
+      "supervisor": {
+        "exit_code": 1,
+        "polling_ms": 250,
+        "observed_peak_working_set_bytes": 43601920,
+        "seconds": 1.9677143,
+        "affinity_mask": 1
+      },
+      "summary": {
+        "schema": "mesh-bf16-adapter-summary-v1",
+        "adapter_contract_passed": true,
+        "legacy_parity_passed": false,
+        "auto_portable_bits_equal": 96,
+        "strictly_admitted_cases": 20,
+        "timed_calls": 1920,
+        "windows": 480,
+        "cases": [
+          {
+            "input": 128,
+            "hidden": 64,
+            "seed": 42,
+            "outliers": false,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.0027375,
+              "faer": 0.0025250000000000003
+            },
+            "faer_over_adapter": 0.9223744292237445
+          },
+          {
+            "input": 128,
+            "hidden": 64,
+            "seed": 59,
+            "outliers": false,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.00275,
+              "faer": 0.0026
+            },
+            "faer_over_adapter": 0.9454545454545454
+          },
+          {
+            "input": 128,
+            "hidden": 64,
+            "seed": 76,
+            "outliers": false,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.002725,
+              "faer": 0.0026625
+            },
+            "faer_over_adapter": 0.9770642201834863
+          },
+          {
+            "input": 128,
+            "hidden": 64,
+            "seed": 93,
+            "outliers": false,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.002725,
+              "faer": 0.0026
+            },
+            "faer_over_adapter": 0.9541284403669724
+          },
+          {
+            "input": 128,
+            "hidden": 64,
+            "seed": 42,
+            "outliers": true,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.003,
+              "faer": 0.00295
+            },
+            "faer_over_adapter": 0.9833333333333333
+          },
+          {
+            "input": 128,
+            "hidden": 64,
+            "seed": 59,
+            "outliers": true,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.0029749999999999998,
+              "faer": 0.0028374999999999997
+            },
+            "faer_over_adapter": 0.953781512605042
+          },
+          {
+            "input": 128,
+            "hidden": 64,
+            "seed": 76,
+            "outliers": true,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.003025,
+              "faer": 0.002875
+            },
+            "faer_over_adapter": 0.9504132231404959
+          },
+          {
+            "input": 128,
+            "hidden": 64,
+            "seed": 93,
+            "outliers": true,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.0030625,
+              "faer": 0.0029625
+            },
+            "faer_over_adapter": 0.9673469387755101
+          },
+          {
+            "input": 512,
+            "hidden": 256,
+            "seed": 42,
+            "outliers": false,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.0237625,
+              "faer": 0.035587499999999994
+            },
+            "faer_over_adapter": 1.4976328248290371
+          },
+          {
+            "input": 512,
+            "hidden": 256,
+            "seed": 59,
+            "outliers": false,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.0230625,
+              "faer": 0.033
+            },
+            "faer_over_adapter": 1.4308943089430894
+          },
+          {
+            "input": 512,
+            "hidden": 256,
+            "seed": 76,
+            "outliers": false,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.0236375,
+              "faer": 0.0362875
+            },
+            "faer_over_adapter": 1.5351665785298785
+          },
+          {
+            "input": 512,
+            "hidden": 256,
+            "seed": 93,
+            "outliers": false,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.0231,
+              "faer": 0.0353375
+            },
+            "faer_over_adapter": 1.5297619047619049
+          },
+          {
+            "input": 512,
+            "hidden": 256,
+            "seed": 42,
+            "outliers": true,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.0231125,
+              "faer": 0.0355375
+            },
+            "faer_over_adapter": 1.5375878853434288
+          },
+          {
+            "input": 512,
+            "hidden": 256,
+            "seed": 59,
+            "outliers": true,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.02355,
+              "faer": 0.0371
+            },
+            "faer_over_adapter": 1.5753715498938428
+          },
+          {
+            "input": 512,
+            "hidden": 256,
+            "seed": 76,
+            "outliers": true,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.0236375,
+              "faer": 0.0371875
+            },
+            "faer_over_adapter": 1.573241671073506
+          },
+          {
+            "input": 512,
+            "hidden": 256,
+            "seed": 93,
+            "outliers": true,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.022537500000000002,
+              "faer": 0.0355875
+            },
+            "faer_over_adapter": 1.579034941763727
+          },
+          {
+            "input": 2048,
+            "hidden": 1024,
+            "seed": 42,
+            "outliers": false,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.56785,
+              "faer": 0.940525
+            },
+            "faer_over_adapter": 1.656291274104077
+          },
+          {
+            "input": 2048,
+            "hidden": 1024,
+            "seed": 59,
+            "outliers": false,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.5715749999999999,
+              "faer": 0.9681875
+            },
+            "faer_over_adapter": 1.6938940646459346
+          },
+          {
+            "input": 2048,
+            "hidden": 1024,
+            "seed": 76,
+            "outliers": false,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.562,
+              "faer": 0.96495
+            },
+            "faer_over_adapter": 1.7169928825622773
+          },
+          {
+            "input": 2048,
+            "hidden": 1024,
+            "seed": 93,
+            "outliers": false,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": true,
+            "medians_ms": {
+              "adapter": 0.6052,
+              "faer": 1.0100625
+            },
+            "faer_over_adapter": 1.668973066754792
+          },
+          {
+            "input": 2048,
+            "hidden": 1024,
+            "seed": 42,
+            "outliers": true,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": false,
+            "medians_ms": {
+              "adapter": 0.581975,
+              "faer": 0.9673499999999999
+            },
+            "faer_over_adapter": 1.6621848017526524
+          },
+          {
+            "input": 2048,
+            "hidden": 1024,
+            "seed": 59,
+            "outliers": true,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": false,
+            "medians_ms": {
+              "adapter": 0.585075,
+              "faer": 0.961125
+            },
+            "faer_over_adapter": 1.642738110498654
+          },
+          {
+            "input": 2048,
+            "hidden": 1024,
+            "seed": 76,
+            "outliers": true,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": false,
+            "medians_ms": {
+              "adapter": 0.5747875,
+              "faer": 0.9853874999999999
+            },
+            "faer_over_adapter": 1.7143509557880083
+          },
+          {
+            "input": 2048,
+            "hidden": 1024,
+            "seed": 93,
+            "outliers": true,
+            "adapter_contract_passed": true,
+            "legacy_parity_passed": false,
+            "medians_ms": {
+              "adapter": 0.57395,
+              "faer": 0.9886750000000001
+            },
+            "faer_over_adapter": 1.7225803641432182
+          }
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "clippy": {
+      "exit_code": 0,
+      "seconds": 5.6640489
+    },
+    "fmt": {
+      "exit_code": 0,
+      "seconds": 1.0350363
+    },
+    "tests": {
+      "exit_code": 0,
+      "seconds": 147.6572719
+    },
+    "combined-clippy": {
+      "exit_code": 0,
+      "seconds": 5.8807417
+    },
+    "build": {
+      "exit_code": 0,
+      "seconds": 9.5920874
+    }
+  },
+  "workspace_tests_with_bf16_and_faer": 336,
+  "new_library_tests": 8,
+  "evidence_tests": 3,
+  "admission": "Experimental library only; legacy parity failure preserved; no production default change"
+}

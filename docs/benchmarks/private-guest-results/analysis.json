@@ -1,0 +1,65 @@
+[
+  {
+    "transport": "tls",
+    "predictions": 10,
+    "verified_logits": 503040,
+    "verified_hidden": 20480,
+    "load_wall_ms": 28447.0059,
+    "guest_wall_ms": 62794.0691,
+    "max_backend_queue_ms": 9442.2601,
+    "mean_backend_queue_ms": 990.33745,
+    "admitted_removed_contexts": 7,
+    "final_contexts": 0,
+    "final_kv_bytes": 0,
+    "remote_attempts": 576,
+    "transport_stats": null,
+    "sampled_coordinator_peak_resident_bytes": 2440232960,
+    "scope": "two Windows guests sharing one physical host, fixed two-step resets; not physical LAN or capacity scaling"
+  },
+  {
+    "transport": "persistent",
+    "predictions": 10,
+    "verified_logits": 503040,
+    "verified_hidden": 20480,
+    "load_wall_ms": 27347.5485,
+    "guest_wall_ms": 51310.803400000004,
+    "max_backend_queue_ms": 8989.5805,
+    "mean_backend_queue_ms": 952.043685,
+    "admitted_removed_contexts": 7,
+    "final_contexts": 0,
+    "final_kv_bytes": 0,
+    "remote_attempts": 576,
+    "transport_stats": {
+      "connections": 3,
+      "failures": 1,
+      "requests": 577,
+      "reused_requests": 574,
+      "setup_us": 13114.4
+    },
+    "sampled_coordinator_peak_resident_bytes": 2442706944,
+    "scope": "two Windows guests sharing one physical host, fixed two-step resets; not physical LAN or capacity scaling"
+  },
+  {
+    "transport": "quic",
+    "predictions": 10,
+    "verified_logits": 503040,
+    "verified_hidden": 20480,
+    "load_wall_ms": 28059.6942,
+    "guest_wall_ms": 54739.3617,
+    "max_backend_queue_ms": 9042.7963,
+    "mean_backend_queue_ms": 743.6172025000001,
+    "admitted_removed_contexts": 7,
+    "final_contexts": 0,
+    "final_kv_bytes": 0,
+    "remote_attempts": 576,
+    "transport_stats": {
+      "connections": 3,
+      "failures": 1,
+      "requests": 577,
+      "reused_requests": 574,
+      "setup_us": 28286.800000000003
+    },
+    "sampled_coordinator_peak_resident_bytes": 2443538432,
+    "scope": "two Windows guests sharing one physical host, fixed two-step resets; not physical LAN or capacity scaling"
+  }
+]

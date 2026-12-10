@@ -1,0 +1,63 @@
+{
+ "note": "the launcher phases of the run (status polls counted, not listed)",
+ "status_polls": 38,
+ "phases": [
+  {
+   "phase": "temporary-role",
+   "at_utc": "2026-12-07T16:14:45.935978+00:00"
+  },
+  {
+   "phase": "preflight",
+   "at_utc": "2026-12-07T16:14:46.432662+00:00"
+  },
+  {
+   "phase": "access-propagation",
+   "at_utc": "2026-12-07T16:14:50.186295+00:00"
+  },
+  {
+   "phase": "launching",
+   "at_utc": "2026-12-07T16:15:35.189960+00:00",
+   "nodes": 16
+  },
+  {
+   "phase": "copy-bundles",
+   "at_utc": "2026-12-07T16:18:56.843856+00:00"
+  },
+  {
+   "phase": "remote-command-readiness",
+   "at_utc": "2026-12-07T16:18:56.845999+00:00"
+  },
+  {
+   "phase": "stage-runtime",
+   "at_utc": "2026-12-07T16:20:51.794705+00:00"
+  },
+  {
+   "phase": "ring-fetch",
+   "at_utc": "2026-12-07T16:20:55.861624+00:00"
+  },
+  {
+   "phase": "ring-start",
+   "at_utc": "2026-12-07T16:21:26.994637+00:00",
+   "unit_minutes": 45,
+   "nodes": 16
+  },
+  {
+   "phase": "results-collected",
+   "at_utc": "2026-12-07T16:36:25.188789+00:00",
+   "passed": true,
+   "collected_files": 32,
+   "result_files": 16
+  },
+  {
+   "phase": "deleting-owned-stack",
+   "at_utc": "2026-12-07T16:36:25.659989+00:00"
+  },
+  {
+   "phase": "finished",
+   "at_utc": "2026-12-07T16:40:09.620084+00:00",
+   "ring_complete": true,
+   "cleanup_verified": true,
+   "temporary_role_deleted": true
+  }
+ ]
+}

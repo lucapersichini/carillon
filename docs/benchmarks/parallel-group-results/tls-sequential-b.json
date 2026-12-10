@@ -1,0 +1,212 @@
+{
+  "expert_transport": "tls",
+  "abandoned": {
+    "scope": "abandon",
+    "status": "passed"
+  },
+  "parallel_experts": false,
+  "kernel_preemption": false,
+  "resident_sample_interval_ms": 100,
+  "server": {
+    "cache": {
+      "hits": 1,
+      "misses": 283,
+      "resident_bytes": 880803840
+    },
+    "dense_admission_bytes": 1494761472,
+    "events": [
+      {
+        "comparison": {
+          "hidden": {
+            "max_abs_error": 3.24249267578125e-05,
+            "values": 2048
+          },
+          "logits": {
+            "absolute_tolerance": 0.0001,
+            "max_abs_error": 5.435943603515625e-05,
+            "original_component_tolerance_violations": 27,
+            "relative_tolerance": 0.0002,
+            "values": 50304
+          }
+        },
+        "expert_execution_ms": 788.8915000000003,
+        "group_dispatch": {
+          "configured_max_lanes": 2,
+          "dispatch_wall_ms": 0.0,
+          "groups": 0,
+          "local_lane_ms": 0.0,
+          "parallel_groups": 0,
+          "remote_lane_ms": 0.0
+        },
+        "next_token_id": 806,
+        "position": 0,
+        "provider_prepare_ms": 3548.148899999999,
+        "remote_calls": 60,
+        "remote_invocation_ms": 4020.4984000000004,
+        "session_ordinal": 1,
+        "wall_ms": 9019.2848
+      },
+      {
+        "comparison": {
+          "hidden": {
+            "max_abs_error": 3.24249267578125e-05,
+            "values": 2048
+          },
+          "logits": {
+            "absolute_tolerance": 0.0001,
+            "max_abs_error": 5.435943603515625e-05,
+            "original_component_tolerance_violations": 27,
+            "relative_tolerance": 0.0002,
+            "values": 50304
+          }
+        },
+        "expert_execution_ms": 781.7491,
+        "group_dispatch": {
+          "configured_max_lanes": 2,
+          "dispatch_wall_ms": 0.0,
+          "groups": 0,
+          "local_lane_ms": 0.0,
+          "parallel_groups": 0,
+          "remote_lane_ms": 0.0
+        },
+        "next_token_id": 806,
+        "position": 0,
+        "provider_prepare_ms": 3507.3198,
+        "remote_calls": 60,
+        "remote_invocation_ms": 4039.184699999999,
+        "session_ordinal": 2,
+        "wall_ms": 9039.1734
+      },
+      {
+        "comparison": {
+          "hidden": {
+            "max_abs_error": 1.9073486328125e-06,
+            "values": 2048
+          },
+          "logits": {
+            "absolute_tolerance": 0.0001,
+            "max_abs_error": 2.765655517578125e-05,
+            "original_component_tolerance_violations": 0,
+            "relative_tolerance": 0.0002,
+            "values": 50304
+          }
+        },
+        "expert_execution_ms": 878.3022000000002,
+        "group_dispatch": {
+          "configured_max_lanes": 2,
+          "dispatch_wall_ms": 0.0,
+          "groups": 0,
+          "local_lane_ms": 0.0,
+          "parallel_groups": 0,
+          "remote_lane_ms": 0.0
+        },
+        "next_token_id": 2181,
+        "position": 1,
+        "provider_prepare_ms": 5143.8904999999995,
+        "remote_calls": 55,
+        "remote_invocation_ms": 4767.711599999996,
+        "session_ordinal": 1,
+        "wall_ms": 11508.492499999998
+      },
+      {
+        "comparison": {
+          "hidden": {
+            "max_abs_error": 1.9073486328125e-06,
+            "values": 2048
+          },
+          "logits": {
+            "absolute_tolerance": 0.0001,
+            "max_abs_error": 2.765655517578125e-05,
+            "original_component_tolerance_violations": 0,
+            "relative_tolerance": 0.0002,
+            "values": 50304
+          }
+        },
+        "expert_execution_ms": 949.826,
+        "group_dispatch": {
+          "configured_max_lanes": 2,
+          "dispatch_wall_ms": 0.0,
+          "groups": 0,
+          "local_lane_ms": 0.0,
+          "parallel_groups": 0,
+          "remote_lane_ms": 0.0
+        },
+        "next_token_id": 2181,
+        "position": 1,
+        "provider_prepare_ms": 4258.1068,
+        "remote_calls": 55,
+        "remote_invocation_ms": 4302.927800000003,
+        "session_ordinal": 2,
+        "wall_ms": 10285.186
+      }
+    ],
+    "expert_transport": "tls",
+    "failed_steps": 2,
+    "final_kv_bytes": 0,
+    "final_sessions": 0,
+    "model_initialization_ms": 2617.5559000000003,
+    "parallel_groups": false,
+    "remote_calls": 232,
+    "schema": "session-service-check-v1",
+    "scope": "fixed two-step CPU model, loopback authenticated sessions; optional separate expert worker",
+    "stats": {
+      "abandoned": 0,
+      "accepted": 26,
+      "busy": 0,
+      "expired": 1,
+      "max_queue_wait_ms": 11502.7741,
+      "processed": 23,
+      "rejected": 0,
+      "replayed": 2,
+      "tls_failures": 1
+    }
+  },
+  "worker_failure_checks": [
+    {
+      "scope": "worker disconnected, no local fallback, failed context released",
+      "status": "passed",
+      "wall_ms": 2181.2704
+    },
+    {
+      "scope": "worker disconnected, no local fallback, failed context released",
+      "status": "passed",
+      "wall_ms": 2116.9976
+    }
+  ],
+  "clients": [
+    {
+      "cancelled": true,
+      "predictions": 2,
+      "replay_rejected": true,
+      "status": "passed",
+      "wall_ms": 39889.6867,
+      "wrong_position_rejected": true
+    },
+    {
+      "cancelled": true,
+      "predictions": 2,
+      "replay_rejected": true,
+      "status": "passed",
+      "wall_ms": 39891.3685,
+      "wrong_position_rejected": true
+    }
+  ],
+  "schema": "authenticated-session-trial-v1",
+  "untrusted": {
+    "scope": "untrusted TLS rejected",
+    "status": "passed"
+  },
+  "generation_wall_ms": 40014.3169,
+  "queue_timing_scope": "after authenticated decode until serial backend dispatch",
+  "sampled_combined_peak_working_set_bytes": 2884997120,
+  "scope": "one Windows host; two authenticated control clients, shared CPU model and optional separate expert process, fixed two-step trace; loopback only",
+  "capacity": {
+    "scope": "capacity",
+    "status": "passed"
+  },
+  "idle_wait_ms": 6020.404,
+  "probe": {
+    "scope": "probe",
+    "status": "passed"
+  }
+}

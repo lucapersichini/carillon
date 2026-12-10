@@ -1,0 +1,29 @@
+check_guest.py (apps/ring-chat), 2026-12-09: a PC that only asks (a guest) reaches the ring through another PC's supervisor, with real programs.
+One laptop (i7-1355U, Windows 11, 32 GB): five qwen-ring-supervisor processes over loopback as five PCs, four real qwen-ring-node processes,
+a random 0.25 GB checkpoint with the model's whole vocabulary (small_standin.py --sixteen). Third run; programs built from the sources committed with this file.
+What the ring writes means nothing; the timing line is a software cost on loopback, not a speed claim (PERF-390).
+
+      a ring of four stands
+ok    the guest is among the PCs, a guest, and holds no node files and has no place
+ok    the ring's places are taken by the four others only
+ok    the guest's own status says: guest, forwards, a block of conversations
+ok    the interface on the guest finds the ring (ready) with its 2 conversations
+ok    two requests through the guest are answered whole
+ok    the continuations through the guest read only what is new (each in its own conversation)
+      cached / prompt tokens of the continuations: [(34, 49), (34, 49)]
+      > conversation of 65 tokens saved to the nodes' disks (before the ring leaves it), 0.2 s
+      > conversation of 65 tokens saved to the nodes' disks (before the ring leaves it), 0.2 s
+ok    four requests at once, two through the guest and two from the first node's PC, are all answered whole
+ok    none failed on either interface
+ok    24 requests timed in turn, 12 from the guest and 12 from the first node's PC, were all answered whole
+      timing (a random checkpoint, loopback; node 0 on pc-0; milliseconds, median / least / most): through the guest 349 / 309 / 455, from the first node's PC 313 / 263 / 424
+ok    the two interfaces ask with conversation numbers of their own PC's block, and no number is on both
+      numbers: first node's PC [25584, 25585], the guest [1029344, 1029345]
+ok    pc-3 leaving the ring at its door is told it changed (it is a guest now)
+      a ring of two stands without pc-3
+ok    a request through the guest is answered whole after the ring changed
+      answered at try 1
+ok    and the interface on the guest shows the new ring as ready
+      the guest asked to join: {"refused": "this PC has 8 GB free where the node files go; a place in the ring takes about 11 GB"}
+ok    the guest's answer to join is the supervisor's own (taken in, or refused with its words)
+14 of 14 checks passed

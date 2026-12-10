@@ -1,0 +1,115 @@
+budget for 70 tokens a second: 14.3 ms a token
+
+stack                                                                                1 row     tok/s | accepted a pass needed (and per-position rate p) at rows =
+                                                                                        ms     plain | 2   3   4   6   8
+A  today's model: 16 lanes, S5 (copies, zero skip, split)                             29.2      34.2 | 2.7(-)  3.3(-)  4.0(1.00)  5.3(0.95)  6.6(0.94)
+B  A + exact software items (-4.5 ms a pass, not built)                               24.7      40.5 | 2.4(-)  3.0(-)  3.7(0.94)  5.0(0.92)  6.2(0.93)
+C  B on 8 lanes, nodes with 1.5x the bandwidth (assumed)                              24.1      41.6 | 2.3(-)  2.9(0.98)  3.6(0.92)  4.8(0.91)  6.1(0.92)
+D  B on 8 lanes, nodes with 2x the bandwidth (assumed)                                20.2      49.6 | 1.9(0.92)  2.4(0.79)  2.9(0.79)  3.9(0.83)  4.9(0.86)
+E  B on 4 lanes, nodes with 2x the bandwidth (assumed, 62 GB/s)                       28.5      35.1 | 2.8(-)  3.6(-)  4.4(-)  6.0(1.00)  7.6(0.99)
+F  B on 4 lanes, nodes with 4x the bandwidth (assumed, 16 cores, 100+ GB/s)           16.8      59.7 | 1.6(0.61)  2.0(0.64)  2.5(0.69)  3.3(0.76)  4.2(0.80)
+
+Reference: code that repeats was taken as 3.5 accepted of 6 rows (p about 0.78); 'ordinary text' with a 0.6B draft on Qwen: 2.6 to 3.4 of 6 (p 0.64 to 0.76)
+Tokens a second at 6 rows with 3.5 accepted, by stack:
+  A  today's model: 16 lanes, S5 (copies, zero skip, split)                         46.5
+  B  A + exact software items (-4.5 ms a pass, not built)                           49.4
+  C  B on 8 lanes, nodes with 1.5x the bandwidth (assumed)                          50.8
+  D  B on 8 lanes, nodes with 2x the bandwidth (assumed)                            62.2
+  E  B on 4 lanes, nodes with 2x the bandwidth (assumed, 62 GB/s)                   40.9
+  F  B on 4 lanes, nodes with 4x the bandwidth (assumed, 16 cores, 100+ GB/s)       73.1
+
+Ceiling of the 16-lane star whatever the owner does (owner = 0, one row): 57.1 tok/s
+
+Bandwidth of a node, in multiples of today's 4 vCPU / 32 GiB (AMD EPYC 9R14) (31 GB/s for an expert), that gives 70 tokens a second with the exact software items (B):
+  16 lanes: plain (1 row) 9.1x | 6 rows with 3.5 accepted 2.2x | 6 rows with 3.0 accepted 3.8x | 4 rows with 3.0 accepted 1.5x
+   8 lanes: plain (1 row) 4.0x | 6 rows with 3.5 accepted 2.4x | 6 rows with 3.0 accepted 3.1x | 4 rows with 3.0 accepted 1.9x
+   4 lanes: plain (1 row) 5.1x | 6 rows with 3.5 accepted 3.8x | 6 rows with 3.0 accepted 4.6x | 4 rows with 3.0 accepted 3.1x
+
+The same model on the network of ordinary PCs (derived from the model's bytes; the round trips and NIC rates are assumed). Tokens a second, 16 owners as a star, owner as S5:
+network (round trip, NIC)            sync ms     1 row    6 rows | (6 rows = 3.5 accepted of 6)
+cloud ring (60 us, 2.2 GB/s)             9.2      34.2      46.3 |
+wired LAN, 10 GbE (200 us)              16.5      24.4      32.6 |
+wired LAN, 2.5 GbE (200 us)             16.5      15.0      13.9 |
+wired LAN, 1 GbE (200 us)               16.5       8.4       6.4 |
+WiFi, 1 GbE class (3,000 us)           162.1       3.8       5.0 |
+
+Shapes of the exchange, tokens a second for 1 row / 6 rows with 3.5 accepted; software 29 us a step (derived; networks assumed):
+network                       star through one hub (to  all-to-all, no hub (PERF  4 x 4 tree                butterfly (recursive dou  ring all-reduce           
+cloud ring (60 us, 2.2 GB/s)   34.5 /  46.4            37.2 /  48.5            30.8 /  55.0            33.2 /  57.1             8.6 /  24.1           
+wired 10 GbE (200 us)          24.8 /  32.6            32.8 /  46.2            20.8 /  41.5            22.4 /  46.1             4.4 /  13.8           
+wired 2.5 GbE (200 us)         15.6 /  14.0            24.0 /  24.5            18.5 /  29.1            21.0 /  37.3             4.4 /  13.3           
+wired 1 GbE (200 us)            8.8 /   6.4            15.4 /  12.4            15.1 /  18.0            18.6 /  26.7             4.3 /  12.5           
+WiFi (3,000 us, 1 GbE class)    3.9 /   5.0             7.3 /   9.8             2.8 /   7.2             2.9 /   8.3             0.4 /   1.4           
+worst share of the best       24%                       46%                       39%                       40%                       6%                        
+
+Shapes of the exchange, tokens a second for 1 row / 6 rows with 3.5 accepted; software 100 us a step (derived; networks assumed):
+network                       star through one hub (to  all-to-all, no hub (PERF  4 x 4 tree                butterfly (recursive dou  ring all-reduce           
+cloud ring (60 us, 2.2 GB/s)   30.6 /  44.2            32.7 /  46.2            21.2 /  44.6            22.3 /  46.0             4.4 /  13.7           
+wired 10 GbE (200 us)          22.7 /  31.5            29.2 /  44.0            15.9 /  35.3            16.8 /  38.6             3.0 /   9.6           
+wired 2.5 GbE (200 us)         14.7 /  13.8            22.0 /  23.9            14.5 /  25.9            16.0 /  32.2             3.0 /   9.4           
+wired 1 GbE (200 us)            8.5 /   6.3            14.6 /  12.2            12.3 /  16.7            14.6 /  24.0             2.9 /   8.9           
+WiFi (3,000 us, 1 GbE class)    3.8 /   5.0             7.1 /   9.7             2.7 /   7.0             2.8 /   8.0             0.4 /   1.4           
+worst share of the best       26%                       51%                       38%                       39%                       6%                        
+
+One row on the software of an ordinary Windows PC (measured at 4 and 8 nodes in three runs, extrapolated to 16; no wire, no network); tokens a second with the owner's 11.7 ms and the session peer's 4:
+shape                messages |    quiet, no TLS       quiet, TLS | all three runs, no TLS
+star through a hub         15 |      56.2 ms 13.9 |      68.6 ms 11.9 |        5.6 to 14.2
+all-to-all                 15 |      85.8 ms  9.9 |      98.3 ms  8.8 |        4.3 to 11.6
+butterfly                   4 |      26.0 ms 24.0 |      29.3 ms 22.2 |       13.3 to 29.1
+
+Guesses on the quiet Windows constants (one pass of R rows, R = 1 to 8; tokens a second = accepted tokens / pass time; the draft is free; PC software only, no wire):
+
+  without TLS
+  shape                p (acceptance)         best R: tokens a second   | at R = 1 / 2 / 4 / 6 / 8
+  star                 0.60 (ordinary text?)  R=2:  14.6             | 13.9 / 14.6 / 11.7 / 9.1 / 7.3
+  star                 0.78 (repeating code)  R=2:  16.2             | 13.9 / 16.2 / 15.4 / 13.5 / 11.6
+  star                 0.90 (near verbatim)   R=4:  18.5             | 13.9 / 17.3 / 18.5 / 17.9 / 16.9
+  a2a                  0.60 (ordinary text?)  R=2:  10.1             | 9.9 / 10.1 / 8.0 / 6.2 / 5.0
+  a2a                  0.78 (repeating code)  R=2:  11.3             | 9.9 / 11.3 / 10.6 / 9.2 / 7.9
+  a2a                  0.90 (near verbatim)   R=4:  12.7             | 9.9 / 12.0 / 12.7 / 12.2 / 11.5
+  butterfly            0.60 (ordinary text?)  R=2:  26.4             | 24.0 / 26.4 / 22.1 / 17.5 / 14.1
+  butterfly            0.78 (repeating code)  R=3:  30.1             | 24.0 / 29.4 / 29.1 / 25.9 / 22.6
+  butterfly            0.90 (near verbatim)   R=4:  35.0             | 24.0 / 31.4 / 35.0 / 34.4 / 32.8
+
+  with TLS (AES-256-GCM)
+  shape                p (acceptance)         best R: tokens a second   | at R = 1 / 2 / 4 / 6 / 8
+  star                 0.60 (ordinary text?)  R=2:  12.3             | 11.9 / 12.3 / 9.8 / 7.6 / 6.1
+  star                 0.78 (repeating code)  R=2:  13.7             | 11.9 / 13.7 / 13.0 / 11.3 / 9.7
+  star                 0.90 (near verbatim)   R=4:  15.6             | 11.9 / 14.6 / 15.6 / 15.0 / 14.1
+  a2a                  0.60 (ordinary text?)  R=2:   9.0             | 8.8 / 9.0 / 7.1 / 5.5 / 4.4
+  a2a                  0.78 (repeating code)  R=2:  10.0             | 8.8 / 10.0 / 9.4 / 8.1 / 7.0
+  a2a                  0.90 (near verbatim)   R=4:  11.2             | 8.8 / 10.7 / 11.2 / 10.8 / 10.1
+  butterfly            0.60 (ordinary text?)  R=2:  24.3             | 22.2 / 24.3 / 20.2 / 15.9 / 12.9
+  butterfly            0.78 (repeating code)  R=3:  27.5             | 22.2 / 27.0 / 26.6 / 23.6 / 20.5
+  butterfly            0.90 (near verbatim)   R=4:  31.9             | 22.2 / 28.8 / 31.9 / 31.3 / 29.8
+
+  Share of its rows a pass must accept for 70 tokens a second at the best R (A / R; above 1 it cannot):
+    star       without TLS 2.96, with TLS 3.53
+    a2a        without TLS 4.34, with TLS 4.92
+    butterfly  without TLS 1.52, with TLS 1.67
+
+  Ceiling with perfect guesses (A = R), best R of 1 to 8, tokens a second; and with a 2-byte wire format (per-row terms halved), at p = 0.78 and with perfect guesses:
+  shape      TLS          perfect guesses        2-byte wire, p = 0.78      2-byte wire, perfect      
+  star       no TLS        23.7 at R=8           20.9 at R=4               35.9 at R=8
+  star       TLS           19.8 at R=8           17.8 at R=4               30.5 at R=8
+  a2a        no TLS        16.1 at R=8           14.8 at R=4               25.2 at R=8
+  a2a        TLS           14.2 at R=8           13.1 at R=4               22.5 at R=8
+  butterfly  no TLS        46.0 at R=8           36.8 at R=4               63.5 at R=8
+  butterfly  TLS           41.8 at R=8           34.0 at R=4               58.6 at R=8
+
+All the levers stacked, one user, 16 PCs, butterfly, tokens a second at the best R of 1 to 8 (the draft is a free lookup; no wire; PC software only):
+stack                                      p = 0.78            p = 0.90            p = 0.95            perfect
+bench path (reader thread), AES-256         27.5 (R=3)        31.9 (R=4)        35.4 (R=6)        41.8 (R=8)       
++ AES-128-GCM                               27.7 (R=3)        32.1 (R=4)        35.6 (R=6)        41.9 (R=8)       
++ LEAN path (measured 95 + 40/row)          32.0 (R=3)        37.1 (R=4)        41.0 (R=6)        48.4 (R=8)       
++ compute/exchange overlap (R >= 2)         37.6 (R=3)        43.5 (R=4)        48.1 (R=6)        56.6 (R=8)       
++ 2-byte wire (the owner's call)            48.0 (R=4)        60.2 (R=6)        70.1 (R=8)        83.4 (R=8)       
+same with the HOPED path (70 + 25/row)      59.3 (R=4)        75.2 (R=7)        88.1 (R=8)       104.6 (R=8)       
+
+Smallest per-position acceptance p that gives 70 tokens a second, by stack (None: not even with perfect guesses):
+  bench path (reader thread), AES-256        None
+  + AES-128-GCM                              None
+  + LEAN path (measured 95 + 40/row)         None
+  + compute/exchange overlap (R >= 2)        None
+  + 2-byte wire (the owner's call)           0.950
+  same with the HOPED path (70 + 25/row)     0.871

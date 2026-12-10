@@ -1,0 +1,105 @@
+{
+  "execution_dtype": "F32",
+  "initialization_ms": 182.5571,
+  "samples": [
+    {
+      "modes": [
+        {
+          "cache_initialization_ms": 0.0,
+          "cache_payload_bytes": 0,
+          "calls": 40,
+          "comparison": {
+            "max_abs_error": 4.76837158203125e-07,
+            "values": 10240
+          },
+          "mode": "full",
+          "provider_execution_ms": 491.5617,
+          "provider_load_ms": 2286.0355,
+          "wall_ms": 3070.4135,
+          "workspace_bound_bytes": 427156
+        },
+        {
+          "cache_initialization_ms": 0.0786,
+          "cache_payload_bytes": 81920,
+          "calls": 40,
+          "comparison": {
+            "max_abs_error": 4.76837158203125e-07,
+            "values": 10240
+          },
+          "mode": "tokenwise",
+          "provider_execution_ms": 432.7556,
+          "provider_load_ms": 2144.6291999999994,
+          "wall_ms": 2812.1031,
+          "workspace_bound_bytes": 99476
+        },
+        {
+          "cache_initialization_ms": 0.0759,
+          "cache_payload_bytes": 81920,
+          "calls": 40,
+          "comparison": {
+            "max_abs_error": 4.76837158203125e-07,
+            "values": 10240
+          },
+          "mode": "mixed",
+          "provider_execution_ms": 464.2578999999999,
+          "provider_load_ms": 2234.1728000000003,
+          "wall_ms": 2967.3788,
+          "workspace_bound_bytes": 181384
+        }
+      ],
+      "name": "text-a",
+      "tokens": 5
+    },
+    {
+      "modes": [
+        {
+          "cache_initialization_ms": 0.0,
+          "cache_payload_bytes": 0,
+          "calls": 64,
+          "comparison": {
+            "max_abs_error": 3.2782554626464844e-07,
+            "values": 16384
+          },
+          "mode": "full",
+          "provider_execution_ms": 845.8561999999997,
+          "provider_load_ms": 4377.118699999998,
+          "wall_ms": 5730.2662,
+          "workspace_bound_bytes": 672928
+        },
+        {
+          "cache_initialization_ms": 0.12290000000000001,
+          "cache_payload_bytes": 131072,
+          "calls": 64,
+          "comparison": {
+            "max_abs_error": 3.2782554626464844e-07,
+            "values": 16384
+          },
+          "mode": "tokenwise",
+          "provider_execution_ms": 812.0736000000002,
+          "provider_load_ms": 4020.8211000000006,
+          "wall_ms": 5263.3695,
+          "workspace_bound_bytes": 99488
+        },
+        {
+          "cache_initialization_ms": 0.14909999999999998,
+          "cache_payload_bytes": 131072,
+          "calls": 64,
+          "comparison": {
+            "max_abs_error": 3.2782554626464844e-07,
+            "values": 16384
+          },
+          "mode": "mixed",
+          "provider_execution_ms": 652.2887999999999,
+          "provider_load_ms": 3511.316999999999,
+          "wall_ms": 4509.9169999999995,
+          "workspace_bound_bytes": 181384
+        }
+      ],
+      "name": "text-b",
+      "tokens": 8
+    }
+  ],
+  "schema": "complete-layer-check-v1",
+  "scope": "first complete decoder layer, all supplied tokens; no generation",
+  "source_dtype": "BF16"
+}

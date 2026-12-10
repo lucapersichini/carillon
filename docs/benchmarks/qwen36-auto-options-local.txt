@@ -1,0 +1,51 @@
+PERF-277, 2026-11-30. One laptop (hybrid 2 fast + 8 efficiency cores, AVX2 and AVX-VNNI), other programs running (load
+about 60 percent when checked): readings spread widely. Nothing paid.
+
+1. THE WHOLE ATTENTION (below the split's length), float32 against 8-bit cache
+   Probe qwen36-int8-whole-probe.rs (appended to crates/mesh-engine/src/qwen36.rs, run, removed): ten full-attention
+   layers of one node of 16 on the integer kernel, random numbers, 2 threads, 9 readings, kinds alternated.
+   Median (fastest-slowest) ms a row:
+     256 positions,   1 row : float32  1.921 (1.632-2.859)    int8 1.679 (1.445-2.023)    0.87
+     256 positions, 128 rows: float32  0.718 (0.623-0.887)    int8 0.762 (0.693-0.803)    1.06
+    1024 positions,   1 row : float32  4.668 (2.745-10.686)   int8 3.600 (2.264-9.696)    0.77
+    1024 positions, 128 rows: float32  1.628 (1.228-1.969)    int8 1.272 (1.049-1.582)    0.78
+    4096 positions,   1 row : float32  8.554 (7.492-17.529)   int8 4.132 (3.435-9.960)    0.48
+    4096 positions, 128 rows: float32  4.204 (3.932-4.542)    int8 2.125 (1.994-3.024)    0.51
+    8000 positions,   1 row : float32 21.246 (14.224-38.259)  int8 6.404 (4.847-24.065)   0.30
+    8000 positions, 128 rows: float32 14.562 (10.550-17.545)  int8 4.816 (3.967-7.571)    0.33
+
+2. WHOLE AGAINST SPLIT with the 8-bit cache (time_split_attention, 11 readings): UNUSABLE, the laptop swung
+   (whole 15.05 ms at 8,192 positions and 14.47 at 16,384; split at 32,768 25.6 ms where PERF-270 read 8.4).
+   The split's length stays 8,192; its best value with the 8-bit cache is not measured.
+
+3. THE RING OF THE STAND-IN, 4 processes on loopback, Windows (p277: 4 layers, 8 sums a token, vocabulary 4,096),
+   new program, no flags: attention split, cache int8, wire auto.
+   Runner: the program started 4 times with --prompt (300 random ids) --tokens 32 (64 for the asked wires), node 0's
+   result read. "choice X (q8 A, int4 B)": what node 0 measured for a token's 8 sums, in ms.
+
+   Windows, no emulated card:          int4 (8.47, 5.03)   int4 (9.74, 6.16)   int4 (8.28, 4.05)
+   Windows, 1000 Mbit/s card + switch: int4 (7.67, 3.79)   int4 (7.12, 4.02)   int4 (10.32, 6.41)
+   Windows, 40 Mbit/s card + switch:   int4 (15.79, 10.69) int4 (16.74, 11.55)
+   Windows, 1000 + 3 ms added latency: q8   (35.76, 30.70) q8   (35.07, 32.02)
+   Linux (WSL), no card:               int4 (7.44, 4.92)   int4 (9.48, 7.23)   int4 (7.29, 5.06)
+   Linux, 1000 Mbit/s card + switch:   int4 (7.57, 5.87)   int4 (7.95, 5.80)   int4 (7.69, 5.24)
+   Linux, 40 Mbit/s card + switch:     int4 (15.32, 11.19) int4 (16.06, 12.14)
+   Linux, 1000 + 3 ms added latency:   q8   (31.27, 32.18) q8   (30.59, 29.97)
+
+   Linux, 1000 Mbit/s card, the wire asked, alternated (64 tokens): tokens a second / exchange ms a token
+     q8   31.4 / 16.4    39.1 / 12.0    33.6 / 14.1
+     int4 37.4 / 12.7    35.4 / 12.7    30.1 / 17.0
+     medians: q8 33.6 / 14.1, int4 35.4 / 12.7 -- the readings overlap: no speed gain is claimed from these.
+
+   Every run: the 4 nodes wrote the same tokens. q8 and int4 write different tokens, as any two rounding wires do.
+   Not nodes started alike (a node with whole-attention files among split ones; a node with --cache f32): all four
+   stopped at the start with the message saying which side each was on.
+   qwen36-ring-rehearsal.py, 4 nodes, new program, no flags: all checks pass. Its f32 scenarios record 128 waits of
+   100 ms or more with the new program and with the one before it (older, cause not looked into).
+
+4. TESTS: mesh-engine and mesh-model, lib and tests, Windows: 386 passed, 12 ignored (measurements).
+
+5. A CONVERSATION, 4 nodes with --state-dir, stand-in: 207 tokens read with --wire q8 and saved; a ring started anew
+   with no flags (int4 chosen) loaded them (207 positions) and wrote on: the first 2 tokens of the 8 after 20 more
+   appended were those of the first ring, the rest differ (other rounding). A ring with --cache f32 refused the file
+   ("saved with another kind of layer or cache"). A ring from the checkpoint (--model, no flags) split its attention.

@@ -1,0 +1,107 @@
+"""PERF-299: the integer product takes the inputs in tiles that stay in the L2 cache while every weight block meets them, instead of streaming the whole matrix for every two inputs."""
+import pathlib
+
+ROOT = pathlib.Path('.')  # run from the repository root
+
+
+def edit(path, pairs):
+    p = ROOT / path
+    data = p.read_bytes().decode('utf-8')
+    nl = '\r\n' if '\r\n' in data else '\n'
+    t = data.replace('\r\n', '\n')
+    for old, new in pairs:
+        assert t.count(old) == 1, (path, old[:90], t.count(old))
+        t = t.replace(old, new)
+    p.write_bytes(t.replace('\n', nl).encode('utf-8'))
+
+
+edit('crates/mesh-engine/src/intmat.rs', [
+    ("""    #[inline(always)]
+    unsafe fn blocks_tokens<const T: usize, const MODE: u8, const NIBBLE: bool>(
+        m: &IntMatrix,
+        xs: &[&IntInput],
+        first_token: usize,
+        blocks: Range<usize>,
+        out: &mut [f32],
+        n: usize,
+    ) {
+        // SAFETY: see `block`; `out` holds `xs.len() * n` values and `first_token + T <= xs.len()`.
+        unsafe {
+            let first_row = blocks.start * LANES;
+            for b in blocks {
+                let mut acc = [_mm256_setzero_ps(); T];
+                block::<T, MODE, NIBBLE>(m, b, &xs[first_token..first_token + T], &mut acc);
+                let real = (m.rows - b * LANES).min(LANES);
+                for t in 0..T {
+                    let mut lanes = [0_f32; LANES];
+                    _mm256_storeu_ps(lanes.as_mut_ptr(), acc[t]);
+                    let to = (first_token + t) * n + b * LANES - first_row;
+                    out[to..to + real].copy_from_slice(&lanes[..real]);
+                }
+            }
+        }
+    }
+""", """    /// Block `b` against the `T` inputs from `first_token` on, written where `project_blocks` says (`first_row`: the first row of the range the call is for).
+    #[inline(always)]
+    unsafe fn block_tokens<const T: usize, const MODE: u8, const NIBBLE: bool>(
+        m: &IntMatrix,
+        xs: &[&IntInput],
+        first_token: usize,
+        b: usize,
+        first_row: usize,
+        out: &mut [f32],
+        n: usize,
+    ) {
+        // SAFETY: see `block`; `out` holds `xs.len() * n` values and `first_token + T <= xs.len()`.
+        unsafe {
+            let mut acc = [_mm256_setzero_ps(); T];
+            block::<T, MODE, NIBBLE>(m, b, &xs[first_token..first_token + T], &mut acc);
+            let real = (m.rows - b * LANES).min(LANES);
+            for t in 0..T {
+                let mut lanes = [0_f32; LANES];
+                _mm256_storeu_ps(lanes.as_mut_ptr(), acc[t]);
+                let to = (first_token + t) * n + b * LANES - first_row;
+                out[to..to + real].copy_from_slice(&lanes[..real]);
+            }
+        }
+    }
+
+    /// The inputs met by every block together in a tile: as many as keep their rounded rows (`cols` bytes each) in about this many bytes, which a core's L2 cache holds with the codes of a block.
+    const TILE_BYTES: usize = 256 * 1024;
+"""),
+    ("""            let mut first = 0;
+            while first < xs.len() {
+                let take = (xs.len() - first).min(chunk);
+                match take {
+                    1 => blocks_tokens::<1, MODE, NIBBLE>(m, xs, first, blocks.clone(), out, n),
+                    2 => blocks_tokens::<2, MODE, NIBBLE>(m, xs, first, blocks.clone(), out, n),
+                    3 => blocks_tokens::<3, MODE, NIBBLE>(m, xs, first, blocks.clone(), out, n),
+                    _ => blocks_tokens::<4, MODE, NIBBLE>(m, xs, first, blocks.clone(), out, n),
+                }
+                first += take;
+            }
+""", """            // The inputs go in tiles that stay in the cache while every block of the range meets them: a block's codes are read from the cache of the level below once a tile and used for all its inputs, where taking
+            // the inputs two at a time and running over all the blocks for each pair read the whole matrix again for every pair (a read of 1,024 rows streamed it 512 times). Every value is still one sum in the same order.
+            let tile = (TILE_BYTES / m.cols.max(1)).max(chunk) / chunk * chunk;
+            let first_row = blocks.start * LANES;
+            let mut start = 0;
+            while start < xs.len() {
+                let end = (start + tile).min(xs.len());
+                for b in blocks.clone() {
+                    let mut first = start;
+                    while first < end {
+                        let take = (end - first).min(chunk);
+                        match take {
+                            1 => block_tokens::<1, MODE, NIBBLE>(m, xs, first, b, first_row, out, n),
+                            2 => block_tokens::<2, MODE, NIBBLE>(m, xs, first, b, first_row, out, n),
+                            3 => block_tokens::<3, MODE, NIBBLE>(m, xs, first, b, first_row, out, n),
+                            _ => block_tokens::<4, MODE, NIBBLE>(m, xs, first, b, first_row, out, n),
+                        }
+                        first += take;
+                    }
+                }
+                start = end;
+            }
+"""),
+])
+print('ok')

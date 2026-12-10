@@ -1,0 +1,57 @@
+nodes with a result: 16 of 16
+
+scenario                   agree  same=   tok/s  pass ms |  mamba experts   attn   head   exch | retr%
+chatsky-plain-ahead-1        yes    ref    51.5     19.4 |   3.02   3.86   0.74   1.35    9.3 |  4.20
+chatsky-plain-before-1       yes    yes    57.9     17.3 |   2.37   4.32   0.66   1.35    7.5 |  3.88
+chatsky-plain-before-2       yes    yes    56.2     17.8 |   2.75   4.31   0.74   1.35    7.5 |  4.16
+chatsky-plain-ahead-2        yes    yes    59.2     16.9 |   2.39   3.93   0.65   1.36    7.5 |  4.24
+code-plain-ahead-1           yes    ref    54.7     18.3 |   3.08   3.89   1.26   1.35    7.6 |  4.39
+code-plain-before-1          yes    yes    56.8     17.6 |   2.38   4.30   0.94   1.35    7.5 |  3.80
+code-plain-before-2          yes    yes    56.2     17.8 |   2.72   4.36   0.95   1.36    7.3 |  3.84
+code-plain-ahead-2           yes    yes    57.1     17.5 |   2.78   3.85   1.07   1.35    7.3 |  4.25
+chatsky-mtp1-ahead-1         yes    ref    64.5     29.4 |   4.03   6.85   1.15   1.50    9.6 |  7.04
+chatsky-mtp1-before-1        yes    yes    59.9     31.7 |   4.19   7.19   1.13   1.48   11.3 |  7.54
+chatsky-mtp1-before-2        yes    yes    58.1     32.6 |   4.31   7.90   1.12   1.46   11.4 |  7.23
+chatsky-mtp1-ahead-2         yes    yes    61.8     30.7 |   4.04   6.55   1.03   1.49   11.2 |  7.28
+code-mtp1-ahead-1            yes    ref    58.8     31.3 |   4.23   6.50   1.36   1.48   11.3 |  6.08
+code-mtp1-before-1           yes    yes    57.8     31.8 |   4.28   7.07   1.33   1.45   11.3 |  5.34
+code-mtp1-before-2           yes    yes    58.2     31.6 |   4.12   7.04   1.28   1.45   11.3 |  5.22
+code-mtp1-ahead-2            yes    yes    59.0     31.2 |   4.08   6.48   1.32   1.46   11.4 |  5.27
+
+the phases of a layer of experts, microseconds (median over the nodes of each node's mean): norm, router, select, quantise, shared, routed
+  chatsky-plain-ahead-1          3.8     45.3      2.5      2.2     24.2     85.2   (2921 layers timed a node)
+  chatsky-plain-before-1         3.8     66.1      2.0      2.2     24.4     84.5   (2921 layers timed a node)
+  chatsky-plain-before-2         3.8     65.7      2.0      2.3     24.5     84.8   (2921 layers timed a node)
+  chatsky-plain-ahead-2          3.8     45.5      5.3      2.2     24.4     85.6   (2921 layers timed a node)
+  code-plain-ahead-1             3.8     45.3      4.2      2.4     27.3     81.9   (2921 layers timed a node)
+  code-plain-before-1            3.7     66.0      2.7      2.3     26.8     81.2   (2921 layers timed a node)
+  code-plain-before-2            3.8     65.6      4.1      2.3     27.3     81.1   (2921 layers timed a node)
+  code-plain-ahead-2             3.8     44.5      3.3      2.3     27.3     81.4   (2921 layers timed a node)
+  chatsky-mtp1-ahead-1          12.3     54.5     10.6      4.3     50.2    173.5   (1609 layers timed a node)
+  chatsky-mtp1-before-1         11.6     78.7      3.6      4.3     46.0    173.9   (1609 layers timed a node)
+  chatsky-mtp1-before-2         11.6     79.3      3.6      4.4     45.9    207.8   (1609 layers timed a node)
+  chatsky-mtp1-ahead-2          11.7     54.6      3.6      4.4     45.7    173.1   (1609 layers timed a node)
+  code-mtp1-ahead-1             12.6     56.0      3.8      5.2     54.9    180.9   (1657 layers timed a node)
+  code-mtp1-before-1            12.2     78.9      4.1      5.2     54.9    181.2   (1657 layers timed a node)
+  code-mtp1-before-2            12.3     78.9      3.8      5.2     54.7    180.1   (1657 layers timed a node)
+  code-mtp1-ahead-2             12.4     56.0      3.8      5.1     54.8    180.5   (1657 layers timed a node)
+
+per cell, the mean of the two runs of each arm (ahead / before): pass ms, the experts' compute ms a pass, tokens a second; the change of `ahead` against `before`
+  chatsky  plain   ahead  18.2 /  3.90 /  55.3   before  17.5 /  4.31 /  57.0   (pass +0.62 ms, experts -0.42 ms = -18.1 us a layer, tokens a second -3.0%)
+  code     plain   ahead  17.9 /  3.87 /  55.9   before  17.7 /  4.33 /  56.5   (pass +0.19 ms, experts -0.46 ms = -20.0 us a layer, tokens a second -1.0%)
+  chatsky  mtp1    ahead  30.0 /  6.70 /  63.1   before  32.1 /  7.54 /  59.0   (pass -2.08 ms, experts -0.84 ms = -36.7 us a layer, tokens a second +7.0%)
+  code     mtp1    ahead  31.2 /  6.49 /  58.9   before  31.7 /  7.05 /  58.0   (pass -0.48 ms, experts -0.56 ms = -24.5 us a layer, tokens a second +1.5%)
+
+the spread inside a pair (the two runs of the same arm) is the noise to compare the change with.
+  chatsky  plain  ahead   pass  19.4 and  16.9 ms   experts  3.86 and  3.93 ms   exchange   9.3 and   7.5 ms
+  chatsky  plain  before  pass  17.3 and  17.8 ms   experts  4.32 and  4.31 ms   exchange   7.5 and   7.5 ms
+  code     plain  ahead   pass  18.3 and  17.5 ms   experts  3.89 and  3.85 ms   exchange   7.6 and   7.3 ms
+  code     plain  before  pass  17.6 and  17.8 ms   experts  4.30 and  4.36 ms   exchange   7.5 and   7.3 ms
+  chatsky  mtp1   ahead   pass  29.4 and  30.7 ms   experts  6.85 and  6.55 ms   exchange   9.6 and  11.2 ms
+  chatsky  mtp1   before  pass  31.7 and  32.6 ms   experts  7.19 and  7.90 ms   exchange  11.3 and  11.4 ms
+  code     mtp1   ahead   pass  31.3 and  31.2 ms   experts  6.50 and  6.48 ms   exchange  11.3 and  11.4 ms
+  code     mtp1   before  pass  31.8 and  31.6 ms   experts  7.07 and  7.04 ms   exchange  11.3 and  11.3 ms
+
+the experts' layers (microseconds, the median over the nodes of each node's mean) by place in the pass, the first run of each arm of the first cell
+  chatsky-plain-ahead-1      experts 133 144 153 145 146 167 168 194 200 201 189 201 193 174 172 156 155 145 148 148 149 148 169   (mean 165)
+  chatsky-plain-before-1     experts 154 163 172 165 166 185 187 213 220 219 209 220 212 192 191 176 176 164 167 167 170 167 188   (mean 184)

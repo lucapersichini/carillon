@@ -1,0 +1,1987 @@
+{
+  "schema": "mesh-real-auto-published-v1",
+  "source_commit": "eaa05ac3e83916efb4d85dbdc7da4dc955f73506",
+  "model": "allenai/OLMoE-1B-7B-0924",
+  "revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5",
+  "experts_in_catalog": 1024,
+  "activated_experts_in_samples": 844,
+  "layers": 16,
+  "top_k": 8,
+  "input_size": 2048,
+  "expert_hidden_size": 1024,
+  "binary": {
+    "bytes": 13068376,
+    "sha256": "27d0a53e6301fc62628f8b52816d3cf125e30e85463182a1d0d2e0d29b2aa6db",
+    "target": "x86_64-unknown-linux-musl",
+    "static_elf": true,
+    "capabilities": {
+      "auto_scope": "experts-only; dense faer; reports selected backend",
+      "backends": [
+        "reference",
+        "matrix",
+        "faer",
+        "auto"
+      ],
+      "default": "reference",
+      "expert_profiling": true,
+      "kernel_threads": 1,
+      "optimized_dispatch": "local-only",
+      "route_trace": true,
+      "schema": "mesh-cloud-cpu-capabilities-v1"
+    }
+  },
+  "payload": {
+    "raw_job_sha256": "7d31cecdfee6be88bd3eab1771d3242a44022979d4e5cd7cf2f557b38004072e",
+    "lf_normalized_job_sha256": "7a74a69ec6637a060bc9472109f4f0ba6fd16f91b4d5602a95d2be493953a841",
+    "runtime_archive_sha256": "aa890b17bf2c1f10b3ada04464d510df5f4f487e4f130f5b7806e3328edc7ebf"
+  },
+  "environment": {
+    "os": "Linux",
+    "cpu": "Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz",
+    "native_affinity_logical_cpus": 1,
+    "torch_threads": 4,
+    "source_dtype": "original BF16",
+    "cache_budget_mib": 420,
+    "cold_cache_per_process": true,
+    "os_page_cache_controlled": false,
+    "configured_instance_type": "4 vCPU / 32 GiB (Intel Xeon Platinum 8375C)",
+    "configured_vcpu": 4,
+    "configured_ram_gib": 32,
+    "rust": "1.98.1",
+    "faer": "0.24.4"
+  },
+  "samples": [
+    {
+      "name": "r0-p0-reference.json",
+      "prompt": "The capital of France is",
+      "backend": "reference",
+      "profile": false,
+      "process_seconds": 39.25614037399998,
+      "wall_ms": 35991.801443,
+      "initialization_ms": 2422.767565,
+      "selected_expert_backend": "F32(Reference)",
+      "cache": {
+        "evictions": 819,
+        "hits": 188,
+        "misses": 836,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2322204,
+      "steps": [
+        {
+          "step": 0,
+          "token": 7785,
+          "wall_ms": 20147.48845,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "0eed3ae87c05eca86a6996497dd937e5387ab603d2f05acf80ba085e8ae08768"
+        },
+        {
+          "step": 1,
+          "token": 15,
+          "wall_ms": 5277.113493,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "04c8396b2ab76625b5a43d240c49f91ba92d6a155cf842a0f63cd5e448441978"
+        },
+        {
+          "step": 2,
+          "token": 187,
+          "wall_ms": 5278.3451000000005,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "afc284a7a14823aa2e5c494030f8ed737cab9667f6c535f71f1017eb80f9b819"
+        },
+        {
+          "step": 3,
+          "token": 187,
+          "wall_ms": 5281.261159,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "e10ab3413cab8ef44fb55b8d6ed71344de9384613ffaabf1b7fe3df8f5e24f60"
+        }
+      ],
+      "raw_output_sha256": "25739850396d39ee6f17582120b726d775266d1f2341bf0306447e069072236c",
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Reference",
+      "expert_profile": null
+    },
+    {
+      "name": "r0-p0-faer.json",
+      "prompt": "The capital of France is",
+      "backend": "faer",
+      "profile": false,
+      "process_seconds": 30.899794275000033,
+      "wall_ms": 27828.585503,
+      "initialization_ms": 2421.784366,
+      "selected_expert_backend": "F32(Faer)",
+      "cache": {
+        "evictions": 819,
+        "hits": 188,
+        "misses": 836,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2323372,
+      "steps": [
+        {
+          "step": 0,
+          "token": 7785,
+          "wall_ms": 15175.308735999999,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "36728549cbe6fb34d4e9c252f0226cab9752474bbae9a0c6ec2b73b201607757"
+        },
+        {
+          "step": 1,
+          "token": 15,
+          "wall_ms": 4215.026971,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "1ae47def7859d12d49e66b26aef65252369cef97b134a9b686ead16649775cf0"
+        },
+        {
+          "step": 2,
+          "token": 187,
+          "wall_ms": 4209.150508000001,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "7474ad4c1f4e527c583813e36145051d476ac9b2e821466f9906e900b5036dd3"
+        },
+        {
+          "step": 3,
+          "token": 187,
+          "wall_ms": 4221.549682,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "867d7297e20612ea8e2539791f8c6803627de5b77c3a2a1dcbc1d6427e0d3946"
+        }
+      ],
+      "raw_output_sha256": "68022c51489723b125b5bbbca809e06cb33e116f1ecc19f7d62bb433ddbba7fc",
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": null
+    },
+    {
+      "name": "r0-p0-auto.json",
+      "prompt": "The capital of France is",
+      "backend": "auto",
+      "profile": false,
+      "process_seconds": 22.76029924300002,
+      "wall_ms": 19678.076372,
+      "initialization_ms": 2402.521278,
+      "selected_expert_backend": "OriginalBf16(Auto)",
+      "cache": {
+        "evictions": 778,
+        "hits": 211,
+        "misses": 813,
+        "peak_resident_bytes": 440401920,
+        "resident_bytes": 440401920
+      },
+      "peak_rss_kib": 2335876,
+      "steps": [
+        {
+          "step": 0,
+          "token": 7785,
+          "wall_ms": 10427.885381,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "07460edd19b86aa8faacc2e9f4200db0af07a8caf0268f064d6c62d7a509539b"
+        },
+        {
+          "step": 1,
+          "token": 15,
+          "wall_ms": 3077.691535,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "537d8642510e5fc4aa7af79e912e03db109009509b927f270a9da7870ecb1299"
+        },
+        {
+          "step": 2,
+          "token": 187,
+          "wall_ms": 3080.615361,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "537159677149c94df1a651ba17a6b610cdc146765acabf565da708897c5e1de3"
+        },
+        {
+          "step": 3,
+          "token": 187,
+          "wall_ms": 3084.250089,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "d5fe2bb41995598287acbbeb81f3a20969d957f45adffa65f18ca896787a17a9"
+        }
+      ],
+      "raw_output_sha256": "c45bb44f0011349a18c4f2b07cf53b53bc915e84b771502b3da396f244cc2c97",
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": null
+    },
+    {
+      "name": "r0-p1-faer.json",
+      "prompt": "Rust is a programming language",
+      "backend": "faer",
+      "profile": false,
+      "process_seconds": 32.82663878699998,
+      "wall_ms": 29771.900577,
+      "initialization_ms": 2415.612105,
+      "selected_expert_backend": "F32(Faer)",
+      "cache": {
+        "evictions": 879,
+        "hits": 256,
+        "misses": 896,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2323588,
+      "steps": [
+        {
+          "step": 0,
+          "token": 326,
+          "wall_ms": 17149.811206,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "11f33c193e351091be81c15ebdcf8548509fa52ac47c87dc967e78ab00331dae"
+        },
+        {
+          "step": 1,
+          "token": 310,
+          "wall_ms": 4205.751378000001,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "64a2bba6757deea7c256daac18d55d80b8f9a12ff02bcd533d219f51b57ca721"
+        },
+        {
+          "step": 2,
+          "token": 4158,
+          "wall_ms": 4207.235746,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "992d9c26bf7053d880edfd4f66fbe438f79eb2b36c7273873b1c67089c64aad1"
+        },
+        {
+          "step": 3,
+          "token": 281,
+          "wall_ms": 4201.764658,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "9e48e7b119418956ab6573391e25875f707526e84b8f852e4efbcd3708cd2399"
+        }
+      ],
+      "raw_output_sha256": "f588a111fa3433ab02db5c1ae9f1b1b7a8d0a8900c8b828d8490cdfa3785020b",
+      "prompt_tokens": [
+        51,
+        461,
+        310,
+        247,
+        10717,
+        3448
+      ],
+      "generated_tokens": [
+        326,
+        310,
+        4158,
+        281
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": null
+    },
+    {
+      "name": "r0-p1-auto.json",
+      "prompt": "Rust is a programming language",
+      "backend": "auto",
+      "profile": false,
+      "process_seconds": 23.87910880000004,
+      "wall_ms": 20789.271859,
+      "initialization_ms": 2402.1062269999998,
+      "selected_expert_backend": "OriginalBf16(Auto)",
+      "cache": {
+        "evictions": 822,
+        "hits": 295,
+        "misses": 857,
+        "peak_resident_bytes": 440401920,
+        "resident_bytes": 440401920
+      },
+      "peak_rss_kib": 2336068,
+      "steps": [
+        {
+          "step": 0,
+          "token": 326,
+          "wall_ms": 11551.808718,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "12e08bffe181681a436aabab7aec42a974414410c7937d193b1451c7e89c7b43"
+        },
+        {
+          "step": 1,
+          "token": 310,
+          "wall_ms": 3078.654407,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "d913c4bd2ff9a85ed89401613676b13fc6add2ec00193de3ce3233ae9cbc4860"
+        },
+        {
+          "step": 2,
+          "token": 4158,
+          "wall_ms": 3067.618283,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "1ce0cbb6eb2cda5d15c2bcd16441154cb44a53c8a19503b71ad37d669b408208"
+        },
+        {
+          "step": 3,
+          "token": 281,
+          "wall_ms": 3083.784709,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "1defbf96e1baf39af3a95fbfdf0004cc5d56d29e5d12ffa40a6b6ea73e3091ca"
+        }
+      ],
+      "raw_output_sha256": "b4a713286ef55e74ee066a185603ce880c0d1038a33bfa18490817826d0e080a",
+      "prompt_tokens": [
+        51,
+        461,
+        310,
+        247,
+        10717,
+        3448
+      ],
+      "generated_tokens": [
+        326,
+        310,
+        4158,
+        281
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": null
+    },
+    {
+      "name": "r0-p1-reference.json",
+      "prompt": "Rust is a programming language",
+      "backend": "reference",
+      "profile": false,
+      "process_seconds": 41.95152426499999,
+      "wall_ms": 38882.170574,
+      "initialization_ms": 2413.1050649999997,
+      "selected_expert_backend": "F32(Reference)",
+      "cache": {
+        "evictions": 879,
+        "hits": 256,
+        "misses": 896,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2322364,
+      "steps": [
+        {
+          "step": 0,
+          "token": 326,
+          "wall_ms": 23103.451888,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "0a3bcb520692b971dbf3f6c32951c85075b25625e235a0ae811f0e93a9caafe7"
+        },
+        {
+          "step": 1,
+          "token": 310,
+          "wall_ms": 5261.288065000001,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "49215f5fb225f0a746e76d498244b23486010ea9243c9ba81d06bbaa12687c02"
+        },
+        {
+          "step": 2,
+          "token": 4158,
+          "wall_ms": 5256.22511,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "9e023a69878754caca5bda522ccb25c76e5bb4daab6e5606771853a6d7f9603f"
+        },
+        {
+          "step": 3,
+          "token": 281,
+          "wall_ms": 5253.651317,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "4a0925fe3d0337d2272a1137b844b5e39b8c13d465c0501ebcd98fa14e24e875"
+        }
+      ],
+      "raw_output_sha256": "59e5f6983814b01ee5481481a17eccf3a91a412136293707440d7fc038cde70a",
+      "prompt_tokens": [
+        51,
+        461,
+        310,
+        247,
+        10717,
+        3448
+      ],
+      "generated_tokens": [
+        326,
+        310,
+        4158,
+        281
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Reference",
+      "expert_profile": null
+    },
+    {
+      "name": "r0-p2-auto.json",
+      "prompt": "Once upon a time",
+      "backend": "auto",
+      "profile": false,
+      "process_seconds": 21.187873867000008,
+      "wall_ms": 18117.479287,
+      "initialization_ms": 2407.442181,
+      "selected_expert_backend": "OriginalBf16(Auto)",
+      "cache": {
+        "evictions": 711,
+        "hits": 150,
+        "misses": 746,
+        "peak_resident_bytes": 440401920,
+        "resident_bytes": 440401920
+      },
+      "peak_rss_kib": 2335612,
+      "steps": [
+        {
+          "step": 0,
+          "token": 13,
+          "wall_ms": 8828.185125999998,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "af29df544bc6c12c77148685d4e764f71e8362f38227d30c709fb280e9cdd729"
+        },
+        {
+          "step": 1,
+          "token": 627,
+          "wall_ms": 3096.104024,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "ab82438bdfef86dcbafb2586ef0646cecfe47bf899154bbc265e0c342115b740"
+        },
+        {
+          "step": 2,
+          "token": 369,
+          "wall_ms": 3091.993165,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "00d872cb676b5ba93fd5d1ea2cdd7d933e3ed38f440be6579f2d58433b9a9224"
+        },
+        {
+          "step": 3,
+          "token": 247,
+          "wall_ms": 3093.430528,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "4484713d959f82b639cf843598f05392520191b5700535a38d203d3a9f9a45c0"
+        }
+      ],
+      "raw_output_sha256": "314d1e5460e779cc33b041042566e11aaa71bc8e1a03dab3370d380aea437e50",
+      "prompt_tokens": [
+        10758,
+        2220,
+        247,
+        673
+      ],
+      "generated_tokens": [
+        13,
+        627,
+        369,
+        247
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": null
+    },
+    {
+      "name": "r0-p2-reference.json",
+      "prompt": "Once upon a time",
+      "backend": "reference",
+      "profile": false,
+      "process_seconds": 35.09757628800003,
+      "wall_ms": 32015.616359,
+      "initialization_ms": 2417.87541,
+      "selected_expert_backend": "F32(Reference)",
+      "cache": {
+        "evictions": 734,
+        "hits": 145,
+        "misses": 751,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2321936,
+      "steps": [
+        {
+          "step": 0,
+          "token": 13,
+          "wall_ms": 16240.165594,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "b808d6bea6847e7691f209629574ba2331029b50a2b34b7318052f4001f669b8"
+        },
+        {
+          "step": 1,
+          "token": 627,
+          "wall_ms": 5254.486922,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "cd184a9617d16f06944a93b79fefb8937e0c78ebc7fc2c902e94fc02b647ea9c"
+        },
+        {
+          "step": 2,
+          "token": 369,
+          "wall_ms": 5258.53974,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "a76dd4bb65e905a274df89654d2796303cb6356d5b49916f0bc2342436c79009"
+        },
+        {
+          "step": 3,
+          "token": 247,
+          "wall_ms": 5254.840439,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "eb12be41948073c17cf3da075e078ed24163a9272465521498053ce1afb1f099"
+        }
+      ],
+      "raw_output_sha256": "d911bbbe62e0b475c610d8802c229386f4f8981239a7c09d18cb13e479252397",
+      "prompt_tokens": [
+        10758,
+        2220,
+        247,
+        673
+      ],
+      "generated_tokens": [
+        13,
+        627,
+        369,
+        247
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Reference",
+      "expert_profile": null
+    },
+    {
+      "name": "r0-p2-faer.json",
+      "prompt": "Once upon a time",
+      "backend": "faer",
+      "profile": false,
+      "process_seconds": 27.961507258999973,
+      "wall_ms": 24861.285787,
+      "initialization_ms": 2425.091022,
+      "selected_expert_backend": "F32(Faer)",
+      "cache": {
+        "evictions": 734,
+        "hits": 145,
+        "misses": 751,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2323108,
+      "steps": [
+        {
+          "step": 0,
+          "token": 13,
+          "wall_ms": 12273.345567,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "d55b56ae19d9b6ccfa024703ff701b84ca2ac1693c56b2f48de7a2a39ed4ede5"
+        },
+        {
+          "step": 1,
+          "token": 627,
+          "wall_ms": 4199.126942000001,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "6e848c9c943a68b7ded2320427b5b2e5859e50c311fa6f411bc00e5f1e8ca966"
+        },
+        {
+          "step": 2,
+          "token": 369,
+          "wall_ms": 4187.509554,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "37d160c16b2c47e8d7bb47b42fc8cb58d434c7f91f38467bb2a57861a9e92289"
+        },
+        {
+          "step": 3,
+          "token": 247,
+          "wall_ms": 4193.596676,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "d962591206941b4bd852873faad646aa5c56e07f5f9a2b1274259c3e3e6e848e"
+        }
+      ],
+      "raw_output_sha256": "f361e6b4f0e276cc3215a55f8196fbabca4879ac41e1f492b83576ca3927c7d8",
+      "prompt_tokens": [
+        10758,
+        2220,
+        247,
+        673
+      ],
+      "generated_tokens": [
+        13,
+        627,
+        369,
+        247
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": null
+    },
+    {
+      "name": "r1-p0-auto.json",
+      "prompt": "The capital of France is",
+      "backend": "auto",
+      "profile": false,
+      "process_seconds": 22.726367849999974,
+      "wall_ms": 19640.384755,
+      "initialization_ms": 2412.170685,
+      "selected_expert_backend": "OriginalBf16(Auto)",
+      "cache": {
+        "evictions": 778,
+        "hits": 211,
+        "misses": 813,
+        "peak_resident_bytes": 440401920,
+        "resident_bytes": 440401920
+      },
+      "peak_rss_kib": 2335872,
+      "steps": [
+        {
+          "step": 0,
+          "token": 7785,
+          "wall_ms": 10418.167352999999,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "07460edd19b86aa8faacc2e9f4200db0af07a8caf0268f064d6c62d7a509539b"
+        },
+        {
+          "step": 1,
+          "token": 15,
+          "wall_ms": 3062.7961840000003,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "537d8642510e5fc4aa7af79e912e03db109009509b927f270a9da7870ecb1299"
+        },
+        {
+          "step": 2,
+          "token": 187,
+          "wall_ms": 3066.0953590000004,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "537159677149c94df1a651ba17a6b610cdc146765acabf565da708897c5e1de3"
+        },
+        {
+          "step": 3,
+          "token": 187,
+          "wall_ms": 3085.6747809999997,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "d5fe2bb41995598287acbbeb81f3a20969d957f45adffa65f18ca896787a17a9"
+        }
+      ],
+      "raw_output_sha256": "1768d6a322a5efa85d582a9439a2d25bc08088994c73035e106899e5139c63eb",
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": null
+    },
+    {
+      "name": "r1-p0-faer.json",
+      "prompt": "The capital of France is",
+      "backend": "faer",
+      "profile": false,
+      "process_seconds": 30.91168656100001,
+      "wall_ms": 27787.925528,
+      "initialization_ms": 2445.2801210000002,
+      "selected_expert_backend": "F32(Faer)",
+      "cache": {
+        "evictions": 819,
+        "hits": 188,
+        "misses": 836,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2323376,
+      "steps": [
+        {
+          "step": 0,
+          "token": 7785,
+          "wall_ms": 15148.479392000001,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "36728549cbe6fb34d4e9c252f0226cab9752474bbae9a0c6ec2b73b201607757"
+        },
+        {
+          "step": 1,
+          "token": 15,
+          "wall_ms": 4229.741791,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "1ae47def7859d12d49e66b26aef65252369cef97b134a9b686ead16649775cf0"
+        },
+        {
+          "step": 2,
+          "token": 187,
+          "wall_ms": 4196.953855000001,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "7474ad4c1f4e527c583813e36145051d476ac9b2e821466f9906e900b5036dd3"
+        },
+        {
+          "step": 3,
+          "token": 187,
+          "wall_ms": 4205.165254,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "867d7297e20612ea8e2539791f8c6803627de5b77c3a2a1dcbc1d6427e0d3946"
+        }
+      ],
+      "raw_output_sha256": "ffc13ca338b3d6719677468397614a221501aaf2ca8fdaa72afe16b95a292f0d",
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": null
+    },
+    {
+      "name": "r1-p0-reference.json",
+      "prompt": "The capital of France is",
+      "backend": "reference",
+      "profile": false,
+      "process_seconds": 38.84810869399996,
+      "wall_ms": 35733.161404,
+      "initialization_ms": 2405.931986,
+      "selected_expert_backend": "F32(Reference)",
+      "cache": {
+        "evictions": 819,
+        "hits": 188,
+        "misses": 836,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2322200,
+      "steps": [
+        {
+          "step": 0,
+          "token": 7785,
+          "wall_ms": 20003.646542,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "0eed3ae87c05eca86a6996497dd937e5387ab603d2f05acf80ba085e8ae08768"
+        },
+        {
+          "step": 1,
+          "token": 15,
+          "wall_ms": 5242.064866,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "04c8396b2ab76625b5a43d240c49f91ba92d6a155cf842a0f63cd5e448441978"
+        },
+        {
+          "step": 2,
+          "token": 187,
+          "wall_ms": 5244.268449,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "afc284a7a14823aa2e5c494030f8ed737cab9667f6c535f71f1017eb80f9b819"
+        },
+        {
+          "step": 3,
+          "token": 187,
+          "wall_ms": 5235.462047999999,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "e10ab3413cab8ef44fb55b8d6ed71344de9384613ffaabf1b7fe3df8f5e24f60"
+        }
+      ],
+      "raw_output_sha256": "07cbc9f7b221429ce4b82a9b892dfd7bdb9dd9191465a3d7d3c49a1f99716240",
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Reference",
+      "expert_profile": null
+    },
+    {
+      "name": "r1-p1-reference.json",
+      "prompt": "Rust is a programming language",
+      "backend": "reference",
+      "profile": false,
+      "process_seconds": 41.94200375599996,
+      "wall_ms": 38802.898556,
+      "initialization_ms": 2407.126314,
+      "selected_expert_backend": "F32(Reference)",
+      "cache": {
+        "evictions": 879,
+        "hits": 256,
+        "misses": 896,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2322416,
+      "steps": [
+        {
+          "step": 0,
+          "token": 326,
+          "wall_ms": 23053.448291999997,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "0a3bcb520692b971dbf3f6c32951c85075b25625e235a0ae811f0e93a9caafe7"
+        },
+        {
+          "step": 1,
+          "token": 310,
+          "wall_ms": 5244.61458,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "49215f5fb225f0a746e76d498244b23486010ea9243c9ba81d06bbaa12687c02"
+        },
+        {
+          "step": 2,
+          "token": 4158,
+          "wall_ms": 5253.652582,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "9e023a69878754caca5bda522ccb25c76e5bb4daab6e5606771853a6d7f9603f"
+        },
+        {
+          "step": 3,
+          "token": 281,
+          "wall_ms": 5243.752653,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "4a0925fe3d0337d2272a1137b844b5e39b8c13d465c0501ebcd98fa14e24e875"
+        }
+      ],
+      "raw_output_sha256": "1f40b71fd082f653bcff4e92c6d0f34d116b884fedf468508a2b33500a51230d",
+      "prompt_tokens": [
+        51,
+        461,
+        310,
+        247,
+        10717,
+        3448
+      ],
+      "generated_tokens": [
+        326,
+        310,
+        4158,
+        281
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Reference",
+      "expert_profile": null
+    },
+    {
+      "name": "r1-p1-auto.json",
+      "prompt": "Rust is a programming language",
+      "backend": "auto",
+      "profile": false,
+      "process_seconds": 23.743764965999958,
+      "wall_ms": 20690.187687,
+      "initialization_ms": 2408.348143,
+      "selected_expert_backend": "OriginalBf16(Auto)",
+      "cache": {
+        "evictions": 822,
+        "hits": 295,
+        "misses": 857,
+        "peak_resident_bytes": 440401920,
+        "resident_bytes": 440401920
+      },
+      "peak_rss_kib": 2336096,
+      "steps": [
+        {
+          "step": 0,
+          "token": 326,
+          "wall_ms": 11493.377838,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "12e08bffe181681a436aabab7aec42a974414410c7937d193b1451c7e89c7b43"
+        },
+        {
+          "step": 1,
+          "token": 310,
+          "wall_ms": 3067.3497979999997,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "d913c4bd2ff9a85ed89401613676b13fc6add2ec00193de3ce3233ae9cbc4860"
+        },
+        {
+          "step": 2,
+          "token": 4158,
+          "wall_ms": 3068.411393,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "1ce0cbb6eb2cda5d15c2bcd16441154cb44a53c8a19503b71ad37d669b408208"
+        },
+        {
+          "step": 3,
+          "token": 281,
+          "wall_ms": 3053.5824740000003,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "1defbf96e1baf39af3a95fbfdf0004cc5d56d29e5d12ffa40a6b6ea73e3091ca"
+        }
+      ],
+      "raw_output_sha256": "3bdcdca27a449c68470e099febdbd0ff81d2f6aea10a56f4cd7f710362876de5",
+      "prompt_tokens": [
+        51,
+        461,
+        310,
+        247,
+        10717,
+        3448
+      ],
+      "generated_tokens": [
+        326,
+        310,
+        4158,
+        281
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": null
+    },
+    {
+      "name": "r1-p1-faer.json",
+      "prompt": "Rust is a programming language",
+      "backend": "faer",
+      "profile": false,
+      "process_seconds": 32.856238491,
+      "wall_ms": 29753.146974,
+      "initialization_ms": 2411.077147,
+      "selected_expert_backend": "F32(Faer)",
+      "cache": {
+        "evictions": 879,
+        "hits": 256,
+        "misses": 896,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2323592,
+      "steps": [
+        {
+          "step": 0,
+          "token": 326,
+          "wall_ms": 17101.274237999998,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "11f33c193e351091be81c15ebdcf8548509fa52ac47c87dc967e78ab00331dae"
+        },
+        {
+          "step": 1,
+          "token": 310,
+          "wall_ms": 4212.0741290000005,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "64a2bba6757deea7c256daac18d55d80b8f9a12ff02bcd533d219f51b57ca721"
+        },
+        {
+          "step": 2,
+          "token": 4158,
+          "wall_ms": 4210.597567,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "992d9c26bf7053d880edfd4f66fbe438f79eb2b36c7273873b1c67089c64aad1"
+        },
+        {
+          "step": 3,
+          "token": 281,
+          "wall_ms": 4221.604792,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "9e48e7b119418956ab6573391e25875f707526e84b8f852e4efbcd3708cd2399"
+        }
+      ],
+      "raw_output_sha256": "4b71c94676632f42d7b7733c1fc2e88bf5877a35f8f69e8bbaefeaed3ff3fe7f",
+      "prompt_tokens": [
+        51,
+        461,
+        310,
+        247,
+        10717,
+        3448
+      ],
+      "generated_tokens": [
+        326,
+        310,
+        4158,
+        281
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": null
+    },
+    {
+      "name": "r1-p2-faer.json",
+      "prompt": "Once upon a time",
+      "backend": "faer",
+      "profile": false,
+      "process_seconds": 27.935163904999968,
+      "wall_ms": 24850.706135,
+      "initialization_ms": 2413.896032,
+      "selected_expert_backend": "F32(Faer)",
+      "cache": {
+        "evictions": 734,
+        "hits": 145,
+        "misses": 751,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2323104,
+      "steps": [
+        {
+          "step": 0,
+          "token": 13,
+          "wall_ms": 12250.813844,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "d55b56ae19d9b6ccfa024703ff701b84ca2ac1693c56b2f48de7a2a39ed4ede5"
+        },
+        {
+          "step": 1,
+          "token": 627,
+          "wall_ms": 4201.998634,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "6e848c9c943a68b7ded2320427b5b2e5859e50c311fa6f411bc00e5f1e8ca966"
+        },
+        {
+          "step": 2,
+          "token": 369,
+          "wall_ms": 4195.68181,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "37d160c16b2c47e8d7bb47b42fc8cb58d434c7f91f38467bb2a57861a9e92289"
+        },
+        {
+          "step": 3,
+          "token": 247,
+          "wall_ms": 4194.651006,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "d962591206941b4bd852873faad646aa5c56e07f5f9a2b1274259c3e3e6e848e"
+        }
+      ],
+      "raw_output_sha256": "c1f8e89f62ba8efe5ef1a44f79dd4dd00878ea0dfd7c2e54babf5fb931176e2b",
+      "prompt_tokens": [
+        10758,
+        2220,
+        247,
+        673
+      ],
+      "generated_tokens": [
+        13,
+        627,
+        369,
+        247
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": null
+    },
+    {
+      "name": "r1-p2-reference.json",
+      "prompt": "Once upon a time",
+      "backend": "reference",
+      "profile": false,
+      "process_seconds": 35.03468992299997,
+      "wall_ms": 31940.559958,
+      "initialization_ms": 2413.201285,
+      "selected_expert_backend": "F32(Reference)",
+      "cache": {
+        "evictions": 734,
+        "hits": 145,
+        "misses": 751,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2321936,
+      "steps": [
+        {
+          "step": 0,
+          "token": 13,
+          "wall_ms": 16194.981209000001,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "b808d6bea6847e7691f209629574ba2331029b50a2b34b7318052f4001f669b8"
+        },
+        {
+          "step": 1,
+          "token": 627,
+          "wall_ms": 5246.025183999999,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "cd184a9617d16f06944a93b79fefb8937e0c78ebc7fc2c902e94fc02b647ea9c"
+        },
+        {
+          "step": 2,
+          "token": 369,
+          "wall_ms": 5238.787893,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "a76dd4bb65e905a274df89654d2796303cb6356d5b49916f0bc2342436c79009"
+        },
+        {
+          "step": 3,
+          "token": 247,
+          "wall_ms": 5253.027625,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "eb12be41948073c17cf3da075e078ed24163a9272465521498053ce1afb1f099"
+        }
+      ],
+      "raw_output_sha256": "5787161aac6ae4d6ed409815df638638717d3eb5c94134ed77daa74d1d829440",
+      "prompt_tokens": [
+        10758,
+        2220,
+        247,
+        673
+      ],
+      "generated_tokens": [
+        13,
+        627,
+        369,
+        247
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Reference",
+      "expert_profile": null
+    },
+    {
+      "name": "r1-p2-auto.json",
+      "prompt": "Once upon a time",
+      "backend": "auto",
+      "profile": false,
+      "process_seconds": 20.98529879299997,
+      "wall_ms": 17920.6682,
+      "initialization_ms": 2407.353587,
+      "selected_expert_backend": "OriginalBf16(Auto)",
+      "cache": {
+        "evictions": 711,
+        "hits": 150,
+        "misses": 746,
+        "peak_resident_bytes": 440401920,
+        "resident_bytes": 440401920
+      },
+      "peak_rss_kib": 2335608,
+      "steps": [
+        {
+          "step": 0,
+          "token": 13,
+          "wall_ms": 8741.305945,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "af29df544bc6c12c77148685d4e764f71e8362f38227d30c709fb280e9cdd729"
+        },
+        {
+          "step": 1,
+          "token": 627,
+          "wall_ms": 3047.39866,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "ab82438bdfef86dcbafb2586ef0646cecfe47bf899154bbc265e0c342115b740"
+        },
+        {
+          "step": 2,
+          "token": 369,
+          "wall_ms": 3055.130712,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "00d872cb676b5ba93fd5d1ea2cdd7d933e3ed38f440be6579f2d58433b9a9224"
+        },
+        {
+          "step": 3,
+          "token": 247,
+          "wall_ms": 3069.191882,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "4484713d959f82b639cf843598f05392520191b5700535a38d203d3a9f9a45c0"
+        }
+      ],
+      "raw_output_sha256": "3623d4a67185e0079d16f7e244931e1ce5f7f8728a798bfe2827da13dbad6a19",
+      "prompt_tokens": [
+        10758,
+        2220,
+        247,
+        673
+      ],
+      "generated_tokens": [
+        13,
+        627,
+        369,
+        247
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": null
+    },
+    {
+      "name": "profile-reference.json",
+      "prompt": "The capital of France is",
+      "backend": "reference",
+      "profile": true,
+      "process_seconds": 38.84360323900012,
+      "wall_ms": 35769.079526,
+      "initialization_ms": 2404.111294,
+      "selected_expert_backend": "F32(Reference)",
+      "cache": {
+        "evictions": 819,
+        "hits": 188,
+        "misses": 836,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2322188,
+      "steps": [
+        {
+          "step": 0,
+          "token": 7785,
+          "wall_ms": 20008.339972,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "0eed3ae87c05eca86a6996497dd937e5387ab603d2f05acf80ba085e8ae08768"
+        },
+        {
+          "step": 1,
+          "token": 15,
+          "wall_ms": 5242.629827,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "04c8396b2ab76625b5a43d240c49f91ba92d6a155cf842a0f63cd5e448441978"
+        },
+        {
+          "step": 2,
+          "token": 187,
+          "wall_ms": 5253.325239,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "afc284a7a14823aa2e5c494030f8ed737cab9667f6c535f71f1017eb80f9b819"
+        },
+        {
+          "step": 3,
+          "token": 187,
+          "wall_ms": 5257.288128,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "e10ab3413cab8ef44fb55b8d6ed71344de9384613ffaabf1b7fe3df8f5e24f60"
+        }
+      ],
+      "raw_output_sha256": "8abf19f584e04f1d16f0bfda154dbb45198e9cfc66f400ccbd3633b03f745caf",
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Reference",
+      "expert_profile": {
+        "cache_access_inclusive": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 25429401002
+        },
+        "decode": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 12588550847
+        },
+        "expert_compute": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 7356795805
+        },
+        "schema": "mesh-expert-profile-v1",
+        "scope": "catalog-experts-only",
+        "sha256": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 7794124638
+        },
+        "source_read": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 4314645261
+        },
+        "structure_validation": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 15501002
+        }
+      }
+    },
+    {
+      "name": "profile-faer.json",
+      "prompt": "The capital of France is",
+      "backend": "faer",
+      "profile": true,
+      "process_seconds": 30.74449877500001,
+      "wall_ms": 27697.986836,
+      "initialization_ms": 2407.161192,
+      "selected_expert_backend": "F32(Faer)",
+      "cache": {
+        "evictions": 819,
+        "hits": 188,
+        "misses": 836,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "peak_rss_kib": 2323360,
+      "steps": [
+        {
+          "step": 0,
+          "token": 7785,
+          "wall_ms": 15038.03335,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "36728549cbe6fb34d4e9c252f0226cab9752474bbae9a0c6ec2b73b201607757"
+        },
+        {
+          "step": 1,
+          "token": 15,
+          "wall_ms": 4212.319744,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "1ae47def7859d12d49e66b26aef65252369cef97b134a9b686ead16649775cf0"
+        },
+        {
+          "step": 2,
+          "token": 187,
+          "wall_ms": 4218.2896980000005,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "7474ad4c1f4e527c583813e36145051d476ac9b2e821466f9906e900b5036dd3"
+        },
+        {
+          "step": 3,
+          "token": 187,
+          "wall_ms": 4221.756085,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "867d7297e20612ea8e2539791f8c6803627de5b77c3a2a1dcbc1d6427e0d3946"
+        }
+      ],
+      "raw_output_sha256": "abf86515e397a73116354911efb15e7d59fb044aa4c7379a46d3a5936be93cce",
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": {
+        "cache_access_inclusive": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 25475736643
+        },
+        "decode": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 12587001814
+        },
+        "expert_compute": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 1653850282
+        },
+        "schema": "mesh-expert-profile-v1",
+        "scope": "catalog-experts-only",
+        "sha256": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 7873969651
+        },
+        "source_read": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 4302365683
+        },
+        "structure_validation": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 15959158
+        }
+      }
+    },
+    {
+      "name": "profile-auto.json",
+      "prompt": "The capital of France is",
+      "backend": "auto",
+      "profile": true,
+      "process_seconds": 22.750753324000016,
+      "wall_ms": 19619.859733999998,
+      "initialization_ms": 2404.752023,
+      "selected_expert_backend": "OriginalBf16(Auto)",
+      "cache": {
+        "evictions": 778,
+        "hits": 211,
+        "misses": 813,
+        "peak_resident_bytes": 440401920,
+        "resident_bytes": 440401920
+      },
+      "peak_rss_kib": 2335864,
+      "steps": [
+        {
+          "step": 0,
+          "token": 7785,
+          "wall_ms": 10397.532637,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "07460edd19b86aa8faacc2e9f4200db0af07a8caf0268f064d6c62d7a509539b"
+        },
+        {
+          "step": 1,
+          "token": 15,
+          "wall_ms": 3070.7795419999998,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "537d8642510e5fc4aa7af79e912e03db109009509b927f270a9da7870ecb1299"
+        },
+        {
+          "step": 2,
+          "token": 187,
+          "wall_ms": 3067.0977399999997,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "537159677149c94df1a651ba17a6b610cdc146765acabf565da708897c5e1de3"
+        },
+        {
+          "step": 3,
+          "token": 187,
+          "wall_ms": 3076.772116,
+          "logit_count": 50304,
+          "logits_f32le_sha256": "d5fe2bb41995598287acbbeb81f3a20969d957f45adffa65f18ca896787a17a9"
+        }
+      ],
+      "raw_output_sha256": "80eae42409956f74fba5365e3bc211f4ffa7ee6122f44c3b1a2a5f9139b2bf01",
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": {
+        "cache_access_inclusive": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 18070331843
+        },
+        "decode": {
+          "calls": 813,
+          "failures": 0,
+          "wall_ns": 5777654741
+        },
+        "expert_compute": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 982787855
+        },
+        "schema": "mesh-expert-profile-v1",
+        "scope": "catalog-experts-only",
+        "sha256": {
+          "calls": 813,
+          "failures": 0,
+          "wall_ns": 7658262901
+        },
+        "source_read": {
+          "calls": 813,
+          "failures": 0,
+          "wall_ns": 4164380218
+        },
+        "structure_validation": {
+          "calls": 813,
+          "failures": 0,
+          "wall_ns": 14987080
+        }
+      }
+    }
+  ],
+  "analysis": {
+    "schema": "mesh-real-auto-analysis-v1",
+    "campaign_passed": true,
+    "recomputed_native_comparisons_passed": true,
+    "source_commit": "eaa05ac3e83916efb4d85dbdc7da4dc955f73506",
+    "summary": {
+      "reference": {
+        "samples": 6,
+        "wall_ms": {
+          "min": 31940.559958,
+          "median": 35862.481423499994,
+          "max": 38882.170574
+        },
+        "initialization_ms": {
+          "min": 2405.931986,
+          "max": 2422.767565
+        },
+        "generation_including_prefill_tps": {
+          "min": 0.10287491518476974,
+          "median": 0.11153862908460052,
+          "max": 0.12523261975556377
+        },
+        "rss_kib": {
+          "min": 2321936,
+          "max": 2322416
+        },
+        "cache": [
+          {
+            "evictions": 819,
+            "hits": 188,
+            "misses": 836,
+            "peak_resident_bytes": 427819008,
+            "resident_bytes": 427819008
+          },
+          {
+            "evictions": 879,
+            "hits": 256,
+            "misses": 896,
+            "peak_resident_bytes": 427819008,
+            "resident_bytes": 427819008
+          },
+          {
+            "evictions": 734,
+            "hits": 145,
+            "misses": 751,
+            "peak_resident_bytes": 427819008,
+            "resident_bytes": 427819008
+          },
+          {
+            "evictions": 819,
+            "hits": 188,
+            "misses": 836,
+            "peak_resident_bytes": 427819008,
+            "resident_bytes": 427819008
+          },
+          {
+            "evictions": 879,
+            "hits": 256,
+            "misses": 896,
+            "peak_resident_bytes": 427819008,
+            "resident_bytes": 427819008
+          },
+          {
+            "evictions": 734,
+            "hits": 145,
+            "misses": 751,
+            "peak_resident_bytes": 427819008,
+            "resident_bytes": 427819008
+          }
+        ]
+      },
+      "faer": {
+        "samples": 6,
+        "wall_ms": {
+          "min": 24850.706135,
+          "median": 27808.2555155,
+          "max": 29771.900577
+        },
+        "initialization_ms": {
+          "min": 2411.077147,
+          "max": 2445.2801210000002
+        },
+        "generation_including_prefill_tps": {
+          "min": 0.13435487565379559,
+          "median": 0.1438422534512574,
+          "max": 0.16096122091139925
+        },
+        "rss_kib": {
+          "min": 2323104,
+          "max": 2323592
+        },
+        "cache": [
+          {
+            "evictions": 819,
+            "hits": 188,
+            "misses": 836,
+            "peak_resident_bytes": 427819008,
+            "resident_bytes": 427819008
+          },
+          {
+            "evictions": 879,
+            "hits": 256,
+            "misses": 896,
+            "peak_resident_bytes": 427819008,
+            "resident_bytes": 427819008
+          },
+          {
+            "evictions": 734,
+            "hits": 145,
+            "misses": 751,
+            "peak_resident_bytes": 427819008,
+            "resident_bytes": 427819008
+          },
+          {
+            "evictions": 819,
+            "hits": 188,
+            "misses": 836,
+            "peak_resident_bytes": 427819008,
+            "resident_bytes": 427819008
+          },
+          {
+            "evictions": 879,
+            "hits": 256,
+            "misses": 896,
+            "peak_resident_bytes": 427819008,
+            "resident_bytes": 427819008
+          },
+          {
+            "evictions": 734,
+            "hits": 145,
+            "misses": 751,
+            "peak_resident_bytes": 427819008,
+            "resident_bytes": 427819008
+          }
+        ]
+      },
+      "auto": {
+        "samples": 6,
+        "wall_ms": {
+          "min": 17920.6682,
+          "median": 19659.2305635,
+          "max": 20789.271859
+        },
+        "initialization_ms": {
+          "min": 2402.1062269999998,
+          "max": 2412.170685
+        },
+        "generation_including_prefill_tps": {
+          "min": 0.1924069311868822,
+          "median": 0.20346694968159823,
+          "max": 0.22320596282230146
+        },
+        "rss_kib": {
+          "min": 2335608,
+          "max": 2336096
+        },
+        "cache": [
+          {
+            "evictions": 778,
+            "hits": 211,
+            "misses": 813,
+            "peak_resident_bytes": 440401920,
+            "resident_bytes": 440401920
+          },
+          {
+            "evictions": 822,
+            "hits": 295,
+            "misses": 857,
+            "peak_resident_bytes": 440401920,
+            "resident_bytes": 440401920
+          },
+          {
+            "evictions": 711,
+            "hits": 150,
+            "misses": 746,
+            "peak_resident_bytes": 440401920,
+            "resident_bytes": 440401920
+          },
+          {
+            "evictions": 778,
+            "hits": 211,
+            "misses": 813,
+            "peak_resident_bytes": 440401920,
+            "resident_bytes": 440401920
+          },
+          {
+            "evictions": 822,
+            "hits": 295,
+            "misses": 857,
+            "peak_resident_bytes": 440401920,
+            "resident_bytes": 440401920
+          },
+          {
+            "evictions": 711,
+            "hits": 150,
+            "misses": 746,
+            "peak_resident_bytes": 440401920,
+            "resident_bytes": 440401920
+          }
+        ]
+      }
+    },
+    "paired_faer_over_auto": [
+      1.414192372105913,
+      1.4320800064053845,
+      1.3722265329062056,
+      1.4148361080821403,
+      1.4380317580538147,
+      1.3867064474191872
+    ],
+    "auto_favorable": 6,
+    "independent": {
+      "samples": 21,
+      "predictions": 84,
+      "logits": 4225536,
+      "max_absolute_error": 4.00543212890625e-05,
+      "unique_gold_runs": 3
+    },
+    "profiles": {
+      "reference": {
+        "cache_access_inclusive": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 25429401002
+        },
+        "decode": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 12588550847
+        },
+        "expert_compute": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 7356795805
+        },
+        "schema": "mesh-expert-profile-v1",
+        "scope": "catalog-experts-only",
+        "sha256": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 7794124638
+        },
+        "source_read": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 4314645261
+        },
+        "structure_validation": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 15501002
+        }
+      },
+      "faer": {
+        "cache_access_inclusive": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 25475736643
+        },
+        "decode": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 12587001814
+        },
+        "expert_compute": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 1653850282
+        },
+        "schema": "mesh-expert-profile-v1",
+        "scope": "catalog-experts-only",
+        "sha256": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 7873969651
+        },
+        "source_read": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 4302365683
+        },
+        "structure_validation": {
+          "calls": 836,
+          "failures": 0,
+          "wall_ns": 15959158
+        }
+      },
+      "auto": {
+        "cache_access_inclusive": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 18070331843
+        },
+        "decode": {
+          "calls": 813,
+          "failures": 0,
+          "wall_ns": 5777654741
+        },
+        "expert_compute": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 982787855
+        },
+        "schema": "mesh-expert-profile-v1",
+        "scope": "catalog-experts-only",
+        "sha256": {
+          "calls": 813,
+          "failures": 0,
+          "wall_ns": 7658262901
+        },
+        "source_read": {
+          "calls": 813,
+          "failures": 0,
+          "wall_ns": 4164380218
+        },
+        "structure_validation": {
+          "calls": 813,
+          "failures": 0,
+          "wall_ns": 14987080
+        }
+      }
+    },
+    "limits": [
+      "two repeats per prompt/mode; mirrored and rotated order",
+      "fresh user cache per process; OS page cache not controlled",
+      "native one CPU; independent gold four Torch threads, not a performance baseline",
+      "four-token experiment includes prefill; not sustained decode throughput",
+      "equal cache budget does not imply equal resident expert count"
+    ]
+  },
+  "conversion": {
+    "schema": "mesh-cloud-conversion-v1",
+    "experts": 1024,
+    "wall_seconds": 97.80469635100002,
+    "output_bytes": 13845285185
+  },
+  "timings": {
+    "receive_and_reference_install_seconds": 89.00995652499998,
+    "job_seconds": 859.2225893389999
+  },
+  "phases": [
+    {
+      "phase": "temporary-role",
+      "at_utc": "2026-10-29T14:56:48.467870+00:00"
+    },
+    {
+      "phase": "preflight",
+      "at_utc": "2026-10-29T14:56:48.978180+00:00"
+    },
+    {
+      "phase": "launching",
+      "at_utc": "2026-10-29T14:57:01.655628+00:00"
+    },
+    {
+      "phase": "remote-command-readiness",
+      "at_utc": "2026-10-29T15:00:18.605326+00:00"
+    },
+    {
+      "phase": "stage-auditor",
+      "at_utc": "2026-10-29T15:02:13.077046+00:00"
+    },
+    {
+      "phase": "cloud-source-download",
+      "at_utc": "2026-10-29T15:02:23.477572+00:00"
+    },
+    {
+      "phase": "full-model-reference-faer-auto",
+      "at_utc": "2026-10-29T15:04:17.839757+00:00"
+    },
+    {
+      "phase": "generation-results-collected",
+      "at_utc": "2026-10-29T15:19:13.044774+00:00"
+    },
+    {
+      "phase": "deleting-owned-stack",
+      "at_utc": "2026-10-29T15:19:13.895036+00:00"
+    },
+    {
+      "phase": "finished",
+      "at_utc": "2026-10-29T15:24:04.796159+00:00"
+    }
+  ],
+  "budget": {
+    "cumulative_stressed_estimate_eur": "14.55",
+    "ceiling_eur": 15,
+    "credits_deducted_from_gate": 0,
+    "not_actual_bill": true,
+    "posted_usage_usd": "3.7252674497",
+    "posted_credits_usd": "-3.7252674496",
+    "billing_final": false,
+    "read_at_utc": "2026-10-29T15:26:45.015454+00:00"
+  },
+  "cleanup": {
+    "verified": true,
+    "active_instances": 0,
+    "volumes": 0,
+    "temporary_role_deleted": true,
+    "verified_at_utc": "2026-10-29T15:24:04.796159+00:00",
+    "resource_verified_at_utc": "2026-10-29T15:24:02.909192+00:00"
+  },
+  "first_attempt": {
+    "status": "failed-before-model-execution",
+    "reason": "remote-command service helper rejected timeout1500 above existing1200 limit; subsequent missing-report error preserved privately",
+    "downloaded_bytes": 14238933887,
+    "model_executed": false,
+    "phases": [
+      {
+        "phase": "temporary-role",
+        "at_utc": "2026-10-29T14:40:28.687191+00:00"
+      },
+      {
+        "phase": "preflight",
+        "at_utc": "2026-10-29T14:40:29.218418+00:00"
+      },
+      {
+        "phase": "launching",
+        "at_utc": "2026-10-29T14:40:41.715181+00:00"
+      },
+      {
+        "phase": "remote-command-readiness",
+        "at_utc": "2026-10-29T14:43:56.242519+00:00"
+      },
+      {
+        "phase": "stage-auditor",
+        "at_utc": "2026-10-29T14:45:35.243532+00:00"
+      },
+      {
+        "phase": "cloud-source-download",
+        "at_utc": "2026-10-29T14:45:45.941754+00:00"
+      },
+      {
+        "phase": "full-model-reference-faer-auto",
+        "at_utc": "2026-10-29T14:47:35.585052+00:00"
+      },
+      {
+        "phase": "job-failed-collecting",
+        "at_utc": "2026-10-29T14:47:35.589825+00:00"
+      },
+      {
+        "phase": "failed",
+        "at_utc": "2026-10-29T14:47:36.856475+00:00"
+      },
+      {
+        "phase": "deleting-owned-stack",
+        "at_utc": "2026-10-29T14:47:38.221878+00:00"
+      },
+      {
+        "phase": "finished",
+        "at_utc": "2026-10-29T14:51:07.345802+00:00"
+      }
+    ],
+    "cleanup": {
+      "status": "verified-deleted",
+      "active_instances": 0,
+      "owned_volumes": 0,
+      "verified_at_utc": "2026-10-29T14:51:05.345698+00:00"
+    },
+    "temporary_role_deleted": true
+  },
+  "checks": {
+    "linux_driver_tests": 14,
+    "linux_test_seconds": 14.351985705,
+    "linux_release_build_seconds": 24.552424375,
+    "linux_binary_capability_check": true,
+    "offline_kit_tests": 85,
+    "controller_rehearsal_tests": 3,
+    "earlier_rehearsal_errors": "Two missing /proc/cpuinfo mocks on Windows, corrected before retry; no real model execution"
+  }
+}

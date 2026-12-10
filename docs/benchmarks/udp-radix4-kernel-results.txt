@@ -1,0 +1,166 @@
+Three local tests on an ordinary PC (2026-11-19, PERF-186): UDP against TCP for one step of an exchange, the radix-4 exchange, and the engine's kernels against the memory.
+Machine: i7-1355U, Windows 11, 12 logical CPUs; total CPU 4 to 24 percent before the runs, the WSL virtual machine idle (0); every test twice, interleaved (kernel1, exchange1, kernel2, exchange2; the kernel runs had to be redone by hand after the script's empty argument list failed: kernel1 and kernel2 ran back to back).
+Code: apps/mesh-peer/examples/sync-bench.rs (`tests::exchange_plans_lines`: `plan` (butterfly, radix4, alltoall), `direct_exchange` (one thread a node, one link per pair, TCP or UDP datagrams, connected sockets, blocking reads with a 5 s timeout, a frame of tokens x 8,192 bytes, in each step the node writes to all its partners of the step and then reads all of theirs), `udp_echo`; the check `the_exchange_plans_run_to_the_end`) and crates/mesh-engine/examples/kernel-vs-stream-bench.rs (new, needs `--features bf16-cpu`).
+1. UDP FLOOR (MEASURED, loopback only: no wire, no loss, no fragmentation, no reliability layer, no encryption): the round trip of a UDP datagram 37 us for one token and 40 for three (TCP echo of PERF-181: 63 and 178 for 5 tokens). A swap of two nodes, the step of a butterfly: UDP 16 to 18 us for one token and 18 to 19 for three, TCP 40 to 42 and 74 to 93. Butterfly of 4 nodes (2 steps), one token: UDP 78 to 81 us, TCP 152 to 166; of 8 nodes (3 steps): UDP 156 to 181, TCP 294 to 331; three tokens at 8 nodes UDP 186 to 298, TCP 600 to 948. UDP takes 0.23 to 0.54 of TCP's time: a step 40 to 60 us against about 100, and each further 8 KB row 2 to 20 us a step against 40 to 100 (the cost of a further row is the copy and the system call of the stack, not the bytes; the 8-node figures are the noisier, 8 threads on 12 logical CPUs).
+2. RADIX 4 (MEASURED, loopback): the exchange in steps of three partners at once (4 nodes: one step; 8 nodes: a step of three partners and a step of one) takes 1.1 to 1.6 times the butterfly's time over TCP and over UDP, and the all-to-all 1.2 to 4 times: on this stack a node's thread serializes its writes and reads, so three partners in one step cost more than two sequential steps of one. It uses fewer steps (2 against 4 at 16 nodes): on a real network where each step pays a one-way latency the verdict may reverse; the loopback has none.
+3. KERNELS AGAINST THE MEMORY (MEASURED, GB/s of weights read, best of the windows, runs 1 / 2): threads 1, 2, 3, 4: plain read loop (SSE2) 26.2 / 26.7, 33.9 / 33.7, 35.4 / 34.3, 35.2 / 34.7; the engine's BF16 projection over 256 MiB (the dense kernel of attention and Mamba projections) 31.8 / 32.1, 45.5 / 40.2, 41.8 / 42.4, 46.1 / 46.3; the engine's squared-ReLU expert, dense, over a bank of 16 experts of 19 MiB (304 MiB) 16.9 / 18.0, 18.3 / 18.5, 16.9 / 16.5, 16.9 / 16.4. So (a) the PC's memory delivers at least 46 GB/s: the 33 to 37 of PERF-178 was the plain SSE2 loop's, an underestimate (the BF16 kernel with AVX2 loads is 1.3 times above it); (b) the EXPERT kernel reads only 16 to 18 GB/s at any thread count from 1 to 4: 36 to 40 percent of what the projection kernel reads on the same PC, and the threads do not help: the experts, about half of the owner's time, have about 2.7 times of headroom in their kernel.
+DERIVED (hybrid-70-budget.py: PATH_UDP = 45 us a step and 10 a further row (of the measured 2 to 20), TLS_UDP assumed 8 + 2, OWNER_FASTER = 0.685 = the experts half of the owner's time made 2.7 times faster; 16 PCs, butterfly, lean, overlap): pass of one row 38.3 ms today, **26.7 with the UDP path, 23.0 with it and the faster expert kernel**; tokens a second without a draft 26.1 / 37.4 / 43.4; with the cost-aware number of drafts on the proxy continuations of PERF-185 (draft free): 35.8 / **63.8** / **75.3** overall (code 31.6 / 54.1 / 63.3, tables 31.3 / 55.5 / 62.9), and with the 2-byte wire as well 80.8 overall (code 66.3). Ceiling of any rule for the number of drafts: 43.8 / 76.1 / 91.7.
+READ THIS BEFORE QUOTING ANY OF IT: (1) UDP numbers are loopback numbers. A real network adds its one-way latency to each of the 208 sequential steps of a token at 16 PCs (4 steps x 52 layers: 100 us each would add 21 ms), its loss and the fragmentation of an 8 to 11 KB datagram into frames of 1,500 bytes; reliability (sequence numbers, acknowledgements piggybacked on the next step, retransmission) and authenticated encryption (a datagram TLS or QUIC, or an AEAD of our own) are not built and cost something; (2) the expert-kernel speedup is a headroom measured, not a kernel built: a kernel that reads 46 GB/s and keeps the engine's fixed order of additions is work, and a different order changes the bits once; (3) the draft numbers rest on the proxy of PERF-185 (a small dense model that loops; the prose, data and text columns are inflated, the code and table columns are the closer ones); (4) all token rates are derived from the stack's pass times, not measured on a ring.
+======== RAW: exchange1 ========
+
+running 1 test
+udp_echo_t1 37.1
+udp_echo_t3 39.9
+exchange_tcp_n2_t1_butterfly 42.1 41.7
+exchange_udp_n2_t1_butterfly 16.3 16.3
+exchange_tcp_n2_t3_butterfly 93.3 93.1
+exchange_udp_n2_t3_butterfly 18.4 18.4
+exchange_tcp_n4_t1_butterfly 166.1 166.2
+exchange_udp_n4_t1_butterfly 80.6 81.0
+exchange_tcp_n4_t1_radix4 252.7 253.0
+exchange_udp_n4_t1_radix4 102.1 102.1
+exchange_tcp_n4_t1_alltoall 245.5 243.7
+exchange_udp_n4_t1_alltoall 103.3 103.0
+exchange_tcp_n4_t3_butterfly 322.1 325.0
+exchange_udp_n4_t3_butterfly 90.8 90.4
+exchange_tcp_n4_t3_radix4 404.3 404.1
+exchange_udp_n4_t3_radix4 118.6 118.6
+exchange_tcp_n4_t3_alltoall 405.0 403.1
+exchange_udp_n4_t3_alltoall 122.1 121.8
+exchange_tcp_n8_t1_butterfly 292.8 294.3
+exchange_udp_n8_t1_butterfly 156.5 156.4
+exchange_tcp_n8_t1_radix4 387.5 388.2
+exchange_udp_n8_t1_radix4 189.0 189.4
+exchange_tcp_n8_t1_alltoall 685.4 685.3
+exchange_udp_n8_t1_alltoall 313.9 314.2
+exchange_tcp_n8_t3_butterfly 600.1 599.9
+exchange_udp_n8_t3_butterfly 186.2 186.0
+exchange_tcp_n8_t3_radix4 852.6 852.4
+exchange_udp_n8_t3_radix4 241.2 240.6
+exchange_tcp_n8_t3_alltoall 2383.5 2385.7
+exchange_udp_n8_t3_alltoall 583.8 584.0
+test tests::exchange_plans_lines ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 26.55s
+
+
+======== RAW: exchange2 ========
+
+running 1 test
+udp_echo_t1 36.6
+udp_echo_t3 40.1
+exchange_tcp_n2_t1_butterfly 39.7 39.7
+exchange_udp_n2_t1_butterfly 18.1 18.1
+exchange_tcp_n2_t3_butterfly 74.1 74.1
+exchange_udp_n2_t3_butterfly 18.8 18.8
+exchange_tcp_n4_t1_butterfly 152.4 152.2
+exchange_udp_n4_t1_butterfly 78.6 78.3
+exchange_tcp_n4_t1_radix4 230.3 230.5
+exchange_udp_n4_t1_radix4 106.7 106.5
+exchange_tcp_n4_t1_alltoall 236.7 234.8
+exchange_udp_n4_t1_alltoall 108.2 107.6
+exchange_tcp_n4_t3_butterfly 271.7 272.5
+exchange_udp_n4_t3_butterfly 91.8 91.6
+exchange_tcp_n4_t3_radix4 441.4 441.4
+exchange_udp_n4_t3_radix4 124.2 124.3
+exchange_tcp_n4_t3_alltoall 441.0 438.5
+exchange_udp_n4_t3_alltoall 128.2 127.6
+exchange_tcp_n8_t1_butterfly 331.8 331.0
+exchange_udp_n8_t1_butterfly 181.3 180.8
+exchange_tcp_n8_t1_radix4 457.8 456.0
+exchange_udp_n8_t1_radix4 201.5 202.3
+exchange_tcp_n8_t1_alltoall 1113.4 1111.0
+exchange_udp_n8_t1_alltoall 490.8 492.8
+exchange_tcp_n8_t3_butterfly 953.5 948.5
+exchange_udp_n8_t3_butterfly 297.4 297.9
+exchange_tcp_n8_t3_radix4 1262.5 1263.6
+exchange_udp_n8_t3_radix4 355.6 354.1
+exchange_tcp_n8_t3_alltoall 2210.1 2204.1
+exchange_udp_n8_t3_alltoall 590.3 591.6
+test tests::exchange_plans_lines ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 29.07s
+
+
+======== RAW: kernel1 ========
+weights read per window: matrix 256 MiB, experts 304 MiB (bank of 16); GB/s, best of the windows
+threads | plain stream | engine bf16 proj   of it |    engine expert   of it
+      1 |         26.2 |             31.8    121% |             16.9     64%
+      2 |         33.9 |             45.5    134% |             18.3     54%
+      3 |         35.4 |             41.8    118% |             16.9     48%
+      4 |         35.2 |             46.1    131% |             16.9     48%
+
+======== RAW: kernel2 ========
+weights read per window: matrix 256 MiB, experts 304 MiB (bank of 16); GB/s, best of the windows
+threads | plain stream | engine bf16 proj   of it |    engine expert   of it
+      1 |         26.7 |             32.1    120% |             18.0     67%
+      2 |         33.7 |             40.2    119% |             18.5     55%
+      3 |         34.3 |             42.4    124% |             16.5     48%
+      4 |         34.7 |             46.3    133% |             16.4     47%
+
+======== PARSED EXCHANGE (script perf186_parse.py in the scratchpad; mean of the nodes' p50, us, run1 / run2) ========
+UDP echo round trip (us), run1 / run2: {'udp_echo_t1': (37.1, 36.6), 'udp_echo_t3': (39.9, 40.1)}
+
+exchange of tokens x 8 KB, mean of the nodes' p50 (us), run1 / run2
+nodes tok  shape      | TCP               UDP               | UDP/TCP
+2     1    butterfly  |      42 / 40           16 / 18      | 0.42
+2     3    butterfly  |      93 / 74           18 / 19      | 0.23
+4     1    butterfly  |     166 / 152          81 / 78      | 0.50
+4     1    radix4     |     253 / 230         102 / 106     | 0.43
+4     1    alltoall   |     244 / 235         103 / 108     | 0.44
+4     3    butterfly  |     325 / 272          90 / 92      | 0.31
+4     3    radix4     |     404 / 441         119 / 124     | 0.29
+4     3    alltoall   |     403 / 438         122 / 128     | 0.30
+8     1    butterfly  |     294 / 331         156 / 181     | 0.54
+8     1    radix4     |     388 / 456         189 / 202     | 0.47
+8     1    alltoall   |     685 / 1111        314 / 493     | 0.45
+8     3    butterfly  |     600 / 948         186 / 298     | 0.31
+8     3    radix4     |     852 / 1264        241 / 354     | 0.28
+8     3    alltoall   |    2386 / 2204        584 / 592     | 0.26
+
+radix4 / butterfly (TCP) and (UDP), run1 / run2
+n=4 t=1 tcp: radix4/butterfly = 1.52 / 1.51   alltoall/butterfly = 1.47 / 1.54
+n=4 t=1 udp: radix4/butterfly = 1.26 / 1.36   alltoall/butterfly = 1.27 / 1.37
+n=4 t=3 tcp: radix4/butterfly = 1.24 / 1.62   alltoall/butterfly = 1.24 / 1.61
+n=4 t=3 udp: radix4/butterfly = 1.31 / 1.36   alltoall/butterfly = 1.35 / 1.39
+n=8 t=1 tcp: radix4/butterfly = 1.32 / 1.38   alltoall/butterfly = 2.33 / 3.36
+n=8 t=1 udp: radix4/butterfly = 1.21 / 1.12   alltoall/butterfly = 2.01 / 2.73
+n=8 t=3 tcp: radix4/butterfly = 1.42 / 1.33   alltoall/butterfly = 3.98 / 2.32
+n=8 t=3 udp: radix4/butterfly = 1.29 / 1.19   alltoall/butterfly = 3.14 / 1.99
+
+======== DRAFT SIMULATION ON THE NEW STACKS (draft-simulate.py; overall column) ========
+=== exact stack: tokens a second (the draft is free; PC software only, no wire) by text kind, then overall ===
+drafter                            code     data      doc    prose    table   overall | tok/pass   rows   p-hat
+no draft                           26.1     26.1     26.1     26.1     26.1      26.1 |   1.00   1.00   0.000
+repo_today (n<=4, 5 drafts)        21.1     35.5     35.2     36.7     20.8      25.2 |   2.50   5.26   0.352
+rule_k (by match length)           28.5     42.3     41.6     47.7     25.3      32.1 |   2.27   3.32   0.547
+cost_aware (leave-one-out)         31.6     44.2     45.0     47.7     31.3      35.8 |   2.06   2.58   0.674
+oracle_k (ceiling)                 38.9     52.3     49.6     50.9     42.3      43.8 |   2.78   2.78   1.000
+=== with 2-byte wire: tokens a second (the draft is free; PC software only, no wire) by text kind, then overall ===
+drafter                            code     data      doc    prose    table   overall | tok/pass   rows   p-hat
+no draft                           26.1     26.1     26.1     26.1     26.1      26.1 |   1.00   1.00   0.000
+repo_today (n<=4, 5 drafts)        28.7     50.0     49.1     51.4     29.4      34.8 |   2.50   5.26   0.352
+rule_k (by match length)           33.9     58.7     55.0     64.4     33.4      40.7 |   2.27   3.32   0.547
+cost_aware (leave-one-out)         36.9     59.8     59.1     64.3     36.5      43.6 |   2.29   3.13   0.604
+oracle_k (ceiling)                 44.7     72.0     65.6     68.7     50.6      53.6 |   2.78   2.78   1.000
+=== UDP path: tokens a second (the draft is free; PC software only, no wire) by text kind, then overall ===
+drafter                            code     data      doc    prose    table   overall | tok/pass   rows   p-hat
+no draft                           37.4     37.4     37.4     37.4     37.4      37.4 |   1.00   1.00   0.000
+repo_today (n<=4, 5 drafts)        40.4     70.2     68.9     72.1     41.2      48.9 |   2.50   5.26   0.352
+rule_k (by match length)           48.4     82.4     77.6     90.5     47.5      57.8 |   2.27   3.32   0.547
+cost_aware (leave-one-out)         54.1     83.8     84.3     91.6     55.5      63.8 |   2.26   2.98   0.637
+oracle_k (ceiling)                 63.8    100.9     92.2     96.3     72.2      76.1 |   2.78   2.78   1.000
+=== UDP path + faster experts: tokens a second (the draft is free; PC software only, no wire) by text kind, then overall ===
+drafter                            code     data      doc    prose    table   overall | tok/pass   rows   p-hat
+no draft                           43.4     43.4     43.4     43.4     43.4      43.4 |   1.00   1.00   0.000
+repo_today (n<=4, 5 drafts)        50.0     87.7     85.9     90.0     51.5      60.8 |   2.50   5.26   0.352
+rule_k (by match length)           57.9    102.6     95.3    112.0     58.1      70.2 |   2.27   3.32   0.547
+cost_aware (leave-one-out)         63.3    104.0    102.9    112.3     62.9      75.3 |   2.30   3.19   0.595
+oracle_k (ceiling)                 75.8    125.6    113.5    119.3     86.4      91.7 |   2.78   2.78   1.000
+=== UDP + faster experts + 2-byte wire: tokens a second (the draft is free; PC software only, no wire) by text kind, then overall ===
+drafter                            code     data      doc    prose    table   overall | tok/pass   rows   p-hat
+no draft                           43.4     43.4     43.4     43.4     43.4      43.4 |   1.00   1.00   0.000
+repo_today (n<=4, 5 drafts)        55.2     98.2     95.9    100.6     57.8      67.7 |   2.50   5.26   0.352
+rule_k (by match length)           61.4    114.2    104.3    123.1     64.2      76.0 |   2.27   3.32   0.547
+cost_aware (leave-one-out)         66.3    114.2    112.0    125.4     68.9      80.8 |   2.32   3.38   0.556
+oracle_k (ceiling)                 79.1    138.4    123.5    130.4     91.5      97.4 |   2.78   2.78   1.000

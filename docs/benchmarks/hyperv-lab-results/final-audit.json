@@ -1,0 +1,103 @@
+﻿{
+    "switch_type":  "Private",
+    "physical_adapter":  null,
+    "guests":  [
+                   {
+                       "processors":  2,
+                       "memory_startup_bytes":  4294967296,
+                       "name":  "MeshMoE-W11-4fd2d0db-A",
+                       "info":  {
+                                    "os":  {
+                                               "Caption":  "Microsoft Windows 11 Enterprise Evaluation",
+                                               "Version":  "10.0.26300",
+                                               "BuildNumber":  "26300",
+                                               "TotalVisibleMemorySize":  4193172
+                                           },
+                                    "cpu":  {
+                                                "Name":  "13th Gen Intel(R) Core(TM) i7-1355U",
+                                                "NumberOfLogicalProcessors":  2
+                                            },
+                                    "adapters":  [
+                                                     {
+                                                         "Name":  "Ethernet",
+                                                         "InterfaceDescription":  "Microsoft Hyper-V Network Adapter",
+                                                         "MacAddress":  "00-15-5D-01-65-02",
+                                                         "Status":  "Up"
+                                                     }
+                                                 ],
+                                    "addresses":  [
+                                                      {
+                                                          "InterfaceAlias":  "Ethernet",
+                                                          "IPAddress":  "192.168.231.10",
+                                                          "PrefixLength":  24
+                                                      },
+                                                      {
+                                                          "InterfaceAlias":  "Loopback Pseudo-Interface 1",
+                                                          "IPAddress":  "127.0.0.1",
+                                                          "PrefixLength":  8
+                                                      }
+                                                  ],
+                                    "remaining_fault_rules":  0,
+                                    "remaining_test_listeners":  0,
+                                    "remaining_peer_processes":  0,
+                                    "PSComputerName":  "MeshMoE-W11-4fd2d0db-A",
+                                    "RunspaceId":  "98adb5de-f904-4e14-88b7-7036496614bd",
+                                    "PSShowComputerName":  true
+                                }
+                   },
+                   {
+                       "processors":  2,
+                       "memory_startup_bytes":  4294967296,
+                       "name":  "MeshMoE-W11-4fd2d0db-B",
+                       "info":  {
+                                    "os":  {
+                                               "Caption":  "Microsoft Windows 11 Enterprise Evaluation",
+                                               "Version":  "10.0.26300",
+                                               "BuildNumber":  "26300",
+                                               "TotalVisibleMemorySize":  4193172
+                                           },
+                                    "cpu":  {
+                                                "Name":  "13th Gen Intel(R) Core(TM) i7-1355U",
+                                                "NumberOfLogicalProcessors":  2
+                                            },
+                                    "adapters":  [
+                                                     {
+                                                         "Name":  "Ethernet",
+                                                         "InterfaceDescription":  "Microsoft Hyper-V Network Adapter",
+                                                         "MacAddress":  "00-15-5D-01-65-03",
+                                                         "Status":  "Up"
+                                                     }
+                                                 ],
+                                    "addresses":  [
+                                                      {
+                                                          "InterfaceAlias":  "Ethernet",
+                                                          "IPAddress":  "192.168.231.11",
+                                                          "PrefixLength":  24
+                                                      },
+                                                      {
+                                                          "InterfaceAlias":  "Loopback Pseudo-Interface 1",
+                                                          "IPAddress":  "127.0.0.1",
+                                                          "PrefixLength":  8
+                                                      }
+                                                  ],
+                                    "remaining_fault_rules":  0,
+                                    "remaining_test_listeners":  0,
+                                    "remaining_peer_processes":  0,
+                                    "PSComputerName":  "MeshMoE-W11-4fd2d0db-B",
+                                    "RunspaceId":  "4e64d6f3-8c7d-49c5-ae2a-4fd852a38af2",
+                                    "PSShowComputerName":  true
+                                }
+                   }
+               ],
+    "shutdown_requested":  true,
+    "final_vm_states":  [
+                            {
+                                "Name":  "MeshMoE-W11-4fd2d0db-A",
+                                "state":  "Off"
+                            },
+                            {
+                                "Name":  "MeshMoE-W11-4fd2d0db-B",
+                                "state":  "Off"
+                            }
+                        ]
+}

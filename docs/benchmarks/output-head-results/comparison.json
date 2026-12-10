@@ -1,0 +1,92 @@
+{
+  "experiment": {
+    "cache": {
+      "evictions": 0,
+      "hits": 205,
+      "misses": 35,
+      "resident_bytes": 880803840
+    },
+    "head_decoded_weight_bytes": 412090368,
+    "head_initialization_ms": 1094.9526999999998,
+    "head_source_bytes": 206049456,
+    "head_workspace_three_rows": 628224,
+    "modes": [
+      {
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.765655517578125e-05,
+          "values": 150912
+        },
+        "final_positions": [
+          0,
+          0
+        ],
+        "head_ms": 407.36670000000004,
+        "mode": "full",
+        "rejected_wall_ms": null,
+        "wall_ms": 3281.6356
+      },
+      {
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.765655517578125e-05,
+          "values": 150912
+        },
+        "final_positions": [
+          3,
+          3
+        ],
+        "head_ms": 524.0277,
+        "mode": "tokenwise",
+        "rejected_wall_ms": null,
+        "wall_ms": 1123.9241
+      },
+      {
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.765655517578125e-05,
+          "values": 150912
+        },
+        "final_positions": [
+          3,
+          3
+        ],
+        "head_ms": 774.5762,
+        "mode": "mixed",
+        "rejected_wall_ms": null,
+        "wall_ms": 1768.512
+      },
+      {
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.765655517578125e-05,
+          "values": 150912
+        },
+        "final_positions": [
+          3,
+          3
+        ],
+        "head_ms": 439.15880000000004,
+        "mode": "head-error-explicit-retry",
+        "rejected_wall_ms": 558.4943999999999,
+        "wall_ms": 986.3634999999999
+      }
+    ],
+    "rss_measured": false,
+    "scope": "full 50304-logit projection after only two of sixteen pretrained layers; not full-model output"
+  },
+  "schema": "truncated-head-check-v1",
+  "stack_initialization_ms": 353.1112
+}

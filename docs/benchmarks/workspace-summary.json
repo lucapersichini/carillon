@@ -1,0 +1,906 @@
+{
+  "processes": [
+    {
+      "sampled_peak_working_set_bytes": 5267456,
+      "metadata": {
+        "command": "workspace-metadata",
+        "samples_buffered": true,
+        "allocator_instrumented": false,
+        "experts": 16,
+        "top_k": 2,
+        "seed": 42,
+        "input_size": 32,
+        "hidden_size": 128,
+        "trace_inputs": 8,
+        "weight_bytes": 536576,
+        "workspace_payload_bytes": 1024,
+        "model_init_us": 259.6,
+        "workspace_init_us": 1.4
+      },
+      "kind": "latency",
+      "wall_ms": 113.4197,
+      "input_size": 32
+    },
+    {
+      "sampled_peak_working_set_bytes": 5402624,
+      "metadata": {
+        "command": "workspace-metadata",
+        "samples_buffered": true,
+        "allocator_instrumented": true,
+        "experts": 16,
+        "top_k": 2,
+        "seed": 42,
+        "input_size": 32,
+        "hidden_size": 128,
+        "trace_inputs": 8,
+        "weight_bytes": 536576,
+        "workspace_payload_bytes": 1024,
+        "model_init_us": 301.8,
+        "workspace_init_us": 2.0999999999999996
+      },
+      "kind": "allocations",
+      "wall_ms": 82.9004,
+      "input_size": 32
+    },
+    {
+      "sampled_peak_working_set_bytes": 38166528,
+      "metadata": {
+        "command": "workspace-metadata",
+        "samples_buffered": true,
+        "allocator_instrumented": false,
+        "experts": 16,
+        "top_k": 2,
+        "seed": 42,
+        "input_size": 256,
+        "hidden_size": 1024,
+        "trace_inputs": 8,
+        "weight_bytes": 33652736,
+        "workspace_payload_bytes": 6400,
+        "model_init_us": 17702.2,
+        "workspace_init_us": 20.2
+      },
+      "kind": "latency",
+      "wall_ms": 737.8228,
+      "input_size": 256
+    },
+    {
+      "sampled_peak_working_set_bytes": 38141952,
+      "metadata": {
+        "command": "workspace-metadata",
+        "samples_buffered": true,
+        "allocator_instrumented": true,
+        "experts": 16,
+        "top_k": 2,
+        "seed": 42,
+        "input_size": 256,
+        "hidden_size": 1024,
+        "trace_inputs": 8,
+        "weight_bytes": 33652736,
+        "workspace_payload_bytes": 6400,
+        "model_init_us": 17910.7,
+        "workspace_init_us": 24.3
+      },
+      "kind": "allocations",
+      "wall_ms": 184.6582,
+      "input_size": 256
+    },
+    {
+      "sampled_peak_working_set_bytes": 541900800,
+      "metadata": {
+        "command": "workspace-metadata",
+        "samples_buffered": true,
+        "allocator_instrumented": false,
+        "experts": 16,
+        "top_k": 2,
+        "seed": 42,
+        "input_size": 1024,
+        "hidden_size": 4096,
+        "trace_inputs": 8,
+        "weight_bytes": 537264128,
+        "workspace_payload_bytes": 24832,
+        "model_init_us": 283419.3,
+        "workspace_init_us": 35.2
+      },
+      "kind": "latency",
+      "wall_ms": 11705.3932,
+      "input_size": 1024
+    },
+    {
+      "sampled_peak_working_set_bytes": 541876224,
+      "metadata": {
+        "command": "workspace-metadata",
+        "samples_buffered": true,
+        "allocator_instrumented": true,
+        "experts": 16,
+        "top_k": 2,
+        "seed": 42,
+        "input_size": 1024,
+        "hidden_size": 4096,
+        "trace_inputs": 8,
+        "weight_bytes": 537264128,
+        "workspace_payload_bytes": 24832,
+        "model_init_us": 309903.7,
+        "workspace_init_us": 42.6
+      },
+      "kind": "allocations",
+      "wall_ms": 2307.7011,
+      "input_size": 1024
+    }
+  ],
+  "attempt_index": 1,
+  "harness_wall_ms": 19537.1401,
+  "groups": [
+    {
+      "hidden_size": 128,
+      "trial_mean_us": [
+        4.5649999999999995,
+        5.455,
+        9.499999999999998,
+        10.435,
+        5.08
+      ],
+      "max_abs_error": 0.0,
+      "allocation_samples": 8,
+      "backend": "rust-reference-f32",
+      "input_size": 32,
+      "timing": {
+        "p50_us": 5.699999999999999,
+        "count": 100,
+        "mean_us": 7.007000000000001,
+        "p95_us": 12.4
+      },
+      "allocation_profile": {
+        "alloc": 6,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 6,
+        "requested_bytes": 1664
+      },
+      "mode": "owned"
+    },
+    {
+      "hidden_size": 128,
+      "trial_mean_us": [
+        4.219999999999999,
+        5.044999999999998,
+        8.605,
+        9.695,
+        4.6
+      ],
+      "max_abs_error": 0.0,
+      "allocation_samples": 8,
+      "backend": "rust-reference-f32",
+      "input_size": 32,
+      "timing": {
+        "p50_us": 5.2,
+        "count": 100,
+        "mean_us": 6.433,
+        "p95_us": 10.8
+      },
+      "allocation_profile": {
+        "alloc": 0,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 0,
+        "requested_bytes": 0
+      },
+      "mode": "workspace"
+    },
+    {
+      "hidden_size": 128,
+      "trial_mean_us": [
+        4.24,
+        5.1,
+        8.149999999999999,
+        9.65,
+        4.649999999999999
+      ],
+      "max_abs_error": 0.0,
+      "allocation_samples": 8,
+      "backend": "rust-reference-f32",
+      "input_size": 32,
+      "timing": {
+        "p50_us": 5.2,
+        "count": 100,
+        "mean_us": 6.357999999999999,
+        "p95_us": 10.6
+      },
+      "allocation_profile": {
+        "alloc": 0,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 0,
+        "requested_bytes": 0
+      },
+      "mode": "fused"
+    },
+    {
+      "hidden_size": 128,
+      "trial_mean_us": [
+        6.755,
+        7.839999999999999,
+        12.23,
+        14.65,
+        7.175
+      ],
+      "max_abs_error": 8.940697E-08,
+      "allocation_samples": 8,
+      "backend": "rust-blocked-f32",
+      "input_size": 32,
+      "timing": {
+        "p50_us": 8.2,
+        "count": 100,
+        "mean_us": 9.729999999999995,
+        "p95_us": 16.4
+      },
+      "allocation_profile": {
+        "alloc": 6,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 6,
+        "requested_bytes": 1664
+      },
+      "mode": "owned"
+    },
+    {
+      "hidden_size": 128,
+      "trial_mean_us": [
+        6.084999999999999,
+        7.305,
+        12.049999999999999,
+        370.005,
+        7.030000000000001
+      ],
+      "max_abs_error": 8.940697E-08,
+      "allocation_samples": 8,
+      "backend": "rust-blocked-f32",
+      "input_size": 32,
+      "timing": {
+        "p50_us": 7.5,
+        "count": 100,
+        "mean_us": 80.49499999999999,
+        "p95_us": 16.5
+      },
+      "allocation_profile": {
+        "alloc": 0,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 0,
+        "requested_bytes": 0
+      },
+      "mode": "workspace"
+    },
+    {
+      "hidden_size": 128,
+      "trial_mean_us": [
+        6.020000000000001,
+        7.245,
+        12.045,
+        12.935000000000002,
+        6.670000000000002
+      ],
+      "max_abs_error": 8.940697E-08,
+      "allocation_samples": 8,
+      "backend": "rust-blocked-f32",
+      "input_size": 32,
+      "timing": {
+        "p50_us": 7.4,
+        "count": 100,
+        "mean_us": 8.982999999999999,
+        "p95_us": 16
+      },
+      "allocation_profile": {
+        "alloc": 0,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 0,
+        "requested_bytes": 0
+      },
+      "mode": "fused"
+    },
+    {
+      "hidden_size": 128,
+      "trial_mean_us": [
+        6.279999999999999,
+        7.57,
+        12.98,
+        14.95,
+        6.9
+      ],
+      "max_abs_error": 5.9604645E-08,
+      "allocation_samples": 8,
+      "backend": "matrixmultiply-f32",
+      "input_size": 32,
+      "timing": {
+        "p50_us": 7.8,
+        "count": 100,
+        "mean_us": 9.736000000000004,
+        "p95_us": 17.5
+      },
+      "allocation_profile": {
+        "alloc": 10,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 10,
+        "requested_bytes": 61056
+      },
+      "mode": "owned"
+    },
+    {
+      "hidden_size": 128,
+      "trial_mean_us": [
+        5.704999999999999,
+        6.825,
+        12.059999999999999,
+        12.545,
+        6.385
+      ],
+      "max_abs_error": 5.9604645E-08,
+      "allocation_samples": 8,
+      "backend": "matrixmultiply-f32",
+      "input_size": 32,
+      "timing": {
+        "p50_us": 7.199999999999999,
+        "count": 100,
+        "mean_us": 8.704,
+        "p95_us": 15.5
+      },
+      "allocation_profile": {
+        "alloc": 4,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 4,
+        "requested_bytes": 59392
+      },
+      "mode": "workspace"
+    },
+    {
+      "hidden_size": 128,
+      "trial_mean_us": [
+        5.709999999999999,
+        6.880000000000001,
+        11.84,
+        12.77,
+        6.3149999999999995
+      ],
+      "max_abs_error": 5.9604645E-08,
+      "allocation_samples": 8,
+      "backend": "matrixmultiply-f32",
+      "input_size": 32,
+      "timing": {
+        "p50_us": 7.199999999999999,
+        "count": 100,
+        "mean_us": 8.703000000000001,
+        "p95_us": 15
+      },
+      "allocation_profile": {
+        "alloc": 4,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 4,
+        "requested_bytes": 59392
+      },
+      "mode": "fused"
+    },
+    {
+      "hidden_size": 1024,
+      "trial_mean_us": [
+        677.615,
+        580.99,
+        690.71,
+        471.01500000000004,
+        476.69999999999993
+      ],
+      "max_abs_error": 0.0,
+      "allocation_samples": 8,
+      "backend": "rust-reference-f32",
+      "input_size": 256,
+      "timing": {
+        "p50_us": 476.7,
+        "count": 100,
+        "mean_us": 579.4060000000001,
+        "p95_us": 660.6999999999999
+      },
+      "allocation_profile": {
+        "alloc": 6,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 6,
+        "requested_bytes": 11520
+      },
+      "mode": "owned"
+    },
+    {
+      "hidden_size": 1024,
+      "trial_mean_us": [
+        491.225,
+        520.635,
+        491.3,
+        465.5849999999999,
+        476.7299999999999
+      ],
+      "max_abs_error": 0.0,
+      "allocation_samples": 8,
+      "backend": "rust-reference-f32",
+      "input_size": 256,
+      "timing": {
+        "p50_us": 471.9,
+        "count": 100,
+        "mean_us": 489.0949999999999,
+        "p95_us": 603.1
+      },
+      "allocation_profile": {
+        "alloc": 0,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 0,
+        "requested_bytes": 0
+      },
+      "mode": "workspace"
+    },
+    {
+      "hidden_size": 1024,
+      "trial_mean_us": [
+        464.90500000000003,
+        540.885,
+        494.66999999999996,
+        655.1000000000001,
+        599.455
+      ],
+      "max_abs_error": 0.0,
+      "allocation_samples": 8,
+      "backend": "rust-reference-f32",
+      "input_size": 256,
+      "timing": {
+        "p50_us": 466.7,
+        "count": 100,
+        "mean_us": 551.0029999999999,
+        "p95_us": 574
+      },
+      "allocation_profile": {
+        "alloc": 0,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 0,
+        "requested_bytes": 0
+      },
+      "mode": "fused"
+    },
+    {
+      "hidden_size": 1024,
+      "trial_mean_us": [
+        526.0650000000002,
+        449.675,
+        384.9200000000001,
+        370.73,
+        596.08
+      ],
+      "max_abs_error": 2.1606684E-07,
+      "allocation_samples": 8,
+      "backend": "rust-blocked-f32",
+      "input_size": 256,
+      "timing": {
+        "p50_us": 375.40000000000003,
+        "count": 100,
+        "mean_us": 465.4939999999999,
+        "p95_us": 614.7
+      },
+      "allocation_profile": {
+        "alloc": 6,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 6,
+        "requested_bytes": 11520
+      },
+      "mode": "owned"
+    },
+    {
+      "hidden_size": 1024,
+      "trial_mean_us": [
+        1341.56,
+        397.99,
+        385.755,
+        368.5099999999999,
+        417.6699999999999
+      ],
+      "max_abs_error": 2.1606684E-07,
+      "allocation_samples": 8,
+      "backend": "rust-blocked-f32",
+      "input_size": 256,
+      "timing": {
+        "p50_us": 372.5,
+        "count": 100,
+        "mean_us": 582.2970000000001,
+        "p95_us": 469.20000000000005
+      },
+      "allocation_profile": {
+        "alloc": 0,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 0,
+        "requested_bytes": 0
+      },
+      "mode": "workspace"
+    },
+    {
+      "hidden_size": 1024,
+      "trial_mean_us": [
+        370.48499999999996,
+        460.1,
+        379.895,
+        381.945,
+        379.625
+      ],
+      "max_abs_error": 2.1606684E-07,
+      "allocation_samples": 8,
+      "backend": "rust-blocked-f32",
+      "input_size": 256,
+      "timing": {
+        "p50_us": 368.6,
+        "count": 100,
+        "mean_us": 394.4099999999998,
+        "p95_us": 436.2
+      },
+      "allocation_profile": {
+        "alloc": 0,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 0,
+        "requested_bytes": 0
+      },
+      "mode": "fused"
+    },
+    {
+      "hidden_size": 1024,
+      "trial_mean_us": [
+        438.9,
+        463.43500000000006,
+        434.965,
+        588.29,
+        454.13499999999993
+      ],
+      "max_abs_error": 2.0861626E-07,
+      "allocation_samples": 8,
+      "backend": "matrixmultiply-f32",
+      "input_size": 256,
+      "timing": {
+        "p50_us": 422.2,
+        "count": 100,
+        "mean_us": 475.94500000000005,
+        "p95_us": 571.9
+      },
+      "allocation_profile": {
+        "alloc": 10,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 10,
+        "requested_bytes": 306432
+      },
+      "mode": "owned"
+    },
+    {
+      "hidden_size": 1024,
+      "trial_mean_us": [
+        452.20500000000004,
+        456.395,
+        432.8799999999998,
+        404.24000000000007,
+        437.62999999999994
+      ],
+      "max_abs_error": 2.0861626E-07,
+      "allocation_samples": 8,
+      "backend": "matrixmultiply-f32",
+      "input_size": 256,
+      "timing": {
+        "p50_us": 409.20000000000005,
+        "count": 100,
+        "mean_us": 436.66999999999985,
+        "p95_us": 536.8000000000001
+      },
+      "allocation_profile": {
+        "alloc": 4,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 4,
+        "requested_bytes": 294912
+      },
+      "mode": "workspace"
+    },
+    {
+      "hidden_size": 1024,
+      "trial_mean_us": [
+        435.3199999999999,
+        602.1649999999998,
+        422.73000000000013,
+        399.765,
+        438.7249999999999
+      ],
+      "max_abs_error": 2.0861626E-07,
+      "allocation_samples": 8,
+      "backend": "matrixmultiply-f32",
+      "input_size": 256,
+      "timing": {
+        "p50_us": 409,
+        "count": 100,
+        "mean_us": 459.74100000000016,
+        "p95_us": 552.6
+      },
+      "allocation_profile": {
+        "alloc": 4,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 4,
+        "requested_bytes": 294912
+      },
+      "mode": "fused"
+    },
+    {
+      "hidden_size": 4096,
+      "trial_mean_us": [
+        9012.060000000003,
+        9185.415,
+        9238.874999999998,
+        8898.465,
+        9030.855
+      ],
+      "max_abs_error": 0.0,
+      "allocation_samples": 8,
+      "backend": "rust-reference-f32",
+      "input_size": 1024,
+      "timing": {
+        "p50_us": 8747.9,
+        "count": 100,
+        "mean_us": 9073.133999999998,
+        "p95_us": 11162
+      },
+      "allocation_profile": {
+        "alloc": 6,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 6,
+        "requested_bytes": 45312
+      },
+      "mode": "owned"
+    },
+    {
+      "hidden_size": 4096,
+      "trial_mean_us": [
+        8822.57,
+        8860.904999999999,
+        8591.710000000001,
+        9366.509999999998,
+        9152.984999999999
+      ],
+      "max_abs_error": 0.0,
+      "allocation_samples": 8,
+      "backend": "rust-reference-f32",
+      "input_size": 1024,
+      "timing": {
+        "p50_us": 8561,
+        "count": 100,
+        "mean_us": 8958.936000000003,
+        "p95_us": 11882.699999999999
+      },
+      "allocation_profile": {
+        "alloc": 0,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 0,
+        "requested_bytes": 0
+      },
+      "mode": "workspace"
+    },
+    {
+      "hidden_size": 4096,
+      "trial_mean_us": [
+        9222.525000000001,
+        8748.024999999998,
+        9451.95,
+        9413.09,
+        9134.535
+      ],
+      "max_abs_error": 0.0,
+      "allocation_samples": 8,
+      "backend": "rust-reference-f32",
+      "input_size": 1024,
+      "timing": {
+        "p50_us": 8647.5,
+        "count": 100,
+        "mean_us": 9194.025000000001,
+        "p95_us": 12051.199999999999
+      },
+      "allocation_profile": {
+        "alloc": 0,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 0,
+        "requested_bytes": 0
+      },
+      "mode": "fused"
+    },
+    {
+      "hidden_size": 4096,
+      "trial_mean_us": [
+        6532.94,
+        6057.695,
+        6402.879999999999,
+        6519.305,
+        6768.205
+      ],
+      "max_abs_error": 6.4074993E-07,
+      "allocation_samples": 8,
+      "backend": "rust-blocked-f32",
+      "input_size": 1024,
+      "timing": {
+        "p50_us": 5983.4,
+        "count": 100,
+        "mean_us": 6456.204999999998,
+        "p95_us": 9582.699999999999
+      },
+      "allocation_profile": {
+        "alloc": 6,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 6,
+        "requested_bytes": 45312
+      },
+      "mode": "owned"
+    },
+    {
+      "hidden_size": 4096,
+      "trial_mean_us": [
+        6805.545000000001,
+        7223.455,
+        6924.530000000002,
+        6846.0,
+        7037.67
+      ],
+      "max_abs_error": 6.4074993E-07,
+      "allocation_samples": 8,
+      "backend": "rust-blocked-f32",
+      "input_size": 1024,
+      "timing": {
+        "p50_us": 6697,
+        "count": 100,
+        "mean_us": 6967.44,
+        "p95_us": 9095.1
+      },
+      "allocation_profile": {
+        "alloc": 0,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 0,
+        "requested_bytes": 0
+      },
+      "mode": "workspace"
+    },
+    {
+      "hidden_size": 4096,
+      "trial_mean_us": [
+        6890.204999999999,
+        7277.089999999999,
+        7272.4,
+        6869.2300000000005,
+        7527.710000000001
+      ],
+      "max_abs_error": 6.4074993E-07,
+      "allocation_samples": 8,
+      "backend": "rust-blocked-f32",
+      "input_size": 1024,
+      "timing": {
+        "p50_us": 6775.5,
+        "count": 100,
+        "mean_us": 7167.327000000002,
+        "p95_us": 9789.7
+      },
+      "allocation_profile": {
+        "alloc": 0,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 0,
+        "requested_bytes": 0
+      },
+      "mode": "fused"
+    },
+    {
+      "hidden_size": 4096,
+      "trial_mean_us": [
+        9441.685000000001,
+        9496.54,
+        9739.35,
+        10103.59,
+        9944.490000000002
+      ],
+      "max_abs_error": 5.364418E-07,
+      "allocation_samples": 8,
+      "backend": "matrixmultiply-f32",
+      "input_size": 1024,
+      "timing": {
+        "p50_us": 9342.7,
+        "count": 100,
+        "mean_us": 9745.131000000001,
+        "p95_us": 12710.4
+      },
+      "allocation_profile": {
+        "alloc": 10,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 10,
+        "requested_bytes": 340224
+      },
+      "mode": "owned"
+    },
+    {
+      "hidden_size": 4096,
+      "trial_mean_us": [
+        9640.615,
+        8934.974999999999,
+        9531.885000000002,
+        9411.539999999999,
+        9563.54
+      ],
+      "max_abs_error": 5.364418E-07,
+      "allocation_samples": 8,
+      "backend": "matrixmultiply-f32",
+      "input_size": 1024,
+      "timing": {
+        "p50_us": 8770.2,
+        "count": 100,
+        "mean_us": 9416.511000000004,
+        "p95_us": 12503.9
+      },
+      "allocation_profile": {
+        "alloc": 4,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 4,
+        "requested_bytes": 294912
+      },
+      "mode": "workspace"
+    },
+    {
+      "hidden_size": 4096,
+      "trial_mean_us": [
+        8898.849999999999,
+        9187.069999999998,
+        8912.830000000002,
+        8798.810000000001,
+        9578.65
+      ],
+      "max_abs_error": 5.364418E-07,
+      "allocation_samples": 8,
+      "backend": "matrixmultiply-f32",
+      "input_size": 1024,
+      "timing": {
+        "p50_us": 8554.900000000001,
+        "count": 100,
+        "mean_us": 9075.242,
+        "p95_us": 12173.9
+      },
+      "allocation_profile": {
+        "alloc": 4,
+        "alloc_zeroed": 0,
+        "realloc": 0,
+        "dealloc": 4,
+        "requested_bytes": 294912
+      },
+      "mode": "fused"
+    }
+  ],
+  "limitations": "Requested bytes are cumulative allocator requests, not live/peak memory. RSS covers each whole process, not each candidate. Attempts use different output collection methods and must not be pooled.",
+  "utc": "2026-10-23T20:25:09.5540099Z",
+  "builds": [
+    {
+      "exit_code": 0,
+      "kind": "latency",
+      "log": "   Compiling mesh-engine v0.1.0 (C:\\Users\\developer\\mesh-moe\\crates\\mesh-engine)\r\n    Finished `release` profile [optimized] target(s) in 0.81s\r\n",
+      "wall_ms": 900.3286
+    },
+    {
+      "exit_code": 0,
+      "kind": "allocations",
+      "log": "   Compiling mesh-engine v0.1.0 (C:\\Users\\developer\\mesh-moe\\crates\\mesh-engine)\r\n    Finished `release` profile [optimized] target(s) in 0.79s\r\n",
+      "wall_ms": 883.9918
+    }
+  ]
+}

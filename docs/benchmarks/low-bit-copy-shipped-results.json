@@ -1,0 +1,115 @@
+{
+ "schema": "mesh-lowbit-ship-results-doc-v1",
+ "date": "2026-11-04",
+ "adr": "0097",
+ "kit_revision": "0fcc795",
+ "topology": "four non-interruptible 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD EPYC 9R14), original BF16 OLMoE, every expert on two owners, ADR 0095 defaults, glibc set, the 4/5 copy with the plain fit shipped to the nodes (lowbit-ship on the coordinator, lowbit_copy in the preparation, the delivery and the owners); two owner blocks with 1, 2 and 4 users on nodes 0 to U-1 (8 generations of 32 tokens); nothing scored",
+ "launch": {
+  "minutes_launch_to_cleanup": 22.9,
+  "compute_disks_endpoints_upper_bound_usd": 0.5
+ },
+ "credit_gate": {
+  "remaining_usd": 79.69,
+  "unposted_usd": 27.08,
+  "envelope_usd": 5.01
+ },
+ "cleanup": {
+  "supervisor_record": "verified-deleted",
+  "separate_read": "no instance, volume or stack (DELETE_COMPLETE); temporary role absent"
+ },
+ "adopted": {
+  "way": "shipping the copy (lowbit_copy) is how the next low-bit campaigns give owners their experts; building the copy at start stays a laboratory path",
+  "open_point": "one-user speed 0.978 of PERF-147 (the rule asked within 2%): launch against launch, to be measured a second time"
+ },
+ "result": {
+  "rounds": 8,
+  "user_runs": 16,
+  "prediction": {
+   "lowbit_ship_seconds": 50,
+   "expert_files_over_before": 0.31,
+   "archive_gb": 3.04,
+   "archive_over_previous": 0.41,
+   "preparation_and_delivery_seconds": 345,
+   "seconds_to_ready": 12,
+   "anonymous_memory_gib": 2.17,
+   "peak_gib_at_most": 2.25,
+   "logits_equal_to_perf147": "97%",
+   "speed_within_1_percent": "90%"
+  },
+  "preparation": {
+   "archive_gb": 3.043,
+   "previous_archive_gb": 7.455,
+   "archive_over_previous": 0.408,
+   "lowbit_ship": {
+    "bytes_after": 4060585984,
+    "bytes_before": 12885273120,
+    "experts": 1024,
+    "schema": "mesh-lowbit-ship-v1",
+    "seconds": 39.937427217,
+    "setting": "4/5"
+   },
+   "expert_files_over_before": 0.315,
+   "bf16_conversion_seconds": 99.8,
+   "previous_bf16_conversion_seconds": 97.6,
+   "preparation_and_delivery_seconds": 291.1,
+   "previous_preparation_and_delivery_seconds": 468.9
+  },
+  "owners_by_block": {
+   "shipped-1": {
+    "experts_resident_gib": 1.891,
+    "copy_gib": 1.891,
+    "anon_ready_gib": 2.081,
+    "peak_ready_gib": 2.111,
+    "current_ready_gib": 2.087,
+    "peak_final_gib": 2.111,
+    "rss_peak_ready_gib": 2.109,
+    "seconds_to_first_users_round": 6.5
+   },
+   "shipped-2": {
+    "experts_resident_gib": 1.891,
+    "copy_gib": 1.891,
+    "anon_ready_gib": 2.077,
+    "peak_ready_gib": 2.108,
+    "current_ready_gib": 2.083,
+    "peak_final_gib": 2.108,
+    "rss_peak_ready_gib": 2.107,
+    "seconds_to_first_users_round": 6.7
+   }
+  },
+  "seconds_to_ready": {
+   "shipped": 6.6,
+   "built_at_start": 22.5
+  },
+  "anonymous_memory_at_ready_gib": {
+   "shipped": 2.079,
+   "built_at_start": 2.171
+  },
+  "cgroup_peak_at_ready_gib": 2.11,
+  "tokens_per_second": {
+   "1": 45.96,
+   "2": 32.07,
+   "4": 21.32
+  },
+  "perf147_copy_only_tokens_per_second": {
+   "1": 47.01,
+   "2": 32.51,
+   "4": 21.39
+  },
+  "speed_over_perf147": {
+   "1": 0.978,
+   "2": 0.986,
+   "4": 0.997
+  },
+  "logits": {
+   "one_hash_per_prompt": true,
+   "equal_to_perf147": true
+  },
+  "problems": [],
+  "verdict": {
+   "faithful_and_not_bigger": false,
+   "smaller_and_not_slower_to_ready": true,
+   "preparation_shorter": true,
+   "text": "no problem in the owners or users; archive 3.043 GB (0.408 of PERF-147's), preparation and delivery 291.1 s against 468.9, ready in 6.6 s against 22.5, memory 2.079 GiB against 2.171, speed over PERF-147 {1: 0.978, 2: 0.986, 4: 0.997}, logits equal: True"
+  }
+ }
+}

@@ -1,0 +1,219 @@
+{
+ "schema": "mesh-lowbit-only-results-v1",
+ "date": "2026-11-04",
+ "adr": "0097",
+ "kit_revision": "f0ddda4",
+ "topology": "four non-interruptible 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD EPYC 9R14), original BF16 OLMoE, every expert on two owners, ADR 0095 defaults, glibc set, the 4/5 copy with the plain fit and the default plan; six owner blocks (exact; the copy next to the BF16 weights; the copy as the only form; then the reverse order) with 1, 2 and 4 users on nodes 0 to U-1 (8 generations of 32 tokens); nothing scored",
+ "launch": {
+  "minutes_launch_to_cleanup": 41.2,
+  "compute_disks_endpoints_upper_bound_usd": 0.91
+ },
+ "credit_gate": {
+  "remaining_usd": 79.69,
+  "unposted_usd": 25.67,
+  "envelope_usd": 5.67
+ },
+ "cleanup": {
+  "supervisor_record": "verified-deleted",
+  "separate_read": "no instance, volume or stack (DELETE_COMPLETE); temporary role absent"
+ },
+ "adopted": {
+  "behavior": "an expert built with a low-bit setting keeps only its copy by default (commit 2265a48); MESH_LAB_LOWBIT_ONLY=0 / job field lowbit_only=false keeps the BF16 weights next to the copy"
+ },
+ "result": {
+  "rounds": 24,
+  "user_runs": 48,
+  "prediction": {
+   "experts_reported_gb": {
+    "exact": 4.81,
+    "both": 4.81,
+    "only": 2.03
+   },
+   "anon_ready_gb": {
+    "exact": 5.6,
+    "both": 7.6,
+    "only": 3.0
+   },
+   "only_over_exact": 0.54,
+   "only_at_most_0_65_of_exact": "70%",
+   "peak_only_below_exact": "85%",
+   "ready_time": "only within 10% of both (80%)",
+   "s_over_b": "1.00 (0.98 to 1.02)",
+   "b_over_e": {
+    "1": 1.27,
+    "2": 1.35,
+    "4": 1.42
+   },
+   "s_logits_equal_b": "97%",
+   "exact_logits_equal_earlier": "95%"
+  },
+  "owners_by_block": {
+   "exact-1": {
+    "experts_resident_gb": 4.514,
+    "copy_gb": null,
+    "anon_ready_gb": 4.698,
+    "file_ready_gb": 0.013,
+    "current_ready_gb": 4.722,
+    "peak_ready_gb": 4.752,
+    "rss_peak_ready_gb": 4.733,
+    "anon_final_gb": 4.701,
+    "peak_final_gb": 4.752,
+    "seconds_to_first_users_round": 13.9,
+    "cpu_ms_per_owner": 85147
+   },
+   "both-1": {
+    "experts_resident_gb": 4.514,
+    "copy_gb": 1.891,
+    "anon_ready_gb": 6.876,
+    "file_ready_gb": null,
+    "current_ready_gb": 6.891,
+    "peak_ready_gb": 6.917,
+    "rss_peak_ready_gb": 6.907,
+    "anon_final_gb": 6.879,
+    "peak_final_gb": 6.917,
+    "seconds_to_first_users_round": 22.9,
+    "cpu_ms_per_owner": 55133
+   },
+   "only-1": {
+    "experts_resident_gb": 1.891,
+    "copy_gb": 1.891,
+    "anon_ready_gb": 2.169,
+    "file_ready_gb": null,
+    "current_ready_gb": 2.175,
+    "peak_ready_gb": 2.2,
+    "rss_peak_ready_gb": 2.199,
+    "anon_final_gb": 2.172,
+    "peak_final_gb": 2.2,
+    "seconds_to_first_users_round": 23.9,
+    "cpu_ms_per_owner": 54954
+   },
+   "only-2": {
+    "experts_resident_gb": 1.891,
+    "copy_gb": 1.891,
+    "anon_ready_gb": 2.172,
+    "file_ready_gb": null,
+    "current_ready_gb": 2.178,
+    "peak_ready_gb": 2.205,
+    "rss_peak_ready_gb": 2.204,
+    "anon_final_gb": 2.175,
+    "peak_final_gb": 2.205,
+    "seconds_to_first_users_round": 21.1,
+    "cpu_ms_per_owner": 54848
+   },
+   "both-2": {
+    "experts_resident_gb": 4.514,
+    "copy_gb": 1.891,
+    "anon_ready_gb": 6.878,
+    "file_ready_gb": null,
+    "current_ready_gb": 6.893,
+    "peak_ready_gb": 6.921,
+    "rss_peak_ready_gb": 6.911,
+    "anon_final_gb": 6.881,
+    "peak_final_gb": 6.921,
+    "seconds_to_first_users_round": 23.4,
+    "cpu_ms_per_owner": 54566
+   },
+   "exact-2": {
+    "experts_resident_gb": 4.514,
+    "copy_gb": null,
+    "anon_ready_gb": 4.701,
+    "file_ready_gb": null,
+    "current_ready_gb": 4.712,
+    "peak_ready_gb": 4.737,
+    "rss_peak_ready_gb": 4.731,
+    "anon_final_gb": 4.704,
+    "peak_final_gb": 4.737,
+    "seconds_to_first_users_round": 14.2,
+    "cpu_ms_per_owner": 85200
+   }
+  },
+  "anonymous_memory_at_ready_gb": {
+   "exact": 4.7,
+   "both": 6.877,
+   "only": 2.171,
+   "only_over_exact": 0.462,
+   "only_over_both": 0.316
+  },
+  "cgroup_peak_at_ready_gb": {
+   "exact": 4.745,
+   "both": 6.919,
+   "only": 2.203,
+   "only_over_exact": 0.464,
+   "only_over_both": 0.318
+  },
+  "cgroup_current_at_ready_gb": {
+   "exact": 4.717,
+   "both": 6.892,
+   "only": 2.176,
+   "only_over_exact": 0.461,
+   "only_over_both": 0.316
+  },
+  "process_peak_rss_at_ready_gb": {
+   "exact": 4.732,
+   "both": 6.909,
+   "only": 2.202,
+   "only_over_exact": 0.465,
+   "only_over_both": 0.319
+  },
+  "experts_reported_gb": {
+   "exact": 4.514,
+   "both": 4.514,
+   "only": 1.891,
+   "only_over_exact": 0.419,
+   "only_over_both": 0.419
+  },
+  "seconds_to_ready": {
+   "both": 23.1,
+   "only": 22.5,
+   "exact": 14.1
+  },
+  "tokens_per_second": {
+   "E": {
+    "1": 36.94,
+    "2": 24.21,
+    "4": 15.14
+   },
+   "B": {
+    "1": 47.0,
+    "2": 32.66,
+    "4": 21.37
+   },
+   "S": {
+    "1": 47.01,
+    "2": 32.51,
+    "4": 21.39
+   }
+  },
+  "b_over_e": {
+   "1": 1.272,
+   "2": 1.349,
+   "4": 1.411
+  },
+  "s_over_b": {
+   "1": 1.0,
+   "2": 0.995,
+   "4": 1.001
+  },
+  "s_over_e": {
+   "1": 1.273,
+   "2": 1.343,
+   "4": 1.413
+  },
+  "logits": {
+   "exact_runs_equal_to_the_earlier_hashes": {
+    "equal": 16,
+    "of": 16
+   },
+   "copy_one_hash_per_prompt_within_each_arm": true,
+   "only_equals_both": true
+  },
+  "problems": [],
+  "verdict": {
+   "faithful": true,
+   "smaller_than_0_70_of_exact": true,
+   "speed_within_2_percent": true,
+   "the_owner_drops_the_bf16_weights": true,
+   "text": "no problem in the owners or users; anonymous memory at ready: exact 4.7 GB, both 6.877, only 2.171 (0.462 of exact); S over B {1: 1.0, 2: 0.995, 4: 1.001}; logits equal: True"
+  }
+ }
+}

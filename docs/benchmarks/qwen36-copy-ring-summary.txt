@@ -1,0 +1,76 @@
+16 nodes, kernel vnni512, wall 461 s
+nodes disagree: none
+
+== chat: prompt 33 tokens, every way the same tokens: True (2 runs)
+way    tokens stopped     tok/s  read t/s | copied: rounds drafts taken | rounds by drafts read: drafts:rounds/tokens/median ms
+head      127   False      69.9        97 |     0      0     0 (-)     | 1:5/9/33.5 2:2/5/42.9 3:31/113/50.1  resent 48109
+head      127   False      72.2        91 |     0      0     0 (-)     | 1:5/9/33.1 2:2/5/41.6 3:31/113/48.2  resent 52698
+  mean tok/s: head 71.0 (the reference)
+
+== rewrite-a: prompt 836 tokens, every way the same tokens: True (8 runs)
+way    tokens stopped     tok/s  read t/s | copied: rounds drafts taken | rounds by drafts read: drafts:rounds/tokens/median ms
+head      839    True      67.7       230 |     0      0     0 (-)     | 0:2/2/27.7 1:1/2/40.9 2:3/8/47.0 3:211/827/58.0  resent 198919
+c7        839    True      92.8       232 |    94    658   638 (97%)   | 0:2/2/29.1 1:1/2/43.4 2:1/3/44.5 3:29/100/51.4 7:94/732/76.3  resent 104932
+c3        839    True      84.7       231 |   185    555   547 (99%)   | 0:2/2/30.3 1:1/2/39.1 2:1/3/41.9 3:214/832/44.3  resent 154313
+c15       839    True     102.1       231 |    48    720   684 (95%)   | 0:2/2/28.9 1:1/2/45.5 2:1/3/41.0 3:29/100/49.8 15:48/732/135.9  resent 97578
+c15       839    True     102.0       233 |    48    720   684 (95%)   | 0:2/2/26.4 1:1/2/33.7 2:1/3/40.9 3:29/100/49.8 15:48/732/136.4  resent 87029
+c3        839    True      83.1       232 |   185    555   547 (99%)   | 0:2/2/30.0 1:1/2/38.6 2:1/3/45.8 3:214/832/44.8  resent 152968
+c7        839    True     100.9       232 |    94    658   638 (97%)   | 0:2/2/28.5 1:1/2/37.4 2:1/3/41.6 3:29/100/48.7 7:94/732/71.1  resent 111857
+head      839    True      78.9       232 |     0      0     0 (-)     | 0:2/2/28.4 1:1/2/42.8 2:3/8/43.2 3:211/827/49.2  resent 208889
+  mean tok/s: head 73.3 (the reference), c7 96.9 (+32%), c3 83.9 (+15%), c15 102.1 (+39%)
+
+== rewrite-b: prompt 865 tokens, every way the same tokens: True (4 runs)
+way    tokens stopped     tok/s  read t/s | copied: rounds drafts taken | rounds by drafts read: drafts:rounds/tokens/median ms
+head      887    True      75.3       221 |     0      0     0 (-)     | 1:3/5/39.7 2:3/5/43.7 3:225/877/50.2  resent 256687
+c7        887    True      97.9       211 |   100    700   657 (94%)   | 0:2/2/30.3 1:1/2/38.3 3:36/126/47.7 7:100/757/70.9  resent 216924
+c7        887    True      97.2       224 |   100    700   657 (94%)   | 0:2/2/30.0 1:1/2/37.3 3:36/126/48.0 7:100/757/71.2  resent 162678
+head      887    True      77.4       222 |     0      0     0 (-)     | 1:3/5/40.0 2:3/5/43.8 3:225/877/49.6  resent 259482
+  mean tok/s: head 76.3 (the reference), c7 97.6 (+28%)
+
+== edit: prompt 1093 tokens, every way the same tokens: True (4 runs)
+way    tokens stopped     tok/s  read t/s | copied: rounds drafts taken | rounds by drafts read: drafts:rounds/tokens/median ms
+head      408    True      77.6       219 |     0      0     0 (-)     | 1:1/2/40.8 2:1/1/43.5 3:104/405/49.3  resent 149642
+c7        408    True      91.0       219 |    46    322   281 (87%)   | 1:1/2/40.2 3:20/79/50.7 7:46/327/73.6  resent 102361
+c7        408    True      91.2       219 |    46    322   281 (87%)   | 1:1/2/40.5 3:20/79/50.7 7:46/327/72.9  resent 103955
+head      408    True      78.6       221 |     0      0     0 (-)     | 1:1/2/42.1 2:1/1/44.5 3:104/405/48.6  resent 138841
+  mean tok/s: head 78.1 (the reference), c7 91.1 (+17%)
+
+== edit-think: prompt 1091 tokens, every way the same tokens: True (2 runs)
+way    tokens stopped     tok/s  read t/s | copied: rounds drafts taken | rounds by drafts read: drafts:rounds/tokens/median ms
+head      699   False      72.7       221 |     0      0     0 (-)     | 0:2/2/29.3 1:13/22/41.3 2:18/40/43.9 3:170/635/47.6  resent 224453
+c7        699   False      81.6       220 |    57    396   381 (96%)   | 0:4/4/28.3 1:12/22/41.1 2:16/36/43.8 3:61/199/49.6 4:1/5/45.9 7:56/433/71.3  resent 160059
+  mean tok/s: head 72.7 (the reference), c7 81.6 (+12%)
+
+== long: prompt 2469 tokens, every way the same tokens: True (6 runs)
+way    tokens stopped     tok/s  read t/s | copied: rounds drafts taken | rounds by drafts read: drafts:rounds/tokens/median ms
+head      799   False      74.8       213 |     0      0     0 (-)     | 0:2/2/27.3 1:4/6/36.9 2:3/9/44.8 3:204/782/49.8  resent 412652
+c7        799   False      84.4       213 |    93    646   571 (88%)   | 0:4/4/27.5 2:4/11/45.4 3:36/123/51.3 7:92/661/76.3  resent 267858
+c15       799   False      82.3       213 |    51    760   613 (81%)   | 0:4/4/27.5 2:3/8/46.3 3:36/123/51.5 10:1/11/102.5 15:50/653/147.6  resent 246856
+c15       799   False      82.5       215 |    51    760   613 (81%)   | 0:4/4/27.9 2:3/8/46.6 3:36/123/50.6 10:1/11/104.7 15:50/653/147.6  resent 242497
+c7        799   False      85.3       215 |    93    646   571 (88%)   | 0:4/4/27.4 2:4/11/44.2 3:36/123/50.5 7:92/661/75.3  resent 247775
+head      799   False      74.8       215 |     0      0     0 (-)     | 0:2/2/27.0 1:4/6/37.1 2:3/9/44.2 3:204/782/49.6  resent 418311
+  mean tok/s: head 74.8 (the reference), c7 84.9 (+13%), c15 82.4 (+10%)
+
+== explain: prompt 857 tokens, every way the same tokens: True (4 runs)
+way    tokens stopped     tok/s  read t/s | copied: rounds drafts taken | rounds by drafts read: drafts:rounds/tokens/median ms
+head      173    True      53.2       229 |     0      0     0 (-)     | 0:12/12/26.5 1:29/48/34.9 2:19/44/42.0 3:22/69/47.4  resent 102349
+c7        173    True      51.9       234 |     1      7     1 (14%)   | 0:14/14/26.4 1:25/43/35.0 2:19/41/42.2 3:24/73/47.2 7:1/2/78.2  resent 67150
+c7        173    True      52.4       234 |     1      7     1 (14%)   | 0:12/12/26.4 1:29/48/34.8 2:19/42/42.1 3:22/69/47.3 7:1/2/74.0  resent 65751
+head      173    True      53.0       235 |     0      0     0 (-)     | 0:12/12/27.3 1:28/47/35.1 2:19/44/42.4 3:23/70/48.2  resent 63117
+  mean tok/s: head 53.1 (the reference), c7 52.2 (-2%)
+
+== new: prompt 33 tokens, every way the same tokens: True (4 runs)
+way    tokens stopped     tok/s  read t/s | copied: rounds drafts taken | rounds by drafts read: drafts:rounds/tokens/median ms
+head      255   False      73.2        95 |     0      0     0 (-)     | 1:7/13/33.5 2:10/25/40.0 3:61/217/46.0  resent 75944
+c7        255   False      74.9        98 |     1      7     1 (14%)   | 1:6/11/33.5 2:10/25/39.4 3:61/217/44.8 7:1/2/65.2  resent 67628
+c7        255   False      74.0        96 |     1      7     1 (14%)   | 1:6/11/33.2 2:10/25/39.3 3:61/217/45.3 7:1/2/61.5  resent 64574
+head      255   False      74.0        93 |     0      0     0 (-)     | 1:7/13/33.4 2:10/25/39.1 3:61/217/45.2  resent 87538
+  mean tok/s: head 73.6 (the reference), c7 74.5 (+1%)
+
+== commit: prompt 885 tokens, every way the same tokens: True (2 runs)
+way    tokens stopped     tok/s  read t/s | copied: rounds drafts taken | rounds by drafts read: drafts:rounds/tokens/median ms
+head      164    True      58.2       209 |     0      0     0 (-)     | 0:9/9/26.0 1:9/18/34.7 2:6/13/42.2 3:40/124/48.9  resent 327110
+c7        164    True      58.4       226 |     0      0     0 (-)     | 0:9/9/26.5 1:9/18/35.2 2:7/14/42.0 3:39/123/49.3  resent 142480
+  mean tok/s: head 58.2 (the reference), c7 58.4 (+0%)
+
+round choice at the first scenario: [true, true, true]

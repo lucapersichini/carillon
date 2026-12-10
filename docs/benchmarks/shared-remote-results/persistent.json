@@ -1,0 +1,178 @@
+{
+  "worker_failure_checks": [
+    {
+      "scope": "worker disconnected, no local fallback, failed context released",
+      "status": "passed",
+      "wall_ms": 70.17790000000001
+    },
+    {
+      "scope": "worker disconnected, no local fallback, failed context released",
+      "status": "passed",
+      "wall_ms": 2060.1261000000004
+    }
+  ],
+  "sampled_combined_peak_working_set_bytes": 2884902912,
+  "capacity": {
+    "scope": "capacity",
+    "status": "passed"
+  },
+  "abandoned": {
+    "scope": "abandon",
+    "status": "passed"
+  },
+  "server": {
+    "cache": {
+      "hits": 1,
+      "misses": 283,
+      "resident_bytes": 880803840
+    },
+    "dense_admission_bytes": 1494761472,
+    "events": [
+      {
+        "comparison": {
+          "hidden": {
+            "max_abs_error": 3.24249267578125e-05,
+            "values": 2048
+          },
+          "logits": {
+            "absolute_tolerance": 0.0001,
+            "max_abs_error": 5.435943603515625e-05,
+            "original_component_tolerance_violations": 27,
+            "relative_tolerance": 0.0002,
+            "values": 50304
+          }
+        },
+        "expert_execution_ms": 595.05,
+        "next_token_id": 806,
+        "position": 0,
+        "provider_prepare_ms": 2828.5735999999997,
+        "remote_calls": 60,
+        "remote_invocation_ms": 3072.378099999999,
+        "session_ordinal": 2,
+        "wall_ms": 6967.742
+      },
+      {
+        "comparison": {
+          "hidden": {
+            "max_abs_error": 3.24249267578125e-05,
+            "values": 2048
+          },
+          "logits": {
+            "absolute_tolerance": 0.0001,
+            "max_abs_error": 5.435943603515625e-05,
+            "original_component_tolerance_violations": 27,
+            "relative_tolerance": 0.0002,
+            "values": 50304
+          }
+        },
+        "expert_execution_ms": 525.9324000000001,
+        "next_token_id": 806,
+        "position": 0,
+        "provider_prepare_ms": 2515.904699999999,
+        "remote_calls": 60,
+        "remote_invocation_ms": 2717.1368999999986,
+        "session_ordinal": 1,
+        "wall_ms": 6202.717500000001
+      },
+      {
+        "comparison": {
+          "hidden": {
+            "max_abs_error": 1.9073486328125e-06,
+            "values": 2048
+          },
+          "logits": {
+            "absolute_tolerance": 0.0001,
+            "max_abs_error": 2.765655517578125e-05,
+            "original_component_tolerance_violations": 0,
+            "relative_tolerance": 0.0002,
+            "values": 50304
+          }
+        },
+        "expert_execution_ms": 592.3098,
+        "next_token_id": 2181,
+        "position": 1,
+        "provider_prepare_ms": 2726.936700000001,
+        "remote_calls": 55,
+        "remote_invocation_ms": 2484.813100000001,
+        "session_ordinal": 2,
+        "wall_ms": 6268.2088
+      },
+      {
+        "comparison": {
+          "hidden": {
+            "max_abs_error": 1.9073486328125e-06,
+            "values": 2048
+          },
+          "logits": {
+            "absolute_tolerance": 0.0001,
+            "max_abs_error": 2.765655517578125e-05,
+            "original_component_tolerance_violations": 0,
+            "relative_tolerance": 0.0002,
+            "values": 50304
+          }
+        },
+        "expert_execution_ms": 591.4617999999998,
+        "next_token_id": 2181,
+        "position": 1,
+        "provider_prepare_ms": 2749.458800000002,
+        "remote_calls": 55,
+        "remote_invocation_ms": 2499.1412000000037,
+        "session_ordinal": 1,
+        "wall_ms": 6222.0838
+      }
+    ],
+    "expert_transport": "persistent",
+    "failed_steps": 2,
+    "final_kv_bytes": 0,
+    "final_sessions": 0,
+    "model_initialization_ms": 1982.7747,
+    "remote_calls": 232,
+    "schema": "session-service-check-v1",
+    "scope": "fixed two-step CPU model, loopback authenticated sessions; optional separate expert worker",
+    "stats": {
+      "abandoned": 0,
+      "accepted": 26,
+      "busy": 0,
+      "expired": 1,
+      "max_queue_wait_ms": 6967.610900000001,
+      "processed": 23,
+      "rejected": 0,
+      "replayed": 2,
+      "tls_failures": 1
+    }
+  },
+  "probe": {
+    "scope": "probe",
+    "status": "passed"
+  },
+  "clients": [
+    {
+      "cancelled": true,
+      "predictions": 2,
+      "replay_rejected": true,
+      "status": "passed",
+      "wall_ms": 25702.076399999998,
+      "wrong_position_rejected": true
+    },
+    {
+      "cancelled": true,
+      "predictions": 2,
+      "replay_rejected": true,
+      "status": "passed",
+      "wall_ms": 25691.847599999997,
+      "wrong_position_rejected": true
+    }
+  ],
+  "resident_sample_interval_ms": 100,
+  "queue_timing_scope": "after authenticated decode until serial backend dispatch",
+  "idle_wait_ms": 6027.8497,
+  "schema": "authenticated-session-trial-v1",
+  "expert_transport": "persistent",
+  "generation_wall_ms": 25781.3489,
+  "scope": "one Windows host; two authenticated control clients, shared CPU model and optional separate expert process, fixed two-step trace; loopback only",
+  "kernel_preemption": false,
+  "untrusted": {
+    "scope": "untrusted TLS rejected",
+    "status": "passed"
+  }
+}

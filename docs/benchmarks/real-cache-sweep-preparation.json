@@ -1,0 +1,76 @@
+{
+  "schema": "mesh-cache-sweep-preparation-v1",
+  "checks": {
+    "clippy": {
+      "seconds": 13.3636179,
+      "exit_code": 0
+    },
+    "driver-faer": {
+      "seconds": 21.6796973,
+      "exit_code": 0
+    },
+    "driver-no-faer": {
+      "seconds": 22.8334714,
+      "exit_code": 0
+    },
+    "build": {
+      "seconds": 5.7333223,
+      "exit_code": 0
+    },
+    "fmt": {
+      "seconds": 5.1934728,
+      "exit_code": 0
+    },
+    "tests": {
+      "seconds": 238.6156313,
+      "exit_code": 0
+    }
+  },
+  "workspace_tests": 358,
+  "driver_tests_with_faer": 15,
+  "driver_tests_without_faer": 15,
+  "linux": [
+    {
+      "exit_code": 0,
+      "seconds": 29.304767029999994
+    },
+    {
+      "exit_code": 0,
+      "seconds": 48.94683773999998
+    }
+  ],
+  "binary": {
+    "bytes": 13074616,
+    "sha256": "9ee2fc3aec86acb845c6eea5cccea8109abfa0140c477888e6e24de9eebcc2de",
+    "target": "x86_64-unknown-linux-musl",
+    "static_elf": true,
+    "capabilities": {
+      "auto_scope": "experts-only; dense faer; reports selected backend",
+      "backends": [
+        "reference",
+        "matrix",
+        "faer",
+        "auto"
+      ],
+      "default": "reference",
+      "expert_cache_mib": {
+        "default": 420,
+        "local_only": true,
+        "max": 4096,
+        "min": 64
+      },
+      "expert_profiling": true,
+      "kernel_threads": 1,
+      "optimized_dispatch": "local-only",
+      "route_trace": true,
+      "schema": "mesh-cloud-cpu-capabilities-v1"
+    }
+  },
+  "real_model_loaded_on_developer_pc": false,
+  "cache_mib": [
+    420,
+    1536,
+    4096
+  ],
+  "cloud_launched": false
+}

@@ -1,0 +1,213 @@
+{
+  "schema": "mesh-resident-four-process-evidence-v1",
+  "scope": "authored scalar fixtures; no pretrained model and no LAN performance claim",
+  "date": "2026-10-30",
+  "rust": "1.98.1",
+  "faer": "0.24.4",
+  "windows_workspace_all_targets_tests": 497,
+  "windows_clippy_warnings_denied": true,
+  "linux_tests": {
+    "mesh_model_faer": 87,
+    "mesh_model_no_default": 60,
+    "mesh_peer": 112,
+    "resident_example": 6
+  },
+  "python_control_tests": 93,
+  "experiments": [
+    {
+      "os": "Windows",
+      "transport": "persistent",
+      "processes": 4,
+      "comparisons": 24,
+      "backend": "F32(Faer)",
+      "files_removed_before_execution": true,
+      "lane_calls": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "parallel_four_lane_groups": 3,
+      "expert_loads_during_execution": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "evictions": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "os": "Windows",
+      "transport": "quic",
+      "processes": 4,
+      "comparisons": 24,
+      "backend": "F32(Faer)",
+      "files_removed_before_execution": true,
+      "lane_calls": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "parallel_four_lane_groups": 3,
+      "expert_loads_during_execution": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "evictions": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "os": "Linux-WSL",
+      "transport": "persistent",
+      "processes": 4,
+      "comparisons": 24,
+      "backend": "F32(Faer)",
+      "files_removed_before_execution": true,
+      "lane_calls": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "parallel_four_lane_groups": 3,
+      "expert_loads_during_execution": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "evictions": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "os": "Linux-WSL",
+      "transport": "quic",
+      "processes": 4,
+      "comparisons": 24,
+      "backend": "F32(Faer)",
+      "files_removed_before_execution": true,
+      "lane_calls": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "parallel_four_lane_groups": 3,
+      "expert_loads_during_execution": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "evictions": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "failure_checks": [
+    {
+      "os": "Windows",
+      "transport": "persistent",
+      "expected_error": true,
+      "no_local_fallback": true,
+      "wall_ms": 12.8977,
+      "all_owned_files_removed_before_execution": true
+    },
+    {
+      "os": "Windows",
+      "transport": "quic",
+      "expected_error": true,
+      "no_local_fallback": true,
+      "wall_ms": 2138.3163999999997,
+      "all_owned_files_removed_before_execution": true
+    },
+    {
+      "os": "Linux-WSL",
+      "transport": "persistent",
+      "expected_error": true,
+      "no_local_fallback": true,
+      "wall_ms": 29.58802,
+      "all_owned_files_removed_before_execution": true
+    },
+    {
+      "os": "Linux-WSL",
+      "transport": "quic",
+      "expected_error": true,
+      "no_local_fallback": true,
+      "wall_ms": 2120.845003,
+      "all_owned_files_removed_before_execution": true
+    }
+  ],
+  "timing_scope": "build/check/harness wall clocks, not inference speedup",
+  "linux_command_seconds": [
+    {
+      "kind": "cargo",
+      "seconds": 8.698570687000029
+    },
+    {
+      "kind": "cargo",
+      "seconds": 4.082409328999347
+    },
+    {
+      "kind": "cargo",
+      "seconds": 15.3240089109986
+    },
+    {
+      "kind": "cargo",
+      "seconds": 4.154901343999882
+    },
+    {
+      "kind": "cargo",
+      "seconds": 34.85067931999947
+    },
+    {
+      "kind": "cargo",
+      "seconds": 29.852735170001324
+    },
+    {
+      "kind": "authored-process-harness",
+      "seconds": 1.875217225000597
+    }
+  ],
+  "windows_command_seconds": [
+    {
+      "kind": "cargo",
+      "seconds": 0.9477360999881057
+    },
+    {
+      "kind": "cargo",
+      "seconds": 0.7113957000110531
+    },
+    {
+      "kind": "cargo",
+      "seconds": 4.637513499998022
+    },
+    {
+      "kind": "cargo",
+      "seconds": 1.8620833000022685
+    },
+    {
+      "kind": "authored-process-harness",
+      "seconds": 5.277214300003834
+    }
+  ]
+}

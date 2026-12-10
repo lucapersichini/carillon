@@ -1,0 +1,12 @@
+[package]
+name = "mesh-discovery"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+[dependencies]
+libp2p = { version = "=0.57.1", default-features = false, features = ["tokio", "tcp", "noise", "yamux", "kad", "identify", "macros", "ed25519"] }
+futures = "0.3"
+sha2 = "=0.10.9"
+ed25519-dalek = "=3.0.0"
+tokio = { version = "=1.54.1", features = ["rt-multi-thread", "time", "macros"] }

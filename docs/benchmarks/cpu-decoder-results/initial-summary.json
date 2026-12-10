@@ -1,0 +1,145 @@
+{
+  "schema": "synthetic-cpu-decoder-report-v1",
+  "source_base_revision": "123b12825442ea733c151418f7a008ff3e28e44c",
+  "source_dirty_at_run": true,
+  "runtime_source_tree_sha256_lf": "4755129b47a224005f0366b5b1292e2db5fb3f9b72b0285f906d033c17d47281",
+  "started_at_utc": "2026-10-28T07:30:57.952903+00:00",
+  "os": "Windows",
+  "architecture": "AMD64",
+  "metadata": {
+    "rust_version": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "ram_bytes": 34029125632,
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-1355U"
+  },
+  "binary_sha256": "34d7274867a1cef6202d86d568e205c2ac500b5383b0534c4d0d537ae6a0637b",
+  "wall_seconds": 5.448745999994571,
+  "sampled_os_peak_working_set_bytes": 150528000,
+  "sampled_private_commit_bytes": 147447808,
+  "memory_sampling_ms": 100,
+  "memory_scope": "Windows child process, sampled OS lifetime peak working set/private commit; not a hard memory cap",
+  "affinity_enforced": false,
+  "real_model": false,
+  "environment": {
+    "arch": "x86_64",
+    "iterations": 2,
+    "kernel_threads": 1,
+    "kind": "environment",
+    "matrixmultiply": "0.3.10, no threading feature",
+    "optimized_build": true,
+    "os": "windows",
+    "precision": "f32",
+    "request_kv_allocation_in_windows": true,
+    "resident_weights_shared_between_modes": true,
+    "rounds": 6,
+    "router_and_attention_scores": "reference",
+    "schema": "synthetic-cpu-decoder-v1",
+    "weight_initialization_in_timed_windows": false
+  },
+  "cases": [
+    {
+      "case": {
+        "absolute_tolerance": 1e-05,
+        "experts_per_layer": 8,
+        "first_matrix_ms": 2.6706,
+        "first_reference_ms": 2.9387,
+        "hidden": 128,
+        "kind": "case",
+        "label": "small",
+        "layers": 2,
+        "max_abs_error": 6.556510925292969e-07,
+        "new_tokens": 4,
+        "prompt_tokens": 4,
+        "relative_tolerance": 0.0002,
+        "setup_ms": 5.2417,
+        "top_k": 2,
+        "vocabulary": 512,
+        "weight_payload_bytes": 7352832
+      },
+      "latency": {
+        "reference": {
+          "windows": 12,
+          "median_ms": 1.735425,
+          "min_ms": 1.3095500000000002,
+          "max_ms": 2.2365
+        },
+        "matrix": {
+          "windows": 12,
+          "median_ms": 1.761525,
+          "min_ms": 1.387,
+          "max_ms": 2.0732999999999997
+        }
+      },
+      "reference_over_matrix_median_ratio": 0.9851832928854259
+    },
+    {
+      "case": {
+        "absolute_tolerance": 1e-05,
+        "experts_per_layer": 8,
+        "first_matrix_ms": 10.167,
+        "first_reference_ms": 8.2227,
+        "hidden": 256,
+        "kind": "case",
+        "label": "medium",
+        "layers": 2,
+        "max_abs_error": 8.344650268554688e-07,
+        "new_tokens": 4,
+        "prompt_tokens": 4,
+        "relative_tolerance": 0.0002,
+        "setup_ms": 24.6584,
+        "top_k": 2,
+        "vocabulary": 2048,
+        "weight_payload_bytes": 31482880
+      },
+      "latency": {
+        "reference": {
+          "windows": 12,
+          "median_ms": 7.746525,
+          "min_ms": 6.3589,
+          "max_ms": 9.850100000000001
+        },
+        "matrix": {
+          "windows": 12,
+          "median_ms": 10.117674999999998,
+          "min_ms": 8.87145,
+          "max_ms": 13.10895
+        }
+      },
+      "reference_over_matrix_median_ratio": 0.765642798370179
+    },
+    {
+      "case": {
+        "absolute_tolerance": 1e-05,
+        "experts_per_layer": 8,
+        "first_matrix_ms": 44.5542,
+        "first_reference_ms": 43.2593,
+        "hidden": 512,
+        "kind": "case",
+        "label": "large",
+        "layers": 2,
+        "max_abs_error": 1.3113021850585938e-06,
+        "new_tokens": 4,
+        "prompt_tokens": 4,
+        "relative_tolerance": 0.0002,
+        "setup_ms": 80.45009999999999,
+        "top_k": 2,
+        "vocabulary": 8192,
+        "weight_payload_bytes": 142657536
+      },
+      "latency": {
+        "reference": {
+          "windows": 12,
+          "median_ms": 57.829,
+          "min_ms": 39.057,
+          "max_ms": 109.23474999999999
+        },
+        "matrix": {
+          "windows": 12,
+          "median_ms": 72.65882500000001,
+          "min_ms": 42.797799999999995,
+          "max_ms": 117.90979999999999
+        }
+      },
+      "reference_over_matrix_median_ratio": 0.7958978142021976
+    }
+  ]
+}

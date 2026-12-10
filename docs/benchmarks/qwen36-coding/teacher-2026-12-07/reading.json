@@ -1,0 +1,6252 @@
+{
+ "schema": "qwen36-teacher-reading-v1",
+ "rows": [
+  {
+   "name": "default.t22-semver-range",
+   "written": 8192,
+   "loop_start": null,
+   "period": null,
+   "before_loop": {
+    "positions": 8192,
+    "agree": 7874
+   },
+   "lead": {
+    "positions": 200,
+    "agree": 197
+   },
+   "inside_loop": null,
+   "ring_p_inside_loop_median": null,
+   "unlikely_under_1_percent": [],
+   "bands": [
+    {
+     "written_from": 0,
+     "positions": 2048,
+     "agree": 1967
+    },
+    {
+     "written_from": 2048,
+     "positions": 2048,
+     "agree": 1947
+    },
+    {
+     "written_from": 4096,
+     "positions": 2048,
+     "agree": 1964
+    },
+    {
+     "written_from": 6144,
+     "positions": 2048,
+     "agree": 1996
+    }
+   ],
+   "disagreements": [
+    {
+     "at": 53,
+     "ring_p": 0.4343,
+     "original_top": 11396,
+     "original_p": 0.4563
+    },
+    {
+     "at": 72,
+     "ring_p": 0.3795,
+     "original_top": 958,
+     "original_p": 0.6174
+    },
+    {
+     "at": 90,
+     "ring_p": 0.2826,
+     "original_top": 89039,
+     "original_p": 0.6641
+    },
+    {
+     "at": 93,
+     "ring_p": 0.402,
+     "original_top": 13,
+     "original_p": 0.5956
+    },
+    {
+     "at": 102,
+     "ring_p": 0.4046,
+     "original_top": 1847,
+     "original_p": 0.5934
+    },
+    {
+     "at": 117,
+     "ring_p": 0.3968,
+     "original_top": 2243,
+     "original_p": 0.4784
+    },
+    {
+     "at": 162,
+     "ring_p": 0.4616,
+     "original_top": 27653,
+     "original_p": 0.5383
+    },
+    {
+     "at": 167,
+     "ring_p": 0.3964,
+     "original_top": 25,
+     "original_p": 0.5293
+    },
+    {
+     "at": 182,
+     "ring_p": 0.3913,
+     "original_top": 1973,
+     "original_p": 0.6056
+    },
+    {
+     "at": 222,
+     "ring_p": 0.3198,
+     "original_top": 6320,
+     "original_p": 0.5791
+    },
+    {
+     "at": 271,
+     "ring_p": 0.338,
+     "original_top": 42449,
+     "original_p": 0.5989
+    },
+    {
+     "at": 278,
+     "ring_p": 0.3371,
+     "original_top": 13,
+     "original_p": 0.6608
+    },
+    {
+     "at": 297,
+     "ring_p": 0.2834,
+     "original_top": 5972,
+     "original_p": 0.6877
+    },
+    {
+     "at": 320,
+     "ring_p": 0.4813,
+     "original_top": 11248,
+     "original_p": 0.5187
+    },
+    {
+     "at": 360,
+     "ring_p": 0.2134,
+     "original_top": 2790,
+     "original_p": 0.4381
+    },
+    {
+     "at": 362,
+     "ring_p": 0.2355,
+     "original_top": 21621,
+     "original_p": 0.7221
+    },
+    {
+     "at": 365,
+     "ring_p": 0.4297,
+     "original_top": 11870,
+     "original_p": 0.5688
+    },
+    {
+     "at": 373,
+     "ring_p": 0.4288,
+     "original_top": 466,
+     "original_p": 0.5627
+    },
+    {
+     "at": 378,
+     "ring_p": 0.2952,
+     "original_top": 61,
+     "original_p": 0.6488
+    },
+    {
+     "at": 407,
+     "ring_p": 0.2499,
+     "original_top": 39641,
+     "original_p": 0.2837
+    },
+    {
+     "at": 420,
+     "ring_p": 0.0107,
+     "original_top": 8205,
+     "original_p": 0.9798
+    },
+    {
+     "at": 441,
+     "ring_p": 0.4806,
+     "original_top": 257,
+     "original_p": 0.5194
+    },
+    {
+     "at": 452,
+     "ring_p": 0.3044,
+     "original_top": 6082,
+     "original_p": 0.6496
+    },
+    {
+     "at": 484,
+     "ring_p": 0.0796,
+     "original_top": 449,
+     "original_p": 0.464
+    },
+    {
+     "at": 495,
+     "ring_p": 0.4838,
+     "original_top": 63,
+     "original_p": 0.5137
+    },
+    {
+     "at": 525,
+     "ring_p": 0.336,
+     "original_top": 660,
+     "original_p": 0.6534
+    },
+    {
+     "at": 527,
+     "ring_p": 0.1888,
+     "original_top": 318,
+     "original_p": 0.3629
+    },
+    {
+     "at": 556,
+     "ring_p": 0.4737,
+     "original_top": 1732,
+     "original_p": 0.5038
+    },
+    {
+     "at": 584,
+     "ring_p": 0.209,
+     "original_top": 866,
+     "original_p": 0.5414
+    },
+    {
+     "at": 588,
+     "ring_p": 0.1929,
+     "original_top": 15,
+     "original_p": 0.6589
+    },
+    {
+     "at": 601,
+     "ring_p": 0.3441,
+     "original_top": 15,
+     "original_p": 0.6556
+    },
+    {
+     "at": 610,
+     "ring_p": 0.4528,
+     "original_top": 30,
+     "original_p": 0.4816
+    },
+    {
+     "at": 612,
+     "ring_p": 0.2809,
+     "original_top": 660,
+     "original_p": 0.7083
+    },
+    {
+     "at": 620,
+     "ring_p": 0.2923,
+     "original_top": 15,
+     "original_p": 0.7068
+    },
+    {
+     "at": 623,
+     "ring_p": 0.4568,
+     "original_top": 15,
+     "original_p": 0.5183
+    },
+    {
+     "at": 639,
+     "ring_p": 0.3706,
+     "original_top": 7334,
+     "original_p": 0.5377
+    },
+    {
+     "at": 649,
+     "ring_p": 0.4015,
+     "original_top": 27247,
+     "original_p": 0.4073
+    },
+    {
+     "at": 664,
+     "ring_p": 0.204,
+     "original_top": 8972,
+     "original_p": 0.3093
+    },
+    {
+     "at": 700,
+     "ring_p": 0.4723,
+     "original_top": 628,
+     "original_p": 0.5097
+    },
+    {
+     "at": 704,
+     "ring_p": 0.1378,
+     "original_top": 279,
+     "original_p": 0.3386
+    },
+    {
+     "at": 707,
+     "ring_p": 0.1039,
+     "original_top": 276,
+     "original_p": 0.4563
+    },
+    {
+     "at": 754,
+     "ring_p": 0.3409,
+     "original_top": 15,
+     "original_p": 0.4707
+    },
+    {
+     "at": 780,
+     "ring_p": 0.24,
+     "original_top": 1362,
+     "original_p": 0.3311
+    },
+    {
+     "at": 785,
+     "ring_p": 0.3225,
+     "original_top": 748,
+     "original_p": 0.6189
+    },
+    {
+     "at": 787,
+     "ring_p": 0.2132,
+     "original_top": 628,
+     "original_p": 0.2535
+    },
+    {
+     "at": 817,
+     "ring_p": 0.2698,
+     "original_top": 4252,
+     "original_p": 0.3576
+    },
+    {
+     "at": 819,
+     "ring_p": 0.4043,
+     "original_top": 1921,
+     "original_p": 0.4121
+    },
+    {
+     "at": 827,
+     "ring_p": 0.4411,
+     "original_top": 15,
+     "original_p": 0.493
+    },
+    {
+     "at": 851,
+     "ring_p": 0.1467,
+     "original_top": 12,
+     "original_p": 0.8043
+    },
+    {
+     "at": 855,
+     "ring_p": 0.2026,
+     "original_top": 328,
+     "original_p": 0.5468
+    },
+    {
+     "at": 913,
+     "ring_p": 0.2449,
+     "original_top": 62357,
+     "original_p": 0.3933
+    },
+    {
+     "at": 961,
+     "ring_p": 0.282,
+     "original_top": 7762,
+     "original_p": 0.6614
+    },
+    {
+     "at": 1023,
+     "ring_p": 0.4086,
+     "original_top": 13,
+     "original_p": 0.5696
+    },
+    {
+     "at": 1046,
+     "ring_p": 0.3494,
+     "original_top": 63,
+     "original_p": 0.6426
+    },
+    {
+     "at": 1089,
+     "ring_p": 0.412,
+     "original_top": 303,
+     "original_p": 0.5873
+    },
+    {
+     "at": 1104,
+     "ring_p": 0.1448,
+     "original_top": 3092,
+     "original_p": 0.5939
+    },
+    {
+     "at": 1144,
+     "ring_p": 0.2707,
+     "original_top": 471,
+     "original_p": 0.5679
+    },
+    {
+     "at": 1152,
+     "ring_p": 0.3633,
+     "original_top": 539,
+     "original_p": 0.3666
+    },
+    {
+     "at": 1164,
+     "ring_p": 0.1743,
+     "original_top": 35299,
+     "original_p": 0.413
+    },
+    {
+     "at": 1179,
+     "ring_p": 0.499,
+     "original_top": 4807,
+     "original_p": 0.5006
+    },
+    {
+     "at": 1217,
+     "ring_p": 0.3838,
+     "original_top": 466,
+     "original_p": 0.5341
+    },
+    {
+     "at": 1234,
+     "ring_p": 0.3327,
+     "original_top": 42449,
+     "original_p": 0.4756
+    },
+    {
+     "at": 1242,
+     "ring_p": 0.3639,
+     "original_top": 2107,
+     "original_p": 0.6351
+    },
+    {
+     "at": 1274,
+     "ring_p": 0.3946,
+     "original_top": 799,
+     "original_p": 0.5998
+    },
+    {
+     "at": 1306,
+     "ring_p": 0.2158,
+     "original_top": 369,
+     "original_p": 0.4104
+    },
+    {
+     "at": 1384,
+     "ring_p": 0.4552,
+     "original_top": 369,
+     "original_p": 0.5063
+    },
+    {
+     "at": 1460,
+     "ring_p": 0.4276,
+     "original_top": 1332,
+     "original_p": 0.5292
+    },
+    {
+     "at": 1471,
+     "ring_p": 0.2025,
+     "original_top": 63,
+     "original_p": 0.2879
+    },
+    {
+     "at": 1472,
+     "ring_p": 0.0246,
+     "original_top": 2243,
+     "original_p": 0.1593
+    },
+    {
+     "at": 1500,
+     "ring_p": 0.1992,
+     "original_top": 1510,
+     "original_p": 0.4893
+    },
+    {
+     "at": 1604,
+     "ring_p": 0.0764,
+     "original_top": 257,
+     "original_p": 0.9164
+    },
+    {
+     "at": 1735,
+     "ring_p": 0.1296,
+     "original_top": 23424,
+     "original_p": 0.7656
+    },
+    {
+     "at": 1877,
+     "ring_p": 0.3827,
+     "original_top": 567,
+     "original_p": 0.4749
+    },
+    {
+     "at": 1884,
+     "ring_p": 0.1974,
+     "original_top": 1510,
+     "original_p": 0.7066
+    },
+    {
+     "at": 1908,
+     "ring_p": 0.3352,
+     "original_top": 1510,
+     "original_p": 0.4349
+    },
+    {
+     "at": 1951,
+     "ring_p": 0.3839,
+     "original_top": 2518,
+     "original_p": 0.43
+    },
+    {
+     "at": 1952,
+     "ring_p": 0.2295,
+     "original_top": 7463,
+     "original_p": 0.4229
+    },
+    {
+     "at": 1959,
+     "ring_p": 0.3196,
+     "original_top": 63,
+     "original_p": 0.6792
+    },
+    {
+     "at": 1989,
+     "ring_p": 0.3608,
+     "original_top": 257,
+     "original_p": 0.6392
+    },
+    {
+     "at": 2004,
+     "ring_p": 0.2909,
+     "original_top": 11,
+     "original_p": 0.4167
+    },
+    {
+     "at": 2022,
+     "ring_p": 0.1645,
+     "original_top": 25,
+     "original_p": 0.3148
+    },
+    {
+     "at": 2068,
+     "ring_p": 0.364,
+     "original_top": 25,
+     "original_p": 0.5913
+    },
+    {
+     "at": 2071,
+     "ring_p": 0.3459,
+     "original_top": 7077,
+     "original_p": 0.4015
+    },
+    {
+     "at": 2078,
+     "ring_p": 0.2604,
+     "original_top": 21621,
+     "original_p": 0.2822
+    },
+    {
+     "at": 2090,
+     "ring_p": 0.2289,
+     "original_top": 1411,
+     "original_p": 0.355
+    },
+    {
+     "at": 2104,
+     "ring_p": 0.2608,
+     "original_top": 310,
+     "original_p": 0.4361
+    },
+    {
+     "at": 2105,
+     "ring_p": 0.0426,
+     "original_top": 588,
+     "original_p": 0.7331
+    },
+    {
+     "at": 2106,
+     "ring_p": 0.206,
+     "original_top": 16097,
+     "original_p": 0.3234
+    },
+    {
+     "at": 2124,
+     "ring_p": 0.4024,
+     "original_top": 318,
+     "original_p": 0.5968
+    },
+    {
+     "at": 2134,
+     "ring_p": 0.4108,
+     "original_top": 1902,
+     "original_p": 0.5868
+    },
+    {
+     "at": 2136,
+     "ring_p": 0.1327,
+     "original_top": 381,
+     "original_p": 0.2598
+    },
+    {
+     "at": 2140,
+     "ring_p": 0.2609,
+     "original_top": 32645,
+     "original_p": 0.3228
+    },
+    {
+     "at": 2155,
+     "ring_p": 0.4227,
+     "original_top": 47029,
+     "original_p": 0.5658
+    },
+    {
+     "at": 2176,
+     "ring_p": 0.2323,
+     "original_top": 24965,
+     "original_p": 0.427
+    },
+    {
+     "at": 2186,
+     "ring_p": 0.3168,
+     "original_top": 24965,
+     "original_p": 0.6654
+    },
+    {
+     "at": 2320,
+     "ring_p": 0.3944,
+     "original_top": 32717,
+     "original_p": 0.495
+    },
+    {
+     "at": 2382,
+     "ring_p": 0.2455,
+     "original_top": 321,
+     "original_p": 0.2953
+    },
+    {
+     "at": 2398,
+     "ring_p": 0.192,
+     "original_top": 19470,
+     "original_p": 0.3868
+    },
+    {
+     "at": 2408,
+     "ring_p": 0.3191,
+     "original_top": 1179,
+     "original_p": 0.6497
+    },
+    {
+     "at": 2410,
+     "ring_p": 0.2653,
+     "original_top": 1902,
+     "original_p": 0.7312
+    },
+    {
+     "at": 2413,
+     "ring_p": 0.1879,
+     "original_top": 4886,
+     "original_p": 0.3651
+    },
+    {
+     "at": 2440,
+     "ring_p": 0.2748,
+     "original_top": 9264,
+     "original_p": 0.3072
+    },
+    {
+     "at": 2470,
+     "ring_p": 0.1331,
+     "original_top": 38540,
+     "original_p": 0.3486
+    },
+    {
+     "at": 2481,
+     "ring_p": 0.409,
+     "original_top": 681,
+     "original_p": 0.4274
+    },
+    {
+     "at": 2491,
+     "ring_p": 0.3536,
+     "original_top": 63,
+     "original_p": 0.6463
+    },
+    {
+     "at": 2559,
+     "ring_p": 0.4651,
+     "original_top": 328,
+     "original_p": 0.5273
+    },
+    {
+     "at": 2576,
+     "ring_p": 0.3982,
+     "original_top": 9628,
+     "original_p": 0.5025
+    },
+    {
+     "at": 2581,
+     "ring_p": 0.392,
+     "original_top": 27653,
+     "original_p": 0.6067
+    },
+    {
+     "at": 2594,
+     "ring_p": 0.1341,
+     "original_top": 303,
+     "original_p": 0.7174
+    },
+    {
+     "at": 2596,
+     "ring_p": 0.298,
+     "original_top": 303,
+     "original_p": 0.4836
+    },
+    {
+     "at": 2597,
+     "ring_p": 0.2586,
+     "original_top": 6681,
+     "original_p": 0.4808
+    },
+    {
+     "at": 2609,
+     "ring_p": 0.3225,
+     "original_top": 3254,
+     "original_p": 0.6407
+    },
+    {
+     "at": 2634,
+     "ring_p": 0.2007,
+     "original_top": 4581,
+     "original_p": 0.3253
+    },
+    {
+     "at": 2661,
+     "ring_p": 0.2129,
+     "original_top": 10813,
+     "original_p": 0.2363
+    },
+    {
+     "at": 2691,
+     "ring_p": 0.1406,
+     "original_top": 53,
+     "original_p": 0.5104
+    },
+    {
+     "at": 2695,
+     "ring_p": 0.436,
+     "original_top": 2243,
+     "original_p": 0.539
+    },
+    {
+     "at": 2782,
+     "ring_p": 0.3765,
+     "original_top": 3655,
+     "original_p": 0.5095
+    },
+    {
+     "at": 2786,
+     "ring_p": 0.4347,
+     "original_top": 21106,
+     "original_p": 0.4645
+    },
+    {
+     "at": 2820,
+     "ring_p": 0.2602,
+     "original_top": 1066,
+     "original_p": 0.2702
+    },
+    {
+     "at": 2848,
+     "ring_p": 0.112,
+     "original_top": 413,
+     "original_p": 0.318
+    },
+    {
+     "at": 2882,
+     "ring_p": 0.4596,
+     "original_top": 16,
+     "original_p": 0.5216
+    },
+    {
+     "at": 2892,
+     "ring_p": 0.1675,
+     "original_top": 353,
+     "original_p": 0.5171
+    },
+    {
+     "at": 2916,
+     "ring_p": 0.3709,
+     "original_top": 421,
+     "original_p": 0.5958
+    },
+    {
+     "at": 2917,
+     "ring_p": 0.1984,
+     "original_top": 447,
+     "original_p": 0.4326
+    },
+    {
+     "at": 2944,
+     "ring_p": 0.203,
+     "original_top": 482,
+     "original_p": 0.2146
+    },
+    {
+     "at": 2946,
+     "ring_p": 0.3948,
+     "original_top": 1902,
+     "original_p": 0.5961
+    },
+    {
+     "at": 2973,
+     "ring_p": 0.2423,
+     "original_top": 4523,
+     "original_p": 0.4513
+    },
+    {
+     "at": 2996,
+     "ring_p": 0.3575,
+     "original_top": 5497,
+     "original_p": 0.4046
+    },
+    {
+     "at": 2998,
+     "ring_p": 0.3161,
+     "original_top": 53,
+     "original_p": 0.5504
+    },
+    {
+     "at": 3038,
+     "ring_p": 0.4321,
+     "original_top": 9628,
+     "original_p": 0.518
+    },
+    {
+     "at": 3101,
+     "ring_p": 0.3365,
+     "original_top": 31184,
+     "original_p": 0.5481
+    },
+    {
+     "at": 3124,
+     "ring_p": 0.4728,
+     "original_top": 424,
+     "original_p": 0.5051
+    },
+    {
+     "at": 3133,
+     "ring_p": 0.418,
+     "original_top": 6558,
+     "original_p": 0.5819
+    },
+    {
+     "at": 3135,
+     "ring_p": 0.4284,
+     "original_top": 1042,
+     "original_p": 0.5343
+    },
+    {
+     "at": 3151,
+     "ring_p": 0.3146,
+     "original_top": 353,
+     "original_p": 0.5423
+    },
+    {
+     "at": 3167,
+     "ring_p": 0.3588,
+     "original_top": 16,
+     "original_p": 0.5081
+    },
+    {
+     "at": 3203,
+     "ring_p": 0.1435,
+     "original_top": 364,
+     "original_p": 0.446
+    },
+    {
+     "at": 3214,
+     "ring_p": 0.2009,
+     "original_top": 1690,
+     "original_p": 0.2991
+    },
+    {
+     "at": 3222,
+     "ring_p": 0.3587,
+     "original_top": 1926,
+     "original_p": 0.4861
+    },
+    {
+     "at": 3247,
+     "ring_p": 0.3846,
+     "original_top": 1368,
+     "original_p": 0.6121
+    },
+    {
+     "at": 3283,
+     "ring_p": 0.4885,
+     "original_top": 1368,
+     "original_p": 0.5083
+    },
+    {
+     "at": 3310,
+     "ring_p": 0.2805,
+     "original_top": 53,
+     "original_p": 0.2882
+    },
+    {
+     "at": 3314,
+     "ring_p": 0.3508,
+     "original_top": 1510,
+     "original_p": 0.367
+    },
+    {
+     "at": 3322,
+     "ring_p": 0.2551,
+     "original_top": 353,
+     "original_p": 0.3896
+    },
+    {
+     "at": 3338,
+     "ring_p": 0.3659,
+     "original_top": 3480,
+     "original_p": 0.6329
+    },
+    {
+     "at": 3378,
+     "ring_p": 0.337,
+     "original_top": 7561,
+     "original_p": 0.4319
+    },
+    {
+     "at": 3382,
+     "ring_p": 0.1414,
+     "original_top": 4109,
+     "original_p": 0.1909
+    },
+    {
+     "at": 3390,
+     "ring_p": 0.3591,
+     "original_top": 9628,
+     "original_p": 0.6325
+    },
+    {
+     "at": 3391,
+     "ring_p": 0.2822,
+     "original_top": 27653,
+     "original_p": 0.6723
+    },
+    {
+     "at": 3399,
+     "ring_p": 0.3976,
+     "original_top": 62244,
+     "original_p": 0.5099
+    },
+    {
+     "at": 3412,
+     "ring_p": 0.0399,
+     "original_top": 1368,
+     "original_p": 0.4311
+    },
+    {
+     "at": 3421,
+     "ring_p": 0.345,
+     "original_top": 629,
+     "original_p": 0.3576
+    },
+    {
+     "at": 3441,
+     "ring_p": 0.1795,
+     "original_top": 27718,
+     "original_p": 0.794
+    },
+    {
+     "at": 3449,
+     "ring_p": 0.3336,
+     "original_top": 14347,
+     "original_p": 0.5288
+    },
+    {
+     "at": 3461,
+     "ring_p": 0.3255,
+     "original_top": 18236,
+     "original_p": 0.6508
+    },
+    {
+     "at": 3462,
+     "ring_p": 0.3626,
+     "original_top": 424,
+     "original_p": 0.4
+    },
+    {
+     "at": 3468,
+     "ring_p": 0.3056,
+     "original_top": 31886,
+     "original_p": 0.6502
+    },
+    {
+     "at": 3491,
+     "ring_p": 0.3568,
+     "original_top": 1368,
+     "original_p": 0.5861
+    },
+    {
+     "at": 3492,
+     "ring_p": 0.3372,
+     "original_top": 310,
+     "original_p": 0.3683
+    },
+    {
+     "at": 3513,
+     "ring_p": 0.3593,
+     "original_top": 4563,
+     "original_p": 0.5865
+    },
+    {
+     "at": 3597,
+     "ring_p": 0.2761,
+     "original_top": 1926,
+     "original_p": 0.5251
+    },
+    {
+     "at": 3612,
+     "ring_p": 0.4399,
+     "original_top": 1411,
+     "original_p": 0.5114
+    },
+    {
+     "at": 3666,
+     "ring_p": 0.2139,
+     "original_top": 1510,
+     "original_p": 0.43
+    },
+    {
+     "at": 3684,
+     "ring_p": 0.3616,
+     "original_top": 1510,
+     "original_p": 0.4619
+    },
+    {
+     "at": 3704,
+     "ring_p": 0.1676,
+     "original_top": 6558,
+     "original_p": 0.4251
+    },
+    {
+     "at": 3730,
+     "ring_p": 0.2656,
+     "original_top": 1076,
+     "original_p": 0.4374
+    },
+    {
+     "at": 3731,
+     "ring_p": 0.4227,
+     "original_top": 57106,
+     "original_p": 0.5748
+    },
+    {
+     "at": 3803,
+     "ring_p": 0.3773,
+     "original_top": 424,
+     "original_p": 0.3942
+    },
+    {
+     "at": 3826,
+     "ring_p": 0.2592,
+     "original_top": 8060,
+     "original_p": 0.338
+    },
+    {
+     "at": 3853,
+     "ring_p": 0.1594,
+     "original_top": 279,
+     "original_p": 0.327
+    },
+    {
+     "at": 3914,
+     "ring_p": 0.2917,
+     "original_top": 1212,
+     "original_p": 0.4746
+    },
+    {
+     "at": 3927,
+     "ring_p": 0.1781,
+     "original_top": 1973,
+     "original_p": 0.3461
+    },
+    {
+     "at": 3971,
+     "ring_p": 0.3271,
+     "original_top": 271,
+     "original_p": 0.6577
+    },
+    {
+     "at": 3989,
+     "ring_p": 0.3913,
+     "original_top": 14347,
+     "original_p": 0.5851
+    },
+    {
+     "at": 4018,
+     "ring_p": 0.3542,
+     "original_top": 25,
+     "original_p": 0.5966
+    },
+    {
+     "at": 4023,
+     "ring_p": 0.1112,
+     "original_top": 1368,
+     "original_p": 0.395
+    },
+    {
+     "at": 4024,
+     "ring_p": 0.3881,
+     "original_top": 1144,
+     "original_p": 0.4146
+    },
+    {
+     "at": 4026,
+     "ring_p": 0.1109,
+     "original_top": 328,
+     "original_p": 0.2534
+    },
+    {
+     "at": 4029,
+     "ring_p": 0.3849,
+     "original_top": 5081,
+     "original_p": 0.5108
+    },
+    {
+     "at": 4049,
+     "ring_p": 0.4396,
+     "original_top": 1368,
+     "original_p": 0.4597
+    },
+    {
+     "at": 4076,
+     "ring_p": 0.4463,
+     "original_top": 1368,
+     "original_p": 0.5535
+    },
+    {
+     "at": 4080,
+     "ring_p": 0.3066,
+     "original_top": 866,
+     "original_p": 0.6635
+    },
+    {
+     "at": 4105,
+     "ring_p": 0.3791,
+     "original_top": 13064,
+     "original_p": 0.3997
+    },
+    {
+     "at": 4115,
+     "ring_p": 0.1893,
+     "original_top": 328,
+     "original_p": 0.7606
+    },
+    {
+     "at": 4150,
+     "ring_p": 0.4271,
+     "original_top": 4563,
+     "original_p": 0.5037
+    },
+    {
+     "at": 4157,
+     "ring_p": 0.3228,
+     "original_top": 506,
+     "original_p": 0.4248
+    },
+    {
+     "at": 4175,
+     "ring_p": 0.1992,
+     "original_top": 1066,
+     "original_p": 0.6455
+    },
+    {
+     "at": 4188,
+     "ring_p": 0.2933,
+     "original_top": 4563,
+     "original_p": 0.2995
+    },
+    {
+     "at": 4202,
+     "ring_p": 0.4033,
+     "original_top": 13,
+     "original_p": 0.5684
+    },
+    {
+     "at": 4226,
+     "ring_p": 0.2804,
+     "original_top": 4563,
+     "original_p": 0.5064
+    },
+    {
+     "at": 4236,
+     "ring_p": 0.397,
+     "original_top": 524,
+     "original_p": 0.399
+    },
+    {
+     "at": 4237,
+     "ring_p": 0.2248,
+     "original_top": 10206,
+     "original_p": 0.5395
+    },
+    {
+     "at": 4252,
+     "ring_p": 0.3749,
+     "original_top": 4220,
+     "original_p": 0.5713
+    },
+    {
+     "at": 4254,
+     "ring_p": 0.1567,
+     "original_top": 886,
+     "original_p": 0.6457
+    },
+    {
+     "at": 4294,
+     "ring_p": 0.2218,
+     "original_top": 886,
+     "original_p": 0.3251
+    },
+    {
+     "at": 4296,
+     "ring_p": 0.3733,
+     "original_top": 4147,
+     "original_p": 0.4788
+    },
+    {
+     "at": 4310,
+     "ring_p": 0.4808,
+     "original_top": 6507,
+     "original_p": 0.5122
+    },
+    {
+     "at": 4324,
+     "ring_p": 0.2431,
+     "original_top": 13,
+     "original_p": 0.4524
+    },
+    {
+     "at": 4347,
+     "ring_p": 0.2126,
+     "original_top": 1179,
+     "original_p": 0.3612
+    },
+    {
+     "at": 4350,
+     "ring_p": 0.4287,
+     "original_top": 13,
+     "original_p": 0.535
+    },
+    {
+     "at": 4357,
+     "ring_p": 0.1873,
+     "original_top": 279,
+     "original_p": 0.336
+    },
+    {
+     "at": 4522,
+     "ring_p": 0.3497,
+     "original_top": 25,
+     "original_p": 0.4988
+    },
+    {
+     "at": 4530,
+     "ring_p": 0.3868,
+     "original_top": 1987,
+     "original_p": 0.4961
+    },
+    {
+     "at": 4535,
+     "ring_p": 0.1232,
+     "original_top": 567,
+     "original_p": 0.2223
+    },
+    {
+     "at": 4537,
+     "ring_p": 0.1557,
+     "original_top": 6507,
+     "original_p": 0.7029
+    },
+    {
+     "at": 4588,
+     "ring_p": 0.3636,
+     "original_top": 27653,
+     "original_p": 0.386
+    },
+    {
+     "at": 4629,
+     "ring_p": 0.1837,
+     "original_top": 561,
+     "original_p": 0.3939
+    },
+    {
+     "at": 4632,
+     "ring_p": 0.492,
+     "original_top": 2243,
+     "original_p": 0.5078
+    },
+    {
+     "at": 4634,
+     "ring_p": 0.4452,
+     "original_top": 1368,
+     "original_p": 0.5543
+    },
+    {
+     "at": 4643,
+     "ring_p": 0.1811,
+     "original_top": 471,
+     "original_p": 0.8189
+    },
+    {
+     "at": 4676,
+     "ring_p": 0.4467,
+     "original_top": 7584,
+     "original_p": 0.5423
+    },
+    {
+     "at": 4678,
+     "ring_p": 0.2664,
+     "original_top": 1243,
+     "original_p": 0.7261
+    },
+    {
+     "at": 4689,
+     "ring_p": 0.3334,
+     "original_top": 50291,
+     "original_p": 0.3413
+    },
+    {
+     "at": 4726,
+     "ring_p": 0.1095,
+     "original_top": 413,
+     "original_p": 0.7001
+    },
+    {
+     "at": 4761,
+     "ring_p": 0.2533,
+     "original_top": 2984,
+     "original_p": 0.5084
+    },
+    {
+     "at": 4862,
+     "ring_p": 0.0214,
+     "original_top": 460,
+     "original_p": 0.8448
+    },
+    {
+     "at": 4910,
+     "ring_p": 0.2158,
+     "original_top": 3753,
+     "original_p": 0.3306
+    },
+    {
+     "at": 4926,
+     "ring_p": 0.4597,
+     "original_top": 359,
+     "original_p": 0.5231
+    },
+    {
+     "at": 5010,
+     "ring_p": 0.3024,
+     "original_top": 74988,
+     "original_p": 0.3437
+    },
+    {
+     "at": 5011,
+     "ring_p": 0.3812,
+     "original_top": 74988,
+     "original_p": 0.4465
+    },
+    {
+     "at": 5029,
+     "ring_p": 0.3247,
+     "original_top": 14344,
+     "original_p": 0.6257
+    },
+    {
+     "at": 5040,
+     "ring_p": 0.366,
+     "original_top": 44,
+     "original_p": 0.4366
+    },
+    {
+     "at": 5045,
+     "ring_p": 0.3694,
+     "original_top": 8,
+     "original_p": 0.6238
+    },
+    {
+     "at": 5153,
+     "ring_p": 0.2752,
+     "original_top": 1510,
+     "original_p": 0.286
+    },
+    {
+     "at": 5177,
+     "ring_p": 0.4986,
+     "original_top": 1926,
+     "original_p": 0.5011
+    },
+    {
+     "at": 5237,
+     "ring_p": 0.4951,
+     "original_top": 257,
+     "original_p": 0.5049
+    },
+    {
+     "at": 5317,
+     "ring_p": 0.3186,
+     "original_top": 413,
+     "original_p": 0.3429
+    },
+    {
+     "at": 5347,
+     "ring_p": 0.1657,
+     "original_top": 874,
+     "original_p": 0.5029
+    },
+    {
+     "at": 5360,
+     "ring_p": 0.2836,
+     "original_top": 1921,
+     "original_p": 0.584
+    },
+    {
+     "at": 5361,
+     "ring_p": 0.3173,
+     "original_top": 567,
+     "original_p": 0.6669
+    },
+    {
+     "at": 5384,
+     "ring_p": 0.3115,
+     "original_top": 1510,
+     "original_p": 0.6381
+    },
+    {
+     "at": 5401,
+     "ring_p": 0.167,
+     "original_top": 6762,
+     "original_p": 0.2716
+    },
+    {
+     "at": 5421,
+     "ring_p": 0.2377,
+     "original_top": 1066,
+     "original_p": 0.483
+    },
+    {
+     "at": 5441,
+     "ring_p": 0.3671,
+     "original_top": 1510,
+     "original_p": 0.5523
+    },
+    {
+     "at": 5515,
+     "ring_p": 0.4395,
+     "original_top": 63,
+     "original_p": 0.5605
+    },
+    {
+     "at": 5526,
+     "ring_p": 0.2516,
+     "original_top": 13,
+     "original_p": 0.7204
+    },
+    {
+     "at": 5556,
+     "ring_p": 0.312,
+     "original_top": 9628,
+     "original_p": 0.4001
+    },
+    {
+     "at": 5604,
+     "ring_p": 0.2828,
+     "original_top": 369,
+     "original_p": 0.5147
+    },
+    {
+     "at": 5607,
+     "ring_p": 0.0793,
+     "original_top": 1483,
+     "original_p": 0.6398
+    },
+    {
+     "at": 5667,
+     "ring_p": 0.2848,
+     "original_top": 318,
+     "original_p": 0.4782
+    },
+    {
+     "at": 5688,
+     "ring_p": 0.3605,
+     "original_top": 1987,
+     "original_p": 0.4997
+    },
+    {
+     "at": 5709,
+     "ring_p": 0.1718,
+     "original_top": 413,
+     "original_p": 0.1965
+    },
+    {
+     "at": 5710,
+     "ring_p": 0.4106,
+     "original_top": 32114,
+     "original_p": 0.5048
+    },
+    {
+     "at": 5713,
+     "ring_p": 0.281,
+     "original_top": 6060,
+     "original_p": 0.4344
+    },
+    {
+     "at": 5737,
+     "ring_p": 0.3329,
+     "original_top": 4570,
+     "original_p": 0.6503
+    },
+    {
+     "at": 5751,
+     "ring_p": 0.1522,
+     "original_top": 498,
+     "original_p": 0.346
+    },
+    {
+     "at": 5775,
+     "ring_p": 0.4122,
+     "original_top": 32645,
+     "original_p": 0.5801
+    },
+    {
+     "at": 5778,
+     "ring_p": 0.0988,
+     "original_top": 1510,
+     "original_p": 0.3987
+    },
+    {
+     "at": 5780,
+     "ring_p": 0.2047,
+     "original_top": 5956,
+     "original_p": 0.6089
+    },
+    {
+     "at": 5782,
+     "ring_p": 0.3546,
+     "original_top": 11,
+     "original_p": 0.5529
+    },
+    {
+     "at": 5783,
+     "ring_p": 0.2435,
+     "original_top": 378,
+     "original_p": 0.4122
+    },
+    {
+     "at": 5784,
+     "ring_p": 0.3419,
+     "original_top": 62532,
+     "original_p": 0.372
+    },
+    {
+     "at": 5791,
+     "ring_p": 0.3555,
+     "original_top": 15,
+     "original_p": 0.5722
+    },
+    {
+     "at": 5793,
+     "ring_p": 0.1693,
+     "original_top": 1987,
+     "original_p": 0.4854
+    },
+    {
+     "at": 5800,
+     "ring_p": 0.1007,
+     "original_top": 1423,
+     "original_p": 0.2499
+    },
+    {
+     "at": 5837,
+     "ring_p": 0.3181,
+     "original_top": 478,
+     "original_p": 0.5182
+    },
+    {
+     "at": 5845,
+     "ring_p": 0.3935,
+     "original_top": 13,
+     "original_p": 0.5872
+    },
+    {
+     "at": 5894,
+     "ring_p": 0.3676,
+     "original_top": 279,
+     "original_p": 0.379
+    },
+    {
+     "at": 5913,
+     "ring_p": 0.3759,
+     "original_top": 198,
+     "original_p": 0.3887
+    },
+    {
+     "at": 5988,
+     "ring_p": 0.1794,
+     "original_top": 6907,
+     "original_p": 0.3426
+    },
+    {
+     "at": 5992,
+     "ring_p": 0.3336,
+     "original_top": 25,
+     "original_p": 0.3577
+    },
+    {
+     "at": 6001,
+     "ring_p": 0.2161,
+     "original_top": 28049,
+     "original_p": 0.331
+    },
+    {
+     "at": 6026,
+     "ring_p": 0.1539,
+     "original_top": 1926,
+     "original_p": 0.3548
+    },
+    {
+     "at": 6074,
+     "ring_p": 0.21,
+     "original_top": 25,
+     "original_p": 0.3972
+    },
+    {
+     "at": 6116,
+     "ring_p": 0.2386,
+     "original_top": 1510,
+     "original_p": 0.386
+    },
+    {
+     "at": 6132,
+     "ring_p": 0.3363,
+     "original_top": 6608,
+     "original_p": 0.4978
+    },
+    {
+     "at": 6182,
+     "ring_p": 0.2238,
+     "original_top": 6558,
+     "original_p": 0.4369
+    },
+    {
+     "at": 6184,
+     "ring_p": 0.2372,
+     "original_top": 1510,
+     "original_p": 0.43
+    },
+    {
+     "at": 6191,
+     "ring_p": 0.3292,
+     "original_top": 1990,
+     "original_p": 0.6389
+    },
+    {
+     "at": 6192,
+     "ring_p": 0.2395,
+     "original_top": 16,
+     "original_p": 0.4293
+    },
+    {
+     "at": 6278,
+     "ring_p": 0.4781,
+     "original_top": 369,
+     "original_p": 0.4971
+    },
+    {
+     "at": 6304,
+     "ring_p": 0.4936,
+     "original_top": 27653,
+     "original_p": 0.5063
+    },
+    {
+     "at": 6325,
+     "ring_p": 0.2175,
+     "original_top": 26644,
+     "original_p": 0.4972
+    },
+    {
+     "at": 6329,
+     "ring_p": 0.4162,
+     "original_top": 5306,
+     "original_p": 0.5337
+    },
+    {
+     "at": 6337,
+     "ring_p": 0.3512,
+     "original_top": 2574,
+     "original_p": 0.4219
+    },
+    {
+     "at": 6339,
+     "ring_p": 0.2979,
+     "original_top": 561,
+     "original_p": 0.3694
+    },
+    {
+     "at": 6350,
+     "ring_p": 0.4,
+     "original_top": 1926,
+     "original_p": 0.5877
+    },
+    {
+     "at": 6356,
+     "ring_p": 0.3112,
+     "original_top": 8274,
+     "original_p": 0.4146
+    },
+    {
+     "at": 6384,
+     "ring_p": 0.3169,
+     "original_top": 1779,
+     "original_p": 0.484
+    },
+    {
+     "at": 6386,
+     "ring_p": 0.1788,
+     "original_top": 3648,
+     "original_p": 0.3792
+    },
+    {
+     "at": 6415,
+     "ring_p": 0.073,
+     "original_top": 18376,
+     "original_p": 0.8292
+    },
+    {
+     "at": 6453,
+     "ring_p": 0.1729,
+     "original_top": 310,
+     "original_p": 0.7116
+    },
+    {
+     "at": 6507,
+     "ring_p": 0.4813,
+     "original_top": 256,
+     "original_p": 0.5184
+    },
+    {
+     "at": 6524,
+     "ring_p": 0.3005,
+     "original_top": 460,
+     "original_p": 0.4941
+    },
+    {
+     "at": 6532,
+     "ring_p": 0.1247,
+     "original_top": 364,
+     "original_p": 0.3416
+    },
+    {
+     "at": 6786,
+     "ring_p": 0.1886,
+     "original_top": 2264,
+     "original_p": 0.2131
+    },
+    {
+     "at": 6822,
+     "ring_p": 0.2552,
+     "original_top": 64,
+     "original_p": 0.4638
+    },
+    {
+     "at": 6847,
+     "ring_p": 0.3206,
+     "original_top": 15,
+     "original_p": 0.5239
+    },
+    {
+     "at": 6879,
+     "ring_p": 0.3475,
+     "original_top": 6321,
+     "original_p": 0.6414
+    },
+    {
+     "at": 6895,
+     "ring_p": 0.2694,
+     "original_top": 328,
+     "original_p": 0.4375
+    },
+    {
+     "at": 6899,
+     "ring_p": 0.1918,
+     "original_top": 6082,
+     "original_p": 0.7035
+    },
+    {
+     "at": 6951,
+     "ring_p": 0.2366,
+     "original_top": 8941,
+     "original_p": 0.4873
+    },
+    {
+     "at": 6990,
+     "ring_p": 0.2462,
+     "original_top": 5790,
+     "original_p": 0.2818
+    },
+    {
+     "at": 6994,
+     "ring_p": 0.2656,
+     "original_top": 5981,
+     "original_p": 0.488
+    },
+    {
+     "at": 7057,
+     "ring_p": 0.4689,
+     "original_top": 7,
+     "original_p": 0.531
+    },
+    {
+     "at": 7142,
+     "ring_p": 0.2617,
+     "original_top": 653,
+     "original_p": 0.3645
+    },
+    {
+     "at": 7217,
+     "ring_p": 0.3365,
+     "original_top": 47532,
+     "original_p": 0.3764
+    },
+    {
+     "at": 7316,
+     "ring_p": 0.3864,
+     "original_top": 198,
+     "original_p": 0.4391
+    },
+    {
+     "at": 7319,
+     "ring_p": 0.3655,
+     "original_top": 13,
+     "original_p": 0.5695
+    },
+    {
+     "at": 7440,
+     "ring_p": 0.2708,
+     "original_top": 850,
+     "original_p": 0.4642
+    },
+    {
+     "at": 7453,
+     "ring_p": 0.041,
+     "original_top": 1754,
+     "original_p": 0.1673
+    },
+    {
+     "at": 7455,
+     "ring_p": 0.2303,
+     "original_top": 303,
+     "original_p": 0.5418
+    },
+    {
+     "at": 7457,
+     "ring_p": 0.2404,
+     "original_top": 1049,
+     "original_p": 0.2876
+    },
+    {
+     "at": 7555,
+     "ring_p": 0.2495,
+     "original_top": 63,
+     "original_p": 0.722
+    },
+    {
+     "at": 7560,
+     "ring_p": 0.2346,
+     "original_top": 8972,
+     "original_p": 0.4281
+    },
+    {
+     "at": 7661,
+     "ring_p": 0.1919,
+     "original_top": 1049,
+     "original_p": 0.5197
+    },
+    {
+     "at": 7689,
+     "ring_p": 0.3163,
+     "original_top": 38425,
+     "original_p": 0.6813
+    },
+    {
+     "at": 7705,
+     "ring_p": 0.2065,
+     "original_top": 4673,
+     "original_p": 0.7924
+    },
+    {
+     "at": 7738,
+     "ring_p": 0.1494,
+     "original_top": 829,
+     "original_p": 0.6046
+    },
+    {
+     "at": 7760,
+     "ring_p": 0.3921,
+     "original_top": 2958,
+     "original_p": 0.5113
+    },
+    {
+     "at": 7792,
+     "ring_p": 0.4801,
+     "original_top": 260,
+     "original_p": 0.5196
+    },
+    {
+     "at": 7817,
+     "ring_p": 0.3824,
+     "original_top": 2168,
+     "original_p": 0.5505
+    },
+    {
+     "at": 7858,
+     "ring_p": 0.3037,
+     "original_top": 1017,
+     "original_p": 0.4447
+    },
+    {
+     "at": 7881,
+     "ring_p": 0.1785,
+     "original_top": 27653,
+     "original_p": 0.7571
+    },
+    {
+     "at": 7903,
+     "ring_p": 0.3603,
+     "original_top": 5121,
+     "original_p": 0.4905
+    },
+    {
+     "at": 8003,
+     "ring_p": 0.2041,
+     "original_top": 6885,
+     "original_p": 0.4817
+    },
+    {
+     "at": 8076,
+     "ring_p": 0.3412,
+     "original_top": 13741,
+     "original_p": 0.6324
+    },
+    {
+     "at": 8118,
+     "ring_p": 0.1117,
+     "original_top": 264,
+     "original_p": 0.3313
+    }
+   ],
+   "engine_health": "no sign of a fault at long positions",
+   "loop_reading": "no periodic tail found"
+  },
+  {
+   "name": "default.t35-lru-cache",
+   "written": 8192,
+   "loop_start": 4376,
+   "period": 73,
+   "before_loop": {
+    "positions": 4376,
+    "agree": 4204
+   },
+   "lead": {
+    "positions": 200,
+    "agree": 197
+   },
+   "inside_loop": {
+    "positions": 3816,
+    "agree": 3816
+   },
+   "ring_p_inside_loop_median": 1.0,
+   "unlikely_under_1_percent": [],
+   "bands": [
+    {
+     "written_from": 0,
+     "positions": 2048,
+     "agree": 1957
+    },
+    {
+     "written_from": 2048,
+     "positions": 2048,
+     "agree": 1970
+    },
+    {
+     "written_from": 4096,
+     "positions": 2048,
+     "agree": 2045
+    },
+    {
+     "written_from": 6144,
+     "positions": 2048,
+     "agree": 2048
+    }
+   ],
+   "disagreements": [
+    {
+     "at": 0,
+     "ring_p": 0.3677,
+     "original_top": 8160,
+     "original_p": 0.6318
+    },
+    {
+     "at": 22,
+     "ring_p": 0.3069,
+     "original_top": 25725,
+     "original_p": 0.3417
+    },
+    {
+     "at": 36,
+     "ring_p": 0.434,
+     "original_top": 52434,
+     "original_p": 0.5348
+    },
+    {
+     "at": 37,
+     "ring_p": 0.2961,
+     "original_top": 7465,
+     "original_p": 0.3436
+    },
+    {
+     "at": 42,
+     "ring_p": 0.308,
+     "original_top": 1906,
+     "original_p": 0.4006
+    },
+    {
+     "at": 50,
+     "ring_p": 0.2604,
+     "original_top": 6473,
+     "original_p": 0.5813
+    },
+    {
+     "at": 163,
+     "ring_p": 0.1863,
+     "original_top": 7465,
+     "original_p": 0.335
+    },
+    {
+     "at": 213,
+     "ring_p": 0.163,
+     "original_top": 1503,
+     "original_p": 0.1673
+    },
+    {
+     "at": 240,
+     "ring_p": 0.1978,
+     "original_top": 23,
+     "original_p": 0.536
+    },
+    {
+     "at": 248,
+     "ring_p": 0.319,
+     "original_top": 4213,
+     "original_p": 0.3466
+    },
+    {
+     "at": 252,
+     "ring_p": 0.2659,
+     "original_top": 1048,
+     "original_p": 0.2858
+    },
+    {
+     "at": 260,
+     "ring_p": 0.137,
+     "original_top": 733,
+     "original_p": 0.1539
+    },
+    {
+     "at": 322,
+     "ring_p": 0.3714,
+     "original_top": 12083,
+     "original_p": 0.5382
+    },
+    {
+     "at": 354,
+     "ring_p": 0.3311,
+     "original_top": 48233,
+     "original_p": 0.3575
+    },
+    {
+     "at": 371,
+     "ring_p": 0.4168,
+     "original_top": 8198,
+     "original_p": 0.4445
+    },
+    {
+     "at": 379,
+     "ring_p": 0.1426,
+     "original_top": 3043,
+     "original_p": 0.481
+    },
+    {
+     "at": 395,
+     "ring_p": 0.1616,
+     "original_top": 436,
+     "original_p": 0.2702
+    },
+    {
+     "at": 398,
+     "ring_p": 0.4337,
+     "original_top": 369,
+     "original_p": 0.4355
+    },
+    {
+     "at": 408,
+     "ring_p": 0.425,
+     "original_top": 421,
+     "original_p": 0.5357
+    },
+    {
+     "at": 427,
+     "ring_p": 0.4545,
+     "original_top": 3514,
+     "original_p": 0.5413
+    },
+    {
+     "at": 444,
+     "ring_p": 0.4822,
+     "original_top": 279,
+     "original_p": 0.4949
+    },
+    {
+     "at": 455,
+     "ring_p": 0.2293,
+     "original_top": 874,
+     "original_p": 0.5495
+    },
+    {
+     "at": 508,
+     "ring_p": 0.297,
+     "original_top": 781,
+     "original_p": 0.5759
+    },
+    {
+     "at": 510,
+     "ring_p": 0.2378,
+     "original_top": 5860,
+     "original_p": 0.3308
+    },
+    {
+     "at": 513,
+     "ring_p": 0.3685,
+     "original_top": 4702,
+     "original_p": 0.514
+    },
+    {
+     "at": 553,
+     "ring_p": 0.4318,
+     "original_top": 220,
+     "original_p": 0.5647
+    },
+    {
+     "at": 624,
+     "ring_p": 0.4142,
+     "original_top": 11,
+     "original_p": 0.4517
+    },
+    {
+     "at": 626,
+     "ring_p": 0.3693,
+     "original_top": 2309,
+     "original_p": 0.5965
+    },
+    {
+     "at": 640,
+     "ring_p": 0.1861,
+     "original_top": 279,
+     "original_p": 0.2195
+    },
+    {
+     "at": 680,
+     "ring_p": 0.342,
+     "original_top": 948,
+     "original_p": 0.5557
+    },
+    {
+     "at": 709,
+     "ring_p": 0.2255,
+     "original_top": 1510,
+     "original_p": 0.5182
+    },
+    {
+     "at": 760,
+     "ring_p": 0.2321,
+     "original_top": 8218,
+     "original_p": 0.5715
+    },
+    {
+     "at": 782,
+     "ring_p": 0.1797,
+     "original_top": 5860,
+     "original_p": 0.3562
+    },
+    {
+     "at": 786,
+     "ring_p": 0.1933,
+     "original_top": 1921,
+     "original_p": 0.2138
+    },
+    {
+     "at": 810,
+     "ring_p": 0.3195,
+     "original_top": 2972,
+     "original_p": 0.3562
+    },
+    {
+     "at": 828,
+     "ring_p": 0.2816,
+     "original_top": 11,
+     "original_p": 0.318
+    },
+    {
+     "at": 834,
+     "ring_p": 0.2306,
+     "original_top": 198,
+     "original_p": 0.3319
+    },
+    {
+     "at": 836,
+     "ring_p": 0.3204,
+     "original_top": 1510,
+     "original_p": 0.39
+    },
+    {
+     "at": 843,
+     "ring_p": 0.1578,
+     "original_top": 15840,
+     "original_p": 0.2917
+    },
+    {
+     "at": 846,
+     "ring_p": 0.1621,
+     "original_top": 310,
+     "original_p": 0.8372
+    },
+    {
+     "at": 869,
+     "ring_p": 0.3399,
+     "original_top": 32645,
+     "original_p": 0.3634
+    },
+    {
+     "at": 916,
+     "ring_p": 0.3559,
+     "original_top": 11870,
+     "original_p": 0.3961
+    },
+    {
+     "at": 964,
+     "ring_p": 0.0752,
+     "original_top": 2493,
+     "original_p": 0.1666
+    },
+    {
+     "at": 967,
+     "ring_p": 0.3358,
+     "original_top": 11,
+     "original_p": 0.3586
+    },
+    {
+     "at": 969,
+     "ring_p": 0.4202,
+     "original_top": 13,
+     "original_p": 0.5795
+    },
+    {
+     "at": 980,
+     "ring_p": 0.2567,
+     "original_top": 1503,
+     "original_p": 0.3744
+    },
+    {
+     "at": 982,
+     "ring_p": 0.2213,
+     "original_top": 3166,
+     "original_p": 0.247
+    },
+    {
+     "at": 986,
+     "ring_p": 0.2115,
+     "original_top": 314,
+     "original_p": 0.3807
+    },
+    {
+     "at": 994,
+     "ring_p": 0.1999,
+     "original_top": 413,
+     "original_p": 0.2826
+    },
+    {
+     "at": 1016,
+     "ring_p": 0.1226,
+     "original_top": 33153,
+     "original_p": 0.3812
+    },
+    {
+     "at": 1036,
+     "ring_p": 0.3191,
+     "original_top": 1368,
+     "original_p": 0.4718
+    },
+    {
+     "at": 1037,
+     "ring_p": 0.3442,
+     "original_top": 413,
+     "original_p": 0.4968
+    },
+    {
+     "at": 1040,
+     "ring_p": 0.2988,
+     "original_top": 1328,
+     "original_p": 0.5313
+    },
+    {
+     "at": 1052,
+     "ring_p": 0.396,
+     "original_top": 269,
+     "original_p": 0.4591
+    },
+    {
+     "at": 1142,
+     "ring_p": 0.3644,
+     "original_top": 25,
+     "original_p": 0.4829
+    },
+    {
+     "at": 1146,
+     "ring_p": 0.4764,
+     "original_top": 318,
+     "original_p": 0.4827
+    },
+    {
+     "at": 1173,
+     "ring_p": 0.2755,
+     "original_top": 6558,
+     "original_p": 0.4743
+    },
+    {
+     "at": 1178,
+     "ring_p": 0.2002,
+     "original_top": 2560,
+     "original_p": 0.5788
+    },
+    {
+     "at": 1221,
+     "ring_p": 0.1141,
+     "original_top": 24096,
+     "original_p": 0.4423
+    },
+    {
+     "at": 1236,
+     "ring_p": 0.3287,
+     "original_top": 6513,
+     "original_p": 0.6695
+    },
+    {
+     "at": 1312,
+     "ring_p": 0.3428,
+     "original_top": 32645,
+     "original_p": 0.5036
+    },
+    {
+     "at": 1316,
+     "ring_p": 0.1263,
+     "original_top": 13242,
+     "original_p": 0.434
+    },
+    {
+     "at": 1336,
+     "ring_p": 0.2629,
+     "original_top": 314,
+     "original_p": 0.731
+    },
+    {
+     "at": 1352,
+     "ring_p": 0.3247,
+     "original_top": 653,
+     "original_p": 0.6291
+    },
+    {
+     "at": 1385,
+     "ring_p": 0.3288,
+     "original_top": 2560,
+     "original_p": 0.3605
+    },
+    {
+     "at": 1403,
+     "ring_p": 0.3732,
+     "original_top": 413,
+     "original_p": 0.4116
+    },
+    {
+     "at": 1418,
+     "ring_p": 0.3285,
+     "original_top": 198,
+     "original_p": 0.5652
+    },
+    {
+     "at": 1434,
+     "ring_p": 0.3172,
+     "original_top": 4702,
+     "original_p": 0.583
+    },
+    {
+     "at": 1526,
+     "ring_p": 0.2337,
+     "original_top": 2091,
+     "original_p": 0.2915
+    },
+    {
+     "at": 1527,
+     "ring_p": 0.39,
+     "original_top": 4816,
+     "original_p": 0.5247
+    },
+    {
+     "at": 1558,
+     "ring_p": 0.3772,
+     "original_top": 413,
+     "original_p": 0.5404
+    },
+    {
+     "at": 1579,
+     "ring_p": 0.2754,
+     "original_top": 3437,
+     "original_p": 0.3143
+    },
+    {
+     "at": 1582,
+     "ring_p": 0.3675,
+     "original_top": 369,
+     "original_p": 0.632
+    },
+    {
+     "at": 1592,
+     "ring_p": 0.4374,
+     "original_top": 1518,
+     "original_p": 0.5166
+    },
+    {
+     "at": 1608,
+     "ring_p": 0.3377,
+     "original_top": 638,
+     "original_p": 0.6479
+    },
+    {
+     "at": 1667,
+     "ring_p": 0.4374,
+     "original_top": 1368,
+     "original_p": 0.5205
+    },
+    {
+     "at": 1681,
+     "ring_p": 0.4116,
+     "original_top": 279,
+     "original_p": 0.568
+    },
+    {
+     "at": 1692,
+     "ring_p": 0.4753,
+     "original_top": 413,
+     "original_p": 0.4978
+    },
+    {
+     "at": 1786,
+     "ring_p": 0.3838,
+     "original_top": 1906,
+     "original_p": 0.4091
+    },
+    {
+     "at": 1801,
+     "ring_p": 0.3275,
+     "original_top": 1118,
+     "original_p": 0.4952
+    },
+    {
+     "at": 1861,
+     "ring_p": 0.2953,
+     "original_top": 353,
+     "original_p": 0.3177
+    },
+    {
+     "at": 1887,
+     "ring_p": 0.3868,
+     "original_top": 198,
+     "original_p": 0.5673
+    },
+    {
+     "at": 1890,
+     "ring_p": 0.3394,
+     "original_top": 3655,
+     "original_p": 0.3808
+    },
+    {
+     "at": 1893,
+     "ring_p": 0.127,
+     "original_top": 6747,
+     "original_p": 0.1919
+    },
+    {
+     "at": 1904,
+     "ring_p": 0.3232,
+     "original_top": 413,
+     "original_p": 0.3845
+    },
+    {
+     "at": 1921,
+     "ring_p": 0.3221,
+     "original_top": 1049,
+     "original_p": 0.5173
+    },
+    {
+     "at": 1926,
+     "ring_p": 0.4034,
+     "original_top": 9501,
+     "original_p": 0.4229
+    },
+    {
+     "at": 1927,
+     "ring_p": 0.2033,
+     "original_top": 15840,
+     "original_p": 0.4071
+    },
+    {
+     "at": 1938,
+     "ring_p": 0.323,
+     "original_top": 2945,
+     "original_p": 0.6604
+    },
+    {
+     "at": 1939,
+     "ring_p": 0.121,
+     "original_top": 1017,
+     "original_p": 0.6391
+    },
+    {
+     "at": 2039,
+     "ring_p": 0.2749,
+     "original_top": 23533,
+     "original_p": 0.4481
+    },
+    {
+     "at": 2062,
+     "ring_p": 0.3799,
+     "original_top": 557,
+     "original_p": 0.6197
+    },
+    {
+     "at": 2090,
+     "ring_p": 0.4921,
+     "original_top": 1923,
+     "original_p": 0.4986
+    },
+    {
+     "at": 2104,
+     "ring_p": 0.1503,
+     "original_top": 51425,
+     "original_p": 0.2137
+    },
+    {
+     "at": 2112,
+     "ring_p": 0.3363,
+     "original_top": 13,
+     "original_p": 0.5565
+    },
+    {
+     "at": 2140,
+     "ring_p": 0.2672,
+     "original_top": 9240,
+     "original_p": 0.3394
+    },
+    {
+     "at": 2153,
+     "ring_p": 0.4242,
+     "original_top": 9542,
+     "original_p": 0.4531
+    },
+    {
+     "at": 2167,
+     "ring_p": 0.1578,
+     "original_top": 369,
+     "original_p": 0.2404
+    },
+    {
+     "at": 2170,
+     "ring_p": 0.2515,
+     "original_top": 1495,
+     "original_p": 0.3707
+    },
+    {
+     "at": 2188,
+     "ring_p": 0.025,
+     "original_top": 1368,
+     "original_p": 0.3253
+    },
+    {
+     "at": 2201,
+     "ring_p": 0.2471,
+     "original_top": 12244,
+     "original_p": 0.3171
+    },
+    {
+     "at": 2213,
+     "ring_p": 0.4657,
+     "original_top": 6513,
+     "original_p": 0.5164
+    },
+    {
+     "at": 2220,
+     "ring_p": 0.2137,
+     "original_top": 1510,
+     "original_p": 0.3536
+    },
+    {
+     "at": 2231,
+     "ring_p": 0.1904,
+     "original_top": 369,
+     "original_p": 0.2749
+    },
+    {
+     "at": 2244,
+     "ring_p": 0.4945,
+     "original_top": 63,
+     "original_p": 0.5054
+    },
+    {
+     "at": 2259,
+     "ring_p": 0.4058,
+     "original_top": 1510,
+     "original_p": 0.4238
+    },
+    {
+     "at": 2286,
+     "ring_p": 0.3122,
+     "original_top": 369,
+     "original_p": 0.3404
+    },
+    {
+     "at": 2314,
+     "ring_p": 0.4591,
+     "original_top": 369,
+     "original_p": 0.4638
+    },
+    {
+     "at": 2315,
+     "ring_p": 0.2181,
+     "original_top": 13,
+     "original_p": 0.53
+    },
+    {
+     "at": 2323,
+     "ring_p": 0.2805,
+     "original_top": 4213,
+     "original_p": 0.4343
+    },
+    {
+     "at": 2334,
+     "ring_p": 0.215,
+     "original_top": 733,
+     "original_p": 0.2184
+    },
+    {
+     "at": 2344,
+     "ring_p": 0.2644,
+     "original_top": 413,
+     "original_p": 0.3993
+    },
+    {
+     "at": 2393,
+     "ring_p": 0.2646,
+     "original_top": 33702,
+     "original_p": 0.6973
+    },
+    {
+     "at": 2555,
+     "ring_p": 0.2918,
+     "original_top": 321,
+     "original_p": 0.3692
+    },
+    {
+     "at": 2556,
+     "ring_p": 0.165,
+     "original_top": 13,
+     "original_p": 0.447
+    },
+    {
+     "at": 2573,
+     "ring_p": 0.266,
+     "original_top": 2213,
+     "original_p": 0.3675
+    },
+    {
+     "at": 2592,
+     "ring_p": 0.2066,
+     "original_top": 1179,
+     "original_p": 0.2988
+    },
+    {
+     "at": 2640,
+     "ring_p": 0.3281,
+     "original_top": 7179,
+     "original_p": 0.4847
+    },
+    {
+     "at": 2647,
+     "ring_p": 0.435,
+     "original_top": 3158,
+     "original_p": 0.5061
+    },
+    {
+     "at": 2681,
+     "ring_p": 0.1371,
+     "original_top": 3404,
+     "original_p": 0.1668
+    },
+    {
+     "at": 2703,
+     "ring_p": 0.2956,
+     "original_top": 12654,
+     "original_p": 0.7039
+    },
+    {
+     "at": 2709,
+     "ring_p": 0.2135,
+     "original_top": 1970,
+     "original_p": 0.5285
+    },
+    {
+     "at": 2711,
+     "ring_p": 0.3301,
+     "original_top": 5129,
+     "original_p": 0.4419
+    },
+    {
+     "at": 2713,
+     "ring_p": 0.3289,
+     "original_top": 318,
+     "original_p": 0.6167
+    },
+    {
+     "at": 2718,
+     "ring_p": 0.2098,
+     "original_top": 39752,
+     "original_p": 0.2149
+    },
+    {
+     "at": 2783,
+     "ring_p": 0.477,
+     "original_top": 63,
+     "original_p": 0.5226
+    },
+    {
+     "at": 2876,
+     "ring_p": 0.4975,
+     "original_top": 279,
+     "original_p": 0.5024
+    },
+    {
+     "at": 3019,
+     "ring_p": 0.3677,
+     "original_top": 1328,
+     "original_p": 0.3774
+    },
+    {
+     "at": 3020,
+     "ring_p": 0.1906,
+     "original_top": 635,
+     "original_p": 0.3021
+    },
+    {
+     "at": 3073,
+     "ring_p": 0.3781,
+     "original_top": 5192,
+     "original_p": 0.3975
+    },
+    {
+     "at": 3080,
+     "ring_p": 0.3785,
+     "original_top": 369,
+     "original_p": 0.4953
+    },
+    {
+     "at": 3092,
+     "ring_p": 0.1543,
+     "original_top": 2113,
+     "original_p": 0.3742
+    },
+    {
+     "at": 3095,
+     "ring_p": 0.4911,
+     "original_top": 309,
+     "original_p": 0.5088
+    },
+    {
+     "at": 3189,
+     "ring_p": 0.1282,
+     "original_top": 8,
+     "original_p": 0.7079
+    },
+    {
+     "at": 3210,
+     "ring_p": 0.3566,
+     "original_top": 359,
+     "original_p": 0.3823
+    },
+    {
+     "at": 3227,
+     "ring_p": 0.2937,
+     "original_top": 2113,
+     "original_p": 0.5457
+    },
+    {
+     "at": 3228,
+     "ring_p": 0.2201,
+     "original_top": 2113,
+     "original_p": 0.3438
+    },
+    {
+     "at": 3324,
+     "ring_p": 0.4616,
+     "original_top": 65,
+     "original_p": 0.5368
+    },
+    {
+     "at": 3402,
+     "ring_p": 0.4657,
+     "original_top": 359,
+     "original_p": 0.5013
+    },
+    {
+     "at": 3403,
+     "ring_p": 0.4993,
+     "original_top": 3265,
+     "original_p": 0.5007
+    },
+    {
+     "at": 3405,
+     "ring_p": 0.2439,
+     "original_top": 4543,
+     "original_p": 0.4906
+    },
+    {
+     "at": 3487,
+     "ring_p": 0.2772,
+     "original_top": 65,
+     "original_p": 0.7223
+    },
+    {
+     "at": 3489,
+     "ring_p": 0.4481,
+     "original_top": 557,
+     "original_p": 0.5323
+    },
+    {
+     "at": 3497,
+     "ring_p": 0.1751,
+     "original_top": 27412,
+     "original_p": 0.2091
+    },
+    {
+     "at": 3539,
+     "ring_p": 0.1719,
+     "original_top": 3404,
+     "original_p": 0.2082
+    },
+    {
+     "at": 3542,
+     "ring_p": 0.4728,
+     "original_top": 1510,
+     "original_p": 0.4848
+    },
+    {
+     "at": 3543,
+     "ring_p": 0.2501,
+     "original_top": 1510,
+     "original_p": 0.2862
+    },
+    {
+     "at": 3548,
+     "ring_p": 0.4004,
+     "original_top": 1510,
+     "original_p": 0.5426
+    },
+    {
+     "at": 3555,
+     "ring_p": 0.3489,
+     "original_top": 1510,
+     "original_p": 0.5338
+    },
+    {
+     "at": 3573,
+     "ring_p": 0.1389,
+     "original_top": 1510,
+     "original_p": 0.1961
+    },
+    {
+     "at": 3580,
+     "ring_p": 0.3796,
+     "original_top": 364,
+     "original_p": 0.4877
+    },
+    {
+     "at": 3584,
+     "ring_p": 0.4122,
+     "original_top": 13238,
+     "original_p": 0.4432
+    },
+    {
+     "at": 3683,
+     "ring_p": 0.3145,
+     "original_top": 13,
+     "original_p": 0.5409
+    },
+    {
+     "at": 3688,
+     "ring_p": 0.3004,
+     "original_top": 1921,
+     "original_p": 0.3935
+    },
+    {
+     "at": 3701,
+     "ring_p": 0.3551,
+     "original_top": 52560,
+     "original_p": 0.5881
+    },
+    {
+     "at": 3706,
+     "ring_p": 0.2074,
+     "original_top": 466,
+     "original_p": 0.2395
+    },
+    {
+     "at": 3713,
+     "ring_p": 0.247,
+     "original_top": 2357,
+     "original_p": 0.5692
+    },
+    {
+     "at": 3751,
+     "ring_p": 0.2202,
+     "original_top": 353,
+     "original_p": 0.2333
+    },
+    {
+     "at": 3780,
+     "ring_p": 0.3104,
+     "original_top": 1459,
+     "original_p": 0.4435
+    },
+    {
+     "at": 3832,
+     "ring_p": 0.293,
+     "original_top": 1049,
+     "original_p": 0.4608
+    },
+    {
+     "at": 3839,
+     "ring_p": 0.3217,
+     "original_top": 38643,
+     "original_p": 0.3891
+    },
+    {
+     "at": 3863,
+     "ring_p": 0.475,
+     "original_top": 63,
+     "original_p": 0.5242
+    },
+    {
+     "at": 3875,
+     "ring_p": 0.4145,
+     "original_top": 506,
+     "original_p": 0.5168
+    },
+    {
+     "at": 3912,
+     "ring_p": 0.2641,
+     "original_top": 2233,
+     "original_p": 0.3948
+    },
+    {
+     "at": 3956,
+     "ring_p": 0.4953,
+     "original_top": 15840,
+     "original_p": 0.496
+    },
+    {
+     "at": 4001,
+     "ring_p": 0.4345,
+     "original_top": 4252,
+     "original_p": 0.5398
+    },
+    {
+     "at": 4009,
+     "ring_p": 0.2376,
+     "original_top": 413,
+     "original_p": 0.2672
+    },
+    {
+     "at": 4068,
+     "ring_p": 0.3632,
+     "original_top": 383,
+     "original_p": 0.5271
+    },
+    {
+     "at": 4080,
+     "ring_p": 0.2198,
+     "original_top": 13428,
+     "original_p": 0.3645
+    },
+    {
+     "at": 4206,
+     "ring_p": 0.2154,
+     "original_top": 4203,
+     "original_p": 0.3724
+    },
+    {
+     "at": 4219,
+     "ring_p": 0.3546,
+     "original_top": 3568,
+     "original_p": 0.55
+    },
+    {
+     "at": 4373,
+     "ring_p": 0.4634,
+     "original_top": 6699,
+     "original_p": 0.4699
+    }
+   ],
+   "engine_health": "no sign of a fault at long positions",
+   "loop_reading": "held by the original model too, but the way in differs from the original at 3 of the 200 positions before it: whether the original enters it is not settled"
+  },
+  {
+   "name": "default.t06-ttl-store",
+   "written": 8192,
+   "loop_start": 7634,
+   "period": 116,
+   "before_loop": {
+    "positions": 7634,
+    "agree": 7353
+   },
+   "lead": {
+    "positions": 200,
+    "agree": 198
+   },
+   "inside_loop": {
+    "positions": 558,
+    "agree": 555
+   },
+   "ring_p_inside_loop_median": 1.0,
+   "unlikely_under_1_percent": [],
+   "bands": [
+    {
+     "written_from": 0,
+     "positions": 2048,
+     "agree": 1974
+    },
+    {
+     "written_from": 2048,
+     "positions": 2048,
+     "agree": 1949
+    },
+    {
+     "written_from": 4096,
+     "positions": 2048,
+     "agree": 1971
+    },
+    {
+     "written_from": 6144,
+     "positions": 2048,
+     "agree": 2014
+    }
+   ],
+   "disagreements": [
+    {
+     "at": 0,
+     "ring_p": 0.3703,
+     "original_top": 8160,
+     "original_p": 0.6184
+    },
+    {
+     "at": 29,
+     "ring_p": 0.3543,
+     "original_top": 16484,
+     "original_p": 0.636
+    },
+    {
+     "at": 43,
+     "ring_p": 0.4151,
+     "original_top": 7289,
+     "original_p": 0.5496
+    },
+    {
+     "at": 65,
+     "ring_p": 0.4341,
+     "original_top": 2496,
+     "original_p": 0.4376
+    },
+    {
+     "at": 66,
+     "ring_p": 0.3534,
+     "original_top": 1510,
+     "original_p": 0.6239
+    },
+    {
+     "at": 107,
+     "ring_p": 0.3281,
+     "original_top": 8736,
+     "original_p": 0.4272
+    },
+    {
+     "at": 137,
+     "ring_p": 0.267,
+     "original_top": 1326,
+     "original_p": 0.4214
+    },
+    {
+     "at": 153,
+     "ring_p": 0.1762,
+     "original_top": 1326,
+     "original_p": 0.3054
+    },
+    {
+     "at": 158,
+     "ring_p": 0.1429,
+     "original_top": 1326,
+     "original_p": 0.5988
+    },
+    {
+     "at": 190,
+     "ring_p": 0.226,
+     "original_top": 611,
+     "original_p": 0.4296
+    },
+    {
+     "at": 247,
+     "ring_p": 0.2476,
+     "original_top": 4356,
+     "original_p": 0.5348
+    },
+    {
+     "at": 269,
+     "ring_p": 0.3077,
+     "original_top": 27718,
+     "original_p": 0.4199
+    },
+    {
+     "at": 282,
+     "ring_p": 0.0971,
+     "original_top": 92217,
+     "original_p": 0.3214
+    },
+    {
+     "at": 312,
+     "ring_p": 0.1424,
+     "original_top": 66169,
+     "original_p": 0.16
+    },
+    {
+     "at": 327,
+     "ring_p": 0.27,
+     "original_top": 41717,
+     "original_p": 0.2826
+    },
+    {
+     "at": 377,
+     "ring_p": 0.3148,
+     "original_top": 198,
+     "original_p": 0.3617
+    },
+    {
+     "at": 407,
+     "ring_p": 0.3742,
+     "original_top": 31153,
+     "original_p": 0.4834
+    },
+    {
+     "at": 427,
+     "ring_p": 0.2385,
+     "original_top": 283,
+     "original_p": 0.6708
+    },
+    {
+     "at": 517,
+     "ring_p": 0.2305,
+     "original_top": 1061,
+     "original_p": 0.3074
+    },
+    {
+     "at": 521,
+     "ring_p": 0.2503,
+     "original_top": 567,
+     "original_p": 0.3143
+    },
+    {
+     "at": 544,
+     "ring_p": 0.2805,
+     "original_top": 198,
+     "original_p": 0.3565
+    },
+    {
+     "at": 571,
+     "ring_p": 0.2726,
+     "original_top": 1049,
+     "original_p": 0.341
+    },
+    {
+     "at": 582,
+     "ring_p": 0.2573,
+     "original_top": 1510,
+     "original_p": 0.734
+    },
+    {
+     "at": 591,
+     "ring_p": 0.3637,
+     "original_top": 2582,
+     "original_p": 0.401
+    },
+    {
+     "at": 608,
+     "ring_p": 0.436,
+     "original_top": 3219,
+     "original_p": 0.5326
+    },
+    {
+     "at": 617,
+     "ring_p": 0.3236,
+     "original_top": 328,
+     "original_p": 0.3642
+    },
+    {
+     "at": 634,
+     "ring_p": 0.4027,
+     "original_top": 27653,
+     "original_p": 0.4839
+    },
+    {
+     "at": 667,
+     "ring_p": 0.3661,
+     "original_top": 1368,
+     "original_p": 0.6339
+    },
+    {
+     "at": 707,
+     "ring_p": 0.154,
+     "original_top": 6817,
+     "original_p": 0.3167
+    },
+    {
+     "at": 848,
+     "ring_p": 0.4606,
+     "original_top": 8736,
+     "original_p": 0.5184
+    },
+    {
+     "at": 854,
+     "ring_p": 0.3115,
+     "original_top": 10341,
+     "original_p": 0.4759
+    },
+    {
+     "at": 895,
+     "ring_p": 0.4335,
+     "original_top": 27653,
+     "original_p": 0.5665
+    },
+    {
+     "at": 904,
+     "ring_p": 0.2809,
+     "original_top": 1070,
+     "original_p": 0.6032
+    },
+    {
+     "at": 937,
+     "ring_p": 0.4446,
+     "original_top": 506,
+     "original_p": 0.5546
+    },
+    {
+     "at": 942,
+     "ring_p": 0.0533,
+     "original_top": 29806,
+     "original_p": 0.1449
+    },
+    {
+     "at": 953,
+     "ring_p": 0.1792,
+     "original_top": 6679,
+     "original_p": 0.2253
+    },
+    {
+     "at": 956,
+     "ring_p": 0.4365,
+     "original_top": 303,
+     "original_p": 0.5489
+    },
+    {
+     "at": 1009,
+     "ring_p": 0.3223,
+     "original_top": 3219,
+     "original_p": 0.4409
+    },
+    {
+     "at": 1012,
+     "ring_p": 0.2551,
+     "original_top": 303,
+     "original_p": 0.3762
+    },
+    {
+     "at": 1042,
+     "ring_p": 0.239,
+     "original_top": 3219,
+     "original_p": 0.3217
+    },
+    {
+     "at": 1060,
+     "ring_p": 0.333,
+     "original_top": 440,
+     "original_p": 0.3603
+    },
+    {
+     "at": 1075,
+     "ring_p": 0.1673,
+     "original_top": 611,
+     "original_p": 0.4149
+    },
+    {
+     "at": 1078,
+     "ring_p": 0.3615,
+     "original_top": 440,
+     "original_p": 0.5166
+    },
+    {
+     "at": 1081,
+     "ring_p": 0.2413,
+     "original_top": 25547,
+     "original_p": 0.5199
+    },
+    {
+     "at": 1088,
+     "ring_p": 0.4923,
+     "original_top": 198,
+     "original_p": 0.5077
+    },
+    {
+     "at": 1096,
+     "ring_p": 0.2671,
+     "original_top": 11747,
+     "original_p": 0.2694
+    },
+    {
+     "at": 1146,
+     "ring_p": 0.4173,
+     "original_top": 673,
+     "original_p": 0.4805
+    },
+    {
+     "at": 1340,
+     "ring_p": 0.249,
+     "original_top": 8099,
+     "original_p": 0.3678
+    },
+    {
+     "at": 1433,
+     "ring_p": 0.2856,
+     "original_top": 1510,
+     "original_p": 0.3175
+    },
+    {
+     "at": 1477,
+     "ring_p": 0.1798,
+     "original_top": 1654,
+     "original_p": 0.2015
+    },
+    {
+     "at": 1485,
+     "ring_p": 0.3195,
+     "original_top": 65611,
+     "original_p": 0.3212
+    },
+    {
+     "at": 1491,
+     "ring_p": 0.318,
+     "original_top": 1076,
+     "original_p": 0.4024
+    },
+    {
+     "at": 1496,
+     "ring_p": 0.4666,
+     "original_top": 24096,
+     "original_p": 0.4803
+    },
+    {
+     "at": 1517,
+     "ring_p": 0.1731,
+     "original_top": 1411,
+     "original_p": 0.3311
+    },
+    {
+     "at": 1550,
+     "ring_p": 0.3588,
+     "original_top": 1510,
+     "original_p": 0.4897
+    },
+    {
+     "at": 1673,
+     "ring_p": 0.2575,
+     "original_top": 198,
+     "original_p": 0.3831
+    },
+    {
+     "at": 1709,
+     "ring_p": 0.3406,
+     "original_top": 599,
+     "original_p": 0.3639
+    },
+    {
+     "at": 1744,
+     "ring_p": 0.3512,
+     "original_top": 20,
+     "original_p": 0.4063
+    },
+    {
+     "at": 1792,
+     "ring_p": 0.3931,
+     "original_top": 17,
+     "original_p": 0.604
+    },
+    {
+     "at": 1829,
+     "ring_p": 0.2048,
+     "original_top": 1061,
+     "original_p": 0.2639
+    },
+    {
+     "at": 1830,
+     "ring_p": 0.4451,
+     "original_top": 424,
+     "original_p": 0.4658
+    },
+    {
+     "at": 1835,
+     "ring_p": 0.3289,
+     "original_top": 1510,
+     "original_p": 0.4772
+    },
+    {
+     "at": 1843,
+     "ring_p": 0.4754,
+     "original_top": 413,
+     "original_p": 0.5245
+    },
+    {
+     "at": 1851,
+     "ring_p": 0.433,
+     "original_top": 1510,
+     "original_p": 0.5364
+    },
+    {
+     "at": 1903,
+     "ring_p": 0.4481,
+     "original_top": 20,
+     "original_p": 0.4833
+    },
+    {
+     "at": 1952,
+     "ring_p": 0.2425,
+     "original_top": 611,
+     "original_p": 0.6305
+    },
+    {
+     "at": 1958,
+     "ring_p": 0.3784,
+     "original_top": 15,
+     "original_p": 0.5446
+    },
+    {
+     "at": 1984,
+     "ring_p": 0.4807,
+     "original_top": 7541,
+     "original_p": 0.5169
+    },
+    {
+     "at": 1985,
+     "ring_p": 0.1646,
+     "original_top": 52525,
+     "original_p": 0.6281
+    },
+    {
+     "at": 1998,
+     "ring_p": 0.3376,
+     "original_top": 1510,
+     "original_p": 0.4013
+    },
+    {
+     "at": 2012,
+     "ring_p": 0.4186,
+     "original_top": 4888,
+     "original_p": 0.4555
+    },
+    {
+     "at": 2032,
+     "ring_p": 0.4914,
+     "original_top": 328,
+     "original_p": 0.5067
+    },
+    {
+     "at": 2033,
+     "ring_p": 0.2148,
+     "original_top": 1,
+     "original_p": 0.4644
+    },
+    {
+     "at": 2040,
+     "ring_p": 0.3641,
+     "original_top": 1381,
+     "original_p": 0.6284
+    },
+    {
+     "at": 2061,
+     "ring_p": 0.3653,
+     "original_top": 48241,
+     "original_p": 0.6341
+    },
+    {
+     "at": 2098,
+     "ring_p": 0.4234,
+     "original_top": 447,
+     "original_p": 0.5334
+    },
+    {
+     "at": 2124,
+     "ring_p": 0.3072,
+     "original_top": 19707,
+     "original_p": 0.4002
+    },
+    {
+     "at": 2136,
+     "ring_p": 0.319,
+     "original_top": 3254,
+     "original_p": 0.4898
+    },
+    {
+     "at": 2162,
+     "ring_p": 0.4095,
+     "original_top": 14777,
+     "original_p": 0.4303
+    },
+    {
+     "at": 2199,
+     "ring_p": 0.3149,
+     "original_top": 283,
+     "original_p": 0.5685
+    },
+    {
+     "at": 2237,
+     "ring_p": 0.3573,
+     "original_top": 364,
+     "original_p": 0.3694
+    },
+    {
+     "at": 2244,
+     "ring_p": 0.3647,
+     "original_top": 523,
+     "original_p": 0.4636
+    },
+    {
+     "at": 2249,
+     "ring_p": 0.1867,
+     "original_top": 3579,
+     "original_p": 0.3725
+    },
+    {
+     "at": 2250,
+     "ring_p": 0.2785,
+     "original_top": 364,
+     "original_p": 0.4153
+    },
+    {
+     "at": 2267,
+     "ring_p": 0.2564,
+     "original_top": 13081,
+     "original_p": 0.3461
+    },
+    {
+     "at": 2311,
+     "ring_p": 0.2839,
+     "original_top": 496,
+     "original_p": 0.5998
+    },
+    {
+     "at": 2329,
+     "ring_p": 0.4657,
+     "original_top": 13,
+     "original_p": 0.5077
+    },
+    {
+     "at": 2375,
+     "ring_p": 0.367,
+     "original_top": 20895,
+     "original_p": 0.4433
+    },
+    {
+     "at": 2389,
+     "ring_p": 0.2971,
+     "original_top": 264,
+     "original_p": 0.3031
+    },
+    {
+     "at": 2391,
+     "ring_p": 0.2559,
+     "original_top": 10897,
+     "original_p": 0.4383
+    },
+    {
+     "at": 2415,
+     "ring_p": 0.3666,
+     "original_top": 5072,
+     "original_p": 0.5778
+    },
+    {
+     "at": 2431,
+     "ring_p": 0.3826,
+     "original_top": 28488,
+     "original_p": 0.4134
+    },
+    {
+     "at": 2434,
+     "ring_p": 0.2667,
+     "original_top": 513,
+     "original_p": 0.4209
+    },
+    {
+     "at": 2471,
+     "ring_p": 0.462,
+     "original_top": 378,
+     "original_p": 0.533
+    },
+    {
+     "at": 2487,
+     "ring_p": 0.4864,
+     "original_top": 198,
+     "original_p": 0.4992
+    },
+    {
+     "at": 2555,
+     "ring_p": 0.2748,
+     "original_top": 6826,
+     "original_p": 0.3724
+    },
+    {
+     "at": 2703,
+     "ring_p": 0.4033,
+     "original_top": 38158,
+     "original_p": 0.4422
+    },
+    {
+     "at": 2741,
+     "ring_p": 0.3328,
+     "original_top": 25547,
+     "original_p": 0.5287
+    },
+    {
+     "at": 2744,
+     "ring_p": 0.3989,
+     "original_top": 310,
+     "original_p": 0.5995
+    },
+    {
+     "at": 2757,
+     "ring_p": 0.3901,
+     "original_top": 524,
+     "original_p": 0.4314
+    },
+    {
+     "at": 2822,
+     "ring_p": 0.2627,
+     "original_top": 60743,
+     "original_p": 0.2804
+    },
+    {
+     "at": 2839,
+     "ring_p": 0.2234,
+     "original_top": 63,
+     "original_p": 0.7354
+    },
+    {
+     "at": 2850,
+     "ring_p": 0.3384,
+     "original_top": 5902,
+     "original_p": 0.6599
+    },
+    {
+     "at": 2860,
+     "ring_p": 0.4946,
+     "original_top": 1510,
+     "original_p": 0.5
+    },
+    {
+     "at": 2869,
+     "ring_p": 0.432,
+     "original_top": 557,
+     "original_p": 0.5096
+    },
+    {
+     "at": 2890,
+     "ring_p": 0.2608,
+     "original_top": 9640,
+     "original_p": 0.4059
+    },
+    {
+     "at": 2893,
+     "ring_p": 0.2091,
+     "original_top": 303,
+     "original_p": 0.3793
+    },
+    {
+     "at": 2899,
+     "ring_p": 0.261,
+     "original_top": 11870,
+     "original_p": 0.368
+    },
+    {
+     "at": 2900,
+     "ring_p": 0.0745,
+     "original_top": 1528,
+     "original_p": 0.3071
+    },
+    {
+     "at": 2903,
+     "ring_p": 0.1926,
+     "original_top": 3579,
+     "original_p": 0.2134
+    },
+    {
+     "at": 2909,
+     "ring_p": 0.1556,
+     "original_top": 7472,
+     "original_p": 0.3283
+    },
+    {
+     "at": 2910,
+     "ring_p": 0.3508,
+     "original_top": 1716,
+     "original_p": 0.3905
+    },
+    {
+     "at": 2948,
+     "ring_p": 0.2391,
+     "original_top": 15840,
+     "original_p": 0.3271
+    },
+    {
+     "at": 2960,
+     "ring_p": 0.325,
+     "original_top": 1923,
+     "original_p": 0.3387
+    },
+    {
+     "at": 2962,
+     "ring_p": 0.3272,
+     "original_top": 1510,
+     "original_p": 0.496
+    },
+    {
+     "at": 2968,
+     "ring_p": 0.2723,
+     "original_top": 328,
+     "original_p": 0.2811
+    },
+    {
+     "at": 2969,
+     "ring_p": 0.4333,
+     "original_top": 13,
+     "original_p": 0.5168
+    },
+    {
+     "at": 3000,
+     "ring_p": 0.4201,
+     "original_top": 599,
+     "original_p": 0.5065
+    },
+    {
+     "at": 3025,
+     "ring_p": 0.4806,
+     "original_top": 1923,
+     "original_p": 0.4821
+    },
+    {
+     "at": 3055,
+     "ring_p": 0.3167,
+     "original_top": 321,
+     "original_p": 0.6473
+    },
+    {
+     "at": 3062,
+     "ring_p": 0.2642,
+     "original_top": 63157,
+     "original_p": 0.2864
+    },
+    {
+     "at": 3083,
+     "ring_p": 0.4442,
+     "original_top": 1067,
+     "original_p": 0.5397
+    },
+    {
+     "at": 3088,
+     "ring_p": 0.4786,
+     "original_top": 13,
+     "original_p": 0.4992
+    },
+    {
+     "at": 3094,
+     "ring_p": 0.1407,
+     "original_top": 41058,
+     "original_p": 0.1691
+    },
+    {
+     "at": 3101,
+     "ring_p": 0.4052,
+     "original_top": 24037,
+     "original_p": 0.4801
+    },
+    {
+     "at": 3128,
+     "ring_p": 0.3444,
+     "original_top": 397,
+     "original_p": 0.3749
+    },
+    {
+     "at": 3173,
+     "ring_p": 0.2097,
+     "original_top": 3833,
+     "original_p": 0.2153
+    },
+    {
+     "at": 3193,
+     "ring_p": 0.218,
+     "original_top": 3833,
+     "original_p": 0.2417
+    },
+    {
+     "at": 3220,
+     "ring_p": 0.394,
+     "original_top": 1510,
+     "original_p": 0.4271
+    },
+    {
+     "at": 3252,
+     "ring_p": 0.1563,
+     "original_top": 13992,
+     "original_p": 0.4614
+    },
+    {
+     "at": 3253,
+     "ring_p": 0.3331,
+     "original_top": 506,
+     "original_p": 0.3405
+    },
+    {
+     "at": 3258,
+     "ring_p": 0.4176,
+     "original_top": 279,
+     "original_p": 0.4585
+    },
+    {
+     "at": 3268,
+     "ring_p": 0.4102,
+     "original_top": 11,
+     "original_p": 0.5898
+    },
+    {
+     "at": 3269,
+     "ring_p": 0.266,
+     "original_top": 328,
+     "original_p": 0.3037
+    },
+    {
+     "at": 3285,
+     "ring_p": 0.3721,
+     "original_top": 20810,
+     "original_p": 0.374
+    },
+    {
+     "at": 3294,
+     "ring_p": 0.3216,
+     "original_top": 524,
+     "original_p": 0.3678
+    },
+    {
+     "at": 3299,
+     "ring_p": 0.4148,
+     "original_top": 4862,
+     "original_p": 0.4444
+    },
+    {
+     "at": 3349,
+     "ring_p": 0.3578,
+     "original_top": 310,
+     "original_p": 0.4489
+    },
+    {
+     "at": 3351,
+     "ring_p": 0.433,
+     "original_top": 491,
+     "original_p": 0.5149
+    },
+    {
+     "at": 3379,
+     "ring_p": 0.3011,
+     "original_top": 869,
+     "original_p": 0.3259
+    },
+    {
+     "at": 3381,
+     "ring_p": 0.288,
+     "original_top": 2592,
+     "original_p": 0.3592
+    },
+    {
+     "at": 3409,
+     "ring_p": 0.3863,
+     "original_top": 449,
+     "original_p": 0.6075
+    },
+    {
+     "at": 3410,
+     "ring_p": 0.4377,
+     "original_top": 3756,
+     "original_p": 0.5572
+    },
+    {
+     "at": 3453,
+     "ring_p": 0.2292,
+     "original_top": 16,
+     "original_p": 0.5267
+    },
+    {
+     "at": 3467,
+     "ring_p": 0.2616,
+     "original_top": 2592,
+     "original_p": 0.4909
+    },
+    {
+     "at": 3476,
+     "ring_p": 0.2383,
+     "original_top": 3219,
+     "original_p": 0.3531
+    },
+    {
+     "at": 3480,
+     "ring_p": 0.3447,
+     "original_top": 3572,
+     "original_p": 0.397
+    },
+    {
+     "at": 3484,
+     "ring_p": 0.2318,
+     "original_top": 20734,
+     "original_p": 0.3343
+    },
+    {
+     "at": 3500,
+     "ring_p": 0.1765,
+     "original_top": 8652,
+     "original_p": 0.1913
+    },
+    {
+     "at": 3504,
+     "ring_p": 0.2161,
+     "original_top": 63,
+     "original_p": 0.2849
+    },
+    {
+     "at": 3506,
+     "ring_p": 0.2606,
+     "original_top": 611,
+     "original_p": 0.3939
+    },
+    {
+     "at": 3509,
+     "ring_p": 0.2974,
+     "original_top": 2153,
+     "original_p": 0.3185
+    },
+    {
+     "at": 3519,
+     "ring_p": 0.1937,
+     "original_top": 5642,
+     "original_p": 0.2606
+    },
+    {
+     "at": 3520,
+     "ring_p": 0.4065,
+     "original_top": 13,
+     "original_p": 0.5934
+    },
+    {
+     "at": 3521,
+     "ring_p": 0.3959,
+     "original_top": 279,
+     "original_p": 0.4766
+    },
+    {
+     "at": 3546,
+     "ring_p": 0.1985,
+     "original_top": 2590,
+     "original_p": 0.3652
+    },
+    {
+     "at": 3550,
+     "ring_p": 0.2521,
+     "original_top": 2592,
+     "original_p": 0.3058
+    },
+    {
+     "at": 3559,
+     "ring_p": 0.2441,
+     "original_top": 1546,
+     "original_p": 0.2754
+    },
+    {
+     "at": 3585,
+     "ring_p": 0.1919,
+     "original_top": 1546,
+     "original_p": 0.1921
+    },
+    {
+     "at": 3641,
+     "ring_p": 0.261,
+     "original_top": 4202,
+     "original_p": 0.3796
+    },
+    {
+     "at": 3668,
+     "ring_p": 0.342,
+     "original_top": 1510,
+     "original_p": 0.4232
+    },
+    {
+     "at": 3669,
+     "ring_p": 0.2336,
+     "original_top": 39850,
+     "original_p": 0.2353
+    },
+    {
+     "at": 3670,
+     "ring_p": 0.2326,
+     "original_top": 3010,
+     "original_p": 0.4888
+    },
+    {
+     "at": 3672,
+     "ring_p": 0.4813,
+     "original_top": 20908,
+     "original_p": 0.4958
+    },
+    {
+     "at": 3679,
+     "ring_p": 0.3232,
+     "original_top": 1120,
+     "original_p": 0.3281
+    },
+    {
+     "at": 3716,
+     "ring_p": 0.2875,
+     "original_top": 76706,
+     "original_p": 0.3547
+    },
+    {
+     "at": 3736,
+     "ring_p": 0.133,
+     "original_top": 1510,
+     "original_p": 0.2974
+    },
+    {
+     "at": 3755,
+     "ring_p": 0.1309,
+     "original_top": 5802,
+     "original_p": 0.2222
+    },
+    {
+     "at": 3795,
+     "ring_p": 0.4586,
+     "original_top": 28,
+     "original_p": 0.5414
+    },
+    {
+     "at": 3839,
+     "ring_p": 0.1939,
+     "original_top": 9640,
+     "original_p": 0.3389
+    },
+    {
+     "at": 3843,
+     "ring_p": 0.3613,
+     "original_top": 271,
+     "original_p": 0.3796
+    },
+    {
+     "at": 3853,
+     "ring_p": 0.3761,
+     "original_top": 7873,
+     "original_p": 0.3913
+    },
+    {
+     "at": 3964,
+     "ring_p": 0.4208,
+     "original_top": 45943,
+     "original_p": 0.506
+    },
+    {
+     "at": 4137,
+     "ring_p": 0.4473,
+     "original_top": 5129,
+     "original_p": 0.526
+    },
+    {
+     "at": 4165,
+     "ring_p": 0.3371,
+     "original_top": 460,
+     "original_p": 0.6374
+    },
+    {
+     "at": 4189,
+     "ring_p": 0.3876,
+     "original_top": 2592,
+     "original_p": 0.4193
+    },
+    {
+     "at": 4252,
+     "ring_p": 0.4794,
+     "original_top": 1510,
+     "original_p": 0.4894
+    },
+    {
+     "at": 4260,
+     "ring_p": 0.1819,
+     "original_top": 3977,
+     "original_p": 0.3527
+    },
+    {
+     "at": 4413,
+     "ring_p": 0.3003,
+     "original_top": 15808,
+     "original_p": 0.4303
+    },
+    {
+     "at": 4461,
+     "ring_p": 0.1915,
+     "original_top": 424,
+     "original_p": 0.2441
+    },
+    {
+     "at": 4467,
+     "ring_p": 0.3741,
+     "original_top": 369,
+     "original_p": 0.438
+    },
+    {
+     "at": 4480,
+     "ring_p": 0.2477,
+     "original_top": 7472,
+     "original_p": 0.3129
+    },
+    {
+     "at": 4481,
+     "ring_p": 0.4538,
+     "original_top": 25,
+     "original_p": 0.5462
+    },
+    {
+     "at": 4485,
+     "ring_p": 0.4546,
+     "original_top": 63,
+     "original_p": 0.5182
+    },
+    {
+     "at": 4489,
+     "ring_p": 0.2924,
+     "original_top": 10281,
+     "original_p": 0.3151
+    },
+    {
+     "at": 4495,
+     "ring_p": 0.2152,
+     "original_top": 1066,
+     "original_p": 0.5284
+    },
+    {
+     "at": 4497,
+     "ring_p": 0.2228,
+     "original_top": 2086,
+     "original_p": 0.2442
+    },
+    {
+     "at": 4498,
+     "ring_p": 0.1057,
+     "original_top": 1654,
+     "original_p": 0.5412
+    },
+    {
+     "at": 4507,
+     "ring_p": 0.1745,
+     "original_top": 4145,
+     "original_p": 0.3018
+    },
+    {
+     "at": 4523,
+     "ring_p": 0.1982,
+     "original_top": 264,
+     "original_p": 0.5934
+    },
+    {
+     "at": 4533,
+     "ring_p": 0.3399,
+     "original_top": 65827,
+     "original_p": 0.4359
+    },
+    {
+     "at": 4553,
+     "ring_p": 0.3673,
+     "original_top": 264,
+     "original_p": 0.3684
+    },
+    {
+     "at": 4562,
+     "ring_p": 0.3086,
+     "original_top": 1970,
+     "original_p": 0.529
+    },
+    {
+     "at": 4580,
+     "ring_p": 0.1683,
+     "original_top": 369,
+     "original_p": 0.2086
+    },
+    {
+     "at": 4591,
+     "ring_p": 0.4297,
+     "original_top": 1970,
+     "original_p": 0.531
+    },
+    {
+     "at": 4613,
+     "ring_p": 0.4037,
+     "original_top": 4173,
+     "original_p": 0.4066
+    },
+    {
+     "at": 4888,
+     "ring_p": 0.2565,
+     "original_top": 4523,
+     "original_p": 0.3557
+    },
+    {
+     "at": 4890,
+     "ring_p": 0.3145,
+     "original_top": 1495,
+     "original_p": 0.5632
+    },
+    {
+     "at": 4894,
+     "ring_p": 0.4542,
+     "original_top": 3219,
+     "original_p": 0.4998
+    },
+    {
+     "at": 4899,
+     "ring_p": 0.4486,
+     "original_top": 11,
+     "original_p": 0.5511
+    },
+    {
+     "at": 4910,
+     "ring_p": 0.4518,
+     "original_top": 36834,
+     "original_p": 0.5481
+    },
+    {
+     "at": 4937,
+     "ring_p": 0.3069,
+     "original_top": 579,
+     "original_p": 0.5606
+    },
+    {
+     "at": 4954,
+     "ring_p": 0.2704,
+     "original_top": 413,
+     "original_p": 0.2945
+    },
+    {
+     "at": 4971,
+     "ring_p": 0.4142,
+     "original_top": 321,
+     "original_p": 0.5856
+    },
+    {
+     "at": 4996,
+     "ring_p": 0.2823,
+     "original_top": 13,
+     "original_p": 0.4803
+    },
+    {
+     "at": 5006,
+     "ring_p": 0.2903,
+     "original_top": 3219,
+     "original_p": 0.4418
+    },
+    {
+     "at": 5023,
+     "ring_p": 0.4858,
+     "original_top": 198,
+     "original_p": 0.5136
+    },
+    {
+     "at": 5024,
+     "ring_p": 0.3482,
+     "original_top": 3524,
+     "original_p": 0.6513
+    },
+    {
+     "at": 5042,
+     "ring_p": 0.109,
+     "original_top": 60743,
+     "original_p": 0.3884
+    },
+    {
+     "at": 5045,
+     "ring_p": 0.2236,
+     "original_top": 80086,
+     "original_p": 0.3421
+    },
+    {
+     "at": 5064,
+     "ring_p": 0.3706,
+     "original_top": 3219,
+     "original_p": 0.6071
+    },
+    {
+     "at": 5075,
+     "ring_p": 0.3086,
+     "original_top": 1510,
+     "original_p": 0.4514
+    },
+    {
+     "at": 5082,
+     "ring_p": 0.4208,
+     "original_top": 15,
+     "original_p": 0.5151
+    },
+    {
+     "at": 5096,
+     "ring_p": 0.3789,
+     "original_top": 7,
+     "original_p": 0.6211
+    },
+    {
+     "at": 5104,
+     "ring_p": 0.2003,
+     "original_top": 4161,
+     "original_p": 0.201
+    },
+    {
+     "at": 5116,
+     "ring_p": 0.4391,
+     "original_top": 303,
+     "original_p": 0.4408
+    },
+    {
+     "at": 5157,
+     "ring_p": 0.3835,
+     "original_top": 1510,
+     "original_p": 0.5355
+    },
+    {
+     "at": 5159,
+     "ring_p": 0.2174,
+     "original_top": 83,
+     "original_p": 0.3774
+    },
+    {
+     "at": 5198,
+     "ring_p": 0.4558,
+     "original_top": 364,
+     "original_p": 0.5094
+    },
+    {
+     "at": 5224,
+     "ring_p": 0.4026,
+     "original_top": 303,
+     "original_p": 0.4042
+    },
+    {
+     "at": 5238,
+     "ring_p": 0.4646,
+     "original_top": 27653,
+     "original_p": 0.5354
+    },
+    {
+     "at": 5362,
+     "ring_p": 0.2118,
+     "original_top": 16561,
+     "original_p": 0.4217
+    },
+    {
+     "at": 5388,
+     "ring_p": 0.2674,
+     "original_top": 2805,
+     "original_p": 0.3161
+    },
+    {
+     "at": 5427,
+     "ring_p": 0.3953,
+     "original_top": 369,
+     "original_p": 0.5336
+    },
+    {
+     "at": 5429,
+     "ring_p": 0.3185,
+     "original_top": 888,
+     "original_p": 0.5857
+    },
+    {
+     "at": 5434,
+     "ring_p": 0.2337,
+     "original_top": 3572,
+     "original_p": 0.4215
+    },
+    {
+     "at": 5435,
+     "ring_p": 0.2848,
+     "original_top": 524,
+     "original_p": 0.4114
+    },
+    {
+     "at": 5441,
+     "ring_p": 0.1299,
+     "original_top": 318,
+     "original_p": 0.3888
+    },
+    {
+     "at": 5446,
+     "ring_p": 0.2892,
+     "original_top": 13,
+     "original_p": 0.5246
+    },
+    {
+     "at": 5482,
+     "ring_p": 0.3186,
+     "original_top": 88842,
+     "original_p": 0.4943
+    },
+    {
+     "at": 5483,
+     "ring_p": 0.3177,
+     "original_top": 364,
+     "original_p": 0.505
+    },
+    {
+     "at": 5488,
+     "ring_p": 0.4761,
+     "original_top": 11025,
+     "original_p": 0.4778
+    },
+    {
+     "at": 5494,
+     "ring_p": 0.3764,
+     "original_top": 303,
+     "original_p": 0.6222
+    },
+    {
+     "at": 5495,
+     "ring_p": 0.4008,
+     "original_top": 343,
+     "original_p": 0.5693
+    },
+    {
+     "at": 5533,
+     "ring_p": 0.4368,
+     "original_top": 5947,
+     "original_p": 0.5378
+    },
+    {
+     "at": 5551,
+     "ring_p": 0.3154,
+     "original_top": 63,
+     "original_p": 0.3546
+    },
+    {
+     "at": 5597,
+     "ring_p": 0.3795,
+     "original_top": 580,
+     "original_p": 0.6205
+    },
+    {
+     "at": 5607,
+     "ring_p": 0.2108,
+     "original_top": 262,
+     "original_p": 0.316
+    },
+    {
+     "at": 5611,
+     "ring_p": 0.2964,
+     "original_top": 48241,
+     "original_p": 0.6996
+    },
+    {
+     "at": 5617,
+     "ring_p": 0.2736,
+     "original_top": 5491,
+     "original_p": 0.7264
+    },
+    {
+     "at": 5632,
+     "ring_p": 0.3443,
+     "original_top": 413,
+     "original_p": 0.4828
+    },
+    {
+     "at": 5663,
+     "ring_p": 0.2042,
+     "original_top": 2153,
+     "original_p": 0.5757
+    },
+    {
+     "at": 5706,
+     "ring_p": 0.2147,
+     "original_top": 2153,
+     "original_p": 0.4767
+    },
+    {
+     "at": 5753,
+     "ring_p": 0.2982,
+     "original_top": 63,
+     "original_p": 0.6359
+    },
+    {
+     "at": 5801,
+     "ring_p": 0.4763,
+     "original_top": 3219,
+     "original_p": 0.5044
+    },
+    {
+     "at": 5841,
+     "ring_p": 0.4584,
+     "original_top": 2153,
+     "original_p": 0.5222
+    },
+    {
+     "at": 5949,
+     "ring_p": 0.0714,
+     "original_top": 611,
+     "original_p": 0.2638
+    },
+    {
+     "at": 5954,
+     "ring_p": 0.3912,
+     "original_top": 1103,
+     "original_p": 0.4989
+    },
+    {
+     "at": 5977,
+     "ring_p": 0.1826,
+     "original_top": 369,
+     "original_p": 0.3056
+    },
+    {
+     "at": 5991,
+     "ring_p": 0.2834,
+     "original_top": 888,
+     "original_p": 0.2954
+    },
+    {
+     "at": 6148,
+     "ring_p": 0.1942,
+     "original_top": 24206,
+     "original_p": 0.5247
+    },
+    {
+     "at": 6222,
+     "ring_p": 0.2495,
+     "original_top": 328,
+     "original_p": 0.3504
+    },
+    {
+     "at": 6225,
+     "ring_p": 0.4836,
+     "original_top": 1429,
+     "original_p": 0.5162
+    },
+    {
+     "at": 6250,
+     "ring_p": 0.4865,
+     "original_top": 13,
+     "original_p": 0.5134
+    },
+    {
+     "at": 6258,
+     "ring_p": 0.2351,
+     "original_top": 9764,
+     "original_p": 0.2365
+    },
+    {
+     "at": 6282,
+     "ring_p": 0.2385,
+     "original_top": 7472,
+     "original_p": 0.284
+    },
+    {
+     "at": 6293,
+     "ring_p": 0.378,
+     "original_top": 701,
+     "original_p": 0.492
+    },
+    {
+     "at": 6301,
+     "ring_p": 0.2781,
+     "original_top": 2493,
+     "original_p": 0.4454
+    },
+    {
+     "at": 6351,
+     "ring_p": 0.2377,
+     "original_top": 2153,
+     "original_p": 0.3153
+    },
+    {
+     "at": 6382,
+     "ring_p": 0.3513,
+     "original_top": 31995,
+     "original_p": 0.5713
+    },
+    {
+     "at": 6416,
+     "ring_p": 0.3015,
+     "original_top": 30724,
+     "original_p": 0.3023
+    },
+    {
+     "at": 6426,
+     "ring_p": 0.2021,
+     "original_top": 9781,
+     "original_p": 0.3673
+    },
+    {
+     "at": 6457,
+     "ring_p": 0.283,
+     "original_top": 2483,
+     "original_p": 0.5125
+    },
+    {
+     "at": 6479,
+     "ring_p": 0.4591,
+     "original_top": 25,
+     "original_p": 0.5403
+    },
+    {
+     "at": 6498,
+     "ring_p": 0.3375,
+     "original_top": 1,
+     "original_p": 0.5414
+    },
+    {
+     "at": 6520,
+     "ring_p": 0.3982,
+     "original_top": 279,
+     "original_p": 0.5643
+    },
+    {
+     "at": 6889,
+     "ring_p": 0.1652,
+     "original_top": 4673,
+     "original_p": 0.464
+    },
+    {
+     "at": 6938,
+     "ring_p": 0.166,
+     "original_top": 2592,
+     "original_p": 0.2116
+    },
+    {
+     "at": 6950,
+     "ring_p": 0.2938,
+     "original_top": 2083,
+     "original_p": 0.6941
+    },
+    {
+     "at": 6974,
+     "ring_p": 0.4232,
+     "original_top": 1,
+     "original_p": 0.4984
+    },
+    {
+     "at": 7039,
+     "ring_p": 0.363,
+     "original_top": 10379,
+     "original_p": 0.5174
+    },
+    {
+     "at": 7040,
+     "ring_p": 0.3895,
+     "original_top": 24056,
+     "original_p": 0.5105
+    },
+    {
+     "at": 7041,
+     "ring_p": 0.3244,
+     "original_top": 48145,
+     "original_p": 0.4913
+    },
+    {
+     "at": 7148,
+     "ring_p": 0.3722,
+     "original_top": 10220,
+     "original_p": 0.4676
+    },
+    {
+     "at": 7149,
+     "ring_p": 0.3555,
+     "original_top": 10220,
+     "original_p": 0.5709
+    },
+    {
+     "at": 7211,
+     "ring_p": 0.0796,
+     "original_top": 3949,
+     "original_p": 0.1557
+    },
+    {
+     "at": 7215,
+     "ring_p": 0.1923,
+     "original_top": 66691,
+     "original_p": 0.2207
+    },
+    {
+     "at": 7390,
+     "ring_p": 0.2835,
+     "original_top": 66631,
+     "original_p": 0.3901
+    },
+    {
+     "at": 7411,
+     "ring_p": 0.2433,
+     "original_top": 87778,
+     "original_p": 0.3848
+    },
+    {
+     "at": 7473,
+     "ring_p": 0.3834,
+     "original_top": 73130,
+     "original_p": 0.4233
+    },
+    {
+     "at": 7633,
+     "ring_p": 0.3578,
+     "original_top": 548,
+     "original_p": 0.5686
+    },
+    {
+     "at": 7656,
+     "ring_p": 0.3067,
+     "original_top": 303,
+     "original_p": 0.691
+    },
+    {
+     "at": 7675,
+     "ring_p": 0.3305,
+     "original_top": 927,
+     "original_p": 0.4685
+    },
+    {
+     "at": 7696,
+     "ring_p": 0.2236,
+     "original_top": 60743,
+     "original_p": 0.4134
+    }
+   ],
+   "engine_health": "no sign of a fault at long positions",
+   "loop_reading": "held by the original model too, but the way in differs from the original at 2 of the 200 positions before it: whether the original enters it is not settled"
+  },
+  {
+   "name": "default.t26-ledger",
+   "written": 8192,
+   "loop_start": 5055,
+   "period": 374,
+   "before_loop": {
+    "positions": 5055,
+    "agree": 4823
+   },
+   "lead": {
+    "positions": 200,
+    "agree": 195
+   },
+   "inside_loop": {
+    "positions": 3137,
+    "agree": 3132
+   },
+   "ring_p_inside_loop_median": 1.0,
+   "unlikely_under_1_percent": [],
+   "bands": [
+    {
+     "written_from": 0,
+     "positions": 2048,
+     "agree": 1917
+    },
+    {
+     "written_from": 2048,
+     "positions": 2048,
+     "agree": 1981
+    },
+    {
+     "written_from": 4096,
+     "positions": 2048,
+     "agree": 2009
+    },
+    {
+     "written_from": 6144,
+     "positions": 2048,
+     "agree": 2048
+    }
+   ],
+   "disagreements": [
+    {
+     "at": 0,
+     "ring_p": 0.1659,
+     "original_top": 8160,
+     "original_p": 0.7878
+    },
+    {
+     "at": 76,
+     "ring_p": 0.304,
+     "original_top": 803,
+     "original_p": 0.6519
+    },
+    {
+     "at": 91,
+     "ring_p": 0.2349,
+     "original_top": 1510,
+     "original_p": 0.46
+    },
+    {
+     "at": 149,
+     "ring_p": 0.3899,
+     "original_top": 2428,
+     "original_p": 0.6094
+    },
+    {
+     "at": 154,
+     "ring_p": 0.1791,
+     "original_top": 4147,
+     "original_p": 0.6607
+    },
+    {
+     "at": 187,
+     "ring_p": 0.4403,
+     "original_top": 13,
+     "original_p": 0.4535
+    },
+    {
+     "at": 188,
+     "ring_p": 0.2598,
+     "original_top": 884,
+     "original_p": 0.3639
+    },
+    {
+     "at": 295,
+     "ring_p": 0.2691,
+     "original_top": 12718,
+     "original_p": 0.4973
+    },
+    {
+     "at": 317,
+     "ring_p": 0.3579,
+     "original_top": 13403,
+     "original_p": 0.3839
+    },
+    {
+     "at": 353,
+     "ring_p": 0.4829,
+     "original_top": 43143,
+     "original_p": 0.5171
+    },
+    {
+     "at": 385,
+     "ring_p": 0.4085,
+     "original_top": 1510,
+     "original_p": 0.4721
+    },
+    {
+     "at": 386,
+     "ring_p": 0.3542,
+     "original_top": 606,
+     "original_p": 0.634
+    },
+    {
+     "at": 405,
+     "ring_p": 0.2215,
+     "original_top": 19333,
+     "original_p": 0.3113
+    },
+    {
+     "at": 416,
+     "ring_p": 0.3269,
+     "original_top": 20723,
+     "original_p": 0.4646
+    },
+    {
+     "at": 423,
+     "ring_p": 0.4259,
+     "original_top": 2083,
+     "original_p": 0.5502
+    },
+    {
+     "at": 434,
+     "ring_p": 0.4201,
+     "original_top": 11,
+     "original_p": 0.5796
+    },
+    {
+     "at": 455,
+     "ring_p": 0.3504,
+     "original_top": 39358,
+     "original_p": 0.6002
+    },
+    {
+     "at": 467,
+     "ring_p": 0.2822,
+     "original_top": 6676,
+     "original_p": 0.4446
+    },
+    {
+     "at": 470,
+     "ring_p": 0.2283,
+     "original_top": 15484,
+     "original_p": 0.409
+    },
+    {
+     "at": 489,
+     "ring_p": 0.3763,
+     "original_top": 310,
+     "original_p": 0.5816
+    },
+    {
+     "at": 509,
+     "ring_p": 0.3673,
+     "original_top": 1724,
+     "original_p": 0.5355
+    },
+    {
+     "at": 517,
+     "ring_p": 0.3742,
+     "original_top": 18,
+     "original_p": 0.4361
+    },
+    {
+     "at": 526,
+     "ring_p": 0.2522,
+     "original_top": 14269,
+     "original_p": 0.3965
+    },
+    {
+     "at": 528,
+     "ring_p": 0.4527,
+     "original_top": 357,
+     "original_p": 0.5192
+    },
+    {
+     "at": 530,
+     "ring_p": 0.2706,
+     "original_top": 357,
+     "original_p": 0.2999
+    },
+    {
+     "at": 532,
+     "ring_p": 0.1567,
+     "original_top": 958,
+     "original_p": 0.4161
+    },
+    {
+     "at": 553,
+     "ring_p": 0.4534,
+     "original_top": 466,
+     "original_p": 0.4671
+    },
+    {
+     "at": 584,
+     "ring_p": 0.3629,
+     "original_top": 498,
+     "original_p": 0.5224
+    },
+    {
+     "at": 585,
+     "ring_p": 0.4699,
+     "original_top": 92,
+     "original_p": 0.5046
+    },
+    {
+     "at": 607,
+     "ring_p": 0.1856,
+     "original_top": 506,
+     "original_p": 0.5309
+    },
+    {
+     "at": 611,
+     "ring_p": 0.3235,
+     "original_top": 13,
+     "original_p": 0.3326
+    },
+    {
+     "at": 624,
+     "ring_p": 0.4618,
+     "original_top": 264,
+     "original_p": 0.5332
+    },
+    {
+     "at": 631,
+     "ring_p": 0.2547,
+     "original_top": 1510,
+     "original_p": 0.4686
+    },
+    {
+     "at": 634,
+     "ring_p": 0.3066,
+     "original_top": 357,
+     "original_p": 0.5389
+    },
+    {
+     "at": 651,
+     "ring_p": 0.1688,
+     "original_top": 14122,
+     "original_p": 0.2081
+    },
+    {
+     "at": 672,
+     "ring_p": 0.3102,
+     "original_top": 279,
+     "original_p": 0.3174
+    },
+    {
+     "at": 687,
+     "ring_p": 0.2679,
+     "original_top": 321,
+     "original_p": 0.5504
+    },
+    {
+     "at": 719,
+     "ring_p": 0.2477,
+     "original_top": 6906,
+     "original_p": 0.4693
+    },
+    {
+     "at": 748,
+     "ring_p": 0.4546,
+     "original_top": 4523,
+     "original_p": 0.491
+    },
+    {
+     "at": 755,
+     "ring_p": 0.2122,
+     "original_top": 424,
+     "original_p": 0.4931
+    },
+    {
+     "at": 776,
+     "ring_p": 0.2552,
+     "original_top": 615,
+     "original_p": 0.34
+    },
+    {
+     "at": 793,
+     "ring_p": 0.3643,
+     "original_top": 17335,
+     "original_p": 0.3844
+    },
+    {
+     "at": 795,
+     "ring_p": 0.2174,
+     "original_top": 13726,
+     "original_p": 0.3802
+    },
+    {
+     "at": 816,
+     "ring_p": 0.291,
+     "original_top": 321,
+     "original_p": 0.444
+    },
+    {
+     "at": 827,
+     "ring_p": 0.376,
+     "original_top": 264,
+     "original_p": 0.5193
+    },
+    {
+     "at": 849,
+     "ring_p": 0.4074,
+     "original_top": 6558,
+     "original_p": 0.4348
+    },
+    {
+     "at": 857,
+     "ring_p": 0.3624,
+     "original_top": 24888,
+     "original_p": 0.5814
+    },
+    {
+     "at": 885,
+     "ring_p": 0.2535,
+     "original_top": 18274,
+     "original_p": 0.2635
+    },
+    {
+     "at": 896,
+     "ring_p": 0.4978,
+     "original_top": 7179,
+     "original_p": 0.5005
+    },
+    {
+     "at": 908,
+     "ring_p": 0.3401,
+     "original_top": 66375,
+     "original_p": 0.3427
+    },
+    {
+     "at": 925,
+     "ring_p": 0.4063,
+     "original_top": 1076,
+     "original_p": 0.4791
+    },
+    {
+     "at": 980,
+     "ring_p": 0.2394,
+     "original_top": 1040,
+     "original_p": 0.5189
+    },
+    {
+     "at": 984,
+     "ring_p": 0.1804,
+     "original_top": 364,
+     "original_p": 0.2684
+    },
+    {
+     "at": 995,
+     "ring_p": 0.2587,
+     "original_top": 364,
+     "original_p": 0.5172
+    },
+    {
+     "at": 999,
+     "ring_p": 0.3524,
+     "original_top": 1510,
+     "original_p": 0.3758
+    },
+    {
+     "at": 1014,
+     "ring_p": 0.491,
+     "original_top": 9331,
+     "original_p": 0.5001
+    },
+    {
+     "at": 1045,
+     "ring_p": 0.21,
+     "original_top": 6558,
+     "original_p": 0.2122
+    },
+    {
+     "at": 1046,
+     "ring_p": 0.1762,
+     "original_top": 63636,
+     "original_p": 0.2112
+    },
+    {
+     "at": 1073,
+     "ring_p": 0.1812,
+     "original_top": 11398,
+     "original_p": 0.4119
+    },
+    {
+     "at": 1074,
+     "ring_p": 0.3422,
+     "original_top": 513,
+     "original_p": 0.384
+    },
+    {
+     "at": 1106,
+     "ring_p": 0.2277,
+     "original_top": 1510,
+     "original_p": 0.288
+    },
+    {
+     "at": 1116,
+     "ring_p": 0.341,
+     "original_top": 60342,
+     "original_p": 0.3666
+    },
+    {
+     "at": 1119,
+     "ring_p": 0.434,
+     "original_top": 1510,
+     "original_p": 0.4535
+    },
+    {
+     "at": 1130,
+     "ring_p": 0.3802,
+     "original_top": 8198,
+     "original_p": 0.5069
+    },
+    {
+     "at": 1135,
+     "ring_p": 0.4396,
+     "original_top": 8410,
+     "original_p": 0.4826
+    },
+    {
+     "at": 1139,
+     "ring_p": 0.2139,
+     "original_top": 6676,
+     "original_p": 0.3028
+    },
+    {
+     "at": 1141,
+     "ring_p": 0.2761,
+     "original_top": 13,
+     "original_p": 0.6426
+    },
+    {
+     "at": 1144,
+     "ring_p": 0.3529,
+     "original_top": 279,
+     "original_p": 0.3838
+    },
+    {
+     "at": 1159,
+     "ring_p": 0.1948,
+     "original_top": 958,
+     "original_p": 0.3347
+    },
+    {
+     "at": 1160,
+     "ring_p": 0.1473,
+     "original_top": 264,
+     "original_p": 0.567
+    },
+    {
+     "at": 1169,
+     "ring_p": 0.4267,
+     "original_top": 1411,
+     "original_p": 0.567
+    },
+    {
+     "at": 1171,
+     "ring_p": 0.4468,
+     "original_top": 220,
+     "original_p": 0.4646
+    },
+    {
+     "at": 1190,
+     "ring_p": 0.2513,
+     "original_top": 1510,
+     "original_p": 0.4922
+    },
+    {
+     "at": 1209,
+     "ring_p": 0.1767,
+     "original_top": 3018,
+     "original_p": 0.3916
+    },
+    {
+     "at": 1237,
+     "ring_p": 0.4553,
+     "original_top": 271,
+     "original_p": 0.5138
+    },
+    {
+     "at": 1240,
+     "ring_p": 0.259,
+     "original_top": 11870,
+     "original_p": 0.4859
+    },
+    {
+     "at": 1243,
+     "ring_p": 0.1922,
+     "original_top": 264,
+     "original_p": 0.3132
+    },
+    {
+     "at": 1330,
+     "ring_p": 0.1896,
+     "original_top": 1822,
+     "original_p": 0.2299
+    },
+    {
+     "at": 1345,
+     "ring_p": 0.3144,
+     "original_top": 1510,
+     "original_p": 0.5772
+    },
+    {
+     "at": 1362,
+     "ring_p": 0.3465,
+     "original_top": 8906,
+     "original_p": 0.6237
+    },
+    {
+     "at": 1384,
+     "ring_p": 0.2027,
+     "original_top": 1510,
+     "original_p": 0.2383
+    },
+    {
+     "at": 1391,
+     "ring_p": 0.1801,
+     "original_top": 948,
+     "original_p": 0.3135
+    },
+    {
+     "at": 1397,
+     "ring_p": 0.445,
+     "original_top": 58276,
+     "original_p": 0.4796
+    },
+    {
+     "at": 1426,
+     "ring_p": 0.095,
+     "original_top": 38797,
+     "original_p": 0.0985
+    },
+    {
+     "at": 1436,
+     "ring_p": 0.2542,
+     "original_top": 1510,
+     "original_p": 0.7252
+    },
+    {
+     "at": 1445,
+     "ring_p": 0.4489,
+     "original_top": 321,
+     "original_p": 0.5244
+    },
+    {
+     "at": 1462,
+     "ring_p": 0.1157,
+     "original_top": 318,
+     "original_p": 0.3464
+    },
+    {
+     "at": 1469,
+     "ring_p": 0.3497,
+     "original_top": 18274,
+     "original_p": 0.459
+    },
+    {
+     "at": 1488,
+     "ring_p": 0.265,
+     "original_top": 8274,
+     "original_p": 0.2675
+    },
+    {
+     "at": 1505,
+     "ring_p": 0.3828,
+     "original_top": 10776,
+     "original_p": 0.5074
+    },
+    {
+     "at": 1534,
+     "ring_p": 0.262,
+     "original_top": 279,
+     "original_p": 0.2811
+    },
+    {
+     "at": 1544,
+     "ring_p": 0.138,
+     "original_top": 424,
+     "original_p": 0.1472
+    },
+    {
+     "at": 1556,
+     "ring_p": 0.241,
+     "original_top": 10304,
+     "original_p": 0.2762
+    },
+    {
+     "at": 1582,
+     "ring_p": 0.2091,
+     "original_top": 1076,
+     "original_p": 0.7331
+    },
+    {
+     "at": 1613,
+     "ring_p": 0.1878,
+     "original_top": 1906,
+     "original_p": 0.1946
+    },
+    {
+     "at": 1630,
+     "ring_p": 0.3996,
+     "original_top": 8,
+     "original_p": 0.596
+    },
+    {
+     "at": 1648,
+     "ring_p": 0.4391,
+     "original_top": 318,
+     "original_p": 0.5357
+    },
+    {
+     "at": 1682,
+     "ring_p": 0.029,
+     "original_top": 11988,
+     "original_p": 0.1688
+    },
+    {
+     "at": 1685,
+     "ring_p": 0.4388,
+     "original_top": 369,
+     "original_p": 0.4637
+    },
+    {
+     "at": 1694,
+     "ring_p": 0.1653,
+     "original_top": 13486,
+     "original_p": 0.24
+    },
+    {
+     "at": 1699,
+     "ring_p": 0.3835,
+     "original_top": 9542,
+     "original_p": 0.5481
+    },
+    {
+     "at": 1702,
+     "ring_p": 0.2807,
+     "original_top": 14953,
+     "original_p": 0.7052
+    },
+    {
+     "at": 1707,
+     "ring_p": 0.1755,
+     "original_top": 1368,
+     "original_p": 0.275
+    },
+    {
+     "at": 1712,
+     "ring_p": 0.1771,
+     "original_top": 11121,
+     "original_p": 0.2064
+    },
+    {
+     "at": 1713,
+     "ring_p": 0.2544,
+     "original_top": 4829,
+     "original_p": 0.2833
+    },
+    {
+     "at": 1717,
+     "ring_p": 0.4192,
+     "original_top": 30,
+     "original_p": 0.4275
+    },
+    {
+     "at": 1724,
+     "ring_p": 0.4046,
+     "original_top": 1,
+     "original_p": 0.5868
+    },
+    {
+     "at": 1741,
+     "ring_p": 0.1767,
+     "original_top": 12193,
+     "original_p": 0.2127
+    },
+    {
+     "at": 1793,
+     "ring_p": 0.3714,
+     "original_top": 2212,
+     "original_p": 0.6245
+    },
+    {
+     "at": 1821,
+     "ring_p": 0.1792,
+     "original_top": 471,
+     "original_p": 0.1926
+    },
+    {
+     "at": 1822,
+     "ring_p": 0.3631,
+     "original_top": 3798,
+     "original_p": 0.4056
+    },
+    {
+     "at": 1844,
+     "ring_p": 0.3767,
+     "original_top": 1076,
+     "original_p": 0.4332
+    },
+    {
+     "at": 1848,
+     "ring_p": 0.4178,
+     "original_top": 424,
+     "original_p": 0.5092
+    },
+    {
+     "at": 1850,
+     "ring_p": 0.0895,
+     "original_top": 29458,
+     "original_p": 0.1897
+    },
+    {
+     "at": 1858,
+     "ring_p": 0.1614,
+     "original_top": 660,
+     "original_p": 0.171
+    },
+    {
+     "at": 1867,
+     "ring_p": 0.1843,
+     "original_top": 328,
+     "original_p": 0.2663
+    },
+    {
+     "at": 1888,
+     "ring_p": 0.3054,
+     "original_top": 1590,
+     "original_p": 0.3642
+    },
+    {
+     "at": 1891,
+     "ring_p": 0.2316,
+     "original_top": 2785,
+     "original_p": 0.2399
+    },
+    {
+     "at": 1892,
+     "ring_p": 0.3507,
+     "original_top": 314,
+     "original_p": 0.4046
+    },
+    {
+     "at": 1894,
+     "ring_p": 0.2085,
+     "original_top": 10993,
+     "original_p": 0.2822
+    },
+    {
+     "at": 1896,
+     "ring_p": 0.4117,
+     "original_top": 279,
+     "original_p": 0.5123
+    },
+    {
+     "at": 1903,
+     "ring_p": 0.2975,
+     "original_top": 1510,
+     "original_p": 0.508
+    },
+    {
+     "at": 1908,
+     "ring_p": 0.1364,
+     "original_top": 13486,
+     "original_p": 0.3439
+    },
+    {
+     "at": 1910,
+     "ring_p": 0.204,
+     "original_top": 369,
+     "original_p": 0.3001
+    },
+    {
+     "at": 1923,
+     "ring_p": 0.47,
+     "original_top": 7167,
+     "original_p": 0.4726
+    },
+    {
+     "at": 1950,
+     "ring_p": 0.2435,
+     "original_top": 835,
+     "original_p": 0.2499
+    },
+    {
+     "at": 1976,
+     "ring_p": 0.4226,
+     "original_top": 1716,
+     "original_p": 0.5097
+    },
+    {
+     "at": 1986,
+     "ring_p": 0.262,
+     "original_top": 6558,
+     "original_p": 0.4142
+    },
+    {
+     "at": 2003,
+     "ring_p": 0.2253,
+     "original_top": 1368,
+     "original_p": 0.2415
+    },
+    {
+     "at": 2011,
+     "ring_p": 0.2766,
+     "original_top": 466,
+     "original_p": 0.3209
+    },
+    {
+     "at": 2012,
+     "ring_p": 0.493,
+     "original_top": 30,
+     "original_p": 0.5064
+    },
+    {
+     "at": 2077,
+     "ring_p": 0.2343,
+     "original_top": 321,
+     "original_p": 0.6453
+    },
+    {
+     "at": 2089,
+     "ring_p": 0.3946,
+     "original_top": 357,
+     "original_p": 0.4754
+    },
+    {
+     "at": 2130,
+     "ring_p": 0.1758,
+     "original_top": 1906,
+     "original_p": 0.2052
+    },
+    {
+     "at": 2215,
+     "ring_p": 0.3481,
+     "original_top": 3431,
+     "original_p": 0.464
+    },
+    {
+     "at": 2250,
+     "ring_p": 0.1487,
+     "original_top": 369,
+     "original_p": 0.1813
+    },
+    {
+     "at": 2258,
+     "ring_p": 0.4235,
+     "original_top": 220,
+     "original_p": 0.5652
+    },
+    {
+     "at": 2277,
+     "ring_p": 0.4879,
+     "original_top": 1368,
+     "original_p": 0.4924
+    },
+    {
+     "at": 2298,
+     "ring_p": 0.1442,
+     "original_top": 5376,
+     "original_p": 0.669
+    },
+    {
+     "at": 2355,
+     "ring_p": 0.4776,
+     "original_top": 1510,
+     "original_p": 0.5202
+    },
+    {
+     "at": 2443,
+     "ring_p": 0.3995,
+     "original_top": 28,
+     "original_p": 0.5999
+    },
+    {
+     "at": 2454,
+     "ring_p": 0.2769,
+     "original_top": 524,
+     "original_p": 0.6352
+    },
+    {
+     "at": 2489,
+     "ring_p": 0.3588,
+     "original_top": 1510,
+     "original_p": 0.3836
+    },
+    {
+     "at": 2493,
+     "ring_p": 0.41,
+     "original_top": 13478,
+     "original_p": 0.47
+    },
+    {
+     "at": 2499,
+     "ring_p": 0.4062,
+     "original_top": 2423,
+     "original_p": 0.5737
+    },
+    {
+     "at": 2509,
+     "ring_p": 0.3871,
+     "original_top": 1910,
+     "original_p": 0.4432
+    },
+    {
+     "at": 2510,
+     "ring_p": 0.0566,
+     "original_top": 36834,
+     "original_p": 0.3506
+    },
+    {
+     "at": 2511,
+     "ring_p": 0.2175,
+     "original_top": 10304,
+     "original_p": 0.2574
+    },
+    {
+     "at": 2517,
+     "ring_p": 0.1868,
+     "original_top": 5972,
+     "original_p": 0.259
+    },
+    {
+     "at": 2519,
+     "ring_p": 0.2398,
+     "original_top": 279,
+     "original_p": 0.2832
+    },
+    {
+     "at": 2520,
+     "ring_p": 0.4078,
+     "original_top": 3050,
+     "original_p": 0.4606
+    },
+    {
+     "at": 2575,
+     "ring_p": 0.4052,
+     "original_top": 4091,
+     "original_p": 0.4516
+    },
+    {
+     "at": 2584,
+     "ring_p": 0.3086,
+     "original_top": 264,
+     "original_p": 0.5703
+    },
+    {
+     "at": 2651,
+     "ring_p": 0.229,
+     "original_top": 12103,
+     "original_p": 0.2814
+    },
+    {
+     "at": 2656,
+     "ring_p": 0.1557,
+     "original_top": 1368,
+     "original_p": 0.3029
+    },
+    {
+     "at": 2666,
+     "ring_p": 0.2244,
+     "original_top": 2478,
+     "original_p": 0.2895
+    },
+    {
+     "at": 2678,
+     "ring_p": 0.267,
+     "original_top": 311,
+     "original_p": 0.3625
+    },
+    {
+     "at": 2734,
+     "ring_p": 0.3452,
+     "original_top": 37043,
+     "original_p": 0.4851
+    },
+    {
+     "at": 2744,
+     "ring_p": 0.2869,
+     "original_top": 2091,
+     "original_p": 0.2932
+    },
+    {
+     "at": 2757,
+     "ring_p": 0.4388,
+     "original_top": 198,
+     "original_p": 0.5125
+    },
+    {
+     "at": 2771,
+     "ring_p": 0.3968,
+     "original_top": 3750,
+     "original_p": 0.5927
+    },
+    {
+     "at": 2778,
+     "ring_p": 0.4003,
+     "original_top": 1411,
+     "original_p": 0.5947
+    },
+    {
+     "at": 2836,
+     "ring_p": 0.2957,
+     "original_top": 421,
+     "original_p": 0.381
+    },
+    {
+     "at": 2848,
+     "ring_p": 0.4137,
+     "original_top": 198,
+     "original_p": 0.5863
+    },
+    {
+     "at": 2859,
+     "ring_p": 0.408,
+     "original_top": 381,
+     "original_p": 0.4515
+    },
+    {
+     "at": 2860,
+     "ring_p": 0.2201,
+     "original_top": 30,
+     "original_p": 0.2639
+    },
+    {
+     "at": 2892,
+     "ring_p": 0.2998,
+     "original_top": 25,
+     "original_p": 0.3821
+    },
+    {
+     "at": 2952,
+     "ring_p": 0.4467,
+     "original_top": 437,
+     "original_p": 0.4977
+    },
+    {
+     "at": 2968,
+     "ring_p": 0.141,
+     "original_top": 24660,
+     "original_p": 0.178
+    },
+    {
+     "at": 3005,
+     "ring_p": 0.2118,
+     "original_top": 1716,
+     "original_p": 0.3654
+    },
+    {
+     "at": 3007,
+     "ring_p": 0.3858,
+     "original_top": 198,
+     "original_p": 0.6022
+    },
+    {
+     "at": 3020,
+     "ring_p": 0.4577,
+     "original_top": 883,
+     "original_p": 0.5422
+    },
+    {
+     "at": 3050,
+     "ring_p": 0.1903,
+     "original_top": 1987,
+     "original_p": 0.2629
+    },
+    {
+     "at": 3052,
+     "ring_p": 0.346,
+     "original_top": 279,
+     "original_p": 0.464
+    },
+    {
+     "at": 3059,
+     "ring_p": 0.3395,
+     "original_top": 35629,
+     "original_p": 0.4287
+    },
+    {
+     "at": 3197,
+     "ring_p": 0.2218,
+     "original_top": 997,
+     "original_p": 0.259
+    },
+    {
+     "at": 3216,
+     "ring_p": 0.4099,
+     "original_top": 9501,
+     "original_p": 0.4146
+    },
+    {
+     "at": 3225,
+     "ring_p": 0.3094,
+     "original_top": 3387,
+     "original_p": 0.348
+    },
+    {
+     "at": 3255,
+     "ring_p": 0.4014,
+     "original_top": 63,
+     "original_p": 0.4298
+    },
+    {
+     "at": 3259,
+     "ring_p": 0.3636,
+     "original_top": 348,
+     "original_p": 0.3957
+    },
+    {
+     "at": 3280,
+     "ring_p": 0.1237,
+     "original_top": 264,
+     "original_p": 0.165
+    },
+    {
+     "at": 3341,
+     "ring_p": 0.4923,
+     "original_top": 63,
+     "original_p": 0.5076
+    },
+    {
+     "at": 3357,
+     "ring_p": 0.4626,
+     "original_top": 8,
+     "original_p": 0.5302
+    },
+    {
+     "at": 3421,
+     "ring_p": 0.3704,
+     "original_top": 884,
+     "original_p": 0.4645
+    },
+    {
+     "at": 3460,
+     "ring_p": 0.2397,
+     "original_top": 13,
+     "original_p": 0.4739
+    },
+    {
+     "at": 3556,
+     "ring_p": 0.3209,
+     "original_top": 1373,
+     "original_p": 0.4099
+    },
+    {
+     "at": 3564,
+     "ring_p": 0.3438,
+     "original_top": 13,
+     "original_p": 0.3948
+    },
+    {
+     "at": 3566,
+     "ring_p": 0.297,
+     "original_top": 1510,
+     "original_p": 0.6177
+    },
+    {
+     "at": 3879,
+     "ring_p": 0.2502,
+     "original_top": 2428,
+     "original_p": 0.3665
+    },
+    {
+     "at": 3907,
+     "ring_p": 0.1655,
+     "original_top": 4613,
+     "original_p": 0.3957
+    },
+    {
+     "at": 3926,
+     "ring_p": 0.2616,
+     "original_top": 2091,
+     "original_p": 0.3052
+    },
+    {
+     "at": 3932,
+     "ring_p": 0.2289,
+     "original_top": 30794,
+     "original_p": 0.4751
+    },
+    {
+     "at": 3938,
+     "ring_p": 0.3927,
+     "original_top": 328,
+     "original_p": 0.5335
+    },
+    {
+     "at": 3956,
+     "ring_p": 0.4878,
+     "original_top": 16,
+     "original_p": 0.5122
+    },
+    {
+     "at": 3966,
+     "ring_p": 0.2794,
+     "original_top": 1368,
+     "original_p": 0.2917
+    },
+    {
+     "at": 4046,
+     "ring_p": 0.4669,
+     "original_top": 437,
+     "original_p": 0.5328
+    },
+    {
+     "at": 4074,
+     "ring_p": 0.3235,
+     "original_top": 64,
+     "original_p": 0.376
+    },
+    {
+     "at": 4088,
+     "ring_p": 0.356,
+     "original_top": 23429,
+     "original_p": 0.3586
+    },
+    {
+     "at": 4112,
+     "ring_p": 0.3971,
+     "original_top": 264,
+     "original_p": 0.5396
+    },
+    {
+     "at": 4117,
+     "ring_p": 0.44,
+     "original_top": 1411,
+     "original_p": 0.5511
+    },
+    {
+     "at": 4257,
+     "ring_p": 0.3209,
+     "original_top": 3431,
+     "original_p": 0.4274
+    },
+    {
+     "at": 4260,
+     "ring_p": 0.4601,
+     "original_top": 9770,
+     "original_p": 0.5374
+    },
+    {
+     "at": 4275,
+     "ring_p": 0.4908,
+     "original_top": 1,
+     "original_p": 0.5062
+    },
+    {
+     "at": 4280,
+     "ring_p": 0.2888,
+     "original_top": 413,
+     "original_p": 0.4035
+    },
+    {
+     "at": 4332,
+     "ring_p": 0.1125,
+     "original_top": 424,
+     "original_p": 0.4223
+    },
+    {
+     "at": 4383,
+     "ring_p": 0.3457,
+     "original_top": 2212,
+     "original_p": 0.3536
+    },
+    {
+     "at": 4442,
+     "ring_p": 0.2483,
+     "original_top": 64700,
+     "original_p": 0.3367
+    },
+    {
+     "at": 4462,
+     "ring_p": 0.3448,
+     "original_top": 694,
+     "original_p": 0.3475
+    },
+    {
+     "at": 4480,
+     "ring_p": 0.2878,
+     "original_top": 57491,
+     "original_p": 0.3414
+    },
+    {
+     "at": 4508,
+     "ring_p": 0.2304,
+     "original_top": 4868,
+     "original_p": 0.2582
+    },
+    {
+     "at": 4512,
+     "ring_p": 0.168,
+     "original_top": 3905,
+     "original_p": 0.3734
+    },
+    {
+     "at": 4524,
+     "ring_p": 0.4318,
+     "original_top": 1921,
+     "original_p": 0.4462
+    },
+    {
+     "at": 4546,
+     "ring_p": 0.4153,
+     "original_top": 1118,
+     "original_p": 0.5581
+    },
+    {
+     "at": 4549,
+     "ring_p": 0.312,
+     "original_top": 198,
+     "original_p": 0.3821
+    },
+    {
+     "at": 4566,
+     "ring_p": 0.3992,
+     "original_top": 1368,
+     "original_p": 0.4424
+    },
+    {
+     "at": 4574,
+     "ring_p": 0.3231,
+     "original_top": 1118,
+     "original_p": 0.4116
+    },
+    {
+     "at": 4583,
+     "ring_p": 0.1294,
+     "original_top": 8166,
+     "original_p": 0.2198
+    },
+    {
+     "at": 4588,
+     "ring_p": 0.2137,
+     "original_top": 3812,
+     "original_p": 0.3013
+    },
+    {
+     "at": 4607,
+     "ring_p": 0.1222,
+     "original_top": 328,
+     "original_p": 0.2385
+    },
+    {
+     "at": 4608,
+     "ring_p": 0.3371,
+     "original_top": 353,
+     "original_p": 0.4565
+    },
+    {
+     "at": 4609,
+     "ring_p": 0.3814,
+     "original_top": 369,
+     "original_p": 0.6073
+    },
+    {
+     "at": 4636,
+     "ring_p": 0.1794,
+     "original_top": 6970,
+     "original_p": 0.2061
+    },
+    {
+     "at": 4670,
+     "ring_p": 0.3834,
+     "original_top": 13,
+     "original_p": 0.6114
+    },
+    {
+     "at": 4700,
+     "ring_p": 0.2366,
+     "original_top": 1165,
+     "original_p": 0.2457
+    },
+    {
+     "at": 4732,
+     "ring_p": 0.2219,
+     "original_top": 1368,
+     "original_p": 0.2785
+    },
+    {
+     "at": 4750,
+     "ring_p": 0.3869,
+     "original_top": 3202,
+     "original_p": 0.548
+    },
+    {
+     "at": 4768,
+     "ring_p": 0.3807,
+     "original_top": 13,
+     "original_p": 0.6069
+    },
+    {
+     "at": 4859,
+     "ring_p": 0.3308,
+     "original_top": 3750,
+     "original_p": 0.514
+    },
+    {
+     "at": 4929,
+     "ring_p": 0.1595,
+     "original_top": 24962,
+     "original_p": 0.3002
+    },
+    {
+     "at": 5004,
+     "ring_p": 0.4036,
+     "original_top": 2423,
+     "original_p": 0.5927
+    },
+    {
+     "at": 5046,
+     "ring_p": 0.4558,
+     "original_top": 10206,
+     "original_p": 0.5195
+    },
+    {
+     "at": 5051,
+     "ring_p": 0.3508,
+     "original_top": 668,
+     "original_p": 0.6485
+    },
+    {
+     "at": 5110,
+     "ring_p": 0.3242,
+     "original_top": 3202,
+     "original_p": 0.3405
+    },
+    {
+     "at": 5194,
+     "ring_p": 0.4611,
+     "original_top": 7915,
+     "original_p": 0.4889
+    },
+    {
+     "at": 5314,
+     "ring_p": 0.3728,
+     "original_top": 606,
+     "original_p": 0.6245
+    },
+    {
+     "at": 5442,
+     "ring_p": 0.3145,
+     "original_top": 5972,
+     "original_p": 0.5227
+    },
+    {
+     "at": 5469,
+     "ring_p": 0.2541,
+     "original_top": 1716,
+     "original_p": 0.4259
+    }
+   ],
+   "engine_health": "no sign of a fault at long positions",
+   "loop_reading": "held by the original model too, but the way in differs from the original at 5 of the 200 positions before it: whether the original enters it is not settled"
+  }
+ ]
+}

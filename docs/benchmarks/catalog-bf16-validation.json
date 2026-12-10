@@ -1,0 +1,233 @@
+{
+  "schema": "mesh-catalog-bf16-validation-v1",
+  "hardware": {
+    "cpu": "Intel Core i7-1355U",
+    "cores": 10,
+    "logical_processors": 12,
+    "l3_cache_bytes": 12582912,
+    "reported_ram_bytes": 34029125632,
+    "os": "Windows build 26300",
+    "rust": "1.98.1",
+    "faer": "0.24.4",
+    "network": "not used",
+    "storage": "authored in RAM; no expert files"
+  },
+  "build": {
+    "exit_code": 0,
+    "seconds": 2.3481311
+  },
+  "runs": [
+    {
+      "raw": "catalog-bf16-windows-1.json",
+      "raw_sha256": "5bcf028b4fc2c0d5c8b58028e6ca2e7f9f605b20545cc98f4e9fb07c95602100",
+      "source_commit": "72d52ca097e081e269223239b93ca456803352f5",
+      "source_sha256": "51497fedcb6568b6eb45117efc2e6ebfad08f51cbaecac3a211205cd9b385b6e",
+      "benchmark_seconds": 0.2852052,
+      "supervisor": {
+        "polling_ms": 250,
+        "seconds": 0.4648558,
+        "affinity_mask": 1,
+        "exit_code": 0,
+        "observed_peak_working_set_bytes": 21078016
+      },
+      "summary": {
+        "schema": "mesh-catalog-bf16-summary-v1",
+        "pass": true,
+        "records": 24,
+        "inferences": 96,
+        "expert_invocations": 192,
+        "groups": [
+          {
+            "input": 128,
+            "hidden": 64,
+            "f32_slots": 1,
+            "method": "faer",
+            "first_median_ms": 0.7599,
+            "later_median_ms": 0.5128
+          },
+          {
+            "input": 128,
+            "hidden": 64,
+            "f32_slots": 1,
+            "method": "bf16",
+            "first_median_ms": 0.4216,
+            "later_median_ms": 0.006
+          },
+          {
+            "input": 128,
+            "hidden": 64,
+            "f32_slots": 2,
+            "method": "faer",
+            "first_median_ms": 0.4431,
+            "later_median_ms": 0.0056
+          },
+          {
+            "input": 128,
+            "hidden": 64,
+            "f32_slots": 2,
+            "method": "bf16",
+            "first_median_ms": 0.4259,
+            "later_median_ms": 0.0061
+          },
+          {
+            "input": 1024,
+            "hidden": 512,
+            "f32_slots": 1,
+            "method": "faer",
+            "first_median_ms": 10.191600000000001,
+            "later_median_ms": 10.7502
+          },
+          {
+            "input": 1024,
+            "hidden": 512,
+            "f32_slots": 1,
+            "method": "bf16",
+            "first_median_ms": 7.8317000000000005,
+            "later_median_ms": 0.2945
+          },
+          {
+            "input": 1024,
+            "hidden": 512,
+            "f32_slots": 2,
+            "method": "faer",
+            "first_median_ms": 9.2546,
+            "later_median_ms": 0.402
+          },
+          {
+            "input": 1024,
+            "hidden": 512,
+            "f32_slots": 2,
+            "method": "bf16",
+            "first_median_ms": 7.6021,
+            "later_median_ms": 0.2353
+          }
+        ]
+      },
+      "max_tolerance_ratio": 0.0012881646495169082
+    },
+    {
+      "raw": "catalog-bf16-windows-2.json",
+      "raw_sha256": "d7c6af6f355d267e15af024149a4a60cb10ec43100a30bf158a5f1926d71ae0e",
+      "source_commit": "72d52ca097e081e269223239b93ca456803352f5",
+      "source_sha256": "51497fedcb6568b6eb45117efc2e6ebfad08f51cbaecac3a211205cd9b385b6e",
+      "benchmark_seconds": 0.5552347,
+      "supervisor": {
+        "polling_ms": 250,
+        "seconds": 0.631775,
+        "affinity_mask": 1,
+        "exit_code": 0,
+        "observed_peak_working_set_bytes": 20590592
+      },
+      "summary": {
+        "schema": "mesh-catalog-bf16-summary-v1",
+        "pass": true,
+        "records": 24,
+        "inferences": 96,
+        "expert_invocations": 192,
+        "groups": [
+          {
+            "input": 128,
+            "hidden": 64,
+            "f32_slots": 1,
+            "method": "faer",
+            "first_median_ms": 0.5027,
+            "later_median_ms": 0.47619999999999996
+          },
+          {
+            "input": 128,
+            "hidden": 64,
+            "f32_slots": 1,
+            "method": "bf16",
+            "first_median_ms": 0.4131,
+            "later_median_ms": 0.0059
+          },
+          {
+            "input": 128,
+            "hidden": 64,
+            "f32_slots": 2,
+            "method": "faer",
+            "first_median_ms": 0.4396,
+            "later_median_ms": 0.006
+          },
+          {
+            "input": 128,
+            "hidden": 64,
+            "f32_slots": 2,
+            "method": "bf16",
+            "first_median_ms": 0.3987,
+            "later_median_ms": 0.0058000000000000005
+          },
+          {
+            "input": 1024,
+            "hidden": 512,
+            "f32_slots": 1,
+            "method": "faer",
+            "first_median_ms": 9.538400000000001,
+            "later_median_ms": 10.362100000000002
+          },
+          {
+            "input": 1024,
+            "hidden": 512,
+            "f32_slots": 1,
+            "method": "bf16",
+            "first_median_ms": 7.4348,
+            "later_median_ms": 0.2482
+          },
+          {
+            "input": 1024,
+            "hidden": 512,
+            "f32_slots": 2,
+            "method": "faer",
+            "first_median_ms": 9.2991,
+            "later_median_ms": 0.425
+          },
+          {
+            "input": 1024,
+            "hidden": 512,
+            "f32_slots": 2,
+            "method": "bf16",
+            "first_median_ms": 7.342300000000001,
+            "later_median_ms": 0.2206
+          }
+        ]
+      },
+      "max_tolerance_ratio": 0.0012881646495169082
+    }
+  ],
+  "checks": {
+    "build": {
+      "seconds": 5.4588619,
+      "exit_code": 0
+    },
+    "clippy": {
+      "seconds": 2.3239922,
+      "exit_code": 0
+    },
+    "tests": {
+      "seconds": 205.0402978,
+      "exit_code": 0
+    },
+    "fmt": {
+      "seconds": 0.9217233,
+      "exit_code": 0
+    },
+    "combined-clippy": {
+      "seconds": 4.5658779,
+      "exit_code": 0
+    },
+    "default-model-tests": {
+      "seconds": 4.6507185,
+      "exit_code": 0
+    }
+  },
+  "workspace_tests_with_bf16_faer": 344,
+  "added_model_tests": 8,
+  "evidence_tests": 3,
+  "initial_default_clippy_failure": {
+    "seconds": 1.4168122,
+    "exit_code": 101
+  },
+  "compatibility_fix": "feature-off-only destructuring syntax; timed feature-on behavior unchanged",
+  "release_generator_build_failure": "inferred i32 seed made shifts by32/40 overflow; corrected to explicit u64 before measurement; failed build duration unmeasured",
+  "scope": "authored local sparse MoE/cache; no pretrained or distributed claim"
+}

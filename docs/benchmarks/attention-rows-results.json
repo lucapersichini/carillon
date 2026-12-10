@@ -1,0 +1,856 @@
+{
+  "schema": "mesh-attention-rows-results-v1",
+  "date": "2026-11-01",
+  "topology": "four peers, 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD EPYC 9R14, four cores, DDR5), each the owner of one quarter of the experts and of one quarter of the rows of the query, key and value matrices of every layer, and the host of at most one user; persistent TLS; row-sharded vocabulary head",
+  "kit_revision": "82778c7",
+  "settings": {
+    "owners": "query, key and value rows of a decode step asked from the four owners with long-lived threads (the default)",
+    "spawn": "the same, with threads started for every call (laboratory control MESH_LAB_QKV_SPAWN)",
+    "local": "rows kept on the session peer, as before (laboratory control MESH_LAB_LOCAL_QKV)"
+  },
+  "configuration": {
+    "owner_connections": 8,
+    "owner_cpus": 4,
+    "user_cpus": 4,
+    "expert_threads": 4,
+    "dense_threads": 2,
+    "layout": "split12 (default)",
+    "decoded_payload_budget_mib": 2400,
+    "generations_per_user": 8,
+    "tokens_per_generation": 32,
+    "plan": "one user x 5 repetitions, two users x 1, four users x 1; three settings each on the same nodes one after the other, the order rotating"
+  },
+  "rounds": 21,
+  "user_runs": 33,
+  "groups": {
+    "1-local": {
+      "users": 1,
+      "setting": "local",
+      "rounds": 5,
+      "per_user_tokens_per_second": {
+        "median": 21.86,
+        "min": 21.03,
+        "max": 22.31,
+        "n": 5
+      },
+      "total_tokens_per_second": 21.86,
+      "per_token_ms": {
+        "total": {
+          "median": 45.7,
+          "min": 44.8,
+          "max": 47.6,
+          "n": 5
+        },
+        "expert_dispatch": {
+          "median": 23.2,
+          "min": 23.1,
+          "max": 24.0,
+          "n": 5
+        },
+        "head": {
+          "median": 2.5,
+          "min": 1.8,
+          "max": 2.7,
+          "n": 5
+        },
+        "query_key_value_asks": null
+      },
+      "step_median_ms": {
+        "median": 41.8,
+        "min": 40.8,
+        "max": 42.7,
+        "n": 5
+      },
+      "step_p95_ms": {
+        "median": 44.6,
+        "min": 44.2,
+        "max": 45.6,
+        "n": 5
+      },
+      "query_key_value_ms_per_layer_call": null,
+      "lane_ms_per_request_mean_of_owners": null,
+      "session_peer_cpus_busy": {
+        "median": 1.05,
+        "min": 1.05,
+        "max": 1.07,
+        "n": 5
+      },
+      "owner_cpus_busy_on_user_nodes": {
+        "median": 0.7,
+        "min": 0.69,
+        "max": 0.79,
+        "n": 5
+      },
+      "all_logits_equal_to_single_stream": true
+    },
+    "1-owners": {
+      "users": 1,
+      "setting": "owners",
+      "rounds": 5,
+      "per_user_tokens_per_second": {
+        "median": 23.93,
+        "min": 23.07,
+        "max": 24.37,
+        "n": 5
+      },
+      "total_tokens_per_second": 23.93,
+      "per_token_ms": {
+        "total": {
+          "median": 41.8,
+          "min": 41.0,
+          "max": 43.3,
+          "n": 5
+        },
+        "expert_dispatch": {
+          "median": 23.2,
+          "min": 23.1,
+          "max": 24.1,
+          "n": 5
+        },
+        "head": {
+          "median": 2.6,
+          "min": 1.8,
+          "max": 2.7,
+          "n": 5
+        },
+        "query_key_value_asks": {
+          "median": 6.22,
+          "min": 6.17,
+          "max": 6.29,
+          "n": 5
+        }
+      },
+      "step_median_ms": {
+        "median": 37.7,
+        "min": 36.7,
+        "max": 38.5,
+        "n": 5
+      },
+      "step_p95_ms": {
+        "median": 40.7,
+        "min": 39.9,
+        "max": 40.8,
+        "n": 5
+      },
+      "query_key_value_ms_per_layer_call": {
+        "median": 0.401,
+        "min": 0.398,
+        "max": 0.405,
+        "n": 5
+      },
+      "lane_ms_per_request_mean_of_owners": {
+        "median": 0.312,
+        "min": 0.249,
+        "max": 0.324,
+        "n": 20
+      },
+      "session_peer_cpus_busy": {
+        "median": 0.81,
+        "min": 0.8,
+        "max": 0.83,
+        "n": 5
+      },
+      "owner_cpus_busy_on_user_nodes": {
+        "median": 0.95,
+        "min": 0.94,
+        "max": 1.06,
+        "n": 5
+      },
+      "all_logits_equal_to_single_stream": true
+    },
+    "1-spawn": {
+      "users": 1,
+      "setting": "spawn",
+      "rounds": 5,
+      "per_user_tokens_per_second": {
+        "median": 23.27,
+        "min": 22.09,
+        "max": 23.52,
+        "n": 5
+      },
+      "total_tokens_per_second": 23.27,
+      "per_token_ms": {
+        "total": {
+          "median": 43.0,
+          "min": 42.5,
+          "max": 45.3,
+          "n": 5
+        },
+        "expert_dispatch": {
+          "median": 23.3,
+          "min": 23.2,
+          "max": 24.1,
+          "n": 5
+        },
+        "head": {
+          "median": 2.5,
+          "min": 1.8,
+          "max": 2.7,
+          "n": 5
+        },
+        "query_key_value_asks": {
+          "median": 7.66,
+          "min": 7.47,
+          "max": 8.21,
+          "n": 5
+        }
+      },
+      "step_median_ms": {
+        "median": 39.1,
+        "min": 38.3,
+        "max": 40.1,
+        "n": 5
+      },
+      "step_p95_ms": {
+        "median": 42.2,
+        "min": 41.7,
+        "max": 42.8,
+        "n": 5
+      },
+      "query_key_value_ms_per_layer_call": {
+        "median": 0.494,
+        "min": 0.482,
+        "max": 0.53,
+        "n": 5
+      },
+      "lane_ms_per_request_mean_of_owners": {
+        "median": 0.314,
+        "min": 0.25,
+        "max": 0.345,
+        "n": 20
+      },
+      "session_peer_cpus_busy": {
+        "median": 0.84,
+        "min": 0.82,
+        "max": 0.86,
+        "n": 5
+      },
+      "owner_cpus_busy_on_user_nodes": {
+        "median": 0.93,
+        "min": 0.89,
+        "max": 1.03,
+        "n": 5
+      },
+      "all_logits_equal_to_single_stream": true
+    },
+    "2-local": {
+      "users": 2,
+      "setting": "local",
+      "rounds": 1,
+      "per_user_tokens_per_second": {
+        "median": 17.7,
+        "min": 17.29,
+        "max": 18.11,
+        "n": 2
+      },
+      "total_tokens_per_second": 35.4,
+      "per_token_ms": {
+        "total": {
+          "median": 56.5,
+          "min": 55.2,
+          "max": 57.8,
+          "n": 2
+        },
+        "expert_dispatch": {
+          "median": 31.5,
+          "min": 31.2,
+          "max": 31.8,
+          "n": 2
+        },
+        "head": {
+          "median": 2.5,
+          "min": 2.1,
+          "max": 2.8,
+          "n": 2
+        },
+        "query_key_value_asks": null
+      },
+      "step_median_ms": {
+        "median": 50.9,
+        "min": 50.0,
+        "max": 51.8,
+        "n": 2
+      },
+      "step_p95_ms": {
+        "median": 54.2,
+        "min": 53.8,
+        "max": 54.6,
+        "n": 2
+      },
+      "query_key_value_ms_per_layer_call": null,
+      "lane_ms_per_request_mean_of_owners": null,
+      "session_peer_cpus_busy": {
+        "median": 0.91,
+        "min": 0.9,
+        "max": 0.92,
+        "n": 2
+      },
+      "owner_cpus_busy_on_user_nodes": {
+        "median": 1.06,
+        "min": 1.01,
+        "max": 1.11,
+        "n": 2
+      },
+      "all_logits_equal_to_single_stream": true
+    },
+    "2-owners": {
+      "users": 2,
+      "setting": "owners",
+      "rounds": 1,
+      "per_user_tokens_per_second": {
+        "median": 18.41,
+        "min": 18.13,
+        "max": 18.7,
+        "n": 2
+      },
+      "total_tokens_per_second": 36.83,
+      "per_token_ms": {
+        "total": {
+          "median": 54.3,
+          "min": 53.5,
+          "max": 55.1,
+          "n": 2
+        },
+        "expert_dispatch": {
+          "median": 32.3,
+          "min": 32.0,
+          "max": 32.6,
+          "n": 2
+        },
+        "head": {
+          "median": 2.5,
+          "min": 2.1,
+          "max": 2.9,
+          "n": 2
+        },
+        "query_key_value_asks": {
+          "median": 8.53,
+          "min": 8.31,
+          "max": 8.75,
+          "n": 2
+        }
+      },
+      "step_median_ms": {
+        "median": 48.5,
+        "min": 48.3,
+        "max": 48.7,
+        "n": 2
+      },
+      "step_p95_ms": {
+        "median": 52.7,
+        "min": 52.4,
+        "max": 52.9,
+        "n": 2
+      },
+      "query_key_value_ms_per_layer_call": {
+        "median": 0.55,
+        "min": 0.536,
+        "max": 0.565,
+        "n": 2
+      },
+      "lane_ms_per_request_mean_of_owners": {
+        "median": 0.37,
+        "min": 0.3,
+        "max": 0.434,
+        "n": 8
+      },
+      "session_peer_cpus_busy": {
+        "median": 0.66,
+        "min": 0.65,
+        "max": 0.67,
+        "n": 2
+      },
+      "owner_cpus_busy_on_user_nodes": {
+        "median": 1.35,
+        "min": 1.3,
+        "max": 1.4,
+        "n": 2
+      },
+      "all_logits_equal_to_single_stream": true
+    },
+    "2-spawn": {
+      "users": 2,
+      "setting": "spawn",
+      "rounds": 1,
+      "per_user_tokens_per_second": {
+        "median": 17.98,
+        "min": 17.57,
+        "max": 18.39,
+        "n": 2
+      },
+      "total_tokens_per_second": 35.96,
+      "per_token_ms": {
+        "total": {
+          "median": 55.6,
+          "min": 54.4,
+          "max": 56.9,
+          "n": 2
+        },
+        "expert_dispatch": {
+          "median": 31.9,
+          "min": 31.5,
+          "max": 32.3,
+          "n": 2
+        },
+        "head": {
+          "median": 2.5,
+          "min": 2.1,
+          "max": 2.9,
+          "n": 2
+        },
+        "query_key_value_asks": {
+          "median": 10.22,
+          "min": 10.09,
+          "max": 10.35,
+          "n": 2
+        }
+      },
+      "step_median_ms": {
+        "median": 49.8,
+        "min": 49.0,
+        "max": 50.5,
+        "n": 2
+      },
+      "step_p95_ms": {
+        "median": 54.3,
+        "min": 53.6,
+        "max": 55.1,
+        "n": 2
+      },
+      "query_key_value_ms_per_layer_call": {
+        "median": 0.659,
+        "min": 0.651,
+        "max": 0.668,
+        "n": 2
+      },
+      "lane_ms_per_request_mean_of_owners": {
+        "median": 0.372,
+        "min": 0.297,
+        "max": 0.442,
+        "n": 8
+      },
+      "session_peer_cpus_busy": {
+        "median": 0.69,
+        "min": 0.68,
+        "max": 0.7,
+        "n": 2
+      },
+      "owner_cpus_busy_on_user_nodes": {
+        "median": 1.32,
+        "min": 1.27,
+        "max": 1.37,
+        "n": 2
+      },
+      "all_logits_equal_to_single_stream": true
+    },
+    "4-local": {
+      "users": 4,
+      "setting": "local",
+      "rounds": 1,
+      "per_user_tokens_per_second": {
+        "median": 12.85,
+        "min": 12.5,
+        "max": 13.08,
+        "n": 4
+      },
+      "total_tokens_per_second": 51.27,
+      "per_token_ms": {
+        "total": {
+          "median": 77.8,
+          "min": 76.5,
+          "max": 80.0,
+          "n": 4
+        },
+        "expert_dispatch": {
+          "median": 48.4,
+          "min": 47.7,
+          "max": 49.2,
+          "n": 4
+        },
+        "head": {
+          "median": 3.1,
+          "min": 2.5,
+          "max": 3.2,
+          "n": 4
+        },
+        "query_key_value_asks": null
+      },
+      "step_median_ms": {
+        "median": 71.2,
+        "min": 69.2,
+        "max": 72.8,
+        "n": 4
+      },
+      "step_p95_ms": {
+        "median": 77.5,
+        "min": 76.3,
+        "max": 79.3,
+        "n": 4
+      },
+      "query_key_value_ms_per_layer_call": null,
+      "lane_ms_per_request_mean_of_owners": null,
+      "session_peer_cpus_busy": {
+        "median": 0.7,
+        "min": 0.7,
+        "max": 0.71,
+        "n": 4
+      },
+      "owner_cpus_busy_on_user_nodes": {
+        "median": 1.69,
+        "min": 1.44,
+        "max": 1.74,
+        "n": 4
+      },
+      "all_logits_equal_to_single_stream": true
+    },
+    "4-owners": {
+      "users": 4,
+      "setting": "owners",
+      "rounds": 1,
+      "per_user_tokens_per_second": {
+        "median": 12.66,
+        "min": 12.37,
+        "max": 12.75,
+        "n": 4
+      },
+      "total_tokens_per_second": 50.45,
+      "per_token_ms": {
+        "total": {
+          "median": 79.0,
+          "min": 78.4,
+          "max": 80.9,
+          "n": 4
+        },
+        "expert_dispatch": {
+          "median": 50.7,
+          "min": 49.7,
+          "max": 51.7,
+          "n": 4
+        },
+        "head": {
+          "median": 3.2,
+          "min": 2.5,
+          "max": 3.3,
+          "n": 4
+        },
+        "query_key_value_asks": {
+          "median": 13.09,
+          "min": 12.93,
+          "max": 13.36,
+          "n": 4
+        }
+      },
+      "step_median_ms": {
+        "median": 72.2,
+        "min": 71.4,
+        "max": 72.7,
+        "n": 4
+      },
+      "step_p95_ms": {
+        "median": 78.8,
+        "min": 78.2,
+        "max": 79.3,
+        "n": 4
+      },
+      "query_key_value_ms_per_layer_call": {
+        "median": 0.845,
+        "min": 0.834,
+        "max": 0.862,
+        "n": 4
+      },
+      "lane_ms_per_request_mean_of_owners": {
+        "median": 0.553,
+        "min": 0.375,
+        "max": 0.581,
+        "n": 16
+      },
+      "session_peer_cpus_busy": {
+        "median": 0.49,
+        "min": 0.48,
+        "max": 0.5,
+        "n": 4
+      },
+      "owner_cpus_busy_on_user_nodes": {
+        "median": 2.0,
+        "min": 1.76,
+        "max": 2.05,
+        "n": 4
+      },
+      "all_logits_equal_to_single_stream": true
+    },
+    "4-spawn": {
+      "users": 4,
+      "setting": "spawn",
+      "rounds": 1,
+      "per_user_tokens_per_second": {
+        "median": 12.5,
+        "min": 12.14,
+        "max": 12.52,
+        "n": 4
+      },
+      "total_tokens_per_second": 49.67,
+      "per_token_ms": {
+        "total": {
+          "median": 80.0,
+          "min": 79.9,
+          "max": 82.3,
+          "n": 4
+        },
+        "expert_dispatch": {
+          "median": 50.0,
+          "min": 49.4,
+          "max": 51.1,
+          "n": 4
+        },
+        "head": {
+          "median": 3.2,
+          "min": 2.5,
+          "max": 3.3,
+          "n": 4
+        },
+        "query_key_value_asks": {
+          "median": 14.79,
+          "min": 14.71,
+          "max": 15.03,
+          "n": 4
+        }
+      },
+      "step_median_ms": {
+        "median": 73.5,
+        "min": 72.6,
+        "max": 74.4,
+        "n": 4
+      },
+      "step_p95_ms": {
+        "median": 80.1,
+        "min": 79.2,
+        "max": 81.7,
+        "n": 4
+      },
+      "query_key_value_ms_per_layer_call": {
+        "median": 0.954,
+        "min": 0.949,
+        "max": 0.97,
+        "n": 4
+      },
+      "lane_ms_per_request_mean_of_owners": {
+        "median": 0.551,
+        "min": 0.386,
+        "max": 0.578,
+        "n": 16
+      },
+      "session_peer_cpus_busy": {
+        "median": 0.51,
+        "min": 0.5,
+        "max": 0.52,
+        "n": 4
+      },
+      "owner_cpus_busy_on_user_nodes": {
+        "median": 1.96,
+        "min": 1.72,
+        "max": 2.01,
+        "n": 4
+      },
+      "all_logits_equal_to_single_stream": true
+    }
+  },
+  "paired": {
+    "1": {
+      "repetitions": 5,
+      "owners_over_local": {
+        "median": 1.093,
+        "min": 1.09,
+        "max": 1.098,
+        "n": 5
+      },
+      "spawn_over_local": {
+        "median": 1.054,
+        "min": 1.051,
+        "max": 1.068,
+        "n": 5
+      },
+      "owners_over_spawn": {
+        "median": 1.036,
+        "min": 1.028,
+        "max": 1.044,
+        "n": 5
+      },
+      "per_user_tokens_per_second": {
+        "owners": {
+          "median": 23.93,
+          "min": 23.07,
+          "max": 24.37,
+          "n": 5
+        },
+        "spawn": {
+          "median": 23.27,
+          "min": 22.09,
+          "max": 23.52,
+          "n": 5
+        },
+        "local": {
+          "median": 21.86,
+          "min": 21.03,
+          "max": 22.31,
+          "n": 5
+        }
+      },
+      "per_token_ms": {
+        "owners": {
+          "median": 41.8,
+          "min": 41.0,
+          "max": 43.3,
+          "n": 5
+        },
+        "spawn": {
+          "median": 43.0,
+          "min": 42.5,
+          "max": 45.3,
+          "n": 5
+        },
+        "local": {
+          "median": 45.7,
+          "min": 44.8,
+          "max": 47.6,
+          "n": 5
+        }
+      },
+      "same_logits_in_all_modes": true
+    },
+    "2": {
+      "repetitions": 1,
+      "owners_over_local": {
+        "median": 1.04,
+        "min": 1.04,
+        "max": 1.04,
+        "n": 1
+      },
+      "spawn_over_local": {
+        "median": 1.016,
+        "min": 1.016,
+        "max": 1.016,
+        "n": 1
+      },
+      "owners_over_spawn": {
+        "median": 1.024,
+        "min": 1.024,
+        "max": 1.024,
+        "n": 1
+      },
+      "per_user_tokens_per_second": {
+        "owners": {
+          "median": 18.41,
+          "min": 18.13,
+          "max": 18.7,
+          "n": 2
+        },
+        "spawn": {
+          "median": 17.98,
+          "min": 17.57,
+          "max": 18.39,
+          "n": 2
+        },
+        "local": {
+          "median": 17.7,
+          "min": 17.29,
+          "max": 18.11,
+          "n": 2
+        }
+      },
+      "per_token_ms": {
+        "owners": {
+          "median": 54.3,
+          "min": 53.5,
+          "max": 55.1,
+          "n": 2
+        },
+        "spawn": {
+          "median": 55.6,
+          "min": 54.4,
+          "max": 56.9,
+          "n": 2
+        },
+        "local": {
+          "median": 56.5,
+          "min": 55.2,
+          "max": 57.8,
+          "n": 2
+        }
+      },
+      "same_logits_in_all_modes": true
+    },
+    "4": {
+      "repetitions": 1,
+      "owners_over_local": {
+        "median": 0.984,
+        "min": 0.984,
+        "max": 0.984,
+        "n": 1
+      },
+      "spawn_over_local": {
+        "median": 0.969,
+        "min": 0.969,
+        "max": 0.969,
+        "n": 1
+      },
+      "owners_over_spawn": {
+        "median": 1.016,
+        "min": 1.016,
+        "max": 1.016,
+        "n": 1
+      },
+      "per_user_tokens_per_second": {
+        "owners": {
+          "median": 12.66,
+          "min": 12.37,
+          "max": 12.75,
+          "n": 4
+        },
+        "spawn": {
+          "median": 12.5,
+          "min": 12.14,
+          "max": 12.52,
+          "n": 4
+        },
+        "local": {
+          "median": 12.85,
+          "min": 12.5,
+          "max": 13.08,
+          "n": 4
+        }
+      },
+      "per_token_ms": {
+        "owners": {
+          "median": 79.0,
+          "min": 78.4,
+          "max": 80.9,
+          "n": 4
+        },
+        "spawn": {
+          "median": 80.0,
+          "min": 79.9,
+          "max": 82.3,
+          "n": 4
+        },
+        "local": {
+          "median": 77.8,
+          "min": 76.5,
+          "max": 80.0,
+          "n": 4
+        }
+      },
+      "same_logits_in_all_modes": true
+    }
+  },
+  "derived": {
+    "saved_ms_per_token_owners_vs_local": 3.9,
+    "query_key_value_ms_per_token_if_local": 10.12,
+    "note": "the dispatch and the head take the same time in the three settings, so what the owners save is the difference of the local and the asked time; the local time is derived, not measured",
+    "per_layer_call_owners_ms": 0.401,
+    "per_layer_call_spawn_ms": 0.494,
+    "thread_start_cost_ms_per_layer": 0.093,
+    "thread_start_cost_ms_per_token": 1.44,
+    "fraction_of_modelled_ceiling": 0.49
+  },
+  "campaign_minutes": 37.0
+}

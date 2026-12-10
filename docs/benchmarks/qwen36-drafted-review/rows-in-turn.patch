@@ -1,0 +1,264 @@
+diff --git a/crates/mesh-engine/src/qwen36/ring.rs b/crates/mesh-engine/src/qwen36/ring.rs
+index d4eba89..dfaed38 100644
+--- a/crates/mesh-engine/src/qwen36/ring.rs
++++ b/crates/mesh-engine/src/qwen36/ring.rs
+@@ -72,6 +72,8 @@ pub struct Qwen36Node {
+     drafts_together: (usize, usize),
+     /// For tests: drafts put in the place of the head's where conversations write together, by a conversation's positions and its token (`set_drafts_known`).
+     drafts_known: Option<DraftsKnown>,
++    /// PROTOTYPE (review): the rows of a drafted pass laid out in turn by conversation instead of conversation by conversation.
++    review_interleave: bool,
+     /// Whether a long pass of one sequence is computed by lanes (`set_read_lanes`; off: the ring has not measured it).
+     read_lanes: bool,
+     /// Whether a part of several conversations' rows has its sums scattered (`set_scatter_together`, off).
+@@ -432,7 +434,7 @@ impl Qwen36NodeBuilder {
+             me * rows
+         };
+         let head = Matrix::Words(Words::from(head_rows));
+-        Ok(Self { node: Qwen36Node { cfg, local, me, nodes, embed, embed_first, layers: Vec::new(), norm, head, positions: 0, threads: 1, attention_threads: 0, read_ahead: true, read_parts: 1, gate: ReadAheadGate::new(), times: Qwen36Times::default(), attention_split: false, split_from: SPLIT_ATTENTION_AFTER, draft: None, writing: Writing::new(), drafting: true, forced_drafts: None, last_drafts: 0, together_parts: None, lanes: true, drafts_together: DRAFTS_TOGETHER, drafts_known: None, read_lanes: false, scatter_together: false, overlap_spin: None, defer_drafting: true, wait_at_full: false, round_parts: None, layout: [usize::MAX; MOST_DRAFTS], draft_cost: DRAFT_COST, certainty: false, certainties: Vec::new(), snap_pool: Vec::new(), draft_window: DRAFT_WINDOW, split_join: true, by_owners: true, gating: true, flight: [false; MOST_DRAFTS], round_flight: None, part_times: false, part_calls: Vec::new() } })
++        Ok(Self { node: Qwen36Node { cfg, local, me, nodes, embed, embed_first, layers: Vec::new(), norm, head, positions: 0, threads: 1, attention_threads: 0, read_ahead: true, read_parts: 1, gate: ReadAheadGate::new(), times: Qwen36Times::default(), attention_split: false, split_from: SPLIT_ATTENTION_AFTER, draft: None, writing: Writing::new(), drafting: true, forced_drafts: None, last_drafts: 0, together_parts: None, lanes: true, drafts_together: DRAFTS_TOGETHER, drafts_known: None, review_interleave: false, read_lanes: false, scatter_together: false, overlap_spin: None, defer_drafting: true, wait_at_full: false, round_parts: None, layout: [usize::MAX; MOST_DRAFTS], draft_cost: DRAFT_COST, certainty: false, certainties: Vec::new(), snap_pool: Vec::new(), draft_window: DRAFT_WINDOW, split_join: true, by_owners: true, gating: true, flight: [false; MOST_DRAFTS], round_flight: None, part_times: false, part_calls: Vec::new() } })
+     }
+ 
+     /// The full attention's positions split among the nodes that read the same key/value head (`AttentionSplit`; before the first layer): from `set_attention_split_from` positions on, each keeps and reads one position
+@@ -628,6 +630,8 @@ impl Qwen36Node {
+         // with `users`: whose row `r` is (`of_row`, or `users[r]`'s where it says nothing), and how many rows of the same conversation come before it
+         let who = |r: usize| of_row.get(r).copied().unwrap_or(r);
+         let behind: Vec<usize> = if users.is_some() { (0..rows).map(|r| (0..r).filter(|&q| who(q) == who(r)).count()).collect() } else { Vec::new() };
++        // PROTOTYPE: a row after which another of its conversation comes (it may be gone back to)
++        let followed: Vec<bool> = (0..rows).map(|r| users.is_some() && (r + 1..rows).any(|q| who(q) == who(r))).collect();
+         // several rows of one conversation go a part each (each grows its state), and no lanes (they would take them at once)
+         let one_each = (0..rows).all(|r| who(r) == r);
+         if users.is_some() && !one_each && parts != rows {
+@@ -811,7 +815,7 @@ impl Qwen36Node {
+                 }
+                 // where what the linear layers hold after a row is kept: for a row followed by another of its conversation
+                 let mut keeps: Vec<Option<&mut Vec<Snap>>> = match between.as_deref_mut() {
+-                    Some(between) => between.iter_mut().enumerate().map(|(r, kept)| (of_row.get(r + 1) == Some(&who(r))).then_some(kept)).collect(),
++                    Some(between) => between.iter_mut().enumerate().map(|(r, kept)| followed.get(r).copied().unwrap_or(false).then_some(kept)).collect(),
+                     None => Vec::new(),
+                 };
+                 keeps.resize_with(rows, || None);
+@@ -966,7 +970,7 @@ impl Qwen36Node {
+                                     let row = &x[(r - from) * h..(r - from + 1) * h];
+                                     let position = units[p][r - from].2;
+                                     // a row followed by another of its conversation may be gone back to: what it leaves is kept
+-                                    let after = if of_row.get(r + 1) == Some(&who(r)) { keep.get_mut(r - from..r - from + 1) } else { None };
++                                    let after = if followed[r] { keep.get_mut(r - from..r - from + 1) } else { None };
+                                     let after = after.unwrap_or_default();
+                                     mixed.extend(of_user(&mut users, who(r), stage / 2, layer, |layer| layer.mix_keeping(local, row, 1, position, threads, attention_threads, after, pool))?);
+                                 }
+@@ -2016,8 +2020,16 @@ impl Qwen36Node {
+             self.swap_sequence(w.held)?;
+             made.push(drafted?);
+         }
+-        let ids: Vec<u32> = writers.iter().zip(&made).flat_map(|(w, (drafts, ..))| std::iter::once(w.token).chain(drafts.iter().copied())).collect();
+-        let of_row: Vec<usize> = made.iter().enumerate().flat_map(|(u, (drafts, ..))| std::iter::repeat_n(u, 1 + drafts.len())).collect();
++        let reads: Vec<usize> = made.iter().map(|(drafts, ..)| 1 + drafts.len()).collect();
++        let longest = reads.iter().copied().max().unwrap_or(0);
++        let layout: Vec<(usize, usize)> = if self.review_interleave {
++            (0..longest).flat_map(|i| (0..reads.len()).filter(|&u| i < reads[u]).map(move |u| (u, i)).collect::<Vec<_>>()).collect()
++        } else {
++            reads.iter().enumerate().flat_map(|(u, &n)| (0..n).map(move |i| (u, i))).collect()
++        };
++        let ids: Vec<u32> = layout.iter().map(|&(u, i)| if i == 0 { writers[u].token } else { made[u].0[i - 1] }).collect();
++        let of_row: Vec<usize> = layout.iter().map(|&(u, _)| u).collect();
++        let rows_of: Vec<Vec<usize>> = (0..reads.len()).map(|u| (0..layout.len()).filter(|&r| layout[r].0 == u).collect()).collect();
+         let rows = ids.len();
+         let drafted = rows > writers.len();
+         let parts = if drafted { rows } else { self.parts_together(rows, link, wire) };
+@@ -2036,15 +2048,19 @@ impl Qwen36Node {
+         let (mut at, mut wrote) = (0, Vec::with_capacity(writers.len()));
+         for (u, (w, (drafts, sure, gated))) in writers.iter_mut().zip(made).enumerate() {
+             let read = 1 + drafts.len();
+-            let right = drafts.iter().zip(&predicted[at..at + read]).take_while(|(draft, token)| draft == token).count();
++            let mine = &rows_of[u];
++            let theirs: Vec<u32> = mine.iter().map(|&r| predicted[r]).collect();
++            let right = drafts.iter().zip(&theirs).take_while(|(draft, token)| draft == token).count();
+             let kept = right + 1;
+-            let states = if kept < read { between.as_mut().map(|between| std::mem::take(&mut between[at + kept - 1])) } else { None };
++            let kept_ids: Vec<u32> = mine[..kept].iter().map(|&r| ids[r]).collect();
++            let kept_rows: Vec<f32> = mine[..kept].iter().flat_map(|&r| out[r * h..(r + 1) * h].iter().copied()).collect();
++            let states = if kept < read { between.as_mut().map(|between| std::mem::take(&mut between[mine[kept - 1]])) } else { None };
+             self.swap_sequence(w.held)?;
+             if let Some(states) = states {
+                 let (start, full) = &before[u];
+                 self.take_back(*start, read, kept, full, states);
+             }
+-            self.note(&ids[at..at + kept], &out[at * h..(at + kept) * h]);
++            self.note(&kept_ids, &kept_rows);
+             // the head reads what waits when it drafts next: read now it would hold the others back (as `next_tokens_together`)
+             let waited = if self.defer_drafting && window > 0 {
+                 self.keep_waiting(window.min(ROWS_WAITING_TOGETHER));
+@@ -2057,7 +2073,7 @@ impl Qwen36Node {
+             }
+             self.swap_sequence(w.held)?;
+             waited?;
+-            wrote.push(predicted[at..at + kept].to_vec());
++            wrote.push(theirs[..kept].to_vec());
+             at += read;
+         }
+         if let Some(between) = between {
+@@ -2184,6 +2200,10 @@ impl Qwen36Node {
+     /// For tests: where a conversation written together with others drafts, and `known` holds its positions and token, those tokens are verified instead of the head's (as many as the head made): a way to have
+     /// drafts that are right. The same on every node.
+     #[doc(hidden)]
++    pub fn set_review_interleave(&mut self, on: bool) {
++        self.review_interleave = on;
++    }
++
+     pub fn set_drafts_known(&mut self, known: Option<DraftsKnown>) {
+         self.drafts_known = known;
+     }
+diff --git a/crates/mesh-model/examples/qwen36-node-read.rs b/crates/mesh-model/examples/qwen36-node-read.rs
+index b9d294a..3d30012 100644
+--- a/crates/mesh-model/examples/qwen36-node-read.rs
++++ b/crates/mesh-model/examples/qwen36-node-read.rs
+@@ -25,6 +25,76 @@ impl Exchange for Silent {
+     }
+ }
+ 
++/// PROTOTYPE (review): a modelled network. Every message leaves through one card (`rate` bytes a microsecond, 80 bytes of headers a message) and arrives `lat` after it left; the partners answer zeros and are taken to
++/// send when this node does. A model of the ring's network beside one node's real computing, NOT a measurement of a network.
++struct Modelled {
++    lat: std::time::Duration,
++    rate: f64,
++    card: Instant,
++    coming: std::collections::HashMap<usize, std::collections::VecDeque<(Instant, usize)>>,
++    sent: u64,
++}
++
++impl Modelled {
++    fn new(lat_us: u64, mbps: f64) -> Self {
++        Modelled { lat: std::time::Duration::from_micros(lat_us), rate: mbps / 8., card: Instant::now(), coming: Default::default(), sent: 0 }
++    }
++    fn leave(&mut self, bytes: usize) -> Instant {
++        let start = self.card.max(Instant::now());
++        self.card = start + std::time::Duration::from_secs_f64((bytes + 80) as f64 / self.rate * 1e-6);
++        self.sent += bytes as u64;
++        self.card + self.lat
++    }
++    fn until(at: Instant) {
++        while Instant::now() < at {
++            std::hint::spin_loop();
++        }
++    }
++}
++
++impl Exchange for Modelled {
++    fn swap(&mut self, _partner: usize, send: &[f32], recv: &mut [f32]) -> mesh_engine::Result<()> {
++        let at = self.leave(send.len() * 4);
++        Self::until(at);
++        recv.fill(0.);
++        Ok(())
++    }
++    fn swap_group(&mut self, partners: &[usize], wire: Wire, _packed: &[u8], send: &[f32], received: &mut [f32]) -> mesh_engine::Result<()> {
++        let bytes = if mesh_engine::allreduce::packs(wire) { mesh_engine::allreduce::packed_bytes(send.len(), wire) } else { send.len() * 4 };
++        let mut at = Instant::now();
++        for _ in partners {
++            at = self.leave(bytes);
++        }
++        Self::until(at);
++        received.fill(0.);
++        Ok(())
++    }
++    fn radix_for(&self, _bytes: usize) -> usize {
++        4
++    }
++    fn overlaps(&self, _bytes: usize) -> bool {
++        true
++    }
++    fn send_piece(&mut self, partner: usize, bytes: &[u8]) -> mesh_engine::Result<()> {
++        let at = self.leave(bytes.len());
++        self.coming.entry(partner).or_default().push_back((at, bytes.len()));
++        Ok(())
++    }
++    fn poll_piece(&mut self, partner: usize, bytes: &mut [u8], filled: &mut usize) -> mesh_engine::Result<bool> {
++        let Some(queue) = self.coming.get_mut(&partner) else { return Ok(false) };
++        match queue.front() {
++            Some(&(at, len)) if at <= Instant::now() => {
++                assert_eq!(len, bytes.len(), "the model pairs a step's messages");
++                bytes.fill(0);
++                *filled = bytes.len();
++                queue.pop_front();
++                Ok(true)
++            }
++            _ => Ok(false),
++        }
++    }
++}
++
+ fn main() -> Result<()> {
+     let mut it = std::env::args().skip(1);
+     let checkpoint = PathBuf::from(it.next().ok_or("CHECKPOINT_DIR")?);
+@@ -43,6 +113,8 @@ fn main() -> Result<()> {
+     // `--drafted K`: 2 and 3 conversations writing together (`write_round_together`), each drafting K tokens of its own head a round (forced), against a token each; the drafted rounds with and without lanes, in turn
+     // (PERF-341). Needs a checkpoint with a draft head.
+     let drafted = std::env::args().skip_while(|a| a != "--drafted").nth(1).and_then(|v| v.parse::<usize>().ok());
++    // PROTOTYPE: `--net LAT_US`: the drafted measurement on a modelled network (1 Gbit/s card, LAT_US a step) with the sums of a row a part in flight, the rows of a drafted pass by conversation or in turn
++    let net = std::env::args().skip_while(|a| a != "--net").nth(1).and_then(|v| v.parse::<u64>().ok());
+     while let Some(flag) = it.next() {
+         if flag == "--drafted" {
+             it.next();
+@@ -51,7 +123,7 @@ fn main() -> Result<()> {
+         if flag == "--wire-int4" || flag == "--sweep" || flag == "--users" || flag == "--kernels" || flag == "--lanes" {
+             continue;
+         }
+-        if flag == "--context" {
++        if flag == "--context" || flag == "--net" {
+             it.next();
+             continue;
+         }
+@@ -77,6 +149,53 @@ fn main() -> Result<()> {
+             ((state >> 33) % 4096) as u32
+         })
+         .collect();
++    if let (Some(drafts), Some(lat)) = (drafted, net) {
++        const ROUNDS: usize = 24;
++        node.set_round_flight(Some(true));
++        for count in [2_usize, 3] {
++            node.reset();
++            let mut held: Vec<_> = (0..count).map(|_| node.empty_sequence()).collect();
++            for (k, sequence) in held.iter_mut().enumerate() {
++                node.swap_sequence(sequence)?;
++                node.forward_read(&prompt[k * 16..k * 16 + 16], &mut Silent, wire)?;
++                node.swap_sequence(sequence)?;
++            }
++            // (name, drafts each, lanes, in turn)
++            let ways = [("a token each", 0, true, false), ("drafting, no lanes", drafts, false, false), ("drafting, no lanes, in turn", drafts, false, true), ("drafting, lanes", drafts, true, false), ("drafting, lanes, in turn", drafts, true, true)];
++            let mut all: Vec<Vec<(f64, f64, f64, f64)>> = ways.iter().map(|_| Vec::new()).collect();
++            for rep in 0..reps {
++                for i in 0..ways.len() {
++                    let at = (rep + i) % ways.len();
++                    let (_, each, lanes, turn) = ways[at];
++                    node.set_drafts_together(each, each);
++                    node.set_forced_drafts((each > 0).then_some(each));
++                    node.set_lanes(lanes);
++                    node.set_review_interleave(turn);
++                    let mut link = Modelled::new(lat, 1000.);
++                    let _ = node.take_times();
++                    let began = Instant::now();
++                    for round in 0..ROUNDS {
++                        let mut writers: Vec<Writer> = held.iter_mut().enumerate().map(|(k, sequence)| Writer { held: sequence, token: prompt[(round * count + k) % prompt.len()], most: 64, stop: &[] }).collect();
++                        node.write_round_together(&mut writers, &mut link, wire)?;
++                    }
++                    let wall = began.elapsed().as_secs_f64() * 1e3 / ROUNDS as f64;
++                    let t = node.take_times();
++                    let a_round = |d: std::time::Duration| d.as_secs_f64() * 1e3 / ROUNDS as f64;
++                    let draft = a_round(t.draft);
++                    all[at].push((wall, wall - draft, draft, link.sent as f64 / 1024. / ROUNDS as f64));
++                    if rep + 1 == reps {
++                        println!("   [{count} {}: computing {:.2}, waiting for sums {:.2}, head {:.2}]", ways[at].0, a_round(t.mixer) + a_round(t.experts), a_round(t.exchange), a_round(t.head));
++                    }
++                }
++            }
++            for ((name, ..), mut times) in ways.iter().zip(all) {
++                times.sort_by(|a, b| a.1.total_cmp(&b.1));
++                let mid = times[times.len() / 2];
++                println!("{count} conversations, {name:28}: a round without the draft heads, ms: best {:6.2}, middle {:6.2}; draft heads {:5.2}; {:4.0} KB sent a round", times[0].1, mid.1, mid.2, mid.3);
++            }
++        }
++        return Ok(());
++    }
+     if let Some(drafts) = drafted {
+         const ROUNDS: usize = 24;
+         for count in [2_usize, 3] {

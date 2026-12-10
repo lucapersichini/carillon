@@ -1,0 +1,419 @@
+{
+  "format_version": 1,
+  "attempts": [
+    {
+      "utc": "2026-10-23T18:10:22.2613431Z",
+      "source_head": "193f2a25eaf0f790b00a569a54b8803ac85b2492",
+      "source_dirty": true,
+      "address": "203.0.113.20",
+      "tcp_port": 5985,
+      "count": 20,
+      "timeout_ms": 1000,
+      "source_route": [
+        {
+          "IPAddress": "198.51.100.10",
+          "InterfaceAlias": "Ethernet 2",
+          "NextHop": null
+        },
+        {
+          "IPAddress": null,
+          "InterfaceAlias": "Ethernet 2",
+          "NextHop": "0.0.0.0"
+        }
+      ],
+      "os": "Microsoft Windows NT 10.0.26300.0",
+      "failed": false,
+      "limitations": "Sequential ICMP and TCP-open probes, alternating order, 100ms between pairs. ICMP round-trip time is integer milliseconds; stopwatch wall includes scheduling. TCP-open includes only connect, no TLS/WinRM/application work. Port differs from inference and path/QoS may differ. No packet capture, link speed, one-way latency, bandwidth or network causality established.",
+      "harness_wall_ms": 4420.9986,
+      "samples": [
+        {
+          "iteration": 0,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 49,
+          "icmp_wall_ms": 71.9734,
+          "tcp_success": true,
+          "tcp_wall_ms": 70.4644,
+          "tcp_error": null
+        },
+        {
+          "iteration": 1,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 47,
+          "icmp_wall_ms": 48.9927,
+          "tcp_success": true,
+          "tcp_wall_ms": 50.7342,
+          "tcp_error": null
+        },
+        {
+          "iteration": 2,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 55,
+          "icmp_wall_ms": 56.2609,
+          "tcp_success": true,
+          "tcp_wall_ms": 49.63,
+          "tcp_error": null
+        },
+        {
+          "iteration": 3,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 53,
+          "icmp_wall_ms": 54.5878,
+          "tcp_success": true,
+          "tcp_wall_ms": 52.5002,
+          "tcp_error": null
+        },
+        {
+          "iteration": 4,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 49,
+          "icmp_wall_ms": 50.0016,
+          "tcp_success": true,
+          "tcp_wall_ms": 57.6227,
+          "tcp_error": null
+        },
+        {
+          "iteration": 5,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 52,
+          "icmp_wall_ms": 53.4524,
+          "tcp_success": true,
+          "tcp_wall_ms": 49.7744,
+          "tcp_error": null
+        },
+        {
+          "iteration": 6,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 53,
+          "icmp_wall_ms": 55.8741,
+          "tcp_success": true,
+          "tcp_wall_ms": 53.9217,
+          "tcp_error": null
+        },
+        {
+          "iteration": 7,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 53,
+          "icmp_wall_ms": 54.0937,
+          "tcp_success": true,
+          "tcp_wall_ms": 56.2059,
+          "tcp_error": null
+        },
+        {
+          "iteration": 8,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 49,
+          "icmp_wall_ms": 50.5113,
+          "tcp_success": true,
+          "tcp_wall_ms": 49.2725,
+          "tcp_error": null
+        },
+        {
+          "iteration": 9,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 45,
+          "icmp_wall_ms": 46.069,
+          "tcp_success": true,
+          "tcp_wall_ms": 61.912,
+          "tcp_error": null
+        },
+        {
+          "iteration": 10,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 45,
+          "icmp_wall_ms": 45.6625,
+          "tcp_success": true,
+          "tcp_wall_ms": 55.5898,
+          "tcp_error": null
+        },
+        {
+          "iteration": 11,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 52,
+          "icmp_wall_ms": 53.7466,
+          "tcp_success": true,
+          "tcp_wall_ms": 50.4782,
+          "tcp_error": null
+        },
+        {
+          "iteration": 12,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 52,
+          "icmp_wall_ms": 53.7646,
+          "tcp_success": true,
+          "tcp_wall_ms": 52.0362,
+          "tcp_error": null
+        },
+        {
+          "iteration": 13,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 53,
+          "icmp_wall_ms": 55.1347,
+          "tcp_success": true,
+          "tcp_wall_ms": 58.6033,
+          "tcp_error": null
+        },
+        {
+          "iteration": 14,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 51,
+          "icmp_wall_ms": 52.8795,
+          "tcp_success": true,
+          "tcp_wall_ms": 51.7889,
+          "tcp_error": null
+        },
+        {
+          "iteration": 15,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 59,
+          "icmp_wall_ms": 60.9249,
+          "tcp_success": true,
+          "tcp_wall_ms": 58.1821,
+          "tcp_error": null
+        },
+        {
+          "iteration": 16,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 53,
+          "icmp_wall_ms": 54.8465,
+          "tcp_success": true,
+          "tcp_wall_ms": 53.1314,
+          "tcp_error": null
+        },
+        {
+          "iteration": 17,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 53,
+          "icmp_wall_ms": 54.4889,
+          "tcp_success": true,
+          "tcp_wall_ms": 49.8685,
+          "tcp_error": null
+        },
+        {
+          "iteration": 18,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 54,
+          "icmp_wall_ms": 54.9117,
+          "tcp_success": true,
+          "tcp_wall_ms": 55.6892,
+          "tcp_error": null
+        },
+        {
+          "iteration": 19,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 51,
+          "icmp_wall_ms": 52.057,
+          "tcp_success": true,
+          "tcp_wall_ms": 58.7909,
+          "tcp_error": null
+        }
+      ]
+    },
+    {
+      "utc": "2026-10-23T19:15:14.4300644Z",
+      "source_head": "c2ba46110ed01c89be14ee3e987ae538f1510668",
+      "source_dirty": true,
+      "address": "203.0.113.20",
+      "tcp_port": 5985,
+      "count": 20,
+      "timeout_ms": 1000,
+      "source_route": [
+        {
+          "IPAddress": "198.51.100.10",
+          "InterfaceAlias": "Ethernet 2",
+          "NextHop": null
+        },
+        {
+          "IPAddress": null,
+          "InterfaceAlias": "Ethernet 2",
+          "NextHop": "0.0.0.0"
+        }
+      ],
+      "os": "Microsoft Windows NT 10.0.26300.0",
+      "failed": false,
+      "limitations": "Sequential ICMP and TCP-open probes, alternating order, 100ms between pairs. ICMP round-trip time is integer milliseconds; stopwatch wall includes scheduling. TCP-open includes only connect, no TLS/WinRM/application work. Port differs from inference and path/QoS may differ. No packet capture, link speed, one-way latency, bandwidth or network causality established.",
+      "harness_wall_ms": 4545.4094,
+      "samples": [
+        {
+          "iteration": 0,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 51,
+          "icmp_wall_ms": 127.1021,
+          "tcp_success": true,
+          "tcp_wall_ms": 84.0868,
+          "tcp_error": null
+        },
+        {
+          "iteration": 1,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 51,
+          "icmp_wall_ms": 53.5054,
+          "tcp_success": true,
+          "tcp_wall_ms": 57.648,
+          "tcp_error": null
+        },
+        {
+          "iteration": 2,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 49,
+          "icmp_wall_ms": 51.7203,
+          "tcp_success": true,
+          "tcp_wall_ms": 53.4245,
+          "tcp_error": null
+        },
+        {
+          "iteration": 3,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 51,
+          "icmp_wall_ms": 53.164,
+          "tcp_success": true,
+          "tcp_wall_ms": 54.469,
+          "tcp_error": null
+        },
+        {
+          "iteration": 4,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 64,
+          "icmp_wall_ms": 66.4329,
+          "tcp_success": true,
+          "tcp_wall_ms": 53.5718,
+          "tcp_error": null
+        },
+        {
+          "iteration": 5,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 52,
+          "icmp_wall_ms": 54.3368,
+          "tcp_success": true,
+          "tcp_wall_ms": 55.883,
+          "tcp_error": null
+        },
+        {
+          "iteration": 6,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 49,
+          "icmp_wall_ms": 51.3456,
+          "tcp_success": true,
+          "tcp_wall_ms": 52.1885,
+          "tcp_error": null
+        },
+        {
+          "iteration": 7,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 51,
+          "icmp_wall_ms": 53.5401,
+          "tcp_success": true,
+          "tcp_wall_ms": 54.0383,
+          "tcp_error": null
+        },
+        {
+          "iteration": 8,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 54,
+          "icmp_wall_ms": 56.0434,
+          "tcp_success": true,
+          "tcp_wall_ms": 51.3534,
+          "tcp_error": null
+        },
+        {
+          "iteration": 9,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 51,
+          "icmp_wall_ms": 53.5669,
+          "tcp_success": true,
+          "tcp_wall_ms": 59.3136,
+          "tcp_error": null
+        },
+        {
+          "iteration": 10,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 56,
+          "icmp_wall_ms": 57.8675,
+          "tcp_success": true,
+          "tcp_wall_ms": 53.992,
+          "tcp_error": null
+        },
+        {
+          "iteration": 11,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 53,
+          "icmp_wall_ms": 54.4739,
+          "tcp_success": true,
+          "tcp_wall_ms": 54.4613,
+          "tcp_error": null
+        },
+        {
+          "iteration": 12,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 53,
+          "icmp_wall_ms": 55.105,
+          "tcp_success": true,
+          "tcp_wall_ms": 51.6745,
+          "tcp_error": null
+        },
+        {
+          "iteration": 13,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 52,
+          "icmp_wall_ms": 53.99,
+          "tcp_success": true,
+          "tcp_wall_ms": 48.6904,
+          "tcp_error": null
+        },
+        {
+          "iteration": 14,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 46,
+          "icmp_wall_ms": 48.1698,
+          "tcp_success": true,
+          "tcp_wall_ms": 53.8784,
+          "tcp_error": null
+        },
+        {
+          "iteration": 15,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 50,
+          "icmp_wall_ms": 53.273,
+          "tcp_success": true,
+          "tcp_wall_ms": 53.8731,
+          "tcp_error": null
+        },
+        {
+          "iteration": 16,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 51,
+          "icmp_wall_ms": 52.6423,
+          "tcp_success": true,
+          "tcp_wall_ms": 53.663,
+          "tcp_error": null
+        },
+        {
+          "iteration": 17,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 49,
+          "icmp_wall_ms": 51.7884,
+          "tcp_success": true,
+          "tcp_wall_ms": 63.7645,
+          "tcp_error": null
+        },
+        {
+          "iteration": 18,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 50,
+          "icmp_wall_ms": 52.2181,
+          "tcp_success": true,
+          "tcp_wall_ms": 52.432,
+          "tcp_error": null
+        },
+        {
+          "iteration": 19,
+          "icmp_status": "Success",
+          "icmp_rtt_ms": 51,
+          "icmp_wall_ms": 53.3474,
+          "tcp_success": true,
+          "tcp_wall_ms": 56.6662,
+          "tcp_error": null
+        }
+      ]
+    }
+  ]
+}

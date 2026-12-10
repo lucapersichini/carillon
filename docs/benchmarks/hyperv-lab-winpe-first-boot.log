@@ -1,0 +1,47 @@
+BFSVC: ServiceBootFiles MuiOnly:n Res:y Fonts:y BootMgrOvw:n BootStatOvw:n DbgTrn:y SuspendBDE:n BootEx:y Offline:n
+BFSVC: BfspShouldUseExFiles - IsSbOn:y Has2023PCAinDb:y Has2023PCAinDbDefault:y BFSVC_USE_EX_BINS:y
+BFSVC: Using Ex bins because SB is on, BFSVC_USE_EX_BINS is set, and 2023 PCA is in DB.
+BFSVC: Bootmgfw cert changed: y
+BFSVC: Using source OS version a000065f421cf
+BFSVC: BitLocker reseal not required.Flags = [4]
+BFSVC: BitLocker reseal not required.Flags = [4]
+BFSVC: BitLocker reseal not required.Flags = [4]
+BFSVC: BitLocker reseal not required.Flags = [4]
+BFSVC: BitLocker reseal not required.Flags = [4]
+BFSVC: BitLockerResealNeededCheck: IsResealNeededPcr4 = [0], IsResealNeededPcr7 = [0]
+BFSVC: Updating \\?\GLOBALROOT\Device\HarddiskVolume2\EFI\Boot\bootx64.efi
+BFSVC: Copy files which lack a version: y	W:\Windows\boot\EFI -> \\?\GLOBALROOT\Device\HarddiskVolume2\EFI\Microsoft\Boot 
+BFSVC: Destination Boot.stl exists. Will copy both boot.stls (current and pending) to the destination.
+BFSVC: Creating Recovery directory.
+BFSVC: Logging boot file servicing to bootstat log \\?\GLOBALROOT\Device\HarddiskVolume2\EFI\Microsoft\Boot\BOOTSTAT.DAT.
+BFSVC Warning: Failed to log servicing event to bootstat \\?\GLOBALROOT\Device\HarddiskVolume2\EFI\Microsoft\Boot\BOOTSTAT.DAT. Status: 0x80000005
+
+BFSVC: Copying font files from W:\Windows\boot\Fonts to \\?\GLOBALROOT\Device\HarddiskVolume2\EFI\Microsoft\Boot\Fonts...
+BFSVC: Copying resource files from W:\Windows\boot\Resources to \\?\GLOBALROOT\Device\HarddiskVolume2\EFI\Microsoft\Boot\Resources...
+BFSVC: Servicing debugger files
+BFSVC: List of debugger files is empty
+BFSVC: System partition is not in a space
+BFSVC: BfsInitializeBcdStore flags(0x0000221c) RetainElementData:n DelExistinObject:y
+BFSVC: VolumePathName for W:\Windows is W:\
+BFSVC: SystemRoot is \Windows
+BFSVC: Opening template from \Device\HarddiskVolume4\Windows\System32\config\BCD-Template.
+BFSVC: Opening store from \Device\HarddiskVolume2\EFI\Microsoft\Boot\BCD
+BFSVC: BCD Error: A valid store must have a description key.
+BFSVC: BCD Error: Failed to open description key for store. Store: \Device\HarddiskVolume2\EFI\Microsoft\Boot\BCD StoreKey: BCD00000001 Status: c000015c
+BFSVC: BCD Error: BcdOpenStore: Failed to add store from file \Device\HarddiskVolume2\EFI\Microsoft\Boot\BCD. StoreFlags: 0x0 Status: c000015c
+BFSVC Warning: System BCD store is corrupt.
+BFSVC: Creating General objects.
+BFSVC: Creating Resume object.
+BFSVC: Creating MemTest object.
+BFSVC: Creating OsLoader object.
+BFSVC: OsLoader identifier: {b3b0747b-cfe9-11f1-b321-a8cc5239e92b}
+BFSVC: Removing duplicate entries.
+BFSVC: Create BOOTMGR object RetainBootDefault:n
+BFSVC: Setting {default} to {b3b0747b-cfe9-11f1-b321-a8cc5239e92b}
+BFSVC: Cleaning up debugger settings.
+BFSVC: Cleaning up hypervisor settings.
+BFSVC: Opening recovery store from \Device\HarddiskVolume2\EFI\Microsoft\Recovery\BCD
+BFSVC: Creating new recovery store \Device\HarddiskVolume2\EFI\Microsoft\Recovery\BCD
+BFSVC: Creating General objects.
+BFSVC: Create BOOTMGR object RetainBootDefault:y
+Boot files successfully created.

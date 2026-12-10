@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "workspace_tests": 264,
+  "real_model_tests": 98,
+  "suites_overlap": true,
+  "new_layer_unit_tests": 5,
+  "checks": [
+    {
+      "check": "format",
+      "exit_code": 0,
+      "seconds": 0.9397605
+    },
+    {
+      "check": "build",
+      "exit_code": 0,
+      "seconds": 9.6960186
+    },
+    {
+      "check": "test",
+      "exit_code": 0,
+      "seconds": 102.9942989
+    },
+    {
+      "check": "clippy",
+      "exit_code": 0,
+      "seconds": 9.7758711
+    },
+    {
+      "check": "real-model-test",
+      "exit_code": 0,
+      "seconds": 18.6196796
+    },
+    {
+      "check": "real-model-clippy",
+      "exit_code": 0,
+      "seconds": 10.5373578
+    }
+  ],
+  "profiled_example_clippy": "passed",
+  "modes": [
+    "full",
+    "tokenwise",
+    "mixed"
+  ],
+  "checked_values_per_run": 79872,
+  "expert_invocations_per_run": 312,
+  "independent_reference": "saved PyTorch attention phases plus per-token router/SwiGLU/final residual",
+  "vm_started": false,
+  "cloud_resources": false,
+  "network_runtime_changed": false
+}

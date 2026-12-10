@@ -1,0 +1,147 @@
+{
+ "note": "the node's result of the run (the stack's bucket name left out)",
+ "name": "teacher",
+ "spec": {
+  "command": "qwen-real-start",
+  "name": "teacher",
+  "threads": 32,
+  "memory_gib": 235,
+  "minutes": 50,
+  "kind": "teacher",
+  "teacher_sha256": "7806f91ed4d3c2b7a8d3e4273a4d563aa9a9c75d45b9f206ee995b05e06c7262",
+  "sequences_sha256": "ff8fd3f538c4a6f468fca58a4b622b19bfc9356b894903007decb4cad7ffcfc8",
+  "region": "a US-East cloud region"
+ },
+ "errors": {},
+ "seconds": {
+  "teacher": 512.0
+ },
+ "schema": "qwen-teacher-check-v1",
+ "summaries": {
+  "default.t22-semver-range": {
+   "positions": 8192,
+   "agree": 7874,
+   "disagree": 318,
+   "unlikely_under_1_percent": 0,
+   "first_disagreement": 53,
+   "last_disagreement": 8118,
+   "bands": [
+    {
+     "written_from": 0,
+     "positions": 2048,
+     "agree": 1967
+    },
+    {
+     "written_from": 2048,
+     "positions": 2048,
+     "agree": 1947
+    },
+    {
+     "written_from": 4096,
+     "positions": 2048,
+     "agree": 1964
+    },
+    {
+     "written_from": 6144,
+     "positions": 2048,
+     "agree": 1996
+    }
+   ]
+  },
+  "default.t35-lru-cache": {
+   "positions": 8192,
+   "agree": 8020,
+   "disagree": 172,
+   "unlikely_under_1_percent": 0,
+   "first_disagreement": 0,
+   "last_disagreement": 4373,
+   "bands": [
+    {
+     "written_from": 0,
+     "positions": 2048,
+     "agree": 1957
+    },
+    {
+     "written_from": 2048,
+     "positions": 2048,
+     "agree": 1970
+    },
+    {
+     "written_from": 4096,
+     "positions": 2048,
+     "agree": 2045
+    },
+    {
+     "written_from": 6144,
+     "positions": 2048,
+     "agree": 2048
+    }
+   ]
+  },
+  "default.t06-ttl-store": {
+   "positions": 8192,
+   "agree": 7908,
+   "disagree": 284,
+   "unlikely_under_1_percent": 0,
+   "first_disagreement": 0,
+   "last_disagreement": 7696,
+   "bands": [
+    {
+     "written_from": 0,
+     "positions": 2048,
+     "agree": 1974
+    },
+    {
+     "written_from": 2048,
+     "positions": 2048,
+     "agree": 1949
+    },
+    {
+     "written_from": 4096,
+     "positions": 2048,
+     "agree": 1971
+    },
+    {
+     "written_from": 6144,
+     "positions": 2048,
+     "agree": 2014
+    }
+   ]
+  },
+  "default.t26-ledger": {
+   "positions": 8192,
+   "agree": 7955,
+   "disagree": 237,
+   "unlikely_under_1_percent": 0,
+   "first_disagreement": 0,
+   "last_disagreement": 5469,
+   "bands": [
+    {
+     "written_from": 0,
+     "positions": 2048,
+     "agree": 1917
+    },
+    {
+     "written_from": 2048,
+     "positions": 2048,
+     "agree": 1981
+    },
+    {
+     "written_from": 4096,
+     "positions": 2048,
+     "agree": 2009
+    },
+    {
+     "written_from": 6144,
+     "positions": 2048,
+     "agree": 2048
+    }
+   ]
+  }
+ },
+ "reference_seconds": 508.8,
+ "teacher_sha256": "7806f91ed4d3c2b7a8d3e4273a4d563aa9a9c75d45b9f206ee995b05e06c7262",
+ "sequences_sha256": "ff8fd3f538c4a6f468fca58a4b622b19bfc9356b894903007decb4cad7ffcfc8",
+ "complete": true,
+ "all_ok": true
+}

@@ -1,0 +1,26 @@
+PERF-364: the choice's own work on one node (no exchange), one row of 62,080 logits (the real vocabulary of 248,320 over
+4 nodes), random logits (a sum of four uniforms, spread over -12 to +12), the draw at temperature 0.6, top-k 20, top-p 0.95.
+The test `choose_tests::the_choice_costs` in crates/mesh-engine/src/nemotron_ring.rs, release build, on the Windows
+laptop (Intel Core i7-1355U), the two ways in alternating order, 9 rounds of 400 rows each; the median and the range of
+the 9 rounds' means. Each line below is the program's output as printed, two runs per build.
+
+The build where ring_choose called keep_best on every logit (as first written):
+the largest logit (ring_argmax): 35.8 us a row (median of 9 rounds of 400; 35.2 to 36.1)
+the draw (ring_choose): 57.9 us a row (median of 9 rounds of 400; 55.4 to 58.4)
+the largest logit (ring_argmax): 35.7 us a row (median of 9 rounds of 400; 35.3 to 36.4)
+the draw (ring_choose): 59.0 us a row (median of 9 rounds of 400; 58.3 to 60.6)
+
+The build where ring_choose compares a logit with the list's k-th first:
+the largest logit (ring_argmax): 32.5 us a row (median of 9 rounds of 400; 32.1 to 33.3)
+the draw (ring_choose): 35.7 us a row (median of 9 rounds of 400; 35.4 to 35.8)
+the largest logit (ring_argmax): 33.0 us a row (median of 9 rounds of 400; 32.5 to 33.8)
+the draw (ring_choose): 36.1 us a row (median of 9 rounds of 400; 33.7 to 36.5)
+
+The same after clippy's changes (`v <= worst` for `!(v > worst)`, `as_chunks` for `chunks_exact`; what is committed):
+the largest logit (ring_argmax): 31.8 us a row (median of 9 rounds of 400; 30.1 to 32.2)
+the draw (ring_choose): 34.7 us a row (median of 9 rounds of 400; 33.7 to 35.1)
+the largest logit (ring_argmax): 32.0 us a row (median of 9 rounds of 400; 29.3 to 33.3)
+the draw (ring_choose): 34.9 us a row (median of 9 rounds of 400; 34.7 to 35.1)
+
+Read: the draw costs about 3 us a row more than the largest logit now (22 to 23 us before). The builds ran a few
+minutes apart; ring_argmax, the same code in all, moved by about 4 us between them, so the comparison is made against it.

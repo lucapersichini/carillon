@@ -1,0 +1,57 @@
+PERF-268, 2026-11-29. One laptop (13th Gen Intel Core i7-1355U, 32 GB, Windows 11), nothing else measured at the same time; a cloud job was running elsewhere, not on this PC.
+
+A. Isolated probe (qwen36-attention-split-probe.rs, rustc -O -C target-cpu=native): ten layers, one key/value head of 256; "as today" one query head over every position, "split among 8" eight query heads over an eighth of
+them. Best of 9, ms a token. No projections, no exchange.
+positions  cache threads  as today  split   read today / split
+     4096  f32   2            3.24    0.77      84 /  10 MB
+     4096  f32   4            3.43    0.90
+     4096  bf16  2            2.19    0.55      42 /   5 MB
+    32768  f32   2           24.07    4.43     671 /  84 MB
+    32768  f32   4           23.77    3.64
+    32768  bf16  4           10.86    3.38     336 /  42 MB
+   131072  f32   4           90.15   15.39    2684 / 336 MB
+   131072  bf16  4           46.71   12.21    1342 / 168 MB
+   262144  f32   2          180.78   43.82    5369 / 671 MB
+   262144  f32   4          181.38   33.67
+   262144  bf16  4           83.75   28.84    2684 / 336 MB
+(a first run at 4,096 and 32,768 gave the same within 20 percent, except BF16 4,096 positions at 4 threads: 1.53 / 0.78)
+
+B. The engine's layers (test time_split_attention: ten full-attention layers of the real sizes of a node of 16, integer attention at 6 bits, random weights and cache, one new row; whole = `mix`, split = `attend_own` +
+`finish_attention` with the projections of all eight heads). Median of 9, ms a token. NO exchange.
+positions  cache  threads  whole   split among 8
+       33  f32    2          0.96    4.53
+       33  bf16   2          1.00    4.37
+     4096  f32    2          4.52    6.15
+     4096  bf16   2          3.66    5.89
+    32768  f32    2         30.17   13.57
+    32768  bf16   2         21.68   14.08
+   131072  f32    2        115.16   41.18
+   131072  bf16   2         84.23   36.79
+       33  f32    4          1.02    4.70
+     4096  f32    4          6.93    6.60
+    32768  f32    4         38.14   16.69
+    32768  bf16   4         27.78   15.82
+   131072  f32    4        144.16   44.71
+   131072  bf16   4        101.86   44.01
+(262,144 positions NOT measured with the engine's layers.)
+
+C. Second step, the same day: the split from a context length on (default 8,192), a softmax of eight heads at a time, and the scores' and values' loops by hand with fused multiply-add. The engine's layers as in B,
+TWO layers timed and scaled to ten (the PC had 8.5 GB free of 32: ten layers of the longest contexts paged and gave 95 to 940 ms for the unchanged whole attention; those readings are discarded), median of 9, two
+readings, 2 threads, ms a token, NO exchange. The split is measured from position 0.
+positions  cache   whole (two readings)   split among 8 (two readings)
+       33  f32      0.92    1.97             4.44    5.62
+     8192  f32      8.02    9.03             6.45    6.38
+     8192  bf16     6.74    6.19             6.33    6.72
+    16384  f32     21.39   20.73             7.36    7.49
+    16384  bf16    11.01   11.19             8.36    8.31
+    32768  f32     41.10   40.96            10.34   10.68
+    32768  bf16    56.38   23.58            10.01    8.94
+   131072  f32    160.72  136.56            27.00   28.57
+   131072  bf16   101.29  104.75            26.95   27.40
+   262144  f32    320.06  272.78            57.12   59.43
+   262144  bf16   208.59  212.36            49.96   67.12
+
+Where the split's time went at 131,072 positions before the loops by hand (temporary timers, ten layers, f32): scores 13.8 ms, softmax 1.4 ms, values 20.2 ms of 38.8.
+
+D. Rehearsal over UDP (qwen-ring-node, 8 processes on the same PC, the stand-in checkpoint of one full layer, emulated 1 Gbit/s with a switch, 600-token prompt, 24 tokens): every node agreed in every scenario; split from
+the default length, 0, 300 and 612, with the prompt in parts or whole and with guesses; below its length the split files wrote the plain files' tokens. Times of 8 processes on one PC say nothing about a ring and are not given.

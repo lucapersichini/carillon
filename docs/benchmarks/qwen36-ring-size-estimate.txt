@@ -1,0 +1,110 @@
+== measured on one PC: one node, 8 layers, ms a pass (least of the runs, and the middle one), by the nodes of the ring
+  1 rows | 16:     1.8 (    1.9) mixers  0.99 experts  0.84 a token |  8:     2.8 (    3.5) mixers  1.72 experts  1.36 a token |  4:     5.4 (    5.5) mixers  3.57 experts  2.57 a token |  2:     9.0 (    9.9) mixers  6.40 experts  4.09 a token
+  4 rows | 16:     4.7 (    5.0) mixers  0.50 experts  0.65 a token |  8:     7.4 (    7.7) mixers  0.77 experts  1.07 a token |  4:    12.0 (   13.3) mixers  1.33 experts  1.88 a token |  2:    22.1 (   22.9) mixers  2.46 experts  3.17 a token
+  8 rows | 16:     8.9 (   10.3) mixers  0.46 experts  0.64 a token |  8:    14.1 (   14.8) mixers  0.70 experts  0.99 a token |  4:    22.5 (   24.2) mixers  1.25 experts  1.64 a token |  2:    44.1 (   45.0) mixers  2.54 experts  3.10 a token
+ 64 rows | 16:    61.8 (   68.8) mixers  0.45 experts  0.46 a token |  8:    97.5 (  100.4) mixers  0.82 experts  0.65 a token |  4:   150.3 (  160.9) mixers  1.47 experts  1.08 a token |  2:   305.7 (  331.0) mixers  3.06 experts  1.92 a token
+
+== how many times as long as with the share of 16 (least of the runs; the middle ones beside)
+  1 rows |  8 nodes: pass 1.56 (1.77), mixers 1.73, experts 1.61 |  4 nodes: pass 3.00 (2.85), mixers 3.60, experts 3.05 |  2 nodes: pass 5.00 (5.08), mixers 6.46, experts 4.86
+  4 rows |  8 nodes: pass 1.57 (1.54), mixers 1.54, experts 1.65 |  4 nodes: pass 2.55 (2.66), mixers 2.66, experts 2.92 |  2 nodes: pass 4.70 (4.57), mixers 4.90, experts 4.91
+  8 rows |  8 nodes: pass 1.58 (1.43), mixers 1.54, experts 1.56 |  4 nodes: pass 2.53 (2.35), mixers 2.75, experts 2.57 |  2 nodes: pass 4.96 (4.37), mixers 5.56, experts 4.87
+ 64 rows |  8 nodes: pass 1.58 (1.46), mixers 1.85, experts 1.43 |  4 nodes: pass 2.43 (2.34), mixers 3.30, experts 2.37 |  2 nodes: pass 4.95 (4.81), mixers 6.85, experts 4.21
+forty layers against five times eight (16 nodes, 1 rows): 8.0 ms against 10.5 (the two runs of eight beside it) and 9.0 (the least of all)
+forty layers against five times eight (16 nodes, 8 rows): 66.1 ms against 54.0 (the two runs of eight beside it) and 44.5 (the least of all)
+forty layers, 8 nodes against 16, 1 rows: mixers and experts a token 17.87 against  8.72 ms, 2.05 times (eight layers: 1.68)
+forty layers, 8 nodes against 16, 4 rows: mixers and experts a token 10.96 against  7.22 ms, 1.52 times (eight layers: 1.60)
+forty layers, 8 nodes against 16, 8 rows: mixers and experts a token 13.20 against  6.54 ms, 2.02 times (eight layers: 1.55)
+
+== counted: what a node sends in a pass of the 40 layers
+  1 rows | 16:      614 KB    480 datagrams,    5.3 ms at 1 Gbit/s |  8:      410 KB    320 datagrams,    3.5 ms at 1 Gbit/s |  4:      307 KB    240 datagrams,    2.6 ms at 1 Gbit/s |  2:      102 KB     80 datagrams,    0.9 ms at 1 Gbit/s
+  4 rows | 16:     2458 KB   1920 datagrams,   21.2 ms at 1 Gbit/s |  8:     1638 KB   1280 datagrams,   14.1 ms at 1 Gbit/s |  4:     1229 KB    960 datagrams,   10.6 ms at 1 Gbit/s |  2:      410 KB    320 datagrams,    3.5 ms at 1 Gbit/s
+  8 rows | 16:     4915 KB   3840 datagrams,   42.4 ms at 1 Gbit/s |  8:     3277 KB   2560 datagrams,   28.2 ms at 1 Gbit/s |  4:     2458 KB   1920 datagrams,   21.2 ms at 1 Gbit/s |  2:      819 KB    640 datagrams,    7.1 ms at 1 Gbit/s
+ 64 rows | 16:    18022 KB  12960 datagrams,  154.4 ms at 1 Gbit/s |  8:    16384 KB  11680 datagrams,  140.3 ms at 1 Gbit/s |  4:    13107 KB   9280 datagrams,  112.2 ms at 1 Gbit/s |  2:     6554 KB   4640 datagrams,   56.1 ms at 1 Gbit/s
+
+== check: the model at 16 gives the measured points back (b fitted on each)
+1 user, drafts     82.1 tokens/s (measured   82.1), computing  24.9 ms, sending  20.0 ms, b 0.39
+4 users           112.0 tokens/s (measured  112.0), computing  20.0 ms, sending  21.2 ms, b 0.73
+8 users           145.7 tokens/s (measured  145.7), computing  36.9 ms, sending  42.4 ms, b 0.34
+reading           199.4 tokens/s (measured  199.4), computing 3.80 ms, sums 4.20 ms a token, b 0.21
+== check across points: each writing case predicted with b fitted on the others (16 nodes)
+1 user, drafts     75.6 tokens/s against   82.1 measured
+4 users           140.4 tokens/s against  112.0 measured
+8 users           126.9 tokens/s against  145.7 measured
+
+== ESTIMATE, PCs like the ring's, 1 Gbit/s. tokens a second (all users together), [one waits for the other .. wholly overlapped]
+PCs | way | nodes | GB a PC | writing, 1 user, drafts  | writing, 4 users         | writing, 8 users         | reading (4,000 tokens)
+  2 |  C  |    2  |    15   |     21 [  21..  21]       |     38 [  38..  39]       |     41 [  40..  42]       |    47 [  44..  48], sums by groups   47
+  2 |  B  |    2  |    15   |     21 [  21..  21]       |     38 [  38..  39]       |     41 [  40..  42]       |    47 [  44..  48]
+  3 |  C  |    2  |    15   |     21 [  21..  21]       |     38 [  38..  39]       |     41 [  40..  42]       |    47 [  44..  48], sums by groups   47
+  3 |  B  |    3  |   ~10   |     28 [  27..  29]       |     50 [  50..  53]       |     56 [  53..  57]       |    64 [  58..  65]
+  4 |  C  |    4  |     8   |     36 [  33..  38]       |     61 [  58..  69]       |     70 [  62..  74]       |    88 [  72..  93], sums by groups   89
+  4 |  B  |    4  |     8   |     37 [  35..  38]       |     65 [  63..  69]       |     72 [  68..  74]       |    89 [  77..  93]
+  5 |  C  |    4  |     8   |     36 [  33..  38]       |     61 [  58..  69]       |     70 [  62..  74]       |    88 [  72..  93], sums by groups   89
+  5 |  B  |    5  |   ~ 7   |     41 [  39..  42]       |     72 [  70..  78]       |     81 [  75..  84]       |    94 [  80..  99]
+  6 |  C  |    4  |     8   |     36 [  33..  38]       |     61 [  58..  69]       |     70 [  62..  74]       |    88 [  72..  93], sums by groups   89
+  6 |  B  |    6  |   ~ 6   |     49 [  46..  51]       |     85 [  82..  94]       |     96 [  88.. 101]       |   114 [  93.. 122]
+  7 |  C  |    4  |     8   |     36 [  33..  38]       |     61 [  58..  69]       |     70 [  62..  74]       |    88 [  72..  93], sums by groups   89
+  7 |  B  |    7  |   ~ 5   |     52 [  48..  54]       |     91 [  87.. 102]       |    103 [  93.. 109]       |   119 [  95.. 127]
+  8 |  C  |    8  |     5   |     59 [  50..  67]       |     93 [  85.. 122]       |    114 [  90.. 132]       |   142 [ 100.. 161], sums by groups  146
+  8 |  B  |    8  |     5   |     63 [  58..  67]       |    107 [ 102.. 122]       |    124 [ 110.. 132]       |   147 [ 112.. 161]
+  9 |  C  |    8  |     5   |     59 [  50..  67]       |     93 [  85.. 122]       |    114 [  90.. 132]       |   142 [ 100.. 161], sums by groups  146
+  9 |  B  |    9  |   ~ 4   |     66 [  60..  70]       |    112 [ 106.. 130]       |    131 [ 115.. 140]       |   151 [ 114.. 165]
+ 10 |  C  |    8  |     5   |     59 [  50..  67]       |     93 [  85.. 122]       |    114 [  90.. 132]       |   142 [ 100.. 161], sums by groups  146
+ 10 |  B  |   10  |   ~ 4   |     68 [  62..  73]       |    116 [ 110.. 137]       |    136 [ 119.. 147]       |   154 [ 116.. 170]
+ 11 |  C  |    8  |     5   |     59 [  50..  67]       |     93 [  85.. 122]       |    114 [  90.. 132]       |   142 [ 100.. 161], sums by groups  146
+ 11 |  B  |   11  |   ~ 4   |     71 [  64..  76]       |    120 [ 114.. 143]       |    142 [ 123.. 154]       |   157 [ 117.. 173]
+ 12 |  C  |    8  |     5   |     59 [  50..  67]       |     93 [  85.. 122]       |    114 [  90.. 132]       |   142 [ 100.. 161], sums by groups  146
+ 12 |  B  |   12  |   ~ 4   |     73 [  65..  78]       |    124 [ 116.. 148]       |    146 [ 126.. 160]       |   159 [ 118.. 176]
+ 13 |  C  |    8  |     5   |     59 [  50..  67]       |     93 [  85.. 122]       |    114 [  90.. 132]       |   142 [ 100.. 161], sums by groups  146
+ 13 |  B  |   13  |   ~ 3   |     74 [  66..  81]       |    127 [ 119.. 153]       |    150 [ 129.. 165]       |   161 [ 119.. 179]
+ 14 |  C  |    8  |     5   |     59 [  50..  67]       |     93 [  85.. 122]       |    114 [  90.. 132]       |   142 [ 100.. 161], sums by groups  146
+ 14 |  B  |   14  |   ~ 3   |     76 [  67..  83]       |    129 [ 121.. 158]       |    154 [ 131.. 170]       |   163 [ 120.. 181]
+ 15 |  C  |    8  |     5   |     59 [  50..  67]       |     93 [  85.. 122]       |    114 [  90.. 132]       |   142 [ 100.. 161], sums by groups  146
+ 15 |  B  |   15  |   ~ 3   |     77 [  68..  84]       |    131 [ 123.. 162]       |    158 [ 133.. 174]       |   165 [ 120.. 183]
+ 16 |  C  |   16  |     3   |     82 [  60.. 108]       |    112 [  97.. 189]       |    146 [ 101.. 189]       |   199 [ 125.. 238], sums by groups  199
+ 16 |  B  |   16  |     3   |     96 [  83.. 108]       |    155 [ 143.. 201]       |    192 [ 157.. 217]       |   227 [ 150.. 263]
+ 17 |  C  |   16  |     3   |     82 [  60.. 108]       |    112 [  97.. 189]       |    146 [ 101.. 189]       |   199 [ 125.. 238], sums by groups  199
+ 18 |  C  |   16  |     3   |     82 [  60.. 108]       |    112 [  97.. 189]       |    146 [ 101.. 189]       |   199 [ 125.. 238], sums by groups  199
+ 19 |  C  |   16  |     3   |     82 [  60.. 108]       |    112 [  97.. 189]       |    146 [ 101.. 189]       |   199 [ 125.. 238], sums by groups  199
+ 20 |  C  |   16  |     3   |     82 [  60.. 108]       |    112 [  97.. 189]       |    146 [ 101.. 189]       |   199 [ 125.. 238], sums by groups  199
+(more than 16 PCs: the engine has no share smaller than a sixteenth; the PCs above 16 are a second ring or spares)
+if a sixteenth could be halved (it cannot: 16 heads), 32 nodes: writing 89, 116, 138; reading 202 (sums by groups 183)
+
+== uneven shares (B), from built simply to at its best, beside leaving the spare PCs out (C): writing, 1 user with drafts | writing, 8 users | reading, tokens a second
+  3 PCs | C   21  B   28 ..   29 | C   41  B   55 ..   58 | C   47  B   63 ..   68
+  5 PCs | C   36  B   39 ..   44 | C   70  B   76 ..   86 | C   88  B   91 ..  106
+  6 PCs | C   36  B   46 ..   51 | C   70  B   90 ..  100 | C   88  B  109 ..  121
+  7 PCs | C   36  B   49 ..   57 | C   70  B   97 ..  112 | C   88  B  113 ..  134
+  9 PCs | C   59  B   60 ..   68 | C  114  B  116 ..  134 | C  142  B  139 ..  159
+ 10 PCs | C   59  B   62 ..   73 | C  114  B  121 ..  144 | C  142  B  142 ..  171
+ 11 PCs | C   59  B   64 ..   78 | C  114  B  125 ..  154 | C  142  B  144 ..  182
+ 12 PCs | C   59  B   66 ..   82 | C  114  B  129 ..  162 | C  142  B  146 ..  192
+ 13 PCs | C   59  B   67 ..   86 | C  114  B  132 ..  170 | C  142  B  148 ..  201
+ 14 PCs | C   59  B   69 ..   90 | C  114  B  135 ..  178 | C  142  B  150 ..  210
+ 15 PCs | C   59  B   70 ..   93 | C  114  B  138 ..  185 | C  142  B  151 ..  219
+
+== A (8 or 16 positions on M PCs, the better of the two) against C, writing, 1 user with drafts, tokens a second: as measured on the one PC | computing in proportion to the share
+  3 PCs | A   20 ( 8 positions, the fullest PC sends 10 vectors a sum) C   21 ( 2 PCs) | A   17 ( 8 positions, the fullest PC sends 10 vectors a sum) C   13 ( 2 PCs)
+  5 PCs | A   30 ( 8 positions, the fullest PC sends  6 vectors a sum) C   36 ( 4 PCs) | A   25 ( 8 positions, the fullest PC sends  6 vectors a sum) C   26 ( 4 PCs)
+  6 PCs | A   30 ( 8 positions, the fullest PC sends  6 vectors a sum) C   36 ( 4 PCs) | A   28 (16 positions, the fullest PC sends 16 vectors a sum) C   26 ( 4 PCs)
+  7 PCs | A   30 ( 8 positions, the fullest PC sends  6 vectors a sum) C   36 ( 4 PCs) | A   28 (16 positions, the fullest PC sends 16 vectors a sum) C   26 ( 4 PCs)
+  9 PCs | A   41 (16 positions, the fullest PC sends 12 vectors a sum) C   59 ( 8 PCs) | A   41 (16 positions, the fullest PC sends 12 vectors a sum) C   49 ( 8 PCs)
+ 11 PCs | A   41 (16 positions, the fullest PC sends 12 vectors a sum) C   59 ( 8 PCs) | A   41 (16 positions, the fullest PC sends 12 vectors a sum) C   49 ( 8 PCs)
+ 12 PCs | A   43 (16 positions, the fullest PC sends 10 vectors a sum) C   59 ( 8 PCs) | A   43 (16 positions, the fullest PC sends 10 vectors a sum) C   49 ( 8 PCs)
+ 13 PCs | A   43 (16 positions, the fullest PC sends 10 vectors a sum) C   59 ( 8 PCs) | A   43 (16 positions, the fullest PC sends 10 vectors a sum) C   49 ( 8 PCs)
+ 15 PCs | A   43 (16 positions, the fullest PC sends 10 vectors a sum) C   59 ( 8 PCs) | A   43 (16 positions, the fullest PC sends 10 vectors a sum) C   49 ( 8 PCs)
+
+== if the computing grew in proportion to the share (16 / N), not as measured on the one PC (writing 1 user with drafts | writing 8 users | reading, tokens a second, way C)
+ 2 nodes |    13 |    27 |    33
+ 4 nodes |    26 |    52 |    63
+ 8 nodes |    49 |    96 |   119
+16 nodes |    82 |   146 |   199
+
+== the same with PCs that compute faster or slower than the ring's (writing, 1 user with drafts / reading, tokens a second)
+   PCs compute |  2 nodes        |  4 nodes        |  8 nodes        | 16 nodes        | 32 (not possible)
+         0.5 x |    11 /   24   |    18 /   45   |    31 /   75   |    47 /  118   |    62 /  164  
+         1.0 x |    21 /   47   |    36 /   88   |    59 /  142   |    82 /  199   |    89 /  202  
+         1.5 x |    31 /   70   |    52 /  128   |    84 /  201   |   101 /  211   |    97 /  210  
+         2.0 x |    42 /   92   |    68 /  166   |   106 /  223   |   108 /  217   |   101 /  214  
+         3.0 x |    62 /  136   |    97 /  236   |   144 /  235   |   116 /  224   |   105 /  219  
+         4.0 x |    82 /  179   |   124 /  275   |   156 /  241   |   120 /  227   |   108 /  221  

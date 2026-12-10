@@ -1,0 +1,29 @@
+{
+  "configured_ram_budget_bytes": 25769803776,
+  "dense_f32_weight_bytes": 1906843648,
+  "disk_admitted": false,
+  "disk_policy": "BF16 weights plus 512MiB staging and 64MiB header/filesystem allowance; retained raw copies extra",
+  "expert_f32_payload_bytes": 25165824,
+  "full_f32_weight_bytes": 27676647424,
+  "kv_4096_positions_all_layers_bytes": 1073741824,
+  "loader_allowance_bytes": 536870912,
+  "offload_scenario": {
+    "decoded_expert_cache_bytes": 880803840,
+    "ram_admitted": true,
+    "required_ram_bytes": 8961662976,
+    "runtime_implemented": false
+  },
+  "reported_free_disk_bytes": 12654215168,
+  "required_disk_bytes": 14442303488,
+  "reserve_bytes": 4294967296,
+  "resident": {
+    "ram_admitted": false,
+    "required_ram_bytes": 33850662912
+  },
+  "resources_reserved": false,
+  "rss_measured": false,
+  "schema": "olmoe-layout-plan-v1",
+  "scope": "validated layout arithmetic checked against trusted index, not observed allocation or an implemented full loader",
+  "scratch_allowance_bytes": 268435456,
+  "source_bf16_weight_bytes": 13838323712
+}

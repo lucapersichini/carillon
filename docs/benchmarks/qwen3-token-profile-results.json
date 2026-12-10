@@ -1,0 +1,385 @@
+{
+  "schema": "mesh-qwen3-token-profile-v1",
+  "date": "2026-11-06",
+  "model": "Qwen/Qwen3-30B-A3B at the revision of ADR 0098",
+  "nodes": 16,
+  "instance_type": "4 vCPU / 32 GiB (AMD EPYC 9R14)",
+  "lease_minutes": 90,
+  "started_utc": "2026-11-06T20:31:42.284697+00:00",
+  "finished_utc": "2026-11-06T21:25:02.296709+00:00",
+  "phases": [
+    {
+      "phase": "temporary-role",
+      "at_utc": "2026-11-06T20:31:42.284697+00:00"
+    },
+    {
+      "phase": "preflight",
+      "at_utc": "2026-11-06T20:31:43.085371+00:00"
+    },
+    {
+      "phase": "access-propagation",
+      "at_utc": "2026-11-06T20:31:54.709933+00:00"
+    },
+    {
+      "phase": "launching",
+      "at_utc": "2026-11-06T20:32:39.717409+00:00"
+    },
+    {
+      "phase": "remote-command-readiness",
+      "at_utc": "2026-11-06T20:36:08.011561+00:00"
+    },
+    {
+      "phase": "stage-and-cgroup-preflight",
+      "at_utc": "2026-11-06T20:39:21.944557+00:00"
+    },
+    {
+      "phase": "cloud-source-download",
+      "at_utc": "2026-11-06T20:40:03.236594+00:00"
+    },
+    {
+      "phase": "convert-and-distribute-owned-shards",
+      "at_utc": "2026-11-06T20:42:49.856943+00:00"
+    },
+    {
+      "phase": "remove-unowned-native-payloads",
+      "at_utc": "2026-11-06T21:09:52.890096+00:00"
+    },
+    {
+      "phase": "owners-start",
+      "at_utc": "2026-11-06T21:09:55.769766+00:00"
+    },
+    {
+      "phase": "owners-start",
+      "at_utc": "2026-11-06T21:15:07.119883+00:00"
+    },
+    {
+      "phase": "results-collected",
+      "at_utc": "2026-11-06T21:20:45.807925+00:00"
+    },
+    {
+      "phase": "deleting-owned-stack",
+      "at_utc": "2026-11-06T21:20:46.839642+00:00"
+    },
+    {
+      "phase": "finished",
+      "at_utc": "2026-11-06T21:25:02.296709+00:00"
+    }
+  ],
+  "runs": 38,
+  "logits_and_tokens_differing_from_step_5": 0,
+  "rounds": [
+    {
+      "round": 0,
+      "block": "block 1",
+      "setting": "defaults: attention rows from 8 owners, output rows on the session peer",
+      "users": 1,
+      "profile": false,
+      "tokens_per_second_each": [
+        14.356
+      ]
+    },
+    {
+      "round": 1,
+      "block": "block 1",
+      "setting": "defaults: attention rows from 8 owners, output rows on the session peer",
+      "users": 1,
+      "profile": true,
+      "tokens_per_second_each": [
+        14.438
+      ]
+    },
+    {
+      "round": 2,
+      "block": "block 1",
+      "setting": "defaults: attention rows from 8 owners, output rows on the session peer",
+      "users": 1,
+      "profile": true,
+      "tokens_per_second_each": [
+        14.439
+      ]
+    },
+    {
+      "round": 3,
+      "block": "block 1",
+      "setting": "defaults: attention rows from 8 owners, output rows on the session peer",
+      "users": 8,
+      "profile": false,
+      "tokens_per_second_each": [
+        6.903,
+        6.91,
+        7.003,
+        6.862,
+        6.862,
+        6.952,
+        6.972,
+        6.806
+      ]
+    },
+    {
+      "round": 4,
+      "block": "block 1",
+      "setting": "defaults: attention rows from 8 owners, output rows on the session peer",
+      "users": 8,
+      "profile": true,
+      "tokens_per_second_each": [
+        6.95,
+        6.96,
+        7.024,
+        6.895,
+        6.878,
+        7.034,
+        6.903,
+        6.834
+      ]
+    },
+    {
+      "round": 5,
+      "block": "block 2",
+      "setting": "attention rows from 16 owners, output rows from 8",
+      "users": 1,
+      "profile": false,
+      "tokens_per_second_each": [
+        14.717
+      ]
+    },
+    {
+      "round": 6,
+      "block": "block 2",
+      "setting": "attention rows from 16 owners, output rows from 8",
+      "users": 1,
+      "profile": true,
+      "tokens_per_second_each": [
+        14.757
+      ]
+    },
+    {
+      "round": 7,
+      "block": "block 2",
+      "setting": "attention rows from 16 owners, output rows from 8",
+      "users": 1,
+      "profile": true,
+      "tokens_per_second_each": [
+        14.704
+      ]
+    },
+    {
+      "round": 8,
+      "block": "block 2",
+      "setting": "attention rows from 16 owners, output rows from 8",
+      "users": 8,
+      "profile": false,
+      "tokens_per_second_each": [
+        7.062,
+        7.01,
+        7.084,
+        7.028,
+        6.979,
+        7.145,
+        7.05,
+        6.911
+      ]
+    },
+    {
+      "round": 9,
+      "block": "block 2",
+      "setting": "attention rows from 16 owners, output rows from 8",
+      "users": 8,
+      "profile": true,
+      "tokens_per_second_each": [
+        7.054,
+        7.01,
+        7.105,
+        7.023,
+        6.968,
+        7.098,
+        7.041,
+        6.923
+      ]
+    }
+  ],
+  "settings": {
+    "block1_1user": {
+      "runs": 2,
+      "decode_step_ms": 64.04,
+      "explained": 0.9924,
+      "phases_ms_per_decode_step": {
+        "embed": 0.008,
+        "input_norm": 0.313,
+        "qkv": 11.944,
+        "qk_norm_rope": 0.575,
+        "attend": 2.711,
+        "out_projection": 18.109,
+        "residual_post_norm": 0.54,
+        "route": 3.75,
+        "experts": 22.601,
+        "combine": 0.524,
+        "head": 1.721,
+        "argmax": 0.083,
+        "observe": 0.674
+      },
+      "the_nine_others_ms": 9.18,
+      "prompt_step_ms_per_generation": 230.6,
+      "prompt_phases_ms_per_generation": {
+        "embed": 0.0,
+        "input_norm": 1.3,
+        "qkv": 28.0,
+        "qk_norm_rope": 2.5,
+        "attend": 4.0,
+        "out_projection": 62.8,
+        "residual_post_norm": 2.4,
+        "route": 10.9,
+        "experts": 109.8,
+        "combine": 2.6,
+        "head": 1.7,
+        "argmax": 0.1,
+        "observe": 2.0
+      },
+      "tokens_per_second_each_profile_off": 14.356,
+      "tokens_per_second_each_profile_on": 14.439,
+      "profile_on_over_off": 1.0058
+    },
+    "block1_8users": {
+      "runs": 8,
+      "decode_step_ms": 133.95,
+      "explained": 0.9955,
+      "phases_ms_per_decode_step": {
+        "embed": 0.01,
+        "input_norm": 0.354,
+        "qkv": 35.515,
+        "qk_norm_rope": 0.644,
+        "attend": 2.953,
+        "out_projection": 26.619,
+        "residual_post_norm": 0.596,
+        "route": 6.858,
+        "experts": 55.194,
+        "combine": 0.648,
+        "head": 3.151,
+        "argmax": 0.091,
+        "observe": 0.707
+      },
+      "the_nine_others_ms": 12.86,
+      "prompt_step_ms_per_generation": 461.9,
+      "prompt_phases_ms_per_generation": {
+        "embed": 0.0,
+        "input_norm": 1.5,
+        "qkv": 57.2,
+        "qk_norm_rope": 2.7,
+        "attend": 4.5,
+        "out_projection": 81.7,
+        "residual_post_norm": 2.6,
+        "route": 18.5,
+        "experts": 282.0,
+        "combine": 3.0,
+        "head": 3.1,
+        "argmax": 0.1,
+        "observe": 2.1
+      },
+      "tokens_per_second_each_profile_off": 6.909,
+      "tokens_per_second_each_profile_on": 6.935,
+      "profile_on_over_off": 1.0037
+    },
+    "block2_1user": {
+      "runs": 2,
+      "decode_step_ms": 62.34,
+      "explained": 0.9923,
+      "phases_ms_per_decode_step": {
+        "embed": 0.009,
+        "input_norm": 0.317,
+        "qkv": 14.429,
+        "qk_norm_rope": 0.574,
+        "attend": 2.669,
+        "out_projection": 13.874,
+        "residual_post_norm": 0.684,
+        "route": 4.095,
+        "experts": 22.147,
+        "combine": 0.546,
+        "head": 1.783,
+        "argmax": 0.083,
+        "observe": 0.652
+      },
+      "the_nine_others_ms": 9.63,
+      "prompt_step_ms_per_generation": 239.1,
+      "prompt_phases_ms_per_generation": {
+        "embed": 0.0,
+        "input_norm": 1.3,
+        "qkv": 37.4,
+        "qk_norm_rope": 2.5,
+        "attend": 4.0,
+        "out_projection": 63.0,
+        "residual_post_norm": 2.4,
+        "route": 11.1,
+        "experts": 108.7,
+        "combine": 2.6,
+        "head": 1.8,
+        "argmax": 0.1,
+        "observe": 1.8
+      },
+      "tokens_per_second_each_profile_off": 14.717,
+      "tokens_per_second_each_profile_on": 14.731,
+      "profile_on_over_off": 1.0009
+    },
+    "block2_8users": {
+      "runs": 8,
+      "decode_step_ms": 132.1,
+      "explained": 0.9954,
+      "phases_ms_per_decode_step": {
+        "embed": 0.01,
+        "input_norm": 0.36,
+        "qkv": 26.024,
+        "qk_norm_rope": 0.68,
+        "attend": 3.063,
+        "out_projection": 35.649,
+        "residual_post_norm": 0.699,
+        "route": 6.008,
+        "experts": 54.253,
+        "combine": 0.698,
+        "head": 3.216,
+        "argmax": 0.095,
+        "observe": 0.728
+      },
+      "the_nine_others_ms": 12.34,
+      "prompt_step_ms_per_generation": 457.9,
+      "prompt_phases_ms_per_generation": {
+        "embed": 0.0,
+        "input_norm": 1.5,
+        "qkv": 55.3,
+        "qk_norm_rope": 2.8,
+        "attend": 4.6,
+        "out_projection": 85.4,
+        "residual_post_norm": 2.6,
+        "route": 18.7,
+        "experts": 275.7,
+        "combine": 3.0,
+        "head": 3.2,
+        "argmax": 0.1,
+        "observe": 2.1
+      },
+      "tokens_per_second_each_profile_off": 7.034,
+      "tokens_per_second_each_profile_on": 7.028,
+      "profile_on_over_off": 0.9992
+    }
+  },
+  "owners": {
+    "block_1": {
+      "owners": 16,
+      "anonymous_gib": [
+        5.18,
+        5.34
+      ],
+      "page_cache_gib_max": 4.63,
+      "cgroup_peak_gib_max": 9.99
+    },
+    "block_2": {
+      "owners": 16,
+      "anonymous_gib": [
+        5.27,
+        5.36
+      ],
+      "page_cache_gib_max": 0.0,
+      "cgroup_peak_gib_max": 5.4
+    }
+  },
+  "session_peer_peak_gib": 4.28,
+  "cleanup": "verified by the run and twice by hand (no instance, volume, stack, bucket or endpoint left)",
+  "note": "Nothing is scored. Not an invoice: about USD5.3 by the kit's count; cloud shows the balance a day or two later."
+}

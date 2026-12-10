@@ -1,0 +1,17 @@
+# One owner (2 of 32 heads of Qwen3-30B-A3B, BF16, one dense thread per ask), the attention of a decode step against 500, 2,000 and 4,000 held positions, 1 to 8 sessions at once. Laptop (Intel Core i7-1355U), the test pinned to 4 logical CPUs. Reading: apps/mesh-peer/src/attention_shards.rs, test sessions_at_a_long_context (ignored). 2026-11-08.
+one owner of 16 (2 of 32 heads), BF16, one decode step = 48 layer asks of one token; sessions ask from one thread each
+context   500: 8 sessions filled in 22.0 s, held 192 MiB (24.0 MiB a session)
+  1 session(s) at once: a step takes 27.7 ms (median), 35.3 ms (worst); 36 steps a second together, 36.1 a second each
+  2 session(s) at once: a step takes 29.8 ms (median), 34.1 ms (worst); 68 steps a second together, 34.2 a second each
+  4 session(s) at once: a step takes 40.0 ms (median), 53.2 ms (worst); 95 steps a second together, 23.8 a second each
+  8 session(s) at once: a step takes 81.7 ms (median), 146.8 ms (worst); 93 steps a second together, 11.6 a second each
+context  2000: 8 sessions filled in 102.7 s, held 768 MiB (96.0 MiB a session)
+  1 session(s) at once: a step takes 20.7 ms (median), 24.1 ms (worst); 48 steps a second together, 47.7 a second each
+  2 session(s) at once: a step takes 25.3 ms (median), 27.2 ms (worst); 78 steps a second together, 39.2 a second each
+  4 session(s) at once: a step takes 45.5 ms (median), 68.4 ms (worst); 86 steps a second together, 21.4 a second each
+  8 session(s) at once: a step takes 78.1 ms (median), 141.2 ms (worst); 90 steps a second together, 11.2 a second each
+context  4000: 8 sessions filled in 318.3 s, held 1536 MiB (192.0 MiB a session)
+  1 session(s) at once: a step takes 34.0 ms (median), 35.9 ms (worst); 30 steps a second together, 29.8 a second each
+  2 session(s) at once: a step takes 39.0 ms (median), 41.5 ms (worst); 51 steps a second together, 25.5 a second each
+  4 session(s) at once: a step takes 68.8 ms (median), 94.7 ms (worst); 56 steps a second together, 14.1 a second each
+  8 session(s) at once: a step takes 130.5 ms (median), 212.0 ms (worst); 58 steps a second together, 7.2 a second each

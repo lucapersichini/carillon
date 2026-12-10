@@ -1,0 +1,418 @@
+{
+  "schema": "mesh-qwen3-final-copies-v1",
+  "date": "2026-11-07",
+  "model": "Qwen/Qwen3-30B-A3B at the revision of ADR 0098",
+  "nodes": 16,
+  "instance_type": "4 vCPU / 32 GiB (AMD EPYC 9R14)",
+  "lease_minutes": 80,
+  "started_utc": "2026-11-07T09:59:57.708142+00:00",
+  "finished_utc": "2026-11-07T11:01:55.638183+00:00",
+  "minutes_launch_to_cleanup": 62.0,
+  "settings": {
+    "E": "exact experts, exact attention matrices",
+    "CD": "experts 4/5 plain fit, session peer's q,k,v,o as 4,4,5,5 copies",
+    "D": "exact experts, attention copy 4,4,5,5",
+    "C": "experts 4/5 plain fit, exact attention"
+  },
+  "blocks_order": [
+    "E",
+    "CD",
+    "D",
+    "C"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "block": "E",
+      "users": 1,
+      "profile": false,
+      "extra": {},
+      "tokens_per_second_each": 14.261,
+      "min": 14.261,
+      "max": 14.261,
+      "window_ms_per_token": 70.1,
+      "decode_step_median_ms": 64.9,
+      "dense_threads": 2
+    },
+    {
+      "round": 2,
+      "block": "E",
+      "users": 8,
+      "profile": false,
+      "extra": {},
+      "tokens_per_second_each": 6.822,
+      "min": 6.721,
+      "max": 6.937,
+      "window_ms_per_token": 146.6,
+      "decode_step_median_ms": 136.6,
+      "dense_threads": 2
+    },
+    {
+      "round": 4,
+      "block": "CD",
+      "users": 1,
+      "profile": false,
+      "extra": {},
+      "tokens_per_second_each": 17.984,
+      "min": 17.984,
+      "max": 17.984,
+      "window_ms_per_token": 55.6,
+      "decode_step_median_ms": 50.5,
+      "dense_threads": 2
+    },
+    {
+      "round": 5,
+      "block": "CD",
+      "users": 1,
+      "profile": true,
+      "extra": {},
+      "tokens_per_second_each": 17.743,
+      "min": 17.743,
+      "max": 17.743,
+      "window_ms_per_token": 56.4,
+      "decode_step_median_ms": 51.3,
+      "dense_threads": 2
+    },
+    {
+      "round": 6,
+      "block": "CD",
+      "users": 8,
+      "profile": false,
+      "extra": {},
+      "tokens_per_second_each": 12.592,
+      "min": 12.254,
+      "max": 12.889,
+      "window_ms_per_token": 79.4,
+      "decode_step_median_ms": 72.2,
+      "dense_threads": 2
+    },
+    {
+      "round": 7,
+      "block": "CD",
+      "users": 1,
+      "profile": false,
+      "extra": {
+        "dense_threads": 4
+      },
+      "tokens_per_second_each": 19.625,
+      "min": 19.625,
+      "max": 19.625,
+      "window_ms_per_token": 51.0,
+      "decode_step_median_ms": 46.8,
+      "dense_threads": 4
+    },
+    {
+      "round": 9,
+      "block": "D",
+      "users": 1,
+      "profile": false,
+      "extra": {},
+      "tokens_per_second_each": 16.026,
+      "min": 16.026,
+      "max": 16.026,
+      "window_ms_per_token": 62.4,
+      "decode_step_median_ms": 56.6,
+      "dense_threads": 2
+    },
+    {
+      "round": 10,
+      "block": "D",
+      "users": 8,
+      "profile": false,
+      "extra": {},
+      "tokens_per_second_each": 9.221,
+      "min": 9.009,
+      "max": 9.393,
+      "window_ms_per_token": 108.4,
+      "decode_step_median_ms": 98.7,
+      "dense_threads": 2
+    },
+    {
+      "round": 12,
+      "block": "C",
+      "users": 1,
+      "profile": false,
+      "extra": {},
+      "tokens_per_second_each": 15.636,
+      "min": 15.636,
+      "max": 15.636,
+      "window_ms_per_token": 64.0,
+      "decode_step_median_ms": 59.3,
+      "dense_threads": 2
+    },
+    {
+      "round": 13,
+      "block": "C",
+      "users": 8,
+      "profile": false,
+      "extra": {},
+      "tokens_per_second_each": 8.613,
+      "min": 8.455,
+      "max": 8.752,
+      "window_ms_per_token": 116.1,
+      "decode_step_median_ms": 109.1,
+      "dense_threads": 2
+    }
+  ],
+  "scores": {
+    "E": {
+      "mean_nll": 5.9131,
+      "top1_agreement_with_the_text": 0.1946,
+      "positions": 2240,
+      "window_s": 163.7,
+      "dense_initialization_s": 6.1
+    },
+    "CD": {
+      "mean_nll": 5.95252,
+      "top1_agreement_with_the_text": 0.1955,
+      "positions": 2240,
+      "window_s": 129.6,
+      "dense_initialization_s": 8.1
+    },
+    "D": {
+      "mean_nll": 5.93628,
+      "top1_agreement_with_the_text": 0.1924,
+      "positions": 2240,
+      "window_s": 144.9,
+      "dense_initialization_s": 8.2
+    },
+    "C": {
+      "mean_nll": 5.92272,
+      "top1_agreement_with_the_text": 0.1978,
+      "positions": 2240,
+      "window_s": 149.0,
+      "dense_initialization_s": 6.1
+    }
+  },
+  "quality": {
+    "C": {
+      "paired_cost_nats": 0.00961,
+      "se_positions": 0.00581,
+      "se_chunks": 0.00599,
+      "ci95_chunks": [
+        -0.00213,
+        0.02135
+      ],
+      "top_choice_agreement_with_exact": 0.9013,
+      "keeps_the_model_by_the_rule": true
+    },
+    "D": {
+      "paired_cost_nats": 0.02317,
+      "se_positions": 0.00574,
+      "se_chunks": 0.00647,
+      "ci95_chunks": [
+        0.01049,
+        0.03585
+      ],
+      "top_choice_agreement_with_exact": 0.9027,
+      "keeps_the_model_by_the_rule": true
+    },
+    "CD": {
+      "paired_cost_nats": 0.03942,
+      "se_positions": 0.00774,
+      "se_chunks": 0.00781,
+      "ci95_chunks": [
+        0.02411,
+        0.05473
+      ],
+      "top_choice_agreement_with_exact": 0.875,
+      "keeps_the_model_by_the_rule": false
+    },
+    "attention_copy_on_top_of_the_experts_copy_CD_minus_C": {
+      "nats": 0.02981,
+      "se_chunks": 0.00535,
+      "ci95_chunks": [
+        0.01931,
+        0.0403
+      ]
+    },
+    "experts_copy_on_top_of_the_attention_copy_CD_minus_D": {
+      "nats": 0.01625,
+      "se_chunks": 0.00556,
+      "ci95_chunks": [
+        0.00536,
+        0.02714
+      ]
+    },
+    "sum_of_the_two_alone_C_plus_D": 0.03278
+  },
+  "speed": {
+    "1_users": {
+      "E": 14.261,
+      "E_token_ms": 70.119,
+      "C": 15.636,
+      "C_token_ms": 63.956,
+      "D": 16.026,
+      "D_token_ms": 62.397,
+      "CD": 17.984,
+      "CD_token_ms": 55.604,
+      "C_over_E": 1.096,
+      "D_over_E": 1.124,
+      "CD_over_E": 1.261,
+      "CD_over_C": 1.15
+    },
+    "8_users": {
+      "E": 6.822,
+      "E_token_ms": 146.59,
+      "C": 8.613,
+      "C_token_ms": 116.109,
+      "D": 9.221,
+      "D_token_ms": 108.443,
+      "CD": 12.592,
+      "CD_token_ms": 79.414,
+      "C_over_E": 1.263,
+      "D_over_E": 1.352,
+      "CD_over_E": 1.846,
+      "CD_over_C": 1.462
+    },
+    "aggregate_8_users": {
+      "E": 54.57,
+      "C": 68.9,
+      "D": 73.77,
+      "CD": 100.74
+    },
+    "four_threads_CD_one_user": {
+      "tokens_per_second": 19.625,
+      "over_two_threads": 1.091,
+      "over_E": 1.376,
+      "reaches_20": false
+    }
+  },
+  "owners": {
+    "E": {
+      "anonymous_gib": [
+        5.18,
+        5.34
+      ],
+      "cgroup_peak_gib_max": 8.78,
+      "copy_bytes": null
+    },
+    "CD": {
+      "anonymous_gib": [
+        2.34,
+        2.64
+      ],
+      "cgroup_peak_gib_max": 2.68,
+      "copy_bytes": [
+        2239758336,
+        2239758336
+      ]
+    },
+    "D": {
+      "anonymous_gib": [
+        5.18,
+        5.34
+      ],
+      "cgroup_peak_gib_max": 5.38,
+      "copy_bytes": null
+    },
+    "C": {
+      "anonymous_gib": [
+        2.43,
+        2.65
+      ],
+      "cgroup_peak_gib_max": 2.69,
+      "copy_bytes": [
+        2239758336,
+        2239758336
+      ]
+    }
+  },
+  "session_peers": {
+    "E": {
+      "dense_gib": 3.47,
+      "dense_initialization_s": [
+        6.0,
+        6.1
+      ],
+      "peak_rss_gib": 4.28
+    },
+    "C": {
+      "dense_gib": 3.47,
+      "dense_initialization_s": [
+        6.0,
+        6.1
+      ],
+      "peak_rss_gib": 4.28
+    },
+    "D": {
+      "dense_gib": 3.47,
+      "dense_initialization_s": [
+        8.1,
+        8.2
+      ],
+      "peak_rss_gib": 3.47
+    },
+    "CD": {
+      "dense_gib": 3.47,
+      "dense_initialization_s": [
+        8.0,
+        8.2
+      ],
+      "peak_rss_gib": 3.47
+    }
+  },
+  "experts_copy_logits_equal_to_step_6": true,
+  "logits_equal_to_exact_by_prompt": {
+    "C": {
+      "0": false,
+      "1": false,
+      "2": false
+    },
+    "D": {
+      "0": false,
+      "1": false,
+      "2": false
+    },
+    "CD": {
+      "0": false,
+      "1": false,
+      "2": false
+    }
+  },
+  "profile_of_CD_one_user": {
+    "decode_step_ms": 51.37,
+    "explained": 0.9946,
+    "phases_ms": {
+      "argmax": 0.124,
+      "attend": 2.668,
+      "combine": 0.489,
+      "embed": 0.009,
+      "experts": 16.644,
+      "head": 1.698,
+      "input_norm": 0.305,
+      "observe": 0.641,
+      "out_projection": 9.884,
+      "qk_norm_rope": 0.561,
+      "qkv": 13.219,
+      "residual_post_norm": 0.583,
+      "route": 4.273
+    },
+    "prompt_step_ms_per_generation": 210.5,
+    "step6_profile_of_C": {
+      "decode_step_ms": 58.67,
+      "experts": 16.378,
+      "out_projection": 18.991,
+      "qkv": 11.939,
+      "head": 1.704
+    },
+    "on_over_off": 0.9866,
+    "qkv_plus_out_projection_ms_now_and_in_step_6": [
+      23.1,
+      30.93
+    ]
+  },
+  "verdict": {
+    "quality_C_keeps_the_model": true,
+    "quality_D_keeps_the_model": true,
+    "quality_CD_keeps_the_model": false,
+    "speed_D_over_E_at_least_1.10_at_one_user": true,
+    "speed_CD_over_E_at_least_1.25_at_one_user": true,
+    "speed_dense_copy_not_slower_at_eight_users": true,
+    "four_threads_reach_20_tokens_a_second": false
+  },
+  "problems": [],
+  "absolute_cost_note": "the exact model scores 5.913 nats a position on this text (OLMoE: 5.68, PERF-142); the 2.1 in the plan was my error",
+  "cleanup": "verified by the run (0 instances, 0 volumes) and by hand (no instance, volume, stack, bucket or endpoint left; the temporary role deleted)",
+  "note": "Not an invoice: about USD6.1 by the kit's count; cloud shows the balance a day or two later."
+}

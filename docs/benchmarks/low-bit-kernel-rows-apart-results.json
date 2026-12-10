@@ -1,0 +1,428 @@
+{
+ "schema": "mesh-lowbit-kernel-rows-apart-results-v1",
+ "date": "2026-11-04",
+ "adr": "0097",
+ "kit_revision": "24ad065",
+ "topology": "three non-interruptible 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD EPYC 9R14: AVX-512 F/BW/VNNI, no AVX-VNNI), glibc build; kernel-bench at the setting 4/5, the two rows of a pair a range apart (row i and row i + count/2); banks of 16 and 1, 1/2/4 threads, 15 interleaved rounds, median of the three nodes",
+ "launch": {
+  "minutes_launch_to_cleanup": 10.5,
+  "compute_disks_endpoints_upper_bound_usd": 0.2
+ },
+ "credit_gate": {
+  "remaining_usd": 85.43,
+  "unposted_usd": 39.09,
+  "envelope_usd": 4.01
+ },
+ "cleanup": {
+  "supervisor_record": "verified-deleted",
+  "separate_read": "no instance, volume or stack (DELETE_COMPLETE); temporary role absent"
+ },
+ "perf143_bank16_threads4_ms_for_neighbouring_rows": {
+  "rows2+2wakes": 0.1516,
+  "rows2+1wake": 0.148,
+  "vnni2+2wakes": 0.149,
+  "vnni2+1wake": 0.1451,
+  "avx512+2wakes": 0.1395,
+  "avx512+1wake": 0.1366
+ },
+ "adopted_default": "rows2+1wake",
+ "result": {
+  "cpu": "model name\t: AMD EPYC 9R14",
+  "nodes": 3,
+  "setting": "4/5",
+  "kernels_available": [
+   "one-row",
+   "rows2",
+   "vnni2",
+   "avx512"
+  ],
+  "prediction": {
+   "fifth_test": true,
+   "first_plan_ms_perf143": {
+    "bank16_threads4": 0.102,
+    "bank1_threads4": 0.0798,
+    "bank16_threads1": 0.2696,
+    "bank1_threads1": 0.2353
+   },
+   "rows2_ms_bank16_threads4_two_wakes": 0.098,
+   "vnni2_ms_bank16_threads4_two_wakes": 0.095,
+   "avx512_ms_bank16_threads4_two_wakes": 0.1,
+   "chance_vnni2_from_memory_within_3_percent_of_first": 0.65,
+   "vnni2_one_wake_ms_bank1_threads4": 0.06,
+   "best_plan_over_first": {
+    "bank16_threads4": -0.18,
+    "bank1_threads4": -0.25,
+    "bank1_threads1": -0.21
+   },
+   "chance_same_bits": 0.97
+  },
+  "median_ms_per_call": {
+   "bank16_threads1": {
+    "split12": 0.3414,
+    "one-row+2wakes": 0.271,
+    "one-row+1wake": 0.2713,
+    "rows2+2wakes": 0.2565,
+    "rows2+1wake": 0.255,
+    "vnni2+2wakes": 0.2413,
+    "vnni2+1wake": 0.2406,
+    "avx512+2wakes": 0.2602,
+    "avx512+1wake": 0.2625
+   },
+   "bank16_threads2": {
+    "split12": 0.2764,
+    "one-row+2wakes": 0.1606,
+    "one-row+1wake": 0.1537,
+    "rows2+2wakes": 0.1452,
+    "rows2+1wake": 0.1414,
+    "vnni2+2wakes": 0.1386,
+    "vnni2+1wake": 0.135,
+    "avx512+2wakes": 0.1467,
+    "avx512+1wake": 0.1441
+   },
+   "bank16_threads4": {
+    "split12": 0.274,
+    "one-row+2wakes": 0.1009,
+    "one-row+1wake": 0.0915,
+    "rows2+2wakes": 0.0914,
+    "rows2+1wake": 0.0862,
+    "vnni2+2wakes": 0.0885,
+    "vnni2+1wake": 0.0859,
+    "avx512+2wakes": 0.0933,
+    "avx512+1wake": 0.0897
+   },
+   "bank1_threads1": {
+    "split12": 0.2876,
+    "one-row+2wakes": 0.2352,
+    "one-row+1wake": 0.2345,
+    "rows2+2wakes": 0.1877,
+    "rows2+1wake": 0.1877,
+    "vnni2+2wakes": 0.1704,
+    "vnni2+1wake": 0.1708,
+    "avx512+2wakes": 0.1984,
+    "avx512+1wake": 0.1993
+   },
+   "bank1_threads2": {
+    "split12": 0.1696,
+    "one-row+2wakes": 0.1329,
+    "one-row+1wake": 0.1286,
+    "rows2+2wakes": 0.1091,
+    "rows2+1wake": 0.1052,
+    "vnni2+2wakes": 0.0998,
+    "vnni2+1wake": 0.0969,
+    "avx512+2wakes": 0.1143,
+    "avx512+1wake": 0.1114
+   },
+   "bank1_threads4": {
+    "split12": 0.1026,
+    "one-row+2wakes": 0.08,
+    "one-row+1wake": 0.074,
+    "rows2+2wakes": 0.0678,
+    "rows2+1wake": 0.0626,
+    "vnni2+2wakes": 0.0634,
+    "vnni2+1wake": 0.058,
+    "avx512+2wakes": 0.0706,
+    "avx512+1wake": 0.0657
+   }
+  },
+  "min_max_over_nodes_ms": {
+   "bank16_threads1": {
+    "split12": [
+     0.3367,
+     0.3419
+    ],
+    "one-row+2wakes": [
+     0.2692,
+     0.2731
+    ],
+    "one-row+1wake": [
+     0.2673,
+     0.2722
+    ],
+    "rows2+2wakes": [
+     0.2511,
+     0.2648
+    ],
+    "rows2+1wake": [
+     0.2509,
+     0.2642
+    ],
+    "vnni2+2wakes": [
+     0.2356,
+     0.2505
+    ],
+    "vnni2+1wake": [
+     0.2358,
+     0.2504
+    ],
+    "avx512+2wakes": [
+     0.2566,
+     0.2715
+    ],
+    "avx512+1wake": [
+     0.258,
+     0.2724
+    ]
+   },
+   "bank16_threads2": {
+    "split12": [
+     0.276,
+     0.2805
+    ],
+    "one-row+2wakes": [
+     0.1599,
+     0.1628
+    ],
+    "one-row+1wake": [
+     0.1515,
+     0.1558
+    ],
+    "rows2+2wakes": [
+     0.1437,
+     0.1467
+    ],
+    "rows2+1wake": [
+     0.1408,
+     0.1427
+    ],
+    "vnni2+2wakes": [
+     0.1361,
+     0.1401
+    ],
+    "vnni2+1wake": [
+     0.1339,
+     0.1355
+    ],
+    "avx512+2wakes": [
+     0.1455,
+     0.1493
+    ],
+    "avx512+1wake": [
+     0.1433,
+     0.1451
+    ]
+   },
+   "bank16_threads4": {
+    "split12": [
+     0.2728,
+     0.2757
+    ],
+    "one-row+2wakes": [
+     0.1007,
+     0.1025
+    ],
+    "one-row+1wake": [
+     0.0914,
+     0.0927
+    ],
+    "rows2+2wakes": [
+     0.0906,
+     0.0914
+    ],
+    "rows2+1wake": [
+     0.0858,
+     0.0873
+    ],
+    "vnni2+2wakes": [
+     0.0883,
+     0.0891
+    ],
+    "vnni2+1wake": [
+     0.0854,
+     0.0862
+    ],
+    "avx512+2wakes": [
+     0.0922,
+     0.0937
+    ],
+    "avx512+1wake": [
+     0.0879,
+     0.09
+    ]
+   },
+   "bank1_threads1": {
+    "split12": [
+     0.2857,
+     0.2926
+    ],
+    "one-row+2wakes": [
+     0.2352,
+     0.2353
+    ],
+    "one-row+1wake": [
+     0.2345,
+     0.2355
+    ],
+    "rows2+2wakes": [
+     0.1875,
+     0.1885
+    ],
+    "rows2+1wake": [
+     0.1872,
+     0.1881
+    ],
+    "vnni2+2wakes": [
+     0.1698,
+     0.171
+    ],
+    "vnni2+1wake": [
+     0.1704,
+     0.171
+    ],
+    "avx512+2wakes": [
+     0.1982,
+     0.1997
+    ],
+    "avx512+1wake": [
+     0.1992,
+     0.2006
+    ]
+   },
+   "bank1_threads2": {
+    "split12": [
+     0.1688,
+     0.1741
+    ],
+    "one-row+2wakes": [
+     0.1326,
+     0.1332
+    ],
+    "one-row+1wake": [
+     0.1283,
+     0.129
+    ],
+    "rows2+2wakes": [
+     0.1083,
+     0.1092
+    ],
+    "rows2+1wake": [
+     0.105,
+     0.1056
+    ],
+    "vnni2+2wakes": [
+     0.0995,
+     0.1001
+    ],
+    "vnni2+1wake": [
+     0.0964,
+     0.097
+    ],
+    "avx512+2wakes": [
+     0.1142,
+     0.1145
+    ],
+    "avx512+1wake": [
+     0.1108,
+     0.1115
+    ]
+   },
+   "bank1_threads4": {
+    "split12": [
+     0.1013,
+     0.1034
+    ],
+    "one-row+2wakes": [
+     0.0799,
+     0.0807
+    ],
+    "one-row+1wake": [
+     0.074,
+     0.0747
+    ],
+    "rows2+2wakes": [
+     0.0677,
+     0.0683
+    ],
+    "rows2+1wake": [
+     0.0622,
+     0.0628
+    ],
+    "vnni2+2wakes": [
+     0.0632,
+     0.0639
+    ],
+    "vnni2+1wake": [
+     0.0579,
+     0.0584
+    ],
+    "avx512+2wakes": [
+     0.0706,
+     0.0711
+    ],
+    "avx512+1wake": [
+     0.0656,
+     0.0658
+    ]
+   }
+  },
+  "gain_over_first_plan": {
+   "one-row+2wakes": {
+    "bank16_threads4": 0.0,
+    "bank1_threads4": 0.0,
+    "bank1_threads1": 0.0,
+    "bank16_threads1": 0.0
+   },
+   "one-row+1wake": {
+    "bank16_threads4": 0.0932,
+    "bank1_threads4": 0.075,
+    "bank1_threads1": 0.003,
+    "bank16_threads1": -0.0011
+   },
+   "rows2+2wakes": {
+    "bank16_threads4": 0.0942,
+    "bank1_threads4": 0.1525,
+    "bank1_threads1": 0.202,
+    "bank16_threads1": 0.0535
+   },
+   "rows2+1wake": {
+    "bank16_threads4": 0.1457,
+    "bank1_threads4": 0.2175,
+    "bank1_threads1": 0.202,
+    "bank16_threads1": 0.059
+   },
+   "vnni2+2wakes": {
+    "bank16_threads4": 0.1229,
+    "bank1_threads4": 0.2075,
+    "bank1_threads1": 0.2755,
+    "bank16_threads1": 0.1096
+   },
+   "vnni2+1wake": {
+    "bank16_threads4": 0.1487,
+    "bank1_threads4": 0.275,
+    "bank1_threads1": 0.2738,
+    "bank16_threads1": 0.1122
+   },
+   "avx512+2wakes": {
+    "bank16_threads4": 0.0753,
+    "bank1_threads4": 0.1175,
+    "bank1_threads1": 0.1565,
+    "bank16_threads1": 0.0399
+   },
+   "avx512+1wake": {
+    "bank16_threads4": 0.111,
+    "bank1_threads4": 0.1788,
+    "bank1_threads1": 0.1526,
+    "bank16_threads1": 0.0314
+   }
+  },
+  "bytes_per_expert": {
+   "bytes": 3964928,
+   "bits_per_weight": 5.042
+  },
+  "all_plans_same_bits_for_1_to_4_threads": true,
+  "kernel_against_reference_max_relative_rms": 8.023449498488738e-06,
+  "rule": {
+   "adopt_if": "checks pass, at least 5% faster than one-row+2wakes in the bank of 16 with 4 threads and at least 10% faster in the bank of 1 with 4 threads; the fastest in the bank of 16; within 2% the plan that needs the least"
+  },
+  "qualifying_plans": [
+   "rows2+2wakes",
+   "rows2+1wake",
+   "vnni2+2wakes",
+   "vnni2+1wake",
+   "avx512+2wakes",
+   "avx512+1wake"
+  ],
+  "chosen_plan": "rows2+1wake",
+  "first_plan_over_split12_bank16_threads4": 2.716,
+  "best_over_split12_bank16_threads4": 3.19
+ }
+}

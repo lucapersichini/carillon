@@ -1,0 +1,43 @@
+diff --git a/crates/mesh-engine/src/qwen36/ring.rs b/crates/mesh-engine/src/qwen36/ring.rs
+index d4eba89..b3f6b51 100644
+--- a/crates/mesh-engine/src/qwen36/ring.rs
++++ b/crates/mesh-engine/src/qwen36/ring.rs
+@@ -240,8 +240,8 @@ fn cursor(targets: Vec<(Words, usize, usize)>, threads: usize, gate: &ReadAheadG
+     ReadAheadCursor::new(ranges, live)
+ }
+ 
+-/// The most buffers the pool of copies keeps (4 rows' worth of 2 for each of 30 linear layers, and some over).
+-const SNAP_POOL_MOST: usize = 300;
++/// The most buffers the pool of copies keeps (9 rows' worth of 2 for each of 30 linear layers, three conversations drafting three each, and some over).
++const SNAP_POOL_MOST: usize = 600;
+ /// The drafts a round makes at most.
+ const MOST_DRAFTS: usize = 3;
+ /// What a draft costs a round, in plain tokens' time, until the ring measures its own (`time_rounds`): on the ring of 16 at an emulated 1 Gbit/s a round with 1, 2 and 3 drafts took 36.3, 52.0 and 68.8 ms
+@@ -822,9 +822,26 @@ impl Qwen36Node {
+                     let keep = if to - from == 1 { keeps[from].take() } else { None };
+                     work[lane_of_part[p]].push(LanePart { stream: own, whose: (from..to).map(|r| at[who(r)]).collect(), units: units[p].clone(), keep });
+                 }
+-                // the copies' buffers: the first lane takes the node's pool
++                // the copies' buffers: every other lane takes of the node's pool what its kept rows need (a copy of the history and a buffer for the next row's state a linear layer), the first lane the rest; given all to
++                // the first lane, the others made theirs new at every pass
+                 let mut pools: Vec<Vec<Vec<f32>>> = (0..lanes).map(|_| Vec::new()).collect();
+                 pools[0] = std::mem::take(pool);
++                let sizes: Vec<(usize, usize)> = shared.iter().filter_map(|layer| if let Mixer::Linear { history, state, .. } = &layer.mixer { Some((history.len(), state.len())) } else { None }).collect();
++                for (l, part_of_lane) in work.iter().enumerate().skip(1) {
++                    let kept = part_of_lane.iter().filter(|part| part.keep.is_some()).count();
++                    if kept == 0 {
++                        continue;
++                    }
++                    for &(history, state) in &sizes {
++                        for len in [history, state] {
++                            for _ in 0..kept {
++                                let (first, others) = pools.split_at_mut(l);
++                                let Some(at) = first[0].iter().rposition(|b| b.len() == len) else { break };
++                                others[0].push(first[0].swap_remove(at));
++                            }
++                        }
++                    }
++                }
+                 let done = std::thread::scope(|lanes_scope| {
+                     let mut each = theirs.into_iter().zip(work).zip(pools.iter_mut()).zip(asks.drain(..).zip(answers.drain(..)));
+                     let (((first_held, first_work), first_pool), (first_ask, first_answered)) = each.next().expect("a lane");

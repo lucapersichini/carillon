@@ -1,0 +1,35 @@
+{
+  "cli_process_samples_ms": [
+    11794.251499999973,
+    13476.932999999917,
+    15482.384599999932,
+    11324.03850000037,
+    12363.307099999929
+  ],
+  "sdk": {
+    "samples_ms": [
+      779.7314259999979,
+      189.75802500000327,
+      183.10865799999476,
+      206.44653100001165,
+      179.56504999999368
+    ],
+    "the provider SDK": "1.43.118"
+  },
+  "sdk_whole_process_ms": 74659.48370000024,
+  "scope": "Five read-only HEADs per client against same existing object; during ongoing four-worker staging; SDK timing excludes interpreter/import startup, CLI includes startup. Not inference or a controlled isolated speedup.",
+  "recorded_at": "2026-10-26T16:16:25.778549+00:00",
+  "hardware": {
+    "cpu": "Intel Core i7-1355U",
+    "ram_bytes": 34029125632,
+    "windows": "Windows 11 Enterprise 10.0.26300",
+    "linux_environment": "Ubuntu 22.04 under WSL2, kernel 6.18.33.2-microsoft-standard-WSL2",
+    "storage": "local mounted Windows filesystem; storage device type unmeasured",
+    "network": "operator-to-object-storage path, bandwidth/RTT unmeasured",
+    "cloud_cli": "2.38.5",
+    "windows_python": "3.13",
+    "sdk": "the provider SDK 1.43.118",
+    "operation": "HEAD existing 8,238,346-byte runtime object; no payload transfer"
+  },
+  "schema": "meshmoe-cloud-metadata-read-v1"
+}

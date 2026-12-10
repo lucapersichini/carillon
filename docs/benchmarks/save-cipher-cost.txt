@@ -1,0 +1,13 @@
+PERF-357: the cost of sealing a saved conversation (apps/mesh-peer/src/save_cipher.rs, ignored test `cost`).
+Command: cargo test --release -p mesh-peer --lib save_cipher::tests::cost -- --ignored --nocapture
+Machine: one Windows 11 laptop (i7-1355U, 12 logical processors, 32 GB), release build, other programs were running and the load was not controlled.
+Each round: 256 MiB of text, sealed in memory (seal) and opened (open); then a file of the same bytes written and synced (plain, then sealed) and read back (plain, then sealed).
+The file read is of a file just written, so in the system's cache; the file write is the laptop's disk (it is known to hold writes for long after gigabytes were written).
+Rates are MiB of the plain text a second. 1 MiB chunks, AES-256-GCM (ring 0.17.14).
+
+round 0: in memory seal 2596 MiB/s open 1459 MiB/s | file written+synced: plain 72 sealed 13 MiB/s | file read: plain 2355 sealed 801 MiB/s
+round 1: in memory seal 1543 MiB/s open 1069 MiB/s | file written+synced: plain 13 sealed 34 MiB/s | file read: plain 1759 sealed 629 MiB/s
+round 2: in memory seal 1549 MiB/s open 712 MiB/s | file written+synced: plain 122 sealed 18 MiB/s | file read: plain 1481 sealed 691 MiB/s
+round 3: in memory seal 1894 MiB/s open 980 MiB/s | file written+synced: plain 24 sealed 51 MiB/s | file read: plain 1937 sealed 641 MiB/s
+round 4: in memory seal 992 MiB/s open 1153 MiB/s | file written+synced: plain 20 sealed 33 MiB/s | file read: plain 2391 sealed 888 MiB/s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 186 filtered out; finished in 108.24s

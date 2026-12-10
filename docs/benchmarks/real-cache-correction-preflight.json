@@ -1,0 +1,72 @@
+{
+  "schema": "mesh-cache-correction-preflight-v1",
+  "date": "2026-10-30",
+  "source_commit": "45fb3f72aecc7007488ea1a07db21bf6acb30765",
+  "cloud_started": false,
+  "real_model_performance_measured": false,
+  "gate": "prospective cumulative cost exceeds EUR15; explicit budget change required",
+  "budget": {
+    "read_at_utc": "2026-10-30T06:20:06.725315+00:00",
+    "posted_totals_usd": {
+      "Credit": "-4.0417935168",
+      "Usage": "4.0417935162"
+    },
+    "billing_final": false,
+    "completed_cache_resource_bound_usd": "0.1101796858201058201058201058",
+    "completed_cache_lambda_upper_usd": "0.04630411230",
+    "completed_cache_other_reserve_usd": ".15",
+    "historical_reserved_usd": "9.759639054877072310405643739",
+    "new_campaign_envelope_usd": "3.37",
+    "total_stressed_eur": "15.19",
+    "fx": {
+      "date": "2026-10-29",
+      "usd_per_eur": "1.1130"
+    },
+    "fx_reused_for_screening_only": true,
+    "limit_eur": 15,
+    "credits_deducted": 0,
+    "within_budget": false,
+    "resources_started": false,
+    "active_mesh_instances": 0,
+    "owned_volumes": 0
+  },
+  "binary": {
+    "bytes": 13074864,
+    "sha256": "35545d0dbb41a79f06f7017092762a8c28c90acb994180c3b8725f3cf365dc86",
+    "target": "x86_64-unknown-linux-musl",
+    "static_elf": true,
+    "capabilities": {
+      "auto_scope": "experts-only; dense faer; reports selected backend",
+      "backends": [
+        "reference",
+        "matrix",
+        "faer",
+        "auto"
+      ],
+      "default": "reference",
+      "expert_cache_mib": {
+        "default": 420,
+        "local_only": true,
+        "max": 4096,
+        "min": 64
+      },
+      "expert_profiling": true,
+      "kernel_threads": 1,
+      "optimized_dispatch": "local-only",
+      "route_trace": true,
+      "schema": "mesh-cloud-cpu-capabilities-v1"
+    }
+  },
+  "local_checks": {
+    "linux_driver_tests": 15,
+    "linux_driver_exit_code": 0,
+    "linux_driver_process_seconds": 11.777894835000005,
+    "linux_static_release_exit_code": 0,
+    "linux_static_release_process_seconds": 19.328540186999994,
+    "offline_kit_tests": 88,
+    "offline_kit_seconds": 0.571,
+    "offline_kit_exit_code": 0,
+    "initial_offline_attempt": "sandbox temporary-directory permissions failed; rerun with workspace TEMP/TMP passed"
+  },
+  "weights_on_developer_pc": false
+}

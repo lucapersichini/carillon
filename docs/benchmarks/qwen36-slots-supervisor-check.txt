@@ -1,0 +1,18 @@
+      a ring of 4 stands
+ok    the interface has 4 conversations and finds the supervisor's ring
+ok    4 requests at once are all answered whole
+ok    more than one was seen at work at the same time
+ok    none failed
+ok    each conversation holds its own request (4 of 4 hold something)
+ok    4 continuations at once are answered, each in its own conversation, reading only what is new
+      cached / prompt tokens of the continuations: [(39, 54), (39, 54), (40, 55), (40, 55)]; most at work together 4
+      > conversation of 70 tokens saved to the nodes' disks (before the ring leaves it), 0.0 s
+      > conversation of 70 tokens saved to the nodes' disks (before the ring leaves it), 0.0 s
+ok    a PC lost while two requests are written: both callers are told
+ok    and nothing else failed
+      a ring of 2 stands without pc-2
+ok    4 requests at once after the ring was formed again are all answered
+ok    only the two that were being written failed
+      most at work together after the loss: 4
+10 of 10 checks passed
+exit=0

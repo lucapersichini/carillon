@@ -1,0 +1,575 @@
+{
+  "schema": "mesh-cloud-partial-results-v1",
+  "date": "2026-10-27",
+  "source_commit": "4eea07b94edc5aea0a490a608673762204047860",
+  "status": "incomplete: stall readiness failed before QUIC and independent reference",
+  "hardware": {
+    "nodes": 3,
+    "instance": "4 vCPU / 32 GiB (Intel Xeon Platinum 8375C)",
+    "vcpu_per_node": 4,
+    "ram_gib_per_node": 32,
+    "os": "Linux",
+    "storage": "64 GiB gp3 block storage per node",
+    "network": "same-AZ private private network, cluster placement"
+  },
+  "samples": [
+    {
+      "sample": "local-0",
+      "dispatch": "local",
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "text": " Paris.\n\n",
+      "wall_ms": 36312.891181,
+      "initialization_ms": 2444.68978,
+      "peak_rss_kib": 2321820,
+      "dense_bytes": 1906843648,
+      "coordinator_cache": {
+        "evictions": 819,
+        "hits": 188,
+        "misses": 836,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "groups": null,
+      "network": null
+    },
+    {
+      "sample": "local-1",
+      "dispatch": "local",
+      "generated_tokens": [
+        326,
+        310,
+        4158,
+        281
+      ],
+      "prompt_tokens": [
+        51,
+        461,
+        310,
+        247,
+        10717,
+        3448
+      ],
+      "text": " that is designed to",
+      "wall_ms": 39228.101521,
+      "initialization_ms": 2441.87676,
+      "peak_rss_kib": 2322000,
+      "dense_bytes": 1906843648,
+      "coordinator_cache": {
+        "evictions": 879,
+        "hits": 256,
+        "misses": 896,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "groups": null,
+      "network": null
+    },
+    {
+      "sample": "local-2",
+      "dispatch": "local",
+      "generated_tokens": [
+        13,
+        627,
+        369,
+        247
+      ],
+      "prompt_tokens": [
+        10758,
+        2220,
+        247,
+        673
+      ],
+      "text": ", there was a",
+      "wall_ms": 32249.479721999996,
+      "initialization_ms": 2433.335987,
+      "peak_rss_kib": 2321512,
+      "dense_bytes": 1906843648,
+      "coordinator_cache": {
+        "evictions": 734,
+        "hits": 145,
+        "misses": 751,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "groups": null,
+      "network": null
+    },
+    {
+      "sample": "persistent-parallel-0",
+      "dispatch": "parallel",
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "text": " Paris.\n\n",
+      "wall_ms": 20953.804686000003,
+      "initialization_ms": 2468.907031,
+      "peak_rss_kib": 2340868,
+      "dense_bytes": 1906843648,
+      "coordinator_cache": {
+        "evictions": 391,
+        "hits": 111,
+        "misses": 408,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "groups": {
+        "dispatch_wall_ms": 17947.867267999998,
+        "groups": 128,
+        "lane_calls": [
+          519,
+          249,
+          256
+        ],
+        "lane_ms": [
+          16379.935291999998,
+          7704.64646,
+          8267.319870000003
+        ],
+        "max_helper_threads": 2,
+        "max_lanes": 3,
+        "parallel_groups": 128,
+        "three_lane_groups": 105
+      },
+      "network": {
+        "calls": [
+          249,
+          256
+        ],
+        "invocation_ms": [
+          7704.268800999998,
+          8266.942673999994
+        ],
+        "transport": "persistent",
+        "transport_stats": [
+          {
+            "connections": 1,
+            "failures": 0,
+            "requests": 250,
+            "reused_requests": 249,
+            "setup_us": 924.8140000000001,
+            "tcp_connect_us": 247.0
+          },
+          {
+            "connections": 2,
+            "failures": 0,
+            "requests": 257,
+            "reused_requests": 255,
+            "setup_us": 1928.069,
+            "tcp_connect_us": 418.587
+          }
+        ]
+      }
+    },
+    {
+      "sample": "persistent-parallel-1",
+      "dispatch": "parallel",
+      "generated_tokens": [
+        326,
+        310,
+        4158,
+        281
+      ],
+      "prompt_tokens": [
+        51,
+        461,
+        310,
+        247,
+        10717,
+        3448
+      ],
+      "text": " that is designed to",
+      "wall_ms": 23102.111209,
+      "initialization_ms": 2449.962506,
+      "peak_rss_kib": 2341004,
+      "dense_bytes": 1906843648,
+      "coordinator_cache": {
+        "evictions": 421,
+        "hits": 149,
+        "misses": 438,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "groups": {
+        "dispatch_wall_ms": 19794.069143999997,
+        "groups": 144,
+        "lane_calls": [
+          587,
+          268,
+          297
+        ],
+        "lane_ms": [
+          17831.73320999999,
+          7860.544222999998,
+          9030.266479999998
+        ],
+        "max_helper_threads": 2,
+        "max_lanes": 3,
+        "parallel_groups": 144,
+        "three_lane_groups": 117
+      },
+      "network": {
+        "calls": [
+          268,
+          297
+        ],
+        "invocation_ms": [
+          7860.165013999999,
+          9029.877266
+        ],
+        "transport": "persistent",
+        "transport_stats": [
+          {
+            "connections": 2,
+            "failures": 0,
+            "requests": 269,
+            "reused_requests": 267,
+            "setup_us": 1787.406,
+            "tcp_connect_us": 430.18399999999997
+          },
+          {
+            "connections": 2,
+            "failures": 0,
+            "requests": 298,
+            "reused_requests": 296,
+            "setup_us": 1879.5749999999998,
+            "tcp_connect_us": 440.47
+          }
+        ]
+      }
+    },
+    {
+      "sample": "persistent-parallel-2",
+      "dispatch": "parallel",
+      "generated_tokens": [
+        13,
+        627,
+        369,
+        247
+      ],
+      "prompt_tokens": [
+        10758,
+        2220,
+        247,
+        673
+      ],
+      "text": ", there was a",
+      "wall_ms": 18772.929823,
+      "initialization_ms": 2448.14285,
+      "peak_rss_kib": 2340528,
+      "dense_bytes": 1906843648,
+      "coordinator_cache": {
+        "evictions": 354,
+        "hits": 73,
+        "misses": 371,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "groups": {
+        "dispatch_wall_ms": 16079.274610999997,
+        "groups": 112,
+        "lane_calls": [
+          444,
+          213,
+          239
+        ],
+        "lane_ms": [
+          14720.464498999994,
+          6853.794228999999,
+          7867.182339999999
+        ],
+        "max_helper_threads": 2,
+        "max_lanes": 3,
+        "parallel_groups": 112,
+        "three_lane_groups": 99
+      },
+      "network": {
+        "calls": [
+          213,
+          239
+        ],
+        "invocation_ms": [
+          6853.472371000001,
+          7866.873414000001
+        ],
+        "transport": "persistent",
+        "transport_stats": [
+          {
+            "connections": 1,
+            "failures": 0,
+            "requests": 214,
+            "reused_requests": 213,
+            "setup_us": 929.6429999999999,
+            "tcp_connect_us": 246.412
+          },
+          {
+            "connections": 1,
+            "failures": 0,
+            "requests": 240,
+            "reused_requests": 239,
+            "setup_us": 836.461,
+            "tcp_connect_us": 196.41799999999998
+          }
+        ]
+      }
+    },
+    {
+      "sample": "persistent-serial-0",
+      "dispatch": "serial",
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "text": " Paris.\n\n",
+      "wall_ms": 35167.910463,
+      "initialization_ms": 2434.162516,
+      "peak_rss_kib": 2340768,
+      "dense_bytes": 1906843648,
+      "coordinator_cache": {
+        "evictions": 391,
+        "hits": 111,
+        "misses": 408,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "groups": {
+        "dispatch_wall_ms": 32159.79146599999,
+        "groups": 128,
+        "lane_calls": [
+          519,
+          249,
+          256
+        ],
+        "lane_ms": [
+          16213.919687000003,
+          7701.367384000001,
+          8242.526065000002
+        ],
+        "max_helper_threads": 2,
+        "max_lanes": 3,
+        "parallel_groups": 0,
+        "three_lane_groups": 0
+      },
+      "network": {
+        "calls": [
+          249,
+          256
+        ],
+        "invocation_ms": [
+          7701.244707000002,
+          8242.390132000004
+        ],
+        "transport": "persistent",
+        "transport_stats": [
+          {
+            "connections": 1,
+            "failures": 0,
+            "requests": 250,
+            "reused_requests": 249,
+            "setup_us": 3504.334,
+            "tcp_connect_us": 2785.864
+          },
+          {
+            "connections": 2,
+            "failures": 0,
+            "requests": 257,
+            "reused_requests": 255,
+            "setup_us": 3185.966,
+            "tcp_connect_us": 1857.5860000000002
+          }
+        ]
+      }
+    },
+    {
+      "sample": "persistent-serial-1",
+      "dispatch": "serial",
+      "generated_tokens": [
+        326,
+        310,
+        4158,
+        281
+      ],
+      "prompt_tokens": [
+        51,
+        461,
+        310,
+        247,
+        10717,
+        3448
+      ],
+      "text": " that is designed to",
+      "wall_ms": 37826.46954,
+      "initialization_ms": 2448.6065799999997,
+      "peak_rss_kib": 2340916,
+      "dense_bytes": 1906843648,
+      "coordinator_cache": {
+        "evictions": 421,
+        "hits": 149,
+        "misses": 438,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "groups": {
+        "dispatch_wall_ms": 34515.328286,
+        "groups": 144,
+        "lane_calls": [
+          587,
+          268,
+          297
+        ],
+        "lane_ms": [
+          17685.384195000002,
+          7826.881585,
+          9000.811124999998
+        ],
+        "max_helper_threads": 2,
+        "max_lanes": 3,
+        "parallel_groups": 0,
+        "three_lane_groups": 0
+      },
+      "network": {
+        "calls": [
+          268,
+          297
+        ],
+        "invocation_ms": [
+          7826.740708999996,
+          9000.651764999997
+        ],
+        "transport": "persistent",
+        "transport_stats": [
+          {
+            "connections": 2,
+            "failures": 0,
+            "requests": 269,
+            "reused_requests": 267,
+            "setup_us": 1732.7959999999998,
+            "tcp_connect_us": 418.99
+          },
+          {
+            "connections": 2,
+            "failures": 0,
+            "requests": 298,
+            "reused_requests": 296,
+            "setup_us": 1705.1680000000001,
+            "tcp_connect_us": 420.01099999999997
+          }
+        ]
+      }
+    },
+    {
+      "sample": "persistent-serial-2",
+      "dispatch": "serial",
+      "generated_tokens": [
+        13,
+        627,
+        369,
+        247
+      ],
+      "prompt_tokens": [
+        10758,
+        2220,
+        247,
+        673
+      ],
+      "text": ", there was a",
+      "wall_ms": 32012.652189,
+      "initialization_ms": 2448.0223730000002,
+      "peak_rss_kib": 2340580,
+      "dense_bytes": 1906843648,
+      "coordinator_cache": {
+        "evictions": 354,
+        "hits": 73,
+        "misses": 371,
+        "peak_resident_bytes": 427819008,
+        "resident_bytes": 427819008
+      },
+      "groups": {
+        "dispatch_wall_ms": 29317.141793000003,
+        "groups": 112,
+        "lane_calls": [
+          444,
+          213,
+          239
+        ],
+        "lane_ms": [
+          14643.821623,
+          6817.520968,
+          7853.876623000002
+        ],
+        "max_helper_threads": 2,
+        "max_lanes": 3,
+        "parallel_groups": 0,
+        "three_lane_groups": 0
+      },
+      "network": {
+        "calls": [
+          213,
+          239
+        ],
+        "invocation_ms": [
+          6817.407660999999,
+          7853.755685
+        ],
+        "transport": "persistent",
+        "transport_stats": [
+          {
+            "connections": 1,
+            "failures": 0,
+            "requests": 214,
+            "reused_requests": 213,
+            "setup_us": 928.17,
+            "tcp_connect_us": 241.64100000000002
+          },
+          {
+            "connections": 1,
+            "failures": 0,
+            "requests": 240,
+            "reused_requests": 239,
+            "setup_us": 906.835,
+            "tcp_connect_us": 238.108
+          }
+        ]
+      }
+    }
+  ],
+  "independent_reference_executed": false,
+  "limitations": [
+    "one sample per prompt/mode",
+    "local baseline serial reference backend",
+    "worker/OS cache state and ordered samples confound transport comparisons",
+    "generation wall excludes dense initialization",
+    "no wire-only RTT measurement",
+    "not a model exceeding single-node capacity"
+  ]
+}

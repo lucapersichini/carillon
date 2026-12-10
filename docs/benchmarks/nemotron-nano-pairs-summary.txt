@@ -1,0 +1,12 @@
+the integer stack alone (the product) against the BF16 model: text 0 +0.0025 (SE 0.0064, upper +0.0149, KL 0.0145, top token the same 94.9%) inside, text 1 +0.0163 (SE 0.0096, upper +0.0352, KL 0.0261, top token the same 94.3%) inside
+the rule: at most +0.03 nats and the interval's upper end (mean + 1.96 SE) under +0.05, against the BF16 model
+
+each adjacent pair on its own, ranked by what it adds to the stack alone (nats, the mean of the texts; the set is the first layer of the pair: it runs with the next one):
+pair             adds | per text: nats against BF16 (SE)
+
+the best pairs together (never two that overlap):
+label              set                                      adds | per text: nats against BF16, upper end, verdict
+pairs 18,44,46,33  [18, 44, 46, 33]                      +0.1050 | +0.0598 upper +0.0964 OUTSIDE  +0.1690 upper +0.2206 OUTSIDE
+pairs 5,19,25,33,38,42,45,47 [5, 19, 25, 33, 38, 42, 45, 47]       +0.1678 | +0.1502 upper +0.1937 OUTSIDE  +0.2042 upper +0.2604 OUTSIDE
+pairs 5,12,19,25,29,33,36,38,42,45,47 [5, 12, 19, 25, 29, 33, 36, 38, 42, 45, 47]    +0.2121 | +0.1848 upper +0.2338 OUTSIDE  +0.2581 upper +0.3255 OUTSIDE
+pairs 5,12,19,26,33,42 [5, 12, 19, 26, 33, 42]               +0.0687 | +0.0697 upper +0.1071 OUTSIDE  +0.0866 upper +0.1356 OUTSIDE

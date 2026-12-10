@@ -1,0 +1,754 @@
+{
+ "tasks": 20,
+ "nodes": 16,
+ "nodes_disagree": [],
+ "greedy": {
+  "written": 20460,
+  "seconds": 361.61341591699994,
+  "tokens_per_second": 56.579759210858825,
+  "drafts_read": 17223,
+  "drafts_taken": 13104,
+  "taken_share": 0.7608430587005748,
+  "tokens_a_round": 2.7814029363784667,
+  "ended": 0
+ },
+ "drawn": {
+  "written": 20460,
+  "seconds": 362.21680385999997,
+  "tokens_per_second": 56.48550752468119,
+  "drafts_read": 17013,
+  "drafts_taken": 12930,
+  "taken_share": 0.7600070534297302,
+  "tokens_a_round": 2.7171314741035855,
+  "ended": 0
+ },
+ "ratio_median": 1.0016858206686037,
+ "ratio_range": [
+  0.9106831988773855,
+  1.1562523769901136
+ ],
+ "drawn_slower_in": 10,
+ "tokens_a_round_ratio_median": 0.9699493414387031,
+ "rows": [
+  {
+   "task": "t01-run-length",
+   "greedy": {
+    "tokens_per_second": 58.43077924347172,
+    "written": 1023,
+    "ended": false,
+    "rounds": 361,
+    "tokens_a_round": 2.8337950138504153,
+    "drafts_read": 869,
+    "drafts_taken": 662,
+    "taken_share": 0.761795166858458,
+    "copied": {
+     "drafts": 98,
+     "rounds": 14,
+     "taken": 13
+    },
+    "decode_ms_p50": 51.13124
+   },
+   "drawn": {
+    "tokens_per_second": 58.684418337224855,
+    "written": 1023,
+    "ended": false,
+    "rounds": 357,
+    "tokens_a_round": 2.865546218487395,
+    "drafts_read": 868,
+    "drafts_taken": 666,
+    "taken_share": 0.7672811059907834,
+    "copied": {
+     "drafts": 88,
+     "rounds": 13,
+     "taken": 17
+    },
+    "decode_ms_p50": 51.222854
+   },
+   "ratio": 1.0043408473588253
+  },
+  {
+   "task": "t11-weighted-lru",
+   "greedy": {
+    "tokens_per_second": 55.55191800606928,
+    "written": 1023,
+    "ended": false,
+    "rounds": 356,
+    "tokens_a_round": 2.8735955056179776,
+    "drafts_read": 851,
+    "drafts_taken": 667,
+    "taken_share": 0.7837837837837838,
+    "copied": {
+     "drafts": 105,
+     "rounds": 15,
+     "taken": 36
+    },
+    "decode_ms_p50": 54.85554
+   },
+   "drawn": {
+    "tokens_per_second": 55.97190405634114,
+    "written": 1023,
+    "ended": false,
+    "rounds": 396,
+    "tokens_a_round": 2.5833333333333335,
+    "drafts_read": 807,
+    "drafts_taken": 627,
+    "taken_share": 0.7769516728624535,
+    "copied": {
+     "drafts": 91,
+     "rounds": 13,
+     "taken": 34
+    },
+    "decode_ms_p50": 49.946069
+   },
+   "ratio": 1.0075602439185984
+  },
+  {
+   "task": "t21-expr-eval",
+   "greedy": {
+    "tokens_per_second": 54.310640157275714,
+    "written": 1023,
+    "ended": false,
+    "rounds": 390,
+    "tokens_a_round": 2.623076923076923,
+    "drafts_read": 793,
+    "drafts_taken": 633,
+    "taken_share": 0.798234552332913,
+    "copied": {
+     "drafts": 147,
+     "rounds": 21,
+     "taken": 101
+    },
+    "decode_ms_p50": 50.394985000000005
+   },
+   "drawn": {
+    "tokens_per_second": 54.25800195779735,
+    "written": 1023,
+    "ended": false,
+    "rounds": 407,
+    "tokens_a_round": 2.5135135135135136,
+    "drafts_read": 819,
+    "drafts_taken": 616,
+    "taken_share": 0.7521367521367521,
+    "copied": {
+     "drafts": 132,
+     "rounds": 19,
+     "taken": 51
+    },
+    "decode_ms_p50": 47.857069
+   },
+   "ratio": 0.9990307939783819
+  },
+  {
+   "task": "t31-inventory-reserve",
+   "greedy": {
+    "tokens_per_second": 54.15352276853751,
+    "written": 1023,
+    "ended": false,
+    "rounds": 383,
+    "tokens_a_round": 2.671018276762402,
+    "drafts_read": 854,
+    "drafts_taken": 640,
+    "taken_share": 0.7494145199063232,
+    "copied": {
+     "drafts": 154,
+     "rounds": 22,
+     "taken": 74
+    },
+    "decode_ms_p50": 50.673276
+   },
+   "drawn": {
+    "tokens_per_second": 56.18331379852692,
+    "written": 1023,
+    "ended": false,
+    "rounds": 378,
+    "tokens_a_round": 2.7063492063492065,
+    "drafts_read": 859,
+    "drafts_taken": 645,
+    "taken_share": 0.7508731082654249,
+    "copied": {
+     "drafts": 112,
+     "rounds": 16,
+     "taken": 43
+    },
+    "decode_ms_p50": 51.098924
+   },
+   "ratio": 1.0374821604619355
+  },
+  {
+   "task": "t02-add-months",
+   "greedy": {
+    "tokens_per_second": 54.41773677877807,
+    "written": 1023,
+    "ended": false,
+    "rounds": 402,
+    "tokens_a_round": 2.544776119402985,
+    "drafts_read": 798,
+    "drafts_taken": 621,
+    "taken_share": 0.7781954887218046,
+    "copied": {
+     "drafts": 104,
+     "rounds": 15,
+     "taken": 33
+    },
+    "decode_ms_p50": 49.492773
+   },
+   "drawn": {
+    "tokens_per_second": 58.37407172970535,
+    "written": 1023,
+    "ended": false,
+    "rounds": 350,
+    "tokens_a_round": 2.922857142857143,
+    "drafts_read": 891,
+    "drafts_taken": 673,
+    "taken_share": 0.755331088664422,
+    "copied": {
+     "drafts": 203,
+     "rounds": 29,
+     "taken": 81
+    },
+    "decode_ms_p50": 53.433541
+   },
+   "ratio": 1.0727030410509497
+  },
+  {
+   "task": "t12-interval-set",
+   "greedy": {
+    "tokens_per_second": 58.15427438591816,
+    "written": 1023,
+    "ended": false,
+    "rounds": 369,
+    "tokens_a_round": 2.772357723577236,
+    "drafts_read": 804,
+    "drafts_taken": 654,
+    "taken_share": 0.8134328358208955,
+    "copied": {
+     "drafts": 35,
+     "rounds": 5,
+     "taken": 5
+    },
+    "decode_ms_p50": 50.720869
+   },
+   "drawn": {
+    "tokens_per_second": 55.67649638630052,
+    "written": 1023,
+    "ended": false,
+    "rounds": 400,
+    "tokens_a_round": 2.5575,
+    "drafts_read": 792,
+    "drafts_taken": 623,
+    "taken_share": 0.7866161616161617,
+    "copied": {
+     "drafts": 76,
+     "rounds": 11,
+     "taken": 18
+    },
+    "decode_ms_p50": 49.679806
+   },
+   "ratio": 0.9573930201041658
+  },
+  {
+   "task": "t22-semver-range",
+   "greedy": {
+    "tokens_per_second": 57.445044868906976,
+    "written": 1023,
+    "ended": false,
+    "rounds": 345,
+    "tokens_a_round": 2.965217391304348,
+    "drafts_read": 920,
+    "drafts_taken": 678,
+    "taken_share": 0.7369565217391304,
+    "copied": {
+     "drafts": 238,
+     "rounds": 34,
+     "taken": 106
+    },
+    "decode_ms_p50": 54.263629
+   },
+   "drawn": {
+    "tokens_per_second": 52.31423722087114,
+    "written": 1023,
+    "ended": false,
+    "rounds": 463,
+    "tokens_a_round": 2.2095032397408207,
+    "drafts_read": 732,
+    "drafts_taken": 560,
+    "taken_share": 0.7650273224043715,
+    "copied": {
+     "drafts": 91,
+     "rounds": 13,
+     "taken": 24
+    },
+    "decode_ms_p50": 39.786051
+   },
+   "ratio": 0.9106831988773855
+  },
+  {
+   "task": "t32-word-wrap",
+   "greedy": {
+    "tokens_per_second": 58.849657268803206,
+    "written": 1023,
+    "ended": false,
+    "rounds": 342,
+    "tokens_a_round": 2.991228070175439,
+    "drafts_read": 917,
+    "drafts_taken": 681,
+    "taken_share": 0.742639040348964,
+    "copied": {
+     "drafts": 245,
+     "rounds": 35,
+     "taken": 98
+    },
+    "decode_ms_p50": 53.799492
+   },
+   "drawn": {
+    "tokens_per_second": 60.115409934203896,
+    "written": 1023,
+    "ended": false,
+    "rounds": 309,
+    "tokens_a_round": 3.3106796116504853,
+    "drafts_read": 906,
+    "drafts_taken": 714,
+    "taken_share": 0.7880794701986755,
+    "copied": {
+     "drafts": 182,
+     "rounds": 26,
+     "taken": 83
+    },
+    "decode_ms_p50": 56.462153
+   },
+   "ratio": 1.0215082419192214
+  },
+  {
+   "task": "t03-int-ranges",
+   "greedy": {
+    "tokens_per_second": 61.315985995346864,
+    "written": 1023,
+    "ended": false,
+    "rounds": 318,
+    "tokens_a_round": 3.2169811320754715,
+    "drafts_read": 914,
+    "drafts_taken": 705,
+    "taken_share": 0.7713347921225383,
+    "copied": {
+     "drafts": 154,
+     "rounds": 22,
+     "taken": 57
+    },
+    "decode_ms_p50": 54.342544
+   },
+   "drawn": {
+    "tokens_per_second": 62.23989732823794,
+    "written": 1023,
+    "ended": false,
+    "rounds": 329,
+    "tokens_a_round": 3.1094224924012157,
+    "drafts_read": 905,
+    "drafts_taken": 694,
+    "taken_share": 0.7668508287292818,
+    "copied": {
+     "drafts": 133,
+     "rounds": 19,
+     "taken": 63
+    },
+    "decode_ms_p50": 51.772928
+   },
+   "ratio": 1.0150680335298072
+  },
+  {
+   "task": "t13-stable-pq",
+   "greedy": {
+    "tokens_per_second": 53.84792417754037,
+    "written": 1023,
+    "ended": false,
+    "rounds": 429,
+    "tokens_a_round": 2.3846153846153846,
+    "drafts_read": 820,
+    "drafts_taken": 594,
+    "taken_share": 0.724390243902439,
+    "copied": {
+     "drafts": 98,
+     "rounds": 14,
+     "taken": 35
+    },
+    "decode_ms_p50": 47.703821
+   },
+   "drawn": {
+    "tokens_per_second": 53.174618754224404,
+    "written": 1023,
+    "ended": false,
+    "rounds": 437,
+    "tokens_a_round": 2.3409610983981692,
+    "drafts_read": 820,
+    "drafts_taken": 586,
+    "taken_share": 0.7146341463414634,
+    "copied": {
+     "drafts": 77,
+     "rounds": 11,
+     "taken": 22
+    },
+    "decode_ms_p50": 47.439398000000004
+   },
+   "ratio": 0.9874961675199209
+  },
+  {
+   "task": "t23-token-bucket",
+   "greedy": {
+    "tokens_per_second": 60.12953903735065,
+    "written": 1023,
+    "ended": false,
+    "rounds": 350,
+    "tokens_a_round": 2.922857142857143,
+    "drafts_read": 866,
+    "drafts_taken": 673,
+    "taken_share": 0.7771362586605081,
+    "copied": {
+     "drafts": 133,
+     "rounds": 19,
+     "taken": 78
+    },
+    "decode_ms_p50": 51.676194
+   },
+   "drawn": {
+    "tokens_per_second": 57.24085734345605,
+    "written": 1023,
+    "ended": false,
+    "rounds": 399,
+    "tokens_a_round": 2.56390977443609,
+    "drafts_read": 818,
+    "drafts_taken": 624,
+    "taken_share": 0.7628361858190709,
+    "copied": {
+     "drafts": 133,
+     "rounds": 19,
+     "taken": 68
+    },
+    "decode_ms_p50": 48.926668
+   },
+   "ratio": 0.9519590247964442
+  },
+  {
+   "task": "t33-free-slots",
+   "greedy": {
+    "tokens_per_second": 61.144977637668816,
+    "written": 1023,
+    "ended": false,
+    "rounds": 314,
+    "tokens_a_round": 3.2579617834394905,
+    "drafts_read": 960,
+    "drafts_taken": 709,
+    "taken_share": 0.7385416666666667,
+    "copied": {
+     "drafts": 322,
+     "rounds": 46,
+     "taken": 175
+    },
+    "decode_ms_p50": 52.815936
+   },
+   "drawn": {
+    "tokens_per_second": 61.76841468141079,
+    "written": 1023,
+    "ended": false,
+    "rounds": 306,
+    "tokens_a_round": 3.343137254901961,
+    "drafts_read": 936,
+    "drafts_taken": 717,
+    "taken_share": 0.7660256410256411,
+    "copied": {
+     "drafts": 259,
+     "rounds": 37,
+     "taken": 134
+    },
+    "decode_ms_p50": 53.645052
+   },
+   "ratio": 1.0101960466391258
+  },
+  {
+   "task": "t04-flip-one-bit",
+   "greedy": {
+    "tokens_per_second": 60.43631311426112,
+    "written": 1023,
+    "ended": false,
+    "rounds": 336,
+    "tokens_a_round": 3.044642857142857,
+    "drafts_read": 933,
+    "drafts_taken": 687,
+    "taken_share": 0.7363344051446945,
+    "copied": {
+     "drafts": 175,
+     "rounds": 25,
+     "taken": 80
+    },
+    "decode_ms_p50": 51.56505799999999
+   },
+   "drawn": {
+    "tokens_per_second": 57.9794665711204,
+    "written": 1023,
+    "ended": false,
+    "rounds": 357,
+    "tokens_a_round": 2.865546218487395,
+    "drafts_read": 896,
+    "drafts_taken": 666,
+    "taken_share": 0.7433035714285714,
+    "copied": {
+     "drafts": 208,
+     "rounds": 30,
+     "taken": 101
+    },
+    "decode_ms_p50": 52.396141
+   },
+   "ratio": 0.9593481730347151
+  },
+  {
+   "task": "t14-build-order",
+   "greedy": {
+    "tokens_per_second": 56.98377668969965,
+    "written": 1023,
+    "ended": false,
+    "rounds": 372,
+    "tokens_a_round": 2.75,
+    "drafts_read": 834,
+    "drafts_taken": 651,
+    "taken_share": 0.7805755395683454,
+    "copied": {
+     "drafts": 56,
+     "rounds": 8,
+     "taken": 35
+    },
+    "decode_ms_p50": 52.022097
+   },
+   "drawn": {
+    "tokens_per_second": 57.2450201823894,
+    "written": 1023,
+    "ended": false,
+    "rounds": 381,
+    "tokens_a_round": 2.6850393700787403,
+    "drafts_read": 828,
+    "drafts_taken": 642,
+    "taken_share": 0.7753623188405797,
+    "copied": {
+     "drafts": 77,
+     "rounds": 11,
+     "taken": 15
+    },
+    "decode_ms_p50": 52.415208
+   },
+   "ratio": 1.004584524014832
+  },
+  {
+   "task": "t24-undo-buffer",
+   "greedy": {
+    "tokens_per_second": 53.07687193981749,
+    "written": 1023,
+    "ended": false,
+    "rounds": 442,
+    "tokens_a_round": 2.31447963800905,
+    "drafts_read": 783,
+    "drafts_taken": 581,
+    "taken_share": 0.7420178799489144,
+    "copied": {
+     "drafts": 98,
+     "rounds": 14,
+     "taken": 32
+    },
+    "decode_ms_p50": 48.203522
+   },
+   "drawn": {
+    "tokens_per_second": 56.67522709462667,
+    "written": 1023,
+    "ended": false,
+    "rounds": 376,
+    "tokens_a_round": 2.720744680851064,
+    "drafts_read": 875,
+    "drafts_taken": 647,
+    "taken_share": 0.7394285714285714,
+    "copied": {
+     "drafts": 203,
+     "rounds": 29,
+     "taken": 103
+    },
+    "decode_ms_p50": 50.205167
+   },
+   "ratio": 1.0677951624370265
+  },
+  {
+   "task": "t34-config-parse",
+   "greedy": {
+    "tokens_per_second": 60.98280313302989,
+    "written": 1023,
+    "ended": false,
+    "rounds": 331,
+    "tokens_a_round": 3.090634441087613,
+    "drafts_read": 920,
+    "drafts_taken": 692,
+    "taken_share": 0.7521739130434782,
+    "copied": {
+     "drafts": 150,
+     "rounds": 22,
+     "taken": 48
+    },
+    "decode_ms_p50": 52.119574
+   },
+   "drawn": {
+    "tokens_per_second": 58.56445720180799,
+    "written": 1023,
+    "ended": false,
+    "rounds": 375,
+    "tokens_a_round": 2.728,
+    "drafts_read": 861,
+    "drafts_taken": 648,
+    "taken_share": 0.7526132404181185,
+    "copied": {
+     "drafts": 189,
+     "rounds": 27,
+     "taken": 118
+    },
+    "decode_ms_p50": 50.444189
+   },
+   "ratio": 0.9603438050240747
+  },
+  {
+   "task": "t05-flatten-dict",
+   "greedy": {
+    "tokens_per_second": 61.932460242369935,
+    "written": 1023,
+    "ended": false,
+    "rounds": 335,
+    "tokens_a_round": 3.053731343283582,
+    "drafts_read": 892,
+    "drafts_taken": 688,
+    "taken_share": 0.7713004484304933,
+    "copied": {
+     "drafts": 217,
+     "rounds": 31,
+     "taken": 132
+    },
+    "decode_ms_p50": 51.651262
+   },
+   "drawn": {
+    "tokens_per_second": 56.52756837682049,
+    "written": 1023,
+    "ended": false,
+    "rounds": 362,
+    "tokens_a_round": 2.8259668508287294,
+    "drafts_read": 838,
+    "drafts_taken": 661,
+    "taken_share": 0.788782816229117,
+    "copied": {
+     "drafts": 181,
+     "rounds": 26,
+     "taken": 112
+    },
+    "decode_ms_p50": 51.794197
+   },
+   "ratio": 0.9127292562834152
+  },
+  {
+   "task": "t15-turn-cost-grid",
+   "greedy": {
+    "tokens_per_second": 52.17552402781077,
+    "written": 1023,
+    "ended": false,
+    "rounds": 398,
+    "tokens_a_round": 2.57035175879397,
+    "drafts_read": 855,
+    "drafts_taken": 625,
+    "taken_share": 0.7309941520467836,
+    "copied": {
+     "drafts": 91,
+     "rounds": 13,
+     "taken": 32
+    },
+    "decode_ms_p50": 50.726686
+   },
+   "drawn": {
+    "tokens_per_second": 50.154009195626074,
+    "written": 1023,
+    "ended": false,
+    "rounds": 452,
+    "tokens_a_round": 2.2632743362831858,
+    "drafts_read": 773,
+    "drafts_taken": 571,
+    "taken_share": 0.7386804657179818,
+    "copied": {
+     "drafts": 77,
+     "rounds": 11,
+     "taken": 16
+    },
+    "decode_ms_p50": 48.000257
+   },
+   "ratio": 0.9612554953716002
+  },
+  {
+   "task": "t25-cron-match",
+   "greedy": {
+    "tokens_per_second": 53.48793906359846,
+    "written": 1023,
+    "ended": false,
+    "rounds": 365,
+    "tokens_a_round": 2.802739726027397,
+    "drafts_read": 840,
+    "drafts_taken": 658,
+    "taken_share": 0.7833333333333333,
+    "copied": {
+     "drafts": 35,
+     "rounds": 5,
+     "taken": 6
+    },
+    "decode_ms_p50": 55.072689000000004
+   },
+   "drawn": {
+    "tokens_per_second": 52.81630688959253,
+    "written": 1023,
+    "ended": false,
+    "rounds": 375,
+    "tokens_a_round": 2.728,
+    "drafts_read": 875,
+    "drafts_taken": 648,
+    "taken_share": 0.7405714285714285,
+    "copied": {
+     "drafts": 107,
+     "rounds": 16,
+     "taken": 59
+    },
+    "decode_ms_p50": 52.829816
+   },
+   "ratio": 0.9874432968298266
+  },
+  {
+   "task": "t35-lru-cache",
+   "greedy": {
+    "tokens_per_second": 49.23836691508329,
+    "written": 1023,
+    "ended": false,
+    "rounds": 418,
+    "tokens_a_round": 2.4473684210526314,
+    "drafts_read": 800,
+    "drafts_taken": 605,
+    "taken_share": 0.75625,
+    "copied": {
+     "drafts": 119,
+     "rounds": 17,
+     "taken": 46
+    },
+    "decode_ms_p50": 51.903309
+   },
+   "drawn": {
+    "tokens_per_second": 56.93197878467642,
+    "written": 1023,
+    "ended": false,
+    "rounds": 321,
+    "tokens_a_round": 3.1869158878504673,
+    "drafts_read": 914,
+    "drafts_taken": 702,
+    "taken_share": 0.7680525164113785,
+    "copied": {
+     "drafts": 242,
+     "rounds": 35,
+     "taken": 133
+    },
+    "decode_ms_p50": 55.421043000000004
+   },
+   "ratio": 1.1562523769901136
+  }
+ ]
+}

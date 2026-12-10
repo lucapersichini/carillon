@@ -1,0 +1,415 @@
+{
+ "schema": "mesh-lowbit-kernel-results-file-v1",
+ "date": "2026-11-04",
+ "adr": "0097",
+ "kit_revision": "3c61ca2",
+ "topology": "three non-interruptible 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD EPYC 9R14: AVX-512 F/BW/VNNI, no AVX-VNNI), glibc build; kernel-bench at the setting 4/5 (gate and up 4 bits, down 5): one expert of the real shape (2,048 wide, 1,024 inner), banks of 16 and 1, 1/2/4 threads, 15 interleaved rounds, median of the three nodes",
+ "launch": {
+  "minutes_launch_to_cleanup": 10.9,
+  "compute_disks_endpoints_upper_bound_usd": 0.2
+ },
+ "credit_gate": {
+  "remaining_usd": 85.43,
+  "unposted_usd": 38.41,
+  "envelope_usd": 4.01
+ },
+ "cleanup": {
+  "supervisor_record": "verified-deleted",
+  "separate_read": "no instance, volume or stack (DELETE_COMPLETE); temporary role absent"
+ },
+ "result": {
+  "cpu": "model name\t: AMD EPYC 9R14",
+  "nodes": 3,
+  "setting": "4/5",
+  "kernels_available": [
+   "one-row",
+   "rows2",
+   "vnni2",
+   "avx512"
+  ],
+  "prediction": {
+   "first_plan_ms": {
+    "bank16_threads4": 0.165,
+    "bank1_threads4": 0.125,
+    "bank1_threads1": 0.28
+   },
+   "one_wake_ms": {
+    "bank1_threads4": -0.02,
+    "bank16_threads4": -0.015
+   },
+   "rows2_over_one_row": {
+    "bank1_threads1": -0.2,
+    "bank16_threads4": -0.05
+   },
+   "vnni2_over_rows2": -0.03,
+   "avx512_over_rows2": -0.03,
+   "best_plan_over_first": {
+    "bank16_threads4": -0.18,
+    "bank1_threads4": -0.4
+   },
+   "chance_same_bits": 0.97,
+   "chance_avx512_passes": 0.8
+  },
+  "median_ms_per_call": {
+   "bank16_threads1": {
+    "split12": 0.3375,
+    "one-row+2wakes": 0.2696,
+    "one-row+1wake": 0.2685,
+    "rows2+2wakes": 0.4963,
+    "rows2+1wake": 0.4944,
+    "vnni2+2wakes": 0.4784,
+    "vnni2+1wake": 0.4781,
+    "avx512+2wakes": 0.4535,
+    "avx512+1wake": 0.4575
+   },
+   "bank16_threads2": {
+    "split12": 0.2748,
+    "one-row+2wakes": 0.1594,
+    "one-row+1wake": 0.1525,
+    "rows2+2wakes": 0.2637,
+    "rows2+1wake": 0.2616,
+    "vnni2+2wakes": 0.2554,
+    "vnni2+1wake": 0.2532,
+    "avx512+2wakes": 0.2474,
+    "avx512+1wake": 0.2462
+   },
+   "bank16_threads4": {
+    "split12": 0.2735,
+    "one-row+2wakes": 0.102,
+    "one-row+1wake": 0.0919,
+    "rows2+2wakes": 0.1516,
+    "rows2+1wake": 0.148,
+    "vnni2+2wakes": 0.149,
+    "vnni2+1wake": 0.1451,
+    "avx512+2wakes": 0.1395,
+    "avx512+1wake": 0.1366
+   },
+   "bank1_threads1": {
+    "split12": 0.2886,
+    "one-row+2wakes": 0.2353,
+    "one-row+1wake": 0.2356,
+    "rows2+2wakes": 0.2021,
+    "rows2+1wake": 0.2017,
+    "vnni2+2wakes": 0.1847,
+    "vnni2+1wake": 0.1845,
+    "avx512+2wakes": 0.2098,
+    "avx512+1wake": 0.2114
+   },
+   "bank1_threads2": {
+    "split12": 0.1716,
+    "one-row+2wakes": 0.1322,
+    "one-row+1wake": 0.1283,
+    "rows2+2wakes": 0.1128,
+    "rows2+1wake": 0.1083,
+    "vnni2+2wakes": 0.1039,
+    "vnni2+1wake": 0.0999,
+    "avx512+2wakes": 0.1163,
+    "avx512+1wake": 0.1133
+   },
+   "bank1_threads4": {
+    "split12": 0.1055,
+    "one-row+2wakes": 0.0798,
+    "one-row+1wake": 0.074,
+    "rows2+2wakes": 0.0704,
+    "rows2+1wake": 0.0643,
+    "vnni2+2wakes": 0.0657,
+    "vnni2+1wake": 0.0602,
+    "avx512+2wakes": 0.0716,
+    "avx512+1wake": 0.0669
+   }
+  },
+  "min_max_over_nodes_ms": {
+   "bank16_threads1": {
+    "split12": [
+     0.3361,
+     0.3418
+    ],
+    "one-row+2wakes": [
+     0.2666,
+     0.2857
+    ],
+    "one-row+1wake": [
+     0.2654,
+     0.2844
+    ],
+    "rows2+2wakes": [
+     0.4911,
+     0.5001
+    ],
+    "rows2+1wake": [
+     0.4907,
+     0.5004
+    ],
+    "vnni2+2wakes": [
+     0.4768,
+     0.4878
+    ],
+    "vnni2+1wake": [
+     0.4761,
+     0.4907
+    ],
+    "avx512+2wakes": [
+     0.4529,
+     0.4686
+    ],
+    "avx512+1wake": [
+     0.4536,
+     0.4722
+    ]
+   },
+   "bank16_threads2": {
+    "split12": [
+     0.2685,
+     0.2875
+    ],
+    "one-row+2wakes": [
+     0.159,
+     0.1614
+    ],
+    "one-row+1wake": [
+     0.1517,
+     0.1541
+    ],
+    "rows2+2wakes": [
+     0.2606,
+     0.2725
+    ],
+    "rows2+1wake": [
+     0.258,
+     0.27
+    ],
+    "vnni2+2wakes": [
+     0.2549,
+     0.2658
+    ],
+    "vnni2+1wake": [
+     0.2528,
+     0.2622
+    ],
+    "avx512+2wakes": [
+     0.2431,
+     0.2542
+    ],
+    "avx512+1wake": [
+     0.2431,
+     0.252
+    ]
+   },
+   "bank16_threads4": {
+    "split12": [
+     0.2666,
+     0.2842
+    ],
+    "one-row+2wakes": [
+     0.102,
+     0.1023
+    ],
+    "one-row+1wake": [
+     0.0903,
+     0.0926
+    ],
+    "rows2+2wakes": [
+     0.1474,
+     0.154
+    ],
+    "rows2+1wake": [
+     0.1431,
+     0.1492
+    ],
+    "vnni2+2wakes": [
+     0.1434,
+     0.1493
+    ],
+    "vnni2+1wake": [
+     0.14,
+     0.1452
+    ],
+    "avx512+2wakes": [
+     0.1387,
+     0.1446
+    ],
+    "avx512+1wake": [
+     0.135,
+     0.1415
+    ]
+   },
+   "bank1_threads1": {
+    "split12": [
+     0.2882,
+     0.2889
+    ],
+    "one-row+2wakes": [
+     0.2349,
+     0.2383
+    ],
+    "one-row+1wake": [
+     0.2349,
+     0.2386
+    ],
+    "rows2+2wakes": [
+     0.1925,
+     0.2022
+    ],
+    "rows2+1wake": [
+     0.1922,
+     0.2025
+    ],
+    "vnni2+2wakes": [
+     0.176,
+     0.1848
+    ],
+    "vnni2+1wake": [
+     0.1759,
+     0.1851
+    ],
+    "avx512+2wakes": [
+     0.2029,
+     0.2107
+    ],
+    "avx512+1wake": [
+     0.2041,
+     0.2119
+    ]
+   },
+   "bank1_threads2": {
+    "split12": [
+     0.1678,
+     0.1737
+    ],
+    "one-row+2wakes": [
+     0.132,
+     0.1393
+    ],
+    "one-row+1wake": [
+     0.1278,
+     0.1353
+    ],
+    "rows2+2wakes": [
+     0.1119,
+     0.114
+    ],
+    "rows2+1wake": [
+     0.1077,
+     0.1104
+    ],
+    "vnni2+2wakes": [
+     0.1029,
+     0.1061
+    ],
+    "vnni2+1wake": [
+     0.0991,
+     0.1011
+    ],
+    "avx512+2wakes": [
+     0.1162,
+     0.1175
+    ],
+    "avx512+1wake": [
+     0.1131,
+     0.1137
+    ]
+   },
+   "bank1_threads4": {
+    "split12": [
+     0.1041,
+     0.106
+    ],
+    "one-row+2wakes": [
+     0.0795,
+     0.0803
+    ],
+    "one-row+1wake": [
+     0.074,
+     0.0743
+    ],
+    "rows2+2wakes": [
+     0.0687,
+     0.071
+    ],
+    "rows2+1wake": [
+     0.0634,
+     0.0654
+    ],
+    "vnni2+2wakes": [
+     0.0642,
+     0.0662
+    ],
+    "vnni2+1wake": [
+     0.0593,
+     0.0608
+    ],
+    "avx512+2wakes": [
+     0.0711,
+     0.0728
+    ],
+    "avx512+1wake": [
+     0.0662,
+     0.0672
+    ]
+   }
+  },
+  "gain_over_first_plan": {
+   "one-row+2wakes": {
+    "bank16_threads4": 0.0,
+    "bank1_threads4": 0.0,
+    "bank1_threads1": 0.0,
+    "bank16_threads1": 0.0
+   },
+   "one-row+1wake": {
+    "bank16_threads4": 0.099,
+    "bank1_threads4": 0.0727,
+    "bank1_threads1": -0.0013,
+    "bank16_threads1": 0.0041
+   },
+   "rows2+2wakes": {
+    "bank16_threads4": -0.4863,
+    "bank1_threads4": 0.1178,
+    "bank1_threads1": 0.1411,
+    "bank16_threads1": -0.8409
+   },
+   "rows2+1wake": {
+    "bank16_threads4": -0.451,
+    "bank1_threads4": 0.1942,
+    "bank1_threads1": 0.1428,
+    "bank16_threads1": -0.8338
+   },
+   "vnni2+2wakes": {
+    "bank16_threads4": -0.4608,
+    "bank1_threads4": 0.1767,
+    "bank1_threads1": 0.215,
+    "bank16_threads1": -0.7745
+   },
+   "vnni2+1wake": {
+    "bank16_threads4": -0.4225,
+    "bank1_threads4": 0.2456,
+    "bank1_threads1": 0.2159,
+    "bank16_threads1": -0.7734
+   },
+   "avx512+2wakes": {
+    "bank16_threads4": -0.3676,
+    "bank1_threads4": 0.1028,
+    "bank1_threads1": 0.1084,
+    "bank16_threads1": -0.6821
+   },
+   "avx512+1wake": {
+    "bank16_threads4": -0.3392,
+    "bank1_threads4": 0.1617,
+    "bank1_threads1": 0.1016,
+    "bank16_threads1": -0.697
+   }
+  },
+  "bytes_per_expert": {
+   "bytes": 3964928,
+   "bits_per_weight": 5.042
+  },
+  "all_plans_same_bits_for_1_to_4_threads": true,
+  "kernel_against_reference_max_relative_rms": 8.023449498488738e-06,
+  "rule": {
+   "adopt_if": "checks pass, at least 5% faster than one-row+2wakes in the bank of 16 with 4 threads and at least 10% faster in the bank of 1 with 4 threads; the fastest in the bank of 16; within 2% the plan that needs the least"
+  },
+  "qualifying_plans": [],
+  "chosen_plan": null,
+  "first_plan_over_split12_bank16_threads4": 2.681,
+  "best_over_split12_bank16_threads4": 2.976
+ }
+}

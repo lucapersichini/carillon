@@ -1,0 +1,2027 @@
+{
+  "calibration_clock": "admission bound, not preemption; excludes prior native/sample/plan construction",
+  "cases": [
+    {
+      "held_out_inputs": 4,
+      "hidden": 128,
+      "input": 64,
+      "kind": "unique",
+      "medians": [
+        {
+          "max_ms": 0.005806693548387096,
+          "method": "faer",
+          "min_ms": 0.004330967741935484,
+          "per_call_ms": 0.004587096774193549
+        },
+        {
+          "max_ms": 0.02093967741935484,
+          "method": "block-cse",
+          "min_ms": 0.015871370967741934,
+          "per_call_ms": 0.01972693548387097
+        },
+        {
+          "max_ms": 0.005783225806451612,
+          "method": "auto-dispatch",
+          "min_ms": 0.004042741935483871,
+          "per_call_ms": 0.0048638709677419345
+        },
+        {
+          "max_ms": 0.007800161290322581,
+          "method": "chosen-function-pointer",
+          "min_ms": 0.004378225806451612,
+          "per_call_ms": 0.004843629032258065
+        }
+      ],
+      "samples": [
+        {
+          "iterations": 1240,
+          "method": "faer",
+          "per_call_ms": 0.004330967741935484,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 5.3704
+        },
+        {
+          "iterations": 1240,
+          "method": "block-cse",
+          "per_call_ms": 0.019804112903225805,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 24.5571
+        },
+        {
+          "iterations": 1240,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.004923064516129032,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 6.1046
+        },
+        {
+          "iterations": 1240,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.004988306451612904,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 6.1855
+        },
+        {
+          "iterations": 1240,
+          "method": "block-cse",
+          "per_call_ms": 0.019476451612903227,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 24.1508
+        },
+        {
+          "iterations": 1240,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.005783225806451612,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 7.1712
+        },
+        {
+          "iterations": 1240,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.004833548387096774,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 5.9936
+        },
+        {
+          "iterations": 1240,
+          "method": "faer",
+          "per_call_ms": 0.004587096774193549,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 5.688000000000001
+        },
+        {
+          "iterations": 1240,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.0048638709677419345,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 6.031199999999999
+        },
+        {
+          "iterations": 1240,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.004843629032258065,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 6.0061
+        },
+        {
+          "iterations": 1240,
+          "method": "faer",
+          "per_call_ms": 0.005007822580645162,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 6.209700000000001
+        },
+        {
+          "iterations": 1240,
+          "method": "block-cse",
+          "per_call_ms": 0.02093967741935484,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 25.9652
+        },
+        {
+          "iterations": 1240,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.004378225806451612,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 5.428999999999999
+        },
+        {
+          "iterations": 1240,
+          "method": "faer",
+          "per_call_ms": 0.005806693548387096,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 7.2002999999999995
+        },
+        {
+          "iterations": 1240,
+          "method": "block-cse",
+          "per_call_ms": 0.015871370967741934,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 19.6805
+        },
+        {
+          "iterations": 1240,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.004042741935483871,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 5.013
+        },
+        {
+          "iterations": 1240,
+          "method": "faer",
+          "per_call_ms": 0.004510564516129032,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 5.5931
+        },
+        {
+          "iterations": 1240,
+          "method": "block-cse",
+          "per_call_ms": 0.01972693548387097,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 24.4614
+        },
+        {
+          "iterations": 1240,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.004734274193548387,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 5.8705
+        },
+        {
+          "iterations": 1240,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.007800161290322581,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 9.6722
+        }
+      ],
+      "selected_output_bitwise_matches_backend": true,
+      "selection": {
+        "block_plan_setup_ms": 0.0,
+        "block_width": 32,
+        "calibration_iterations": 0,
+        "calibration_limit_ms": 0.0,
+        "calibration_ms": 0.012700000000000001,
+        "choice": "faer",
+        "construction_extra_payload_bytes": 0,
+        "cse_plan_retained": false,
+        "eligible": false,
+        "logical_extra_payload_limit_bytes": 67108864,
+        "native_setup_ms": 0.0536,
+        "paired_round_ms": [],
+        "plan_built": false,
+        "reason": "calibration-disabled",
+        "requested_block_dots": null,
+        "retained_extra_payload_bytes": 0,
+        "reused_fraction": null,
+        "sample_ms": 9.999999999999999e-05,
+        "sampled_blocks": 0,
+        "sampled_candidate": false,
+        "sampled_hits": 0,
+        "timed_calibration_calls": 0,
+        "unique_block_dots": null,
+        "validated_probes": false
+      }
+    },
+    {
+      "held_out_inputs": 4,
+      "hidden": 128,
+      "input": 64,
+      "kind": "shared-gate-up",
+      "medians": [
+        {
+          "max_ms": 0.008892583120204604,
+          "method": "faer",
+          "min_ms": 0.006149744245524297,
+          "per_call_ms": 0.006832864450127876
+        },
+        {
+          "max_ms": 0.027515217391304348,
+          "method": "block-cse",
+          "min_ms": 0.017403580562659848,
+          "per_call_ms": 0.01965242966751918
+        },
+        {
+          "max_ms": 0.009586061381074169,
+          "method": "auto-dispatch",
+          "min_ms": 0.006180946291560102,
+          "per_call_ms": 0.006603324808184143
+        },
+        {
+          "max_ms": 0.013023273657289001,
+          "method": "chosen-function-pointer",
+          "min_ms": 0.005131202046035806,
+          "per_call_ms": 0.0058791560102301795
+        }
+      ],
+      "samples": [
+        {
+          "iterations": 782,
+          "method": "faer",
+          "per_call_ms": 0.006149744245524297,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 4.8091
+        },
+        {
+          "iterations": 782,
+          "method": "block-cse",
+          "per_call_ms": 0.01965242966751918,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 15.3682
+        },
+        {
+          "iterations": 782,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.006380179028132992,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 4.9893
+        },
+        {
+          "iterations": 782,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.007264961636828644,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 5.6812
+        },
+        {
+          "iterations": 782,
+          "method": "block-cse",
+          "per_call_ms": 0.019996547314578006,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 15.6373
+        },
+        {
+          "iterations": 782,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.006180946291560102,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 4.8335
+        },
+        {
+          "iterations": 782,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.005131202046035806,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 4.0126
+        },
+        {
+          "iterations": 782,
+          "method": "faer",
+          "per_call_ms": 0.008892583120204604,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 6.954
+        },
+        {
+          "iterations": 782,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.00871227621483376,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 6.813
+        },
+        {
+          "iterations": 782,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.0058791560102301795,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 4.5975
+        },
+        {
+          "iterations": 782,
+          "method": "faer",
+          "per_call_ms": 0.007701278772378517,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 6.0224
+        },
+        {
+          "iterations": 782,
+          "method": "block-cse",
+          "per_call_ms": 0.027515217391304348,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 21.5169
+        },
+        {
+          "iterations": 782,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.005487979539641944,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 4.2916
+        },
+        {
+          "iterations": 782,
+          "method": "faer",
+          "per_call_ms": 0.006687084398976983,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 5.2293
+        },
+        {
+          "iterations": 782,
+          "method": "block-cse",
+          "per_call_ms": 0.018488746803069053,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 14.4582
+        },
+        {
+          "iterations": 782,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.009586061381074169,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 7.4963
+        },
+        {
+          "iterations": 782,
+          "method": "faer",
+          "per_call_ms": 0.006832864450127876,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 5.343299999999999
+        },
+        {
+          "iterations": 782,
+          "method": "block-cse",
+          "per_call_ms": 0.017403580562659848,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 13.6096
+        },
+        {
+          "iterations": 782,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.006603324808184143,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 5.163799999999999
+        },
+        {
+          "iterations": 782,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.013023273657289001,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 10.184199999999999
+        }
+      ],
+      "selected_output_bitwise_matches_backend": true,
+      "selection": {
+        "block_plan_setup_ms": 0.0,
+        "block_width": 32,
+        "calibration_iterations": 0,
+        "calibration_limit_ms": 0.0,
+        "calibration_ms": 0.0084,
+        "choice": "faer",
+        "construction_extra_payload_bytes": 0,
+        "cse_plan_retained": false,
+        "eligible": false,
+        "logical_extra_payload_limit_bytes": 67108864,
+        "native_setup_ms": 0.073,
+        "paired_round_ms": [],
+        "plan_built": false,
+        "reason": "calibration-disabled",
+        "requested_block_dots": null,
+        "retained_extra_payload_bytes": 0,
+        "reused_fraction": null,
+        "sample_ms": 9.999999999999999e-05,
+        "sampled_blocks": 0,
+        "sampled_candidate": false,
+        "sampled_hits": 0,
+        "timed_calibration_calls": 0,
+        "unique_block_dots": null,
+        "validated_probes": false
+      }
+    },
+    {
+      "held_out_inputs": 4,
+      "hidden": 128,
+      "input": 64,
+      "kind": "repeated-blocks",
+      "medians": [
+        {
+          "max_ms": 0.009507453416149069,
+          "method": "faer",
+          "min_ms": 0.005230745341614907,
+          "per_call_ms": 0.005720186335403727
+        },
+        {
+          "max_ms": 0.007312732919254657,
+          "method": "block-cse",
+          "min_ms": 0.004168478260869565,
+          "per_call_ms": 0.0048529503105590064
+        },
+        {
+          "max_ms": 0.008020341614906832,
+          "method": "auto-dispatch",
+          "min_ms": 0.005158229813664596,
+          "per_call_ms": 0.005772826086956521
+        },
+        {
+          "max_ms": 0.0075551242236024845,
+          "method": "chosen-function-pointer",
+          "min_ms": 0.005457298136645963,
+          "per_call_ms": 0.005552329192546584
+        }
+      ],
+      "samples": [
+        {
+          "iterations": 644,
+          "method": "faer",
+          "per_call_ms": 0.009507453416149069,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 6.122800000000001
+        },
+        {
+          "iterations": 644,
+          "method": "block-cse",
+          "per_call_ms": 0.007312732919254657,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 4.7094
+        },
+        {
+          "iterations": 644,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.006153571428571429,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 3.9629000000000003
+        },
+        {
+          "iterations": 644,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.005788819875776397,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 3.7279999999999998
+        },
+        {
+          "iterations": 644,
+          "method": "block-cse",
+          "per_call_ms": 0.006570341614906832,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 4.2313
+        },
+        {
+          "iterations": 644,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.005718788819875776,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 3.6828999999999996
+        },
+        {
+          "iterations": 644,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.005457298136645963,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 3.5145
+        },
+        {
+          "iterations": 644,
+          "method": "faer",
+          "per_call_ms": 0.005230745341614907,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 3.3686
+        },
+        {
+          "iterations": 644,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.005158229813664596,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 3.3219
+        },
+        {
+          "iterations": 644,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.0075551242236024845,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 4.8655
+        },
+        {
+          "iterations": 644,
+          "method": "faer",
+          "per_call_ms": 0.005307919254658385,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 3.4183
+        },
+        {
+          "iterations": 644,
+          "method": "block-cse",
+          "per_call_ms": 0.004168478260869565,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 2.6845
+        },
+        {
+          "iterations": 644,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.005482142857142857,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 3.5305
+        },
+        {
+          "iterations": 644,
+          "method": "faer",
+          "per_call_ms": 0.00797189440993789,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 5.133900000000001
+        },
+        {
+          "iterations": 644,
+          "method": "block-cse",
+          "per_call_ms": 0.004730900621118013,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 3.0467
+        },
+        {
+          "iterations": 644,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.005772826086956521,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 3.7177
+        },
+        {
+          "iterations": 644,
+          "method": "faer",
+          "per_call_ms": 0.005720186335403727,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 3.6838
+        },
+        {
+          "iterations": 644,
+          "method": "block-cse",
+          "per_call_ms": 0.0048529503105590064,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 3.1253
+        },
+        {
+          "iterations": 644,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.008020341614906832,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 5.1651
+        },
+        {
+          "iterations": 644,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.005552329192546584,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 3.5757
+        }
+      ],
+      "selected_output_bitwise_matches_backend": true,
+      "selection": {
+        "block_plan_setup_ms": 0.0,
+        "block_width": 32,
+        "calibration_iterations": 0,
+        "calibration_limit_ms": 0.0,
+        "calibration_ms": 0.0149,
+        "choice": "faer",
+        "construction_extra_payload_bytes": 0,
+        "cse_plan_retained": false,
+        "eligible": false,
+        "logical_extra_payload_limit_bytes": 67108864,
+        "native_setup_ms": 0.13449999999999998,
+        "paired_round_ms": [],
+        "plan_built": false,
+        "reason": "calibration-disabled",
+        "requested_block_dots": null,
+        "retained_extra_payload_bytes": 0,
+        "reused_fraction": null,
+        "sample_ms": 0.00039999999999999996,
+        "sampled_blocks": 0,
+        "sampled_candidate": false,
+        "sampled_hits": 0,
+        "timed_calibration_calls": 0,
+        "unique_block_dots": null,
+        "validated_probes": false
+      }
+    },
+    {
+      "held_out_inputs": 4,
+      "hidden": 512,
+      "input": 256,
+      "kind": "unique",
+      "medians": [
+        {
+          "max_ms": 0.09383131313131314,
+          "method": "faer",
+          "min_ms": 0.04470303030303031,
+          "per_call_ms": 0.07504545454545454
+        },
+        {
+          "max_ms": 0.4152919191919192,
+          "method": "block-cse",
+          "min_ms": 0.2570141414141414,
+          "per_call_ms": 0.2971989898989899
+        },
+        {
+          "max_ms": 0.06132828282828282,
+          "method": "auto-dispatch",
+          "min_ms": 0.05342525252525252,
+          "per_call_ms": 0.057302020202020194
+        },
+        {
+          "max_ms": 0.07792121212121213,
+          "method": "chosen-function-pointer",
+          "min_ms": 0.055836363636363635,
+          "per_call_ms": 0.07224040404040404
+        }
+      ],
+      "samples": [
+        {
+          "iterations": 99,
+          "method": "faer",
+          "per_call_ms": 0.05082727272727272,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 5.031899999999999
+        },
+        {
+          "iterations": 99,
+          "method": "block-cse",
+          "per_call_ms": 0.2570141414141414,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 25.444399999999998
+        },
+        {
+          "iterations": 99,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.05342525252525252,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 5.2890999999999995
+        },
+        {
+          "iterations": 99,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.07792121212121213,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 7.7142
+        },
+        {
+          "iterations": 99,
+          "method": "block-cse",
+          "per_call_ms": 0.31425353535353534,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 31.1111
+        },
+        {
+          "iterations": 99,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.06132828282828282,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 6.0714999999999995
+        },
+        {
+          "iterations": 99,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.055836363636363635,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 5.5278
+        },
+        {
+          "iterations": 99,
+          "method": "faer",
+          "per_call_ms": 0.07771313131313132,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 7.6936
+        },
+        {
+          "iterations": 99,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.057302020202020194,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 5.672899999999999
+        },
+        {
+          "iterations": 99,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.07048383838383838,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 6.9779
+        },
+        {
+          "iterations": 99,
+          "method": "faer",
+          "per_call_ms": 0.09383131313131314,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 9.2893
+        },
+        {
+          "iterations": 99,
+          "method": "block-cse",
+          "per_call_ms": 0.4152919191919192,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 41.1139
+        },
+        {
+          "iterations": 99,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.07388888888888889,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 7.315
+        },
+        {
+          "iterations": 99,
+          "method": "faer",
+          "per_call_ms": 0.07504545454545454,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 7.4295
+        },
+        {
+          "iterations": 99,
+          "method": "block-cse",
+          "per_call_ms": 0.2945646464646465,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 29.1619
+        },
+        {
+          "iterations": 99,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.060871717171717174,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 6.0263
+        },
+        {
+          "iterations": 99,
+          "method": "faer",
+          "per_call_ms": 0.04470303030303031,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 4.4256
+        },
+        {
+          "iterations": 99,
+          "method": "block-cse",
+          "per_call_ms": 0.2971989898989899,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 29.4227
+        },
+        {
+          "iterations": 99,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.05453232323232323,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 5.3987
+        },
+        {
+          "iterations": 99,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.07224040404040404,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 7.1518
+        }
+      ],
+      "selected_output_bitwise_matches_backend": true,
+      "selection": {
+        "block_plan_setup_ms": 0.0,
+        "block_width": 32,
+        "calibration_iterations": 0,
+        "calibration_limit_ms": 0.0,
+        "calibration_ms": 0.0094,
+        "choice": "faer",
+        "construction_extra_payload_bytes": 0,
+        "cse_plan_retained": false,
+        "eligible": false,
+        "logical_extra_payload_limit_bytes": 67108864,
+        "native_setup_ms": 0.7525999999999999,
+        "paired_round_ms": [],
+        "plan_built": false,
+        "reason": "calibration-disabled",
+        "requested_block_dots": null,
+        "retained_extra_payload_bytes": 0,
+        "reused_fraction": null,
+        "sample_ms": 0.0,
+        "sampled_blocks": 0,
+        "sampled_candidate": false,
+        "sampled_hits": 0,
+        "timed_calibration_calls": 0,
+        "unique_block_dots": null,
+        "validated_probes": false
+      }
+    },
+    {
+      "held_out_inputs": 4,
+      "hidden": 512,
+      "input": 256,
+      "kind": "shared-gate-up",
+      "medians": [
+        {
+          "max_ms": 0.05559120879120879,
+          "method": "faer",
+          "min_ms": 0.04597142857142858,
+          "per_call_ms": 0.05276153846153846
+        },
+        {
+          "max_ms": 0.3195868131868132,
+          "method": "block-cse",
+          "min_ms": 0.23252417582417584,
+          "per_call_ms": 0.24993736263736263
+        },
+        {
+          "max_ms": 0.08625824175824176,
+          "method": "auto-dispatch",
+          "min_ms": 0.04818021978021978,
+          "per_call_ms": 0.06168571428571429
+        },
+        {
+          "max_ms": 0.07388901098901099,
+          "method": "chosen-function-pointer",
+          "min_ms": 0.046204395604395605,
+          "per_call_ms": 0.05909780219780219
+        }
+      ],
+      "samples": [
+        {
+          "iterations": 91,
+          "method": "faer",
+          "per_call_ms": 0.054420879120879125,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 4.9523
+        },
+        {
+          "iterations": 91,
+          "method": "block-cse",
+          "per_call_ms": 0.263389010989011,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 23.968400000000003
+        },
+        {
+          "iterations": 91,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.08625824175824176,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 7.849500000000001
+        },
+        {
+          "iterations": 91,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.05429230769230769,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 4.9406
+        },
+        {
+          "iterations": 91,
+          "method": "block-cse",
+          "per_call_ms": 0.3195868131868132,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 29.0824
+        },
+        {
+          "iterations": 91,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.06168571428571429,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 5.6134
+        },
+        {
+          "iterations": 91,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.0695967032967033,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 6.3333
+        },
+        {
+          "iterations": 91,
+          "method": "faer",
+          "per_call_ms": 0.05559120879120879,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 5.0588
+        },
+        {
+          "iterations": 91,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.04818021978021978,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 4.3844
+        },
+        {
+          "iterations": 91,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.05909780219780219,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 5.3778999999999995
+        },
+        {
+          "iterations": 91,
+          "method": "faer",
+          "per_call_ms": 0.04822527472527472,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 4.3885
+        },
+        {
+          "iterations": 91,
+          "method": "block-cse",
+          "per_call_ms": 0.24993736263736263,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 22.7443
+        },
+        {
+          "iterations": 91,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.07388901098901099,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 6.7238999999999995
+        },
+        {
+          "iterations": 91,
+          "method": "faer",
+          "per_call_ms": 0.05276153846153846,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 4.8012999999999995
+        },
+        {
+          "iterations": 91,
+          "method": "block-cse",
+          "per_call_ms": 0.241489010989011,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 21.9755
+        },
+        {
+          "iterations": 91,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.07181318681318681,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 6.535
+        },
+        {
+          "iterations": 91,
+          "method": "faer",
+          "per_call_ms": 0.04597142857142858,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 4.183400000000001
+        },
+        {
+          "iterations": 91,
+          "method": "block-cse",
+          "per_call_ms": 0.23252417582417584,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 21.1597
+        },
+        {
+          "iterations": 91,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.05667472527472527,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 5.1574
+        },
+        {
+          "iterations": 91,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.046204395604395605,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 4.2046
+        }
+      ],
+      "selected_output_bitwise_matches_backend": true,
+      "selection": {
+        "block_plan_setup_ms": 0.0,
+        "block_width": 32,
+        "calibration_iterations": 0,
+        "calibration_limit_ms": 0.0,
+        "calibration_ms": 0.0085,
+        "choice": "faer",
+        "construction_extra_payload_bytes": 0,
+        "cse_plan_retained": false,
+        "eligible": false,
+        "logical_extra_payload_limit_bytes": 67108864,
+        "native_setup_ms": 0.7445,
+        "paired_round_ms": [],
+        "plan_built": false,
+        "reason": "calibration-disabled",
+        "requested_block_dots": null,
+        "retained_extra_payload_bytes": 0,
+        "reused_fraction": null,
+        "sample_ms": 0.0,
+        "sampled_blocks": 0,
+        "sampled_candidate": false,
+        "sampled_hits": 0,
+        "timed_calibration_calls": 0,
+        "unique_block_dots": null,
+        "validated_probes": false
+      }
+    },
+    {
+      "held_out_inputs": 4,
+      "hidden": 512,
+      "input": 256,
+      "kind": "repeated-blocks",
+      "medians": [
+        {
+          "max_ms": 0.056614130434782604,
+          "method": "faer",
+          "min_ms": 0.04945434782608695,
+          "per_call_ms": 0.052569565217391305
+        },
+        {
+          "max_ms": 0.02550978260869565,
+          "method": "block-cse",
+          "min_ms": 0.023031521739130433,
+          "per_call_ms": 0.024557608695652176
+        },
+        {
+          "max_ms": 0.05916739130434783,
+          "method": "auto-dispatch",
+          "min_ms": 0.045367391304347825,
+          "per_call_ms": 0.05215217391304348
+        },
+        {
+          "max_ms": 0.09141956521739131,
+          "method": "chosen-function-pointer",
+          "min_ms": 0.05779891304347826,
+          "per_call_ms": 0.07345434782608695
+        }
+      ],
+      "samples": [
+        {
+          "iterations": 92,
+          "method": "faer",
+          "per_call_ms": 0.056614130434782604,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 5.2085
+        },
+        {
+          "iterations": 92,
+          "method": "block-cse",
+          "per_call_ms": 0.023793478260869565,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 2.189
+        },
+        {
+          "iterations": 92,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.0553945652173913,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 5.096299999999999
+        },
+        {
+          "iterations": 92,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.09141956521739131,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 8.4106
+        },
+        {
+          "iterations": 92,
+          "method": "block-cse",
+          "per_call_ms": 0.024557608695652176,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 2.2593
+        },
+        {
+          "iterations": 92,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.051180434782608704,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 4.708600000000001
+        },
+        {
+          "iterations": 92,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.07664456521739131,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 7.0513
+        },
+        {
+          "iterations": 92,
+          "method": "faer",
+          "per_call_ms": 0.05124782608695653,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 4.7148
+        },
+        {
+          "iterations": 92,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.05215217391304348,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 4.798
+        },
+        {
+          "iterations": 92,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.06856086956521738,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 6.3076
+        },
+        {
+          "iterations": 92,
+          "method": "faer",
+          "per_call_ms": 0.053649999999999996,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 4.9357999999999995
+        },
+        {
+          "iterations": 92,
+          "method": "block-cse",
+          "per_call_ms": 0.02550978260869565,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 2.3468999999999998
+        },
+        {
+          "iterations": 92,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.07345434782608695,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 6.7578
+        },
+        {
+          "iterations": 92,
+          "method": "faer",
+          "per_call_ms": 0.052569565217391305,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 4.8364
+        },
+        {
+          "iterations": 92,
+          "method": "block-cse",
+          "per_call_ms": 0.02463478260869565,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 2.2664
+        },
+        {
+          "iterations": 92,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.05916739130434783,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 5.4434000000000005
+        },
+        {
+          "iterations": 92,
+          "method": "faer",
+          "per_call_ms": 0.04945434782608695,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 4.549799999999999
+        },
+        {
+          "iterations": 92,
+          "method": "block-cse",
+          "per_call_ms": 0.023031521739130433,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 2.1189
+        },
+        {
+          "iterations": 92,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.045367391304347825,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 4.1738
+        },
+        {
+          "iterations": 92,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.05779891304347826,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 5.3175
+        }
+      ],
+      "selected_output_bitwise_matches_backend": true,
+      "selection": {
+        "block_plan_setup_ms": 0.0,
+        "block_width": 32,
+        "calibration_iterations": 0,
+        "calibration_limit_ms": 0.0,
+        "calibration_ms": 0.007500000000000001,
+        "choice": "faer",
+        "construction_extra_payload_bytes": 0,
+        "cse_plan_retained": false,
+        "eligible": false,
+        "logical_extra_payload_limit_bytes": 67108864,
+        "native_setup_ms": 0.6492,
+        "paired_round_ms": [],
+        "plan_built": false,
+        "reason": "calibration-disabled",
+        "requested_block_dots": null,
+        "retained_extra_payload_bytes": 0,
+        "reused_fraction": null,
+        "sample_ms": 9.999999999999999e-05,
+        "sampled_blocks": 0,
+        "sampled_candidate": false,
+        "sampled_hits": 0,
+        "timed_calibration_calls": 0,
+        "unique_block_dots": null,
+        "validated_probes": false
+      }
+    },
+    {
+      "held_out_inputs": 4,
+      "hidden": 1024,
+      "input": 512,
+      "kind": "unique",
+      "medians": [
+        {
+          "max_ms": 0.3555375,
+          "method": "faer",
+          "min_ms": 0.19885,
+          "per_call_ms": 0.29545416666666663
+        },
+        {
+          "max_ms": 1.4918666666666667,
+          "method": "block-cse",
+          "min_ms": 1.0930416666666667,
+          "per_call_ms": 1.4341791666666666
+        },
+        {
+          "max_ms": 0.3567166666666666,
+          "method": "auto-dispatch",
+          "min_ms": 0.21087083333333334,
+          "per_call_ms": 0.2297125
+        },
+        {
+          "max_ms": 0.35825833333333335,
+          "method": "chosen-function-pointer",
+          "min_ms": 0.22458750000000002,
+          "per_call_ms": 0.2737541666666667
+        }
+      ],
+      "samples": [
+        {
+          "iterations": 24,
+          "method": "faer",
+          "per_call_ms": 0.35505416666666667,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 8.5213
+        },
+        {
+          "iterations": 24,
+          "method": "block-cse",
+          "per_call_ms": 1.4612625,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 35.070299999999996
+        },
+        {
+          "iterations": 24,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.3566291666666667,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 8.5591
+        },
+        {
+          "iterations": 24,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.2737541666666667,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 6.5701
+        },
+        {
+          "iterations": 24,
+          "method": "block-cse",
+          "per_call_ms": 1.3315,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 31.956
+        },
+        {
+          "iterations": 24,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.3567166666666666,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 8.5612
+        },
+        {
+          "iterations": 24,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.22477083333333334,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 5.3945
+        },
+        {
+          "iterations": 24,
+          "method": "faer",
+          "per_call_ms": 0.29545416666666663,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 7.0908999999999995
+        },
+        {
+          "iterations": 24,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.2135291666666667,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 5.124700000000001
+        },
+        {
+          "iterations": 24,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.29412083333333333,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 7.0588999999999995
+        },
+        {
+          "iterations": 24,
+          "method": "faer",
+          "per_call_ms": 0.22739583333333332,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 5.4575
+        },
+        {
+          "iterations": 24,
+          "method": "block-cse",
+          "per_call_ms": 1.4918666666666667,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 35.8048
+        },
+        {
+          "iterations": 24,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.35825833333333335,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 8.5982
+        },
+        {
+          "iterations": 24,
+          "method": "faer",
+          "per_call_ms": 0.3555375,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 8.5329
+        },
+        {
+          "iterations": 24,
+          "method": "block-cse",
+          "per_call_ms": 1.0930416666666667,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 26.233
+        },
+        {
+          "iterations": 24,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.21087083333333334,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 5.0609
+        },
+        {
+          "iterations": 24,
+          "method": "faer",
+          "per_call_ms": 0.19885,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 4.7724
+        },
+        {
+          "iterations": 24,
+          "method": "block-cse",
+          "per_call_ms": 1.4341791666666666,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 34.4203
+        },
+        {
+          "iterations": 24,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.2297125,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 5.5131
+        },
+        {
+          "iterations": 24,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.22458750000000002,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 5.3901
+        }
+      ],
+      "selected_output_bitwise_matches_backend": true,
+      "selection": {
+        "block_plan_setup_ms": 0.0,
+        "block_width": 32,
+        "calibration_iterations": 0,
+        "calibration_limit_ms": 0.0,
+        "calibration_ms": 0.0087,
+        "choice": "faer",
+        "construction_extra_payload_bytes": 0,
+        "cse_plan_retained": false,
+        "eligible": false,
+        "logical_extra_payload_limit_bytes": 67108864,
+        "native_setup_ms": 2.077,
+        "paired_round_ms": [],
+        "plan_built": false,
+        "reason": "calibration-disabled",
+        "requested_block_dots": null,
+        "retained_extra_payload_bytes": 0,
+        "reused_fraction": null,
+        "sample_ms": 9.999999999999999e-05,
+        "sampled_blocks": 0,
+        "sampled_candidate": false,
+        "sampled_hits": 0,
+        "timed_calibration_calls": 0,
+        "unique_block_dots": null,
+        "validated_probes": false
+      }
+    },
+    {
+      "held_out_inputs": 4,
+      "hidden": 1024,
+      "input": 512,
+      "kind": "shared-gate-up",
+      "medians": [
+        {
+          "max_ms": 0.35006,
+          "method": "faer",
+          "min_ms": 0.206124,
+          "per_call_ms": 0.253348
+        },
+        {
+          "max_ms": 1.2512280000000002,
+          "method": "block-cse",
+          "min_ms": 0.896224,
+          "per_call_ms": 0.940032
+        },
+        {
+          "max_ms": 0.32123199999999996,
+          "method": "auto-dispatch",
+          "min_ms": 0.22954800000000003,
+          "per_call_ms": 0.27643999999999996
+        },
+        {
+          "max_ms": 0.390784,
+          "method": "chosen-function-pointer",
+          "min_ms": 0.21852799999999997,
+          "per_call_ms": 0.228156
+        }
+      ],
+      "samples": [
+        {
+          "iterations": 25,
+          "method": "faer",
+          "per_call_ms": 0.268232,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 6.7058
+        },
+        {
+          "iterations": 25,
+          "method": "block-cse",
+          "per_call_ms": 0.896224,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 22.4056
+        },
+        {
+          "iterations": 25,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.28660800000000003,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 7.1652000000000005
+        },
+        {
+          "iterations": 25,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.21852799999999997,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 5.4632
+        },
+        {
+          "iterations": 25,
+          "method": "block-cse",
+          "per_call_ms": 1.108784,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 27.7196
+        },
+        {
+          "iterations": 25,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.27643999999999996,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 6.911
+        },
+        {
+          "iterations": 25,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.22118400000000002,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 5.5296
+        },
+        {
+          "iterations": 25,
+          "method": "faer",
+          "per_call_ms": 0.21017600000000003,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 5.2544
+        },
+        {
+          "iterations": 25,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.252084,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 6.302099999999999
+        },
+        {
+          "iterations": 25,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.24328399999999997,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 6.0821
+        },
+        {
+          "iterations": 25,
+          "method": "faer",
+          "per_call_ms": 0.35006,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 8.7515
+        },
+        {
+          "iterations": 25,
+          "method": "block-cse",
+          "per_call_ms": 0.940032,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 23.500799999999998
+        },
+        {
+          "iterations": 25,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.228156,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 5.7039
+        },
+        {
+          "iterations": 25,
+          "method": "faer",
+          "per_call_ms": 0.206124,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 5.1531
+        },
+        {
+          "iterations": 25,
+          "method": "block-cse",
+          "per_call_ms": 0.933592,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 23.3398
+        },
+        {
+          "iterations": 25,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.22954800000000003,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 5.738700000000001
+        },
+        {
+          "iterations": 25,
+          "method": "faer",
+          "per_call_ms": 0.253348,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 6.3337
+        },
+        {
+          "iterations": 25,
+          "method": "block-cse",
+          "per_call_ms": 1.2512280000000002,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 31.280700000000003
+        },
+        {
+          "iterations": 25,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.32123199999999996,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 8.0308
+        },
+        {
+          "iterations": 25,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.390784,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 9.7696
+        }
+      ],
+      "selected_output_bitwise_matches_backend": true,
+      "selection": {
+        "block_plan_setup_ms": 0.0,
+        "block_width": 32,
+        "calibration_iterations": 0,
+        "calibration_limit_ms": 0.0,
+        "calibration_ms": 0.0925,
+        "choice": "faer",
+        "construction_extra_payload_bytes": 0,
+        "cse_plan_retained": false,
+        "eligible": false,
+        "logical_extra_payload_limit_bytes": 67108864,
+        "native_setup_ms": 3.5290999999999997,
+        "paired_round_ms": [],
+        "plan_built": false,
+        "reason": "calibration-disabled",
+        "requested_block_dots": null,
+        "retained_extra_payload_bytes": 0,
+        "reused_fraction": null,
+        "sample_ms": 0.00019999999999999998,
+        "sampled_blocks": 0,
+        "sampled_candidate": false,
+        "sampled_hits": 0,
+        "timed_calibration_calls": 0,
+        "unique_block_dots": null,
+        "validated_probes": false
+      }
+    },
+    {
+      "held_out_inputs": 4,
+      "hidden": 1024,
+      "input": 512,
+      "kind": "repeated-blocks",
+      "medians": [
+        {
+          "max_ms": 0.6856214285714285,
+          "method": "faer",
+          "min_ms": 0.3583,
+          "per_call_ms": 0.36698571428571425
+        },
+        {
+          "max_ms": 0.24923571428571428,
+          "method": "block-cse",
+          "min_ms": 0.11270000000000001,
+          "per_call_ms": 0.14945000000000003
+        },
+        {
+          "max_ms": 0.45727142857142855,
+          "method": "auto-dispatch",
+          "min_ms": 0.3899071428571429,
+          "per_call_ms": 0.4324785714285714
+        },
+        {
+          "max_ms": 0.4272714285714286,
+          "method": "chosen-function-pointer",
+          "min_ms": 0.3727714285714286,
+          "per_call_ms": 0.3950571428571429
+        }
+      ],
+      "samples": [
+        {
+          "iterations": 14,
+          "method": "faer",
+          "per_call_ms": 0.36031428571428575,
+          "round": 0,
+          "slot": 0,
+          "wall_ms": 5.0444
+        },
+        {
+          "iterations": 14,
+          "method": "block-cse",
+          "per_call_ms": 0.14945000000000003,
+          "round": 0,
+          "slot": 1,
+          "wall_ms": 2.0923000000000003
+        },
+        {
+          "iterations": 14,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.3899071428571429,
+          "round": 0,
+          "slot": 2,
+          "wall_ms": 5.4587
+        },
+        {
+          "iterations": 14,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.3966785714285715,
+          "round": 0,
+          "slot": 3,
+          "wall_ms": 5.5535000000000005
+        },
+        {
+          "iterations": 14,
+          "method": "block-cse",
+          "per_call_ms": 0.24923571428571428,
+          "round": 1,
+          "slot": 0,
+          "wall_ms": 3.4893
+        },
+        {
+          "iterations": 14,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.421,
+          "round": 1,
+          "slot": 1,
+          "wall_ms": 5.894
+        },
+        {
+          "iterations": 14,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.3950571428571429,
+          "round": 1,
+          "slot": 2,
+          "wall_ms": 5.5308
+        },
+        {
+          "iterations": 14,
+          "method": "faer",
+          "per_call_ms": 0.36698571428571425,
+          "round": 1,
+          "slot": 3,
+          "wall_ms": 5.1377999999999995
+        },
+        {
+          "iterations": 14,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.4324785714285714,
+          "round": 2,
+          "slot": 0,
+          "wall_ms": 6.0546999999999995
+        },
+        {
+          "iterations": 14,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.3870857142857143,
+          "round": 2,
+          "slot": 1,
+          "wall_ms": 5.4192
+        },
+        {
+          "iterations": 14,
+          "method": "faer",
+          "per_call_ms": 0.6856214285714285,
+          "round": 2,
+          "slot": 2,
+          "wall_ms": 9.5987
+        },
+        {
+          "iterations": 14,
+          "method": "block-cse",
+          "per_call_ms": 0.1412,
+          "round": 2,
+          "slot": 3,
+          "wall_ms": 1.9768
+        },
+        {
+          "iterations": 14,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.4272714285714286,
+          "round": 3,
+          "slot": 0,
+          "wall_ms": 5.9818
+        },
+        {
+          "iterations": 14,
+          "method": "faer",
+          "per_call_ms": 0.43767142857142854,
+          "round": 3,
+          "slot": 1,
+          "wall_ms": 6.1274
+        },
+        {
+          "iterations": 14,
+          "method": "block-cse",
+          "per_call_ms": 0.15223571428571428,
+          "round": 3,
+          "slot": 2,
+          "wall_ms": 2.1313
+        },
+        {
+          "iterations": 14,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.4497571428571429,
+          "round": 3,
+          "slot": 3,
+          "wall_ms": 6.296600000000001
+        },
+        {
+          "iterations": 14,
+          "method": "faer",
+          "per_call_ms": 0.3583,
+          "round": 4,
+          "slot": 0,
+          "wall_ms": 5.0162
+        },
+        {
+          "iterations": 14,
+          "method": "block-cse",
+          "per_call_ms": 0.11270000000000001,
+          "round": 4,
+          "slot": 1,
+          "wall_ms": 1.5778
+        },
+        {
+          "iterations": 14,
+          "method": "auto-dispatch",
+          "per_call_ms": 0.45727142857142855,
+          "round": 4,
+          "slot": 2,
+          "wall_ms": 6.4018
+        },
+        {
+          "iterations": 14,
+          "method": "chosen-function-pointer",
+          "per_call_ms": 0.3727714285714286,
+          "round": 4,
+          "slot": 3,
+          "wall_ms": 5.2188
+        }
+      ],
+      "selected_output_bitwise_matches_backend": true,
+      "selection": {
+        "block_plan_setup_ms": 0.0,
+        "block_width": 32,
+        "calibration_iterations": 0,
+        "calibration_limit_ms": 0.0,
+        "calibration_ms": 0.0168,
+        "choice": "faer",
+        "construction_extra_payload_bytes": 0,
+        "cse_plan_retained": false,
+        "eligible": false,
+        "logical_extra_payload_limit_bytes": 67108864,
+        "native_setup_ms": 3.8803,
+        "paired_round_ms": [],
+        "plan_built": false,
+        "reason": "calibration-disabled",
+        "requested_block_dots": null,
+        "retained_extra_payload_bytes": 0,
+        "reused_fraction": null,
+        "sample_ms": 0.0003,
+        "sampled_blocks": 0,
+        "sampled_candidate": false,
+        "sampled_hits": 0,
+        "timed_calibration_calls": 0,
+        "unique_block_dots": null,
+        "validated_probes": false
+      }
+    }
+  ],
+  "hot_path": "cached function-pointer dispatch; no duplicate scan/hash/timing/calibration; numeric validation remains backend work",
+  "kernel_threads": 1,
+  "memory": "both backends retained for comparison; payload ceiling is not RSS or total memory",
+  "policy": "sample>=25%reuse before plan; at least50%structural reuse; extra logical payload<=64MiB; probes pass; CSE>10%faster in each of3paired rounds; else faer",
+  "pretrained_weights": false,
+  "quantization": false,
+  "schema": "mesh-adaptive-block-operation-v1",
+  "sources": {
+    "example": "63f7170c6447a37dff594698d72b4d2e4f3f0e1d8f2559b9a7b02f874b3e1915",
+    "operations": "266faf28d1f2895b5c42f35d29047ebf4d82d36df9ddafe5ea2b59ab8e0f85be",
+    "reuse": "2d86381e13e3dcd9e12d796c2463f84f36e77a5c5d55edbbc94dc94f5b1bf6fe",
+    "selector": "6d71b242bb7e4d5a4b988d457117cd16a792f76fd721ca7855f5a3de6df2165f"
+  },
+  "total_seconds": 1.9903241,
+  "hardware": {
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+    "ram_bytes": 34029125632,
+    "os": "Microsoft Windows 11 Enterprise",
+    "rust": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "target_cpu": "default; faer runtime dispatch",
+    "power_and_interference": "uncontrolled",
+    "rss_measured": false,
+    "captured_at_utc": "2026-10-28T23:01:31.1714563Z"
+  },
+  "command_clocks": {
+    "build_seconds": 10.2690122,
+    "default_seconds": 2.2379933,
+    "default_exit": 0,
+    "disabled_seconds": 2.0449705,
+    "disabled_exit": 0,
+    "measured_at_utc": "2026-10-28T23:01:06.7118432Z"
+  },
+  "local_date": "2026-10-29"
+}

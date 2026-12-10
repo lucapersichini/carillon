@@ -1,0 +1,1064 @@
+PERF-352: the supervisor tried on one PC. Harness: qwen36-supervisor-local.py. Times in brackets: seconds since the trial began; in the lines after a trial, since that supervisor started.
+
+===== run 1, 8 PCs, early program; FAILED: the harness compared with a ring of 2; copies refused unread =====
+[   11.9 s] files of 16 nodes: 2.17 GB, in the folder of pc-0
+[   29.1 s] a ring of 2 started by hand writes 48 tokens, first [157, 1984, 1749, 394, 1384, 3388]
+[   30.4 s] 8 supervisors started; only pc-0 holds files
+[   90.5 s] a ring of 8 stands: after 60.1 s
+[   90.5 s]   files held: pc-0 all 16; pc-1 [4, 5, 6, 7]; pc-2 [8, 9, 10, 11]; pc-3 [0, 1, 2, 3]; pc-4 [8, 9, 10, 11]; pc-5 [4, 5, 6, 7]; pc-6 [12, 13, 14, 15]; pc-7 [12, 13, 14, 15]
+[   90.8 s]   files copied: 28
+[  100.2 s]   first ring: 48 tokens, DIFFERENT; node processes on this PC: 8, nodes of the ring: 8
+[  100.2 s] pc-3 is lost (its supervisor killed)
+[  116.1 s] a ring of 4 stands without pc-3: after 15.9 s
+[  116.1 s]   the last line of pc-3's own node: qwen-ring-node: node 1: the program that started this node has ended
+[  123.1 s]   without pc-3: 48 tokens, DIFFERENT; node processes on this PC: 4, nodes of the ring: 4
+[  123.3 s]   files copied since the start: 28
+[  123.4 s] pc-3 comes back
+[  136.9 s] a ring of 8 stands: after 13.6 s
+[  147.8 s]   pc-3 back: 48 tokens, DIFFERENT; node processes on this PC: 8, nodes of the ring: 8
+[  150.1 s] all supervisors killed; node processes left: 0
+  pc-1:     76.8 s  this PC decides: PC 190d53bfe3b1904a of the ring is not heard
+  pc-1:     80.9 s  this PC decides: a ring of 4 can be formed
+  pc-1:      6.0 s  node-04-of-16.bundle not copied from 127.0.0.1:54348: An existing connection was forcibly closed by the remote host. (os error 10054)
+  pc-1:      9.0 s  node-05-of-16.bundle not copied from 127.0.0.1:54348: An existing connection was forcibly closed by the remote host. (os error 10054)
+  pc-1:     12.0 s  node-06-of-16.bundle not copied from 127.0.0.1:54348: An existing connection was forcibly closed by the remote host. (os error 10054)
+  pc-1:     26.6 s  node-06-of-16.bundle not copied from 127.0.0.1:54348: An existing connection was forcibly closed by the remote host. (os error 10054)
+  pc-2:      6.0 s  node-08-of-16.bundle not copied from 127.0.0.1:54348: An existing connection was forcibly closed by the remote host. (os error 10054)
+  pc-2:     14.2 s  node-09-of-16.bundle not copied from 127.0.0.1:54348: An existing connection was forcibly closed by the remote host. (os error 10054)
+  pc-2:     41.3 s  node-11-of-16.bundle not copied from 127.0.0.1:54348: An existing connection was forcibly closed by the remote host. (os error 10054)
+  pc-3:     54.0 s  this PC decides: a ring of 8 can be formed
+  pc-3:      9.7 s  this PC decides: a ring of 8 can replace the ring of 4 while nobody asks
+  pc-3:     10.8 s  node-01-of-16.bundle not copied from 127.0.0.1:54348: An existing connection was forcibly closed by the remote host. (os error 10054)
+  pc-4:     21.0 s  node-11-of-16.bundle not copied from 127.0.0.1:54348: An existing connection was forcibly closed by the remote host. (os error 10054)
+  pc-4:     31.0 s  node-11-of-16.bundle not copied from 127.0.0.1:54348: An existing connection was forcibly closed by the remote host. (os error 10054)
+  pc-5:      5.5 s  node-04-of-16.bundle not copied from 127.0.0.1:54348: An existing connection was forcibly closed by the remote host. (os error 10054)
+  pc-5:     18.7 s  node-04-of-16.bundle not copied from 127.0.0.1:54348: An existing connection was forcibly closed by the remote host. (os error 10054)
+  pc-5:     21.7 s  node-07-of-16.bundle not copied from 127.0.0.1:54348: An existing connection was forcibly closed by the remote host. (os error 10054)
+  pc-5:     44.8 s  node-07-of-16.bundle not copied from 127.0.0.1:54348: An existing connection was forcibly closed by the remote host. (os error 10054)
+  pc-6:      5.5 s  node-12-of-16.bundle not copied from 127.0.0.1:54348: An existing connection was forcibly closed by the remote host. (os error 10054)
+  pc-6:     13.7 s  node-14-of-16.bundle not copied from 127.0.0.1:54348: An existing connection was forcibly closed by the remote host. (os error 10054)
+  pc-6:     16.7 s  node-12-of-16.bundle not copied from 127.0.0.1:54348: An existing connection was forcibly closed by the remote host. (os error 10054)
+  pc-7:      5.5 s  node-12-of-16.bundle not copied from 127.0.0.1:54348: An existing connection was forcibly closed by the remote host. (os error 10054)
+  pc-7:      8.5 s  node-13-of-16.bundle not copied from 127.0.0.1:54348: An existing connection was forcibly closed by the remote host. (os error 10054)
+Traceback (most recent call last):
+  File "qwen36-supervisor-local.py", line 211, in <module>
+    main()
+    ~~~~^^
+  File "qwen36-supervisor-local.py", line 177, in main
+    twin = next(k for k in range(1, PCS) if k != lost and held[f"pc-{k}"] == held[f"pc-{lost}"])
+StopIteration
+
+===== run 2, 8 PCs, early program; passed =====
+[   10.4 s] files of 16 nodes: 2.17 GB, in the folder of pc-0
+[   28.1 s] a ring of 8 started by hand writes 48 tokens, first [1270, 1908, 1014, 285, 3809, 4029]
+[   41.6 s] a ring of 4 started by hand writes 48 tokens, first [475, 1198, 711, 768, 3417, 2798]
+[   43.2 s] 8 supervisors started; only pc-0 holds files
+[   87.7 s] a ring of 8 stands: after 44.4 s
+[   87.7 s]   files held: pc-0 all 16; pc-1 [4, 5, 6, 7]; pc-2 [0, 1, 2, 3]; pc-3 [12, 13, 14, 15]; pc-4 [4, 5, 6, 7]; pc-5 [8, 9, 10, 11]; pc-6 [12, 13, 14, 15]; pc-7 [8, 9, 10, 11]
+[   88.0 s]   files copied: 28
+[   99.9 s]   first ring: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[   99.9 s] pc-3 is lost (its supervisor killed)
+[  116.3 s] a ring of 4 stands without pc-3: after 16.4 s
+[  116.4 s]   the last line of pc-3's own node: qwen-ring-node: node 6: the program that started this node has ended
+[  124.3 s]   without pc-3: 48 tokens, the same as the ring of 4 started by hand; node processes on this PC: 4
+[  124.5 s]   files copied since the start: 28
+[  124.6 s] pc-3 comes back
+[  140.7 s] a ring of 8 stands: after 16.1 s
+[  151.7 s]   pc-3 back: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  151.8 s] pc-1 and pc-4, which hold the same files, are lost
+[  204.2 s] a ring of 4 stands without pc-1, pc-4: after 52.2 s
+[  204.4 s]   files copied to form it: 21
+[  209.2 s]   without both of a pair: 48 tokens, the same as the ring of 4 started by hand; node processes on this PC: 4
+[  209.3 s] pc-1 and pc-4 come back
+[  224.4 s] a ring of 8 stands: after 15.1 s
+[  236.6 s]   the pair back: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  236.6 s] pc-0, the one people ask from, is lost
+[  248.9 s]   node processes on this PC meanwhile: 0
+[  249.0 s] pc-0 comes back
+[  260.0 s] a ring of 8 stands: after 10.9 s
+[  270.9 s]   pc-0 back: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  273.2 s] all supervisors killed; node processes left: 0
+  pc-2:     38.9 s  this PC decides: a ring of 8 can be formed
+  pc-2:     63.1 s  this PC decides: PC pc-3 of the ring is not heard
+  pc-2:     67.2 s  this PC decides: a ring of 4 can be formed
+  pc-2:     91.7 s  this PC decides: a ring of 8 can replace the ring of 4 while nobody asks
+  pc-2:    115.7 s  this PC decides: PC pc-1 of the ring is not heard
+  pc-2:    153.2 s  this PC decides: a ring of 4 can be formed
+  pc-2:    176.6 s  this PC decides: a ring of 8 can replace the ring of 4 while nobody asks
+  pc-2:    200.7 s  this PC decides: PC pc-0 of the ring is not heard
+  pc-2:    210.9 s  this PC decides: a ring of 8 can be formed
+[  273.2 s] every ring wrote what a ring of its size started by hand writes
+
+===== run 3, 8 PCs; passed =====
+[   13.4 s] files of 16 nodes: 2.17 GB, in the folder of pc-0
+[   38.2 s] a ring of 8 started by hand writes 48 tokens, first [1270, 1908, 1014, 285, 3809, 4029]
+[   55.6 s] a ring of 4 started by hand writes 48 tokens, first [475, 1198, 711, 768, 3417, 2798]
+[   58.5 s] 8 supervisors started; only pc-0 holds files
+[  137.7 s] a ring of 8 stands: after 79.2 s
+[  137.7 s]   files held: pc-0 all 16; pc-1 [4, 5, 6, 7]; pc-2 [12, 13, 14, 15]; pc-3 [0, 1, 2, 3]; pc-4 [8, 9, 10, 11]; pc-5 [4, 5, 6, 7]; pc-6 [12, 13, 14, 15]; pc-7 [8, 9, 10, 11]
+[  138.1 s]   files copied: 28
+[  151.9 s]   first ring: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  152.0 s] pc-3 is lost (its supervisor killed)
+[  168.0 s] a ring of 4 stands without pc-3: after 16.1 s
+[  168.0 s]   the last line of pc-3's own node: qwen-ring-node: node 1: the program that started this node has ended
+[  177.4 s]   without pc-3: 48 tokens, the same as the ring of 4 started by hand; node processes on this PC: 4
+[  177.6 s]   files copied since the start: 28
+[  177.9 s] pc-3 comes back
+[  192.8 s] a ring of 8 stands: after 14.9 s
+[  205.5 s]   pc-3 back: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  205.6 s] pc-1 and pc-5, which hold the same files, are lost
+[  268.3 s] a ring of 4 stands without pc-1, pc-5: after 62.6 s
+[  268.6 s]   files copied to form it: 20
+[  277.9 s]   without both of a pair: 48 tokens, the same as the ring of 4 started by hand; node processes on this PC: 4
+[  278.1 s] pc-1 and pc-5 come back
+[  294.0 s] a ring of 8 stands: after 15.9 s
+[  307.4 s]   the pair back: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  307.4 s] pc-0, the one people ask from, is lost
+[  321.7 s]   node processes on this PC 14 s later: 0 (nobody could ask a ring without it)
+[  321.8 s] pc-0 comes back
+[  329.6 s] a ring of 8 stands: after 7.8 s
+[  339.6 s]   pc-0 back: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  341.9 s] all supervisors killed; node processes left: 0
+  pc-3:     59.6 s  this PC decides: a ring of 4 can be formed
+  pc-3:     72.4 s  this PC decides: a ring of 8 can replace the ring of 4 while nobody asks
+  pc-3:      9.5 s  this PC decides: a ring of 8 can replace the ring of 4 while nobody asks
+  pc-3:     34.3 s  this PC decides: PC pc-5 of the ring is not heard
+  pc-3:     34.4 s  this PC decides: PC pc-1 of the ring is not heard
+  pc-3:     85.4 s  this PC decides: a ring of 4 can be formed
+  pc-3:    109.9 s  this PC decides: a ring of 8 can replace the ring of 4 while nobody asks
+  pc-3:    135.8 s  this PC decides: PC pc-0 of the ring is not heard
+  pc-3:    146.3 s  this PC decides: a ring of 8 can be formed
+  pc-5:    100.7 s  this PC decides: PC pc-3 of the ring is not heard
+  pc-5:    104.8 s  this PC decides: a ring of 4 can be formed
+[  342.0 s] every ring wrote what a ring of its size started by hand writes
+
+===== run 3, 16 PCs; FAILED: a node could not bind its port and its PC was left out; the ring of 16 did not come back =====
+[   29.0 s] files of 16 nodes: 2.17 GB, in the folder of pc-0
+[   60.3 s] a ring of 16 started by hand writes 48 tokens, first [1270, 1908, 1014, 3158, 2804, 1710]
+[   78.3 s] a ring of 8 started by hand writes 48 tokens, first [1270, 1908, 1014, 285, 3809, 4029]
+[   80.3 s] 16 supervisors started; only pc-0 holds files
+[  139.1 s] a ring of 16 stands: after 58.8 s
+[  139.1 s]   files held: pc-0 all 16; pc-1 [12, 13]; pc-2 [12, 13]; pc-3 [2, 3]; pc-4 [6, 7]; pc-5 [14, 15]; pc-6 [10, 11]; pc-7 [4, 5]; pc-8 [6, 7]; pc-9 [10, 11]; pc-10 [8, 9]; pc-11 [14, 15]; pc-12 [8, 9]; pc-13 [2, 3]; pc-14 [4, 5]; pc-15 [0, 1]
+[  139.7 s]   files copied: 30
+[  162.6 s]   first ring: 48 tokens, the same as the ring of 16 started by hand; node processes on this PC: 16
+[  162.6 s] pc-3 is lost (its supervisor killed)
+[  174.0 s] a ring of 8 stands without pc-3: after 11.4 s
+[  174.1 s]   the last line of pc-3's own node: qwen-ring-node: node 2: the program that started this node has ended
+[  186.0 s]   without pc-3: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  186.5 s]   files copied since the start: 30
+[  186.6 s] pc-3 comes back
+[  609.8 s] all supervisors killed; node processes left: 0
+  pc-15:     50.8 s  this PC decides: a ring of 16 can be formed
+  pc-15:     89.4 s  this PC decides: PC pc-3 of the ring is not heard
+  pc-15:    115.5 s  this PC decides: a ring of 16 can replace the ring of 8 while nobody asks
+  pc-15:    115.9 s  this PC decides: PC pc-15 could not read its share: qwen-ring-node: Only one usage of each socket address (protocol/network address/port) is normally permitted. (os error 10048)
+a ring of 16 stands: not within 420 s
+{
+ "copying_here": null,
+ "decides": "pc-15",
+ "pc": "pc-0",
+ "pcs": [
+  {
+   "address": "127.0.0.1",
+   "files": [
+    0,
+    1
+   ],
+   "front": false,
+   "heard": true,
+   "here": false,
+   "id": "09fc2b9974185ea3",
+   "name": "pc-15",
+   "node": "idle",
+   "place": null,
+   "should_hold": [
+    0,
+    1
+   ],
+   "unheard_s": 0,
+   "why": null
+  },
+  {
+   "address": "127.0.0.1",
+   "files": [
+    2,
+    3
+   ],
+   "front": false,
+   "heard": true,
+   "here": false,
+   "id": "49cc333feb0aa872",
+   "name": "pc-13",
+   "node": "ready",
+   "place": 1,
+   "should_hold": [
+    2,
+    3
+   ],
+   "unheard_s": 0,
+   "why": null
+  },
+  {
+   "address": "127.0.0.1",
+   "files": [
+    2,
+    3
+   ],
+   "front": false,
+   "heard": true,
+   "here": false,
+   "id": "619cb41be817612d",
+   "name": "pc-3",
+   "node": "idle",
+   "place": null,
+   "should_hold": [
+    2,
+    3
+   ],
+   "unheard_s": 1,
+   "why": null
+  },
+  {
+   "address": "127.0.0.1",
+   "files": [
+    4,
+    5
+   ],
+   "front": false,
+   "heard": true,
+   "here": false,
+   "id": "701463eabb4f7dfe",
+   "name": "pc-7",
+   "node": "ready",
+   "place": 2,
+   "should_hold": [
+    4,
+    5
+   ],
+   "unheard_s": 1,
+   "why": null
+  },
+  {
+   "address": "127.0.0.1",
+   "files": [
+    4,
+    5
+   ],
+   "front": false,
+   "heard": true,
+   "here": false,
+   "id": "74904816fea6abec",
+   "name": "pc-14",
+   "node": "idle",
+   "place": null,
+   "should_hold": [
+    4,
+    5
+   ],
+   "unheard_s": 1,
+   "why": null
+  },
+  {
+   "address": "127.0.0.1",
+   "files": [
+    6,
+    7
+   ],
+   "front": false,
+   "heard": true,
+   "here": false,
+   "id": "779e74a93846e1ba",
+   "name": "pc-4",
+   "node": "ready",
+   "place": 3,
+   "should_hold": [
+    6,
+    7
+   ],
+   "unheard_s": 1,
+   "why": null
+  },
+  {
+   "address": "127.0.0.1",
+   "files": [
+    6,
+    7
+   ],
+   "front": false,
+   "heard": true,
+   "here": false,
+   "id": "91b7e5f4137cf77b",
+   "name": "pc-8",
+   "node": "idle",
+   "place": null,
+   "should_hold": [
+    6,
+    7
+   ],
+   "unheard_s": 0,
+   "why": null
+  },
+  {
+   "address": "127.0.0.1",
+   "files": [
+    8,
+    9
+   ],
+   "front": false,
+   "heard": true,
+   "here": false,
+   "id": "926344c7b2b3dd9f",
+   "name": "pc-12",
+   "node": "ready",
+   "place": 4,
+   "should_hold": [
+    8,
+    9
+   ],
+   "unheard_s": 0,
+   "why": null
+  },
+  {
+   "address": "127.0.0.1",
+   "files": [
+    8,
+    9
+   ],
+   "front": false,
+   "heard": true,
+   "here": false,
+   "id": "984890f60404f836",
+   "name": "pc-10",
+   "node": "idle",
+   "place": null,
+   "should_hold": [
+    8,
+    9
+   ],
+   "unheard_s": 0,
+   "why": null
+  },
+  {
+   "address": "127.0.0.1",
+   "files": [
+    10,
+    11
+   ],
+   "front": false,
+   "heard": true,
+   "here": false,
+   "id": "9b30e9f45b30e662",
+   "name": "pc-9",
+   "node": "ready",
+   "place": 5,
+   "should_hold": [
+    10,
+    11
+   ],
+   "unheard_s": 0,
+   "why": null
+  },
+  {
+   "address": "127.0.0.1",
+   "files": [
+    10,
+    11
+   ],
+   "front": false,
+   "heard": true,
+   "here": false,
+   "id": "a13b86ed2f43e1a6",
+   "name": "pc-6",
+   "node": "idle",
+   "place": null,
+   "should_hold": [
+    10,
+    11
+   ],
+   "unheard_s": 1,
+   "why": null
+  },
+  {
+   "address": "127.0.0.1",
+   "files": [
+    12,
+    13
+   ],
+   "front": false,
+   "heard": true,
+   "here": false,
+   "id": "a6c58245cfd77329",
+   "name": "pc-2",
+   "node": "ready",
+   "place": 6,
+   "should_hold": [
+    12,
+    13
+   ],
+   "unheard_s": 1,
+   "why": null
+  },
+  {
+   "address": null,
+   "files": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "front": true,
+   "heard": true,
+   "here": true,
+   "id": "c0faf09e1efa0452",
+   "name": "pc-0",
+   "node": "ready",
+   "place": 0,
+   "should_hold": [
+    0,
+    1
+   ],
+   "unheard_s": 0,
+   "why": null
+  },
+  {
+   "address": "127.0.0.1",
+   "files": [
+    12,
+    13
+   ],
+   "front": false,
+   "heard": true,
+   "here": false,
+   "id": "c307533132eb9379",
+   "name": "pc-1",
+   "node": "idle",
+   "place": null,
+   "should_hold": [
+    12,
+    13
+   ],
+   "unheard_s": 1,
+   "why": null
+  },
+  {
+   "address": "127.0.0.1",
+   "files": [
+    14,
+    15
+   ],
+   "front": false,
+   "heard": true,
+   "here": false,
+   "id": "c57ca66e8bb77b82",
+   "name": "pc-5",
+   "node": "ready",
+   "place": 7,
+   "should_hold": [
+    14,
+    15
+   ],
+   "unheard_s": 1,
+   "why": null
+  },
+  {
+   "address": "127.0.0.1",
+   "files": [
+    14,
+    15
+   ],
+   "front": false,
+   "heard": true,
+   "here": false,
+   "id": "e8043eb27f3e3040",
+   "name": "pc-11",
+   "node": "idle",
+   "place": null,
+   "should_hold": [
+    14,
+    15
+   ],
+   "unheard_s": 0,
+   "why": null
+  }
+ ],
+ "ring": {
+  "nodes": 8,
+  "number": 4,
+  "state": "complete",
+  "why": ""
+ },
+ "supervisor": "status"
+}
+--- pc-0
+    90.8 s  pc-3 is not heard any more
+    91.0 s  ring 2: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+    91.3 s  ring 2: node 0 of 8 started
+    94.0 s  ring 2: this node is joining
+    94.0 s  ring 2: this node is ready
+   107.9 s  pc-3 is there (127.0.0.1, files [2, 3])
+   117.0 s  ring 3: 16 nodes: pc-0, pc-15, pc-13, pc-3, pc-7, pc-14, pc-4, pc-8, pc-12, pc-10, pc-9, pc-6, pc-2, pc-1, pc-5, pc-11
+   117.3 s  ring 3: node 0 of 16 started
+   117.3 s  ring 4: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+   117.7 s  ring 4: node 0 of 8 started
+   120.3 s  ring 4: this node is joining
+   120.3 s  ring 4: this node is ready
+--- pc-1
+    42.4 s  copying node-12-of-16.bundle from 127.0.0.1:53087
+    44.3 s  copied node-12-of-16.bundle (135 MB in 2 s)
+    52.2 s  ring 1: 16 nodes: pc-0, pc-15, pc-3, pc-13, pc-14, pc-7, pc-8, pc-4, pc-10, pc-12, pc-6, pc-9, pc-1, pc-2, pc-11, pc-5
+    53.2 s  ring 1: node 12 of 16 started
+    55.7 s  ring 1: this node is joining
+    57.1 s  ring 1: this node is ready
+    90.7 s  pc-3 is not heard any more
+    90.8 s  ring 2: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+   108.4 s  pc-3 is there (127.0.0.1, files [2, 3])
+   117.0 s  ring 3: 16 nodes: pc-0, pc-15, pc-13, pc-3, pc-7, pc-14, pc-4, pc-8, pc-12, pc-10, pc-9, pc-6, pc-2, pc-1, pc-5, pc-11
+   117.3 s  ring 3: node 13 of 16 started
+   117.4 s  ring 4: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+--- pc-2
+    90.6 s  pc-3 is not heard any more
+    90.7 s  ring 2: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+    90.9 s  ring 2: node 6 of 8 started
+    93.7 s  ring 2: this node is joining
+    93.8 s  ring 2: this node is ready
+   108.3 s  pc-3 is there (127.0.0.1, files [2, 3])
+   116.8 s  ring 3: 16 nodes: pc-0, pc-15, pc-13, pc-3, pc-7, pc-14, pc-4, pc-8, pc-12, pc-10, pc-9, pc-6, pc-2, pc-1, pc-5, pc-11
+   117.1 s  ring 3: node 12 of 16 started
+   117.2 s  ring 4: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+   117.5 s  ring 4: node 6 of 8 started
+   120.2 s  ring 4: this node is joining
+   120.2 s  ring 4: this node is ready
+--- pc-3
+     1.1 s  pc-8 is there (127.0.0.1, files [6, 7])
+     1.1 s  pc-12 is there (127.0.0.1, files [8, 9])
+     1.1 s  pc-10 is there (127.0.0.1, files [8, 9])
+     1.1 s  pc-9 is there (127.0.0.1, files [10, 11])
+     1.1 s  pc-6 is there (127.0.0.1, files [10, 11])
+     1.1 s  pc-2 is there (127.0.0.1, files [12, 13])
+     1.1 s  pc-1 is there (127.0.0.1, files [12, 13])
+     1.1 s  pc-5 is there (127.0.0.1, files [14, 15])
+     1.1 s  pc-11 is there (127.0.0.1, files [14, 15])
+     9.3 s  ring 3: 16 nodes: pc-0, pc-15, pc-13, pc-3, pc-7, pc-14, pc-4, pc-8, pc-12, pc-10, pc-9, pc-6, pc-2, pc-1, pc-5, pc-11
+     9.5 s  ring 3: node 3 of 16 started
+     9.7 s  ring 4: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+--- pc-4
+    90.4 s  pc-3 is not heard any more
+    90.6 s  ring 2: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+    90.8 s  ring 2: node 3 of 8 started
+    93.5 s  ring 2: this node is joining
+    93.7 s  ring 2: this node is ready
+   108.2 s  pc-3 is there (127.0.0.1, files [2, 3])
+   116.7 s  ring 3: 16 nodes: pc-0, pc-15, pc-13, pc-3, pc-7, pc-14, pc-4, pc-8, pc-12, pc-10, pc-9, pc-6, pc-2, pc-1, pc-5, pc-11
+   117.0 s  ring 3: node 6 of 16 started
+   117.0 s  ring 4: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+   117.3 s  ring 4: node 3 of 8 started
+   120.0 s  ring 4: this node is joining
+   120.1 s  ring 4: this node is ready
+--- pc-5
+    90.4 s  pc-3 is not heard any more
+    90.5 s  ring 2: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+    90.7 s  ring 2: node 7 of 8 started
+    93.4 s  ring 2: this node is joining
+    93.6 s  ring 2: this node is ready
+   108.1 s  pc-3 is there (127.0.0.1, files [2, 3])
+   116.6 s  ring 3: 16 nodes: pc-0, pc-15, pc-13, pc-3, pc-7, pc-14, pc-4, pc-8, pc-12, pc-10, pc-9, pc-6, pc-2, pc-1, pc-5, pc-11
+   116.9 s  ring 4: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+   116.9 s  ring 3: node 14 of 16 started
+   117.3 s  ring 4: node 7 of 8 started
+   119.9 s  ring 4: this node is joining
+   120.0 s  ring 4: this node is ready
+--- pc-6
+    30.7 s  copying node-11-of-16.bundle from 127.0.0.1:53087
+    34.7 s  copied node-11-of-16.bundle (135 MB in 4 s)
+    51.7 s  ring 1: 16 nodes: pc-0, pc-15, pc-3, pc-13, pc-14, pc-7, pc-8, pc-4, pc-10, pc-12, pc-6, pc-9, pc-1, pc-2, pc-11, pc-5
+    52.7 s  ring 1: node 10 of 16 started
+    56.4 s  ring 1: this node is joining
+    56.7 s  ring 1: this node is ready
+    90.3 s  pc-3 is not heard any more
+    90.4 s  ring 2: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+   108.0 s  pc-3 is there (127.0.0.1, files [2, 3])
+   116.5 s  ring 3: 16 nodes: pc-0, pc-15, pc-13, pc-3, pc-7, pc-14, pc-4, pc-8, pc-12, pc-10, pc-9, pc-6, pc-2, pc-1, pc-5, pc-11
+   116.6 s  ring 3: node 11 of 16 started
+   116.8 s  ring 4: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+--- pc-7
+    90.2 s  pc-3 is not heard any more
+    90.3 s  ring 2: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+    90.5 s  ring 2: node 2 of 8 started
+    93.2 s  ring 2: this node is joining
+    93.4 s  ring 2: this node is ready
+   107.9 s  pc-3 is there (127.0.0.1, files [2, 3])
+   116.4 s  ring 3: 16 nodes: pc-0, pc-15, pc-13, pc-3, pc-7, pc-14, pc-4, pc-8, pc-12, pc-10, pc-9, pc-6, pc-2, pc-1, pc-5, pc-11
+   116.8 s  ring 4: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+   116.8 s  ring 3: node 4 of 16 started
+   117.1 s  ring 4: node 2 of 8 started
+   119.7 s  ring 4: this node is joining
+   119.8 s  ring 4: this node is ready
+--- pc-8
+    25.5 s  copying node-07-of-16.bundle from 127.0.0.1:53087
+    28.0 s  copied node-07-of-16.bundle (135 MB in 2 s)
+    51.6 s  ring 1: 16 nodes: pc-0, pc-15, pc-3, pc-13, pc-14, pc-7, pc-8, pc-4, pc-10, pc-12, pc-6, pc-9, pc-1, pc-2, pc-11, pc-5
+    52.6 s  ring 1: node 6 of 16 started
+    54.8 s  ring 1: this node is joining
+    56.5 s  ring 1: this node is ready
+    90.1 s  pc-3 is not heard any more
+    90.2 s  ring 2: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+   107.8 s  pc-3 is there (127.0.0.1, files [2, 3])
+   116.3 s  ring 3: 16 nodes: pc-0, pc-15, pc-13, pc-3, pc-7, pc-14, pc-4, pc-8, pc-12, pc-10, pc-9, pc-6, pc-2, pc-1, pc-5, pc-11
+   116.7 s  ring 4: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+   116.7 s  ring 3: node 7 of 16 started
+--- pc-9
+    90.0 s  pc-3 is not heard any more
+    90.1 s  ring 2: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+    90.3 s  ring 2: node 5 of 8 started
+    93.0 s  ring 2: this node is joining
+    93.3 s  ring 2: this node is ready
+   107.7 s  pc-3 is there (127.0.0.1, files [2, 3])
+   116.2 s  ring 3: 16 nodes: pc-0, pc-15, pc-13, pc-3, pc-7, pc-14, pc-4, pc-8, pc-12, pc-10, pc-9, pc-6, pc-2, pc-1, pc-5, pc-11
+   116.6 s  ring 4: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+   116.6 s  ring 3: node 10 of 16 started
+   116.9 s  ring 4: node 5 of 8 started
+   119.6 s  ring 4: this node is joining
+   119.6 s  ring 4: this node is ready
+--- pc-10
+    27.8 s  copying node-09-of-16.bundle from 127.0.0.1:53087
+    30.1 s  copied node-09-of-16.bundle (135 MB in 2 s)
+    51.4 s  ring 1: 16 nodes: pc-0, pc-15, pc-3, pc-13, pc-14, pc-7, pc-8, pc-4, pc-10, pc-12, pc-6, pc-9, pc-1, pc-2, pc-11, pc-5
+    52.4 s  ring 1: node 8 of 16 started
+    56.2 s  ring 1: this node is joining
+    56.2 s  ring 1: this node is ready
+    89.9 s  pc-3 is not heard any more
+    90.0 s  ring 2: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+   107.6 s  pc-3 is there (127.0.0.1, files [2, 3])
+   116.2 s  ring 3: 16 nodes: pc-0, pc-15, pc-13, pc-3, pc-7, pc-14, pc-4, pc-8, pc-12, pc-10, pc-9, pc-6, pc-2, pc-1, pc-5, pc-11
+   116.3 s  ring 3: node 9 of 16 started
+   116.5 s  ring 4: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+--- pc-11
+    46.0 s  copying node-15-of-16.bundle from 127.0.0.1:53087
+    47.8 s  copied node-15-of-16.bundle (135 MB in 2 s)
+    51.3 s  ring 1: 16 nodes: pc-0, pc-15, pc-3, pc-13, pc-14, pc-7, pc-8, pc-4, pc-10, pc-12, pc-6, pc-9, pc-1, pc-2, pc-11, pc-5
+    52.4 s  ring 1: node 14 of 16 started
+    54.5 s  ring 1: this node is joining
+    56.2 s  ring 1: this node is ready
+    89.8 s  pc-3 is not heard any more
+    90.0 s  ring 2: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+   107.6 s  pc-3 is there (127.0.0.1, files [2, 3])
+   116.1 s  ring 3: 16 nodes: pc-0, pc-15, pc-13, pc-3, pc-7, pc-14, pc-4, pc-8, pc-12, pc-10, pc-9, pc-6, pc-2, pc-1, pc-5, pc-11
+   116.2 s  ring 3: node 15 of 16 started
+   116.4 s  ring 4: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+--- pc-12
+    89.7 s  pc-3 is not heard any more
+    89.9 s  ring 2: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+    90.1 s  ring 2: node 4 of 8 started
+    92.7 s  ring 2: this node is joining
+    93.0 s  ring 2: this node is ready
+   107.5 s  pc-3 is there (127.0.0.1, files [2, 3])
+   116.0 s  ring 3: 16 nodes: pc-0, pc-15, pc-13, pc-3, pc-7, pc-14, pc-4, pc-8, pc-12, pc-10, pc-9, pc-6, pc-2, pc-1, pc-5, pc-11
+   116.3 s  ring 3: node 8 of 16 started
+   116.3 s  ring 4: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+   116.7 s  ring 4: node 4 of 8 started
+   119.3 s  ring 4: this node is joining
+   119.3 s  ring 4: this node is ready
+--- pc-13
+    89.6 s  pc-3 is not heard any more
+    89.8 s  ring 2: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+    90.0 s  ring 2: node 1 of 8 started
+    92.7 s  ring 2: this node is joining
+    92.9 s  ring 2: this node is ready
+   107.4 s  pc-3 is there (127.0.0.1, files [2, 3])
+   115.9 s  ring 3: 16 nodes: pc-0, pc-15, pc-13, pc-3, pc-7, pc-14, pc-4, pc-8, pc-12, pc-10, pc-9, pc-6, pc-2, pc-1, pc-5, pc-11
+   116.2 s  ring 4: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+   116.2 s  ring 3: node 2 of 16 started
+   116.5 s  ring 4: node 1 of 8 started
+   119.2 s  ring 4: this node is joining
+   119.2 s  ring 4: this node is ready
+--- pc-14
+    34.4 s  copying node-04-of-16.bundle from 127.0.0.1:53087
+    40.9 s  copied node-04-of-16.bundle (135 MB in 7 s)
+    51.0 s  ring 1: 16 nodes: pc-0, pc-15, pc-3, pc-13, pc-14, pc-7, pc-8, pc-4, pc-10, pc-12, pc-6, pc-9, pc-1, pc-2, pc-11, pc-5
+    52.0 s  ring 1: node 4 of 16 started
+    55.1 s  ring 1: this node is joining
+    55.9 s  ring 1: this node is ready
+    89.5 s  pc-3 is not heard any more
+    89.7 s  ring 2: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+   107.3 s  pc-3 is there (127.0.0.1, files [2, 3])
+   115.9 s  ring 3: 16 nodes: pc-0, pc-15, pc-13, pc-3, pc-7, pc-14, pc-4, pc-8, pc-12, pc-10, pc-9, pc-6, pc-2, pc-1, pc-5, pc-11
+   116.1 s  ring 4: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+   116.2 s  ring 3: node 5 of 16 started
+--- pc-15
+    55.8 s  ring 1: this node is joining
+    55.8 s  ring 1: this node is ready
+    89.4 s  pc-3 is not heard any more
+    89.4 s  this PC decides: PC pc-3 of the ring is not heard
+    89.4 s  ring 2: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+   107.1 s  pc-3 is there (127.0.0.1, files [2, 3])
+   115.5 s  this PC decides: a ring of 16 can replace the ring of 8 while nobody asks
+   115.5 s  ring 3: 16 nodes: pc-0, pc-15, pc-13, pc-3, pc-7, pc-14, pc-4, pc-8, pc-12, pc-10, pc-9, pc-6, pc-2, pc-1, pc-5, pc-11
+   115.7 s  ring 3: node 1 of 16 started
+   115.8 s  ring 3: this node ended (exit code: 1): qwen-ring-node: Only one usage of each socket address (protocol/network address/port) is normally permitted. (os error 10048)
+   115.9 s  this PC decides: PC pc-15 could not read its share: qwen-ring-node: Only one usage of each socket address (protocol/network address/port) is normally permitted. (os error 10048)
+   115.9 s  ring 4: 8 nodes: pc-0, pc-13, pc-7, pc-4, pc-12, pc-9, pc-2, pc-5
+
+===== run 4, 8 PCs; a PC gone after 7 s; passed =====
+[   10.2 s] files of 16 nodes: 2.17 GB, in the folder of pc-0
+[   25.2 s] a ring of 8 started by hand writes 48 tokens, first [1270, 1908, 1014, 285, 3809, 4029]
+[   37.0 s] a ring of 4 started by hand writes 48 tokens, first [475, 1198, 711, 768, 3417, 2798]
+[   38.3 s] 8 supervisors started; only pc-0 holds files
+[   84.3 s] a ring of 8 stands: after 46.1 s
+[   84.3 s]   files held: pc-0 all 16; pc-1 [4, 5, 6, 7]; pc-2 [8, 9, 10, 11]; pc-3 [0, 1, 2, 3]; pc-4 [12, 13, 14, 15]; pc-5 [8, 9, 10, 11]; pc-6 [12, 13, 14, 15]; pc-7 [4, 5, 6, 7]
+[   84.7 s]   files copied: 28
+[   93.6 s]   first ring: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[   94.7 s] pc-3 is lost (its supervisor killed) while the ring writes
+[  101.9 s]   the program that was asking was told after 7.2 s, with 5 tokens: the ring ended before the answer was complete; ask again on a new connection: a ring is formed on the PCs that are there
+[  113.0 s]   asked again at once: 48 tokens, the same as the ring of 4 started by hand; node processes on this PC: 4
+[  113.0 s]   the next request was answered 18.2 s after the loss
+[  113.0 s] a ring of 4 stands without pc-3: after 0.1 s
+[  113.1 s]   the last line of pc-3's own node: qwen-ring-node: node 1: the program that started this node has ended
+[  115.0 s]   without pc-3: 48 tokens, the same as the ring of 4 started by hand; node processes on this PC: 4
+[  115.2 s]   files copied since the start: 28
+[  115.2 s]   a connection asks the ring of 4 and is kept open: {"ok":true,"positions":0}
+[  115.3 s] pc-3 comes back
+[  130.8 s] a ring of 8 stands: after 15.5 s
+[  130.8 s]   that connection, with nothing asked when the ring grew: closed without a word
+[  140.2 s]   pc-3 back: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  140.2 s] pc-1 and pc-7, which hold the same files, are lost
+[  189.8 s] a ring of 4 stands without pc-1, pc-7: after 49.5 s
+[  190.1 s]   files copied to form it: 20
+[  197.0 s]   without both of a pair: 48 tokens, the same as the ring of 4 started by hand; node processes on this PC: 4
+[  197.1 s] pc-1 and pc-7 come back
+[  213.2 s] a ring of 8 stands: after 16.1 s
+[  222.7 s]   the pair back: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  222.7 s] pc-0, the one people ask from, is lost
+[  236.9 s]   node processes on this PC 14 s later: 0 (nobody could ask a ring without it)
+[  237.0 s] pc-0 comes back
+[  243.5 s] a ring of 8 stands: after 6.5 s
+[  254.1 s]   pc-0 back: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  256.3 s] all supervisors killed; node processes left: 0
+  pc-3:     41.2 s  this PC decides: a ring of 8 can be formed
+  pc-3:     10.7 s  this PC decides: a ring of 8 can replace the ring of 4 while nobody asks
+  pc-3:     31.1 s  this PC decides: PC pc-7 of the ring is not heard
+  pc-3:     68.4 s  this PC decides: a ring of 4 can be formed
+  pc-3:     91.6 s  this PC decides: a ring of 8 can replace the ring of 4 while nobody asks
+  pc-3:    114.5 s  this PC decides: PC pc-0 of the ring is not heard
+  pc-3:    124.0 s  this PC decides: a ring of 8 can be formed
+  pc-7:     63.5 s  this PC decides: PC pc-3 of the ring is not heard
+[  256.3 s] every ring wrote what a ring of its size started by hand writes
+
+===== run 4, 16 PCs; a PC gone after 7 s; passed, with one ring of 16 broken by a silence of a PC nobody had stopped =====
+[   37.3 s] files of 16 nodes: 2.17 GB, in the folder of pc-0
+[   58.4 s] a ring of 16 started by hand writes 48 tokens, first [1270, 1908, 1014, 3158, 2804, 1710]
+[   72.6 s] a ring of 8 started by hand writes 48 tokens, first [1270, 1908, 1014, 285, 3809, 4029]
+[   74.0 s] 16 supervisors started; only pc-0 holds files
+[  122.7 s] a ring of 16 stands: after 48.7 s
+[  122.7 s]   files held: pc-0 all 16; pc-1 [6, 7]; pc-2 [8, 9]; pc-3 [8, 9]; pc-4 [12, 13]; pc-5 [14, 15]; pc-6 [2, 3]; pc-7 [10, 11]; pc-8 [4, 5]; pc-9 [2, 3]; pc-10 [6, 7]; pc-11 [10, 11]; pc-12 [0, 1]; pc-13 [14, 15]; pc-14 [4, 5]; pc-15 [12, 13]
+[  123.8 s]   files copied: 30
+[  155.6 s]   first ring: 48 tokens, the same as the ring of 16 started by hand; node processes on this PC: 16
+[  157.5 s] pc-3 is lost (its supervisor killed) while the ring writes
+[  164.0 s]   the program that was asking was told after 6.5 s, with 5 tokens: the ring ended before the answer was complete; ask again on a new connection: a ring is formed on the PCs that are there
+[  179.2 s]   asked again at once: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  179.2 s]   the next request was answered 21.7 s after the loss
+[  179.3 s] a ring of 8 stands without pc-3: after 0.1 s
+[  179.4 s]   the last line of pc-3's own node: qwen-ring-node: node 9: the program that started this node has ended
+[  182.1 s]   without pc-3: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  182.4 s]   files copied since the start: 30
+[  182.4 s]   a connection asks the ring of 8 and is kept open: {"ok":true,"positions":0}
+[  182.5 s] pc-3 comes back
+[  199.6 s] a ring of 16 stands: after 17.1 s
+[  199.6 s]   that connection, with nothing asked when the ring grew: closed without a word
+[  218.1 s]   pc-3 back: 48 tokens, the same as the ring of 16 started by hand; node processes on this PC: 16
+[  218.2 s] pc-1 and pc-10, which hold the same files, are lost
+[  271.1 s] a ring of 8 stands without pc-1, pc-10: after 52.6 s
+[  271.9 s]   files copied to form it: 28
+[  280.9 s]   without both of a pair: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  281.1 s] pc-1 and pc-10 come back
+[  296.4 s] a ring of 16 stands: after 15.4 s
+[  316.7 s]   the pair back: 48 tokens, the same as the ring of 16 started by hand; node processes on this PC: 16
+[  316.7 s] pc-0, the one people ask from, is lost
+[  331.0 s]   node processes on this PC 14 s later: 0 (nobody could ask a ring without it)
+[  331.1 s] pc-0 comes back
+[  339.0 s] a ring of 16 stands: after 7.9 s
+[  357.6 s]   pc-0 back: 48 tokens, the same as the ring of 16 started by hand; node processes on this PC: 16
+[  359.9 s] all supervisors killed; node processes left: 0
+  pc-12:     43.4 s  this PC decides: a ring of 16 can be formed
+  pc-12:     53.8 s  this PC decides: PC pc-8 of the ring is not heard
+  pc-12:     57.9 s  this PC decides: a ring of 16 can be formed
+  pc-12:     90.0 s  this PC decides: PC pc-3 of the ring is not heard
+  pc-12:    119.3 s  this PC decides: a ring of 16 can replace the ring of 8 while nobody asks
+  pc-12:    150.8 s  this PC decides: PC pc-10 of the ring is not heard
+  pc-12:    191.2 s  this PC decides: a ring of 8 can be formed
+  pc-12:    217.6 s  this PC decides: a ring of 16 can replace the ring of 8 while nobody asks
+  pc-12:    249.2 s  this PC decides: PC pc-0 of the ring is not heard
+  pc-12:    259.7 s  this PC decides: a ring of 16 can be formed
+[  360.1 s] every ring wrote what a ring of its size started by hand writes
+
+===== run 5, 8 PCs; a PC gone after 7 s; silences reported; passed =====
+[   14.6 s] files of 16 nodes: 2.17 GB, in the folder of pc-0
+[   31.6 s] a ring of 8 started by hand writes 48 tokens, first [1270, 1908, 1014, 285, 3809, 4029]
+[   43.9 s] a ring of 4 started by hand writes 48 tokens, first [475, 1198, 711, 768, 3417, 2798]
+[   45.3 s] 8 supervisors started; only pc-0 holds files
+[   97.9 s] a ring of 8 stands: after 52.6 s
+[   97.9 s]   files held: pc-0 all 16; pc-1 [4, 5, 6, 7]; pc-2 [8, 9, 10, 11]; pc-3 [8, 9, 10, 11]; pc-4 [12, 13, 14, 15]; pc-5 [12, 13, 14, 15]; pc-6 [0, 1, 2, 3]; pc-7 [4, 5, 6, 7]
+[   98.2 s]   files copied: 28
+[  109.5 s]   first ring: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  110.7 s] pc-3 is lost (its supervisor killed) while the ring writes
+[  117.1 s]   the program that was asking was told after 6.4 s, with 5 tokens: the ring ended before the answer was complete; ask again on a new connection: a ring is formed on the PCs that are there
+[  129.5 s]   asked again at once: 48 tokens, the same as the ring of 4 started by hand; node processes on this PC: 4
+[  129.5 s]   the next request was answered 18.8 s after the loss
+[  129.6 s] a ring of 4 stands without pc-3: after 0.1 s
+[  129.6 s]   the last line of pc-3's own node: qwen-ring-node: node 5: the program that started this node has ended
+[  131.8 s]   without pc-3: 48 tokens, the same as the ring of 4 started by hand; node processes on this PC: 4
+[  132.0 s]   files copied since the start: 28
+[  132.0 s]   a connection asks the ring of 4 and is kept open: {"ok":true,"positions":0}
+[  132.0 s] pc-3 comes back
+[  148.3 s] a ring of 8 stands: after 16.3 s
+[  148.3 s]   that connection, with nothing asked when the ring grew: closed without a word
+[  157.7 s]   pc-3 back: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  157.7 s] pc-1 and pc-7, which hold the same files, are lost
+[  207.8 s] a ring of 4 stands without pc-1, pc-7: after 49.9 s
+[  208.1 s]   files copied to form it: 20
+[  214.5 s]   without both of a pair: 48 tokens, the same as the ring of 4 started by hand; node processes on this PC: 4
+[  214.7 s] pc-1 and pc-7 come back
+[  230.0 s] a ring of 8 stands: after 15.4 s
+[  239.8 s]   the pair back: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  239.9 s] pc-0, the one people ask from, is lost
+[  254.1 s]   node processes on this PC 14 s later: 0 (nobody could ask a ring without it)
+[  254.2 s] pc-0 comes back
+[  261.9 s] a ring of 8 stands: after 7.7 s
+[  271.0 s]   pc-0 back: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  273.3 s] all supervisors killed; node processes left: 0
+  pc-0:    105.9 s  pc-7 was not heard for 4.0 s
+  pc-0:    112.9 s  pc-7 was not heard for 6.0 s
+  pc-0:    194.6 s  pc-1 was not heard for 6.0 s
+  pc-0:     13.9 s  pc-4 was not heard for 4.0 s
+  pc-1:     60.7 s  pc-6 was not heard for 4.2 s
+  pc-6:     47.6 s  this PC decides: a ring of 8 can be formed
+  pc-6:     71.8 s  this PC decides: PC pc-3 of the ring is not heard
+  pc-6:     97.0 s  this PC decides: a ring of 8 can replace the ring of 4 while nobody asks
+  pc-6:    118.5 s  this PC decides: PC pc-1 of the ring is not heard
+  pc-6:    157.4 s  this PC decides: a ring of 4 can be formed
+  pc-6:    179.4 s  this PC decides: a ring of 8 can replace the ring of 4 while nobody asks
+  pc-6:    201.1 s  this PC decides: PC pc-0 of the ring is not heard
+  pc-6:    211.4 s  this PC decides: a ring of 8 can be formed
+  pc-6:    216.9 s  pc-4 was not heard for 4.2 s
+[  273.3 s] every ring wrote what a ring of its size started by hand writes
+
+===== run 5, 16 PCs; a PC gone after 7 s; silences reported; passed =====
+[   17.9 s] files of 16 nodes: 2.17 GB, in the folder of pc-0
+[   39.1 s] a ring of 16 started by hand writes 48 tokens, first [1270, 1908, 1014, 3158, 2804, 1710]
+[   53.4 s] a ring of 8 started by hand writes 48 tokens, first [1270, 1908, 1014, 285, 3809, 4029]
+[   54.8 s] 16 supervisors started; only pc-0 holds files
+[   94.3 s] a ring of 16 stands: after 39.5 s
+[   94.3 s]   files held: pc-0 all 16; pc-1 [4, 5]; pc-2 [14, 15]; pc-3 [10, 11]; pc-4 [2, 3]; pc-5 [14, 15]; pc-6 [0, 1]; pc-7 [10, 11]; pc-8 [6, 7]; pc-9 [8, 9]; pc-10 [6, 7]; pc-11 [4, 5]; pc-12 [12, 13]; pc-13 [8, 9]; pc-14 [12, 13]; pc-15 [2, 3]
+[   95.2 s]   files copied: 30
+[  110.8 s]   first ring: 48 tokens, the same as the ring of 16 started by hand; node processes on this PC: 16
+[  112.6 s] pc-3 is lost (its supervisor killed) while the ring writes
+[  119.4 s]   the program that was asking was told after 6.8 s, with 5 tokens: the ring ended before the answer was complete; ask again on a new connection: a ring is formed on the PCs that are there
+[  134.0 s]   asked again at once: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  134.0 s]   the next request was answered 21.4 s after the loss
+[  134.1 s] a ring of 8 stands without pc-3: after 0.1 s
+[  134.2 s]   the last line of pc-3's own node: qwen-ring-node: node 11: the program that started this node has ended
+[  136.9 s]   without pc-3: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  137.3 s]   files copied since the start: 30
+[  137.3 s]   a connection asks the ring of 8 and is kept open: {"ok":true,"positions":0}
+[  137.3 s] pc-3 comes back
+[  153.3 s] a ring of 16 stands: after 15.9 s
+[  153.3 s]   that connection, with nothing asked when the ring grew: closed without a word
+[  171.0 s]   pc-3 back: 48 tokens, the same as the ring of 16 started by hand; node processes on this PC: 16
+[  171.1 s] pc-1 and pc-11, which hold the same files, are lost
+[  218.9 s] a ring of 8 stands without pc-1, pc-11: after 47.4 s
+[  219.7 s]   files copied to form it: 27
+[  230.0 s]   without both of a pair: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  230.2 s] pc-1 and pc-11 come back
+[  245.3 s] a ring of 16 stands: after 15.1 s
+[  265.8 s]   the pair back: 48 tokens, the same as the ring of 16 started by hand; node processes on this PC: 16
+[  265.8 s] pc-0, the one people ask from, is lost
+[  280.1 s]   node processes on this PC 14 s later: 0 (nobody could ask a ring without it)
+[  280.2 s] pc-0 comes back
+[  288.9 s] a ring of 16 stands: after 8.7 s
+[  306.7 s]   pc-0 back: 48 tokens, the same as the ring of 16 started by hand; node processes on this PC: 16
+[  309.1 s] all supervisors killed; node processes left: 0
+  pc-0:     12.0 s  pc-7 was not heard for 5.1 s
+  pc-0:     19.1 s  pc-7 was not heard for 4.1 s
+  pc-0:     27.6 s  pc-14 was not heard for 4.0 s
+  pc-0:    154.8 s  pc-15 was not heard for 4.0 s
+  pc-0:    174.7 s  pc-8 was not heard for 6.3 s
+  pc-0:    175.5 s  pc-15 was not heard for 4.1 s
+  pc-1:     10.3 s  pc-13 was not heard for 4.0 s
+  pc-1:     69.0 s  pc-15 was not heard for 3.9 s
+  pc-1:     35.6 s  pc-8 was not heard for 8.3 s
+  pc-1:     45.6 s  pc-14 was not heard for 3.7 s
+  pc-2:    174.5 s  pc-8 was not heard for 4.2 s
+  pc-2:    211.9 s  pc-8 was not heard for 5.2 s
+  pc-3:     62.8 s  pc-10 was not heard for 4.0 s
+  pc-3:     70.1 s  pc-15 was not heard for 7.0 s
+  pc-3:    125.0 s  pc-6 was not heard for 4.1 s
+  pc-4:    211.7 s  pc-8 was not heard for 5.2 s
+  pc-4:    245.6 s  pc-15 was not heard for 4.2 s
+  pc-5:    152.4 s  pc-15 was not heard for 4.0 s
+  pc-5:    207.3 s  pc-6 was not heard for 4.2 s
+  pc-6:     32.9 s  this PC decides: a ring of 16 can be formed
+  pc-6:     65.1 s  this PC decides: PC pc-3 of the ring is not heard
+  pc-6:     93.7 s  this PC decides: a ring of 16 can replace the ring of 8 while nobody asks
+  pc-6:    123.0 s  this PC decides: PC pc-11 of the ring is not heard
+  pc-6:    159.2 s  this PC decides: a ring of 8 can be formed
+  pc-6:    185.7 s  this PC decides: a ring of 16 can replace the ring of 8 while nobody asks
+  pc-6:    218.4 s  this PC decides: PC pc-0 of the ring is not heard
+  pc-6:    228.7 s  this PC decides: a ring of 16 can be formed
+  pc-6:     62.5 s  pc-11 was not heard for 4.4 s
+  pc-6:     74.5 s  pc-1 was not heard for 4.0 s
+  pc-6:    245.5 s  pc-15 was not heard for 4.2 s
+  pc-13:    126.8 s  pc-2 was not heard for 4.2 s
+  pc-15:     88.8 s  pc-2 was not heard for 4.4 s
+  pc-15:    247.9 s  pc-3 was not heard for 4.0 s
+[  309.2 s] every ring wrote what a ring of its size started by hand writes
+
+===== run 6, 8 PCs; THE PROGRAMS AS COMMITTED: a PC gone after 12 s =====
+[   14.5 s] files of 16 nodes: 2.17 GB, in the folder of pc-0
+[   28.7 s] a ring of 8 started by hand writes 48 tokens, first [1270, 1908, 1014, 285, 3809, 4029]
+[   39.5 s] a ring of 4 started by hand writes 48 tokens, first [475, 1198, 711, 768, 3417, 2798]
+[   46.1 s] 8 supervisors started; only pc-0 holds files
+[   93.5 s] a ring of 8 stands: after 47.4 s
+[   93.5 s]   files held: pc-0 all 16; pc-1 [8, 9, 10, 11]; pc-2 [0, 1, 2, 3]; pc-3 [4, 5, 6, 7]; pc-4 [12, 13, 14, 15]; pc-5 [4, 5, 6, 7]; pc-6 [12, 13, 14, 15]; pc-7 [8, 9, 10, 11]
+[   93.8 s]   files copied: 28
+[  101.2 s]   first ring: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  102.3 s] pc-3 is lost (its supervisor killed) while the ring writes
+[  112.4 s]   the program that was asking was told after 10.1 s, with 5 tokens: the ring ended before the answer was complete; ask again on a new connection: a ring is formed on the PCs that are there
+[  126.4 s]   asked again at once: 48 tokens, the same as the ring of 4 started by hand; node processes on this PC: 4
+[  126.4 s]   the next request was answered 24.1 s after the loss
+[  126.5 s] a ring of 4 stands without pc-3: after 0.1 s
+[  126.5 s]   the last line of pc-3's own node: qwen-ring-node: node 3: the program that started this node has ended
+[  128.8 s]   without pc-3: 48 tokens, the same as the ring of 4 started by hand; node processes on this PC: 4
+[  129.0 s]   files copied since the start: 28
+[  129.0 s]   a connection asks the ring of 4 and is kept open: {"ok":true,"positions":0}
+[  129.1 s] pc-3 comes back
+[  144.8 s] a ring of 8 stands: after 15.8 s
+[  144.8 s]   that connection, with nothing asked when the ring grew: closed without a word
+[  153.9 s]   pc-3 back: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  154.0 s] pc-1 and pc-7, which hold the same files, are lost
+[  212.0 s] a ring of 4 stands without pc-1, pc-7: after 57.9 s
+[  212.3 s]   files copied to form it: 21
+[  219.1 s]   without both of a pair: 48 tokens, the same as the ring of 4 started by hand; node processes on this PC: 4
+[  219.3 s] pc-1 and pc-7 come back
+[  234.7 s] a ring of 8 stands: after 15.4 s
+[  245.3 s]   the pair back: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  245.3 s] pc-0, the one people ask from, is lost
+[  259.6 s]   node processes on this PC 14 s later: 0 (nobody could ask a ring without it)
+[  259.7 s] pc-0 comes back
+[  267.3 s] a ring of 8 stands: after 7.6 s
+[  278.3 s]   pc-0 back: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  280.6 s] all supervisors killed; node processes left: 0
+  pc-2:     40.9 s  this PC decides: a ring of 8 can be formed
+  pc-2:     66.9 s  this PC decides: the node of PC pc-2 ended: qwen-ring-node: node 1: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer")) links ["LinkStats { sent: 7739, delivered: 7739, retransmitted: 159, dupli
+  pc-2:     94.4 s  this PC decides: a ring of 8 can replace the ring of 4 while nobody asks
+  pc-2:    119.6 s  this PC decides: the node of PC pc-4 ended: qwen-ring-node: node 6: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer")) links ["LinkStats { sent: 6187, delivered: 6188, retransmitted: 181, dupli
+  pc-2:    160.4 s  this PC decides: a ring of 4 can be formed
+  pc-2:    183.3 s  this PC decides: a ring of 8 can replace the ring of 4 while nobody asks
+  pc-2:    209.2 s  this PC decides: the node of PC pc-2 ended: qwen-ring-node: node 1: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer")) links ["LinkStats { sent: 6147, delivered: 6146, retransmitted: 194, dupli
+  pc-2:    216.5 s  this PC decides: a ring of 8 can be formed
+  pc-5:    169.6 s  pc-3 was not heard for 6.1 s
+[  280.7 s] every ring wrote what a ring of its size started by hand writes
+
+===== run 6, 16 PCs; THE PROGRAMS AS COMMITTED: a PC gone after 12 s =====
+[   20.0 s] files of 16 nodes: 2.17 GB, in the folder of pc-0
+[   43.7 s] a ring of 16 started by hand writes 48 tokens, first [1270, 1908, 1014, 3158, 2804, 1710]
+[   59.7 s] a ring of 8 started by hand writes 48 tokens, first [1270, 1908, 1014, 285, 3809, 4029]
+[   61.2 s] 16 supervisors started; only pc-0 holds files
+[  104.3 s] a ring of 16 stands: after 43.1 s
+[  104.3 s]   files held: pc-0 all 16; pc-1 [4, 5]; pc-2 [14, 15]; pc-3 [12, 13]; pc-4 [0, 1]; pc-5 [6, 7]; pc-6 [10, 11]; pc-7 [10, 11]; pc-8 [2, 3]; pc-9 [6, 7]; pc-10 [14, 15]; pc-11 [12, 13]; pc-12 [8, 9]; pc-13 [4, 5]; pc-14 [8, 9]; pc-15 [2, 3]
+[  105.3 s]   files copied: 30
+[  123.6 s]   first ring: 48 tokens, the same as the ring of 16 started by hand; node processes on this PC: 16
+[  125.5 s] pc-3 is lost (its supervisor killed) while the ring writes
+[  135.5 s]   the program that was asking was told after 10.1 s, with 5 tokens: the ring ended before the answer was complete; ask again on a new connection: a ring is formed on the PCs that are there
+[  152.4 s]   asked again at once: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  152.4 s]   the next request was answered 26.9 s after the loss
+[  152.5 s] a ring of 8 stands without pc-3: after 0.2 s
+[  152.6 s]   the last line of pc-3's own node: qwen-ring-node: node 13: the program that started this node has ended
+[  156.3 s]   without pc-3: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  156.9 s]   files copied since the start: 30
+[  156.9 s]   a connection asks the ring of 8 and is kept open: {"ok":true,"positions":0}
+[  157.0 s] pc-3 comes back
+[  172.7 s] a ring of 16 stands: after 15.8 s
+[  172.7 s]   that connection, with nothing asked when the ring grew: closed without a word
+[  191.7 s]   pc-3 back: 48 tokens, the same as the ring of 16 started by hand; node processes on this PC: 16
+[  191.8 s] pc-1 and pc-13, which hold the same files, are lost
+[  245.2 s] a ring of 8 stands without pc-1, pc-13: after 53.0 s
+[  245.9 s]   files copied to form it: 27
+[  255.1 s]   without both of a pair: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  255.2 s] pc-1 and pc-13 come back
+[  271.1 s] a ring of 16 stands: after 15.9 s
+[  290.0 s]   the pair back: 48 tokens, the same as the ring of 16 started by hand; node processes on this PC: 16
+[  290.0 s] pc-0, the one people ask from, is lost
+[  304.3 s]   node processes on this PC 14 s later: 0 (nobody could ask a ring without it)
+[  304.4 s] pc-0 comes back
+[  314.7 s] a ring of 16 stands: after 10.3 s
+[  331.4 s]   pc-0 back: 48 tokens, the same as the ring of 16 started by hand; node processes on this PC: 16
+[  333.8 s] all supervisors killed; node processes left: 0
+  pc-0:     48.4 s  pc-9 was not heard for 6.1 s
+  pc-0:    119.8 s  pc-15 was not heard for 6.0 s
+  pc-2:     93.6 s  pc-5 was not heard for 7.4 s
+  pc-4:     36.5 s  this PC decides: a ring of 16 can be formed
+  pc-4:     75.3 s  this PC decides: the node of PC pc-4 ended: qwen-ring-node: node 1: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer")) links ["LinkStats { sent: 7662, delivered: 7663, retransmitted: 112, dupli
+  pc-4:    106.9 s  this PC decides: a ring of 16 can replace the ring of 8 while nobody asks
+  pc-4:    142.7 s  this PC decides: PC pc-13 of the ring is not heard
+  pc-4:    179.5 s  this PC decides: a ring of 8 can be formed
+  pc-4:    204.7 s  this PC decides: a ring of 16 can replace the ring of 8 while nobody asks
+  pc-4:    239.6 s  this PC decides: the node of PC pc-4 ended: qwen-ring-node: node 1: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer")) links ["LinkStats { sent: 6107, delivered: 6106, retransmitted: 165, dupli
+  pc-4:    246.9 s  this PC decides: a ring of 16 can be formed
+[  333.9 s] every ring wrote what a ring of its size started by hand writes
+
+===== run 7, 8 PCs; as run 6, with a secret file for supervisors and nodes =====
+[   15.0 s] files of 16 nodes: 2.17 GB, in the folder of pc-0
+[   29.4 s] a ring of 8 started by hand writes 48 tokens, first [1270, 1908, 1014, 285, 3809, 4029]
+[   41.1 s] a ring of 4 started by hand writes 48 tokens, first [475, 1198, 711, 768, 3417, 2798]
+[   42.1 s] 8 supervisors started; only pc-0 holds files
+[  105.8 s] a ring of 8 stands: after 63.7 s
+[  105.8 s]   files held: pc-0 all 16; pc-1 [12, 13, 14, 15]; pc-2 [4, 5, 6, 7]; pc-3 [0, 1, 2, 3]; pc-4 [8, 9, 10, 11]; pc-5 [8, 9, 10, 11]; pc-6 [4, 5, 6, 7]; pc-7 [12, 13, 14, 15]
+[  106.1 s]   files copied: 28
+[  115.7 s]   first ring: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  116.9 s] pc-3 is lost (its supervisor killed) while the ring writes
+[  127.1 s]   the program that was asking was told after 10.2 s, with 5 tokens: the ring ended before the answer was complete; ask again on a new connection: a ring is formed on the PCs that are there
+[  141.0 s]   asked again at once: 48 tokens, the same as the ring of 4 started by hand; node processes on this PC: 4
+[  141.0 s]   the next request was answered 24.1 s after the loss
+[  141.1 s] a ring of 4 stands without pc-3: after 0.1 s
+[  141.1 s]   the last line of pc-3's own node: qwen-ring-node: node 1: the program that started this node has ended
+[  143.2 s]   without pc-3: 48 tokens, the same as the ring of 4 started by hand; node processes on this PC: 4
+[  143.4 s]   files copied since the start: 28
+[  143.4 s]   a connection asks the ring of 4 and is kept open: {"ok":true,"positions":0}
+[  143.5 s] pc-3 comes back
+[  159.3 s] a ring of 8 stands: after 15.8 s
+[  159.3 s]   that connection, with nothing asked when the ring grew: closed without a word
+[  169.2 s]   pc-3 back: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  169.2 s] pc-1 and pc-7, which hold the same files, are lost
+[  228.6 s] a ring of 4 stands without pc-1, pc-7: after 59.3 s
+[  228.9 s]   files copied to form it: 21
+[  235.2 s]   without both of a pair: 48 tokens, the same as the ring of 4 started by hand; node processes on this PC: 4
+[  235.4 s] pc-1 and pc-7 come back
+[  250.7 s] a ring of 8 stands: after 15.4 s
+[  262.0 s]   the pair back: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  262.0 s] pc-0, the one people ask from, is lost
+[  276.3 s]   node processes on this PC 14 s later: 0 (nobody could ask a ring without it)
+[  276.4 s] pc-0 comes back
+[  285.3 s] a ring of 8 stands: after 8.9 s
+[  293.7 s]   pc-0 back: 48 tokens, the same as the ring of 8 started by hand; node processes on this PC: 8
+[  296.0 s] all supervisors killed; node processes left: 0
+  pc-2:     86.6 s  this PC decides: PC pc-3 of the ring is not heard
+  pc-3:     58.9 s  this PC decides: a ring of 8 can be formed
+  pc-3:     10.6 s  this PC decides: a ring of 8 can replace the ring of 4 while nobody asks
+  pc-3:     36.2 s  this PC decides: PC pc-7 of the ring is not heard
+  pc-3:     80.2 s  this PC decides: a ring of 4 can be formed
+  pc-3:    102.1 s  this PC decides: a ring of 8 can replace the ring of 4 while nobody asks
+  pc-3:    128.2 s  this PC decides: the node of PC pc-3 ended: qwen-ring-node: node 1: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer")) links ["LinkStats { sent: 6147, delivered: 6146, retransmitted: 139, dupli
+  pc-3:    135.7 s  this PC decides: a ring of 8 can be formed
+  pc-3:    116.6 s  pc-5 was not heard for 7.0 s
+[  296.1 s] every ring wrote what a ring of its size started by hand writes

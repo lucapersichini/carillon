@@ -1,0 +1,1341 @@
+{
+  "utc": "2026-10-22T06:23:26.4418407Z",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+  "ram_bytes": 34029125632,
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "rust": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "backend": "reference-rust-f32",
+  "quantization": "none",
+  "transport": "loopback-plaintext",
+  "network": "two processes on one Windows host; TCP loopback",
+  "page_cache": "uncontrolled; first invocation has empty application RAM caches",
+  "iterations": 20,
+  "storage_inventory": [
+    {
+      "FriendlyName": "NVMe 2400A NVMe Micron 512GB",
+      "MediaType": "SSD",
+      "BusType": "NVMe"
+    },
+    {
+      "FriendlyName": "KIOXIA-E XCERIA SATA SSD",
+      "MediaType": "SSD",
+      "BusType": "USB"
+    }
+  ],
+  "measurements": [
+    {
+      "input_size": 32,
+      "hidden_size": 128,
+      "experts": 16,
+      "top_k": 2,
+      "seed": 42,
+      "remote_experts": 2,
+      "cache_budget_mib": 1.0,
+      "expert_payload_bytes": 33408,
+      "local_reference_us": 27.2,
+      "ram_cache_cold_us": 7780.6,
+      "warm_mean_us": 2120.4052631578948,
+      "max_abs_error": 0.0,
+      "client_final": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "server_final": {
+        "hits": 38,
+        "misses": 2,
+        "loads": 2,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 66852,
+        "resident_bytes": 66816,
+        "peak_payload_bytes": 66816
+      },
+      "runs": [
+        {
+          "command": "run-distributed",
+          "iteration": 0,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 7780.6,
+          "remote_experts": 2,
+          "discovery_us": 2453.5,
+          "execution_us": 5321.9,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 1,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 4115.200000000001,
+          "remote_experts": 2,
+          "discovery_us": 727.6999999999999,
+          "execution_us": 3384.4,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 2,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 2648.4,
+          "remote_experts": 2,
+          "discovery_us": 303.3,
+          "execution_us": 2342.7999999999997,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 3,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 2500.2000000000003,
+          "remote_experts": 2,
+          "discovery_us": 356.5,
+          "execution_us": 2141.5,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 4,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 1392.1999999999998,
+          "remote_experts": 2,
+          "discovery_us": 474.8,
+          "execution_us": 915.3,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 5,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 1563.5,
+          "remote_experts": 2,
+          "discovery_us": 406,
+          "execution_us": 1155.4,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 6,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 1227,
+          "remote_experts": 2,
+          "discovery_us": 345.6,
+          "execution_us": 878.7,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 7,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 2504.3,
+          "remote_experts": 2,
+          "discovery_us": 410.90000000000003,
+          "execution_us": 2091,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 8,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 2697.9,
+          "remote_experts": 2,
+          "discovery_us": 661,
+          "execution_us": 2033.6,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 9,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 1491.8,
+          "remote_experts": 2,
+          "discovery_us": 519.1,
+          "execution_us": 969.5,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 10,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 1089,
+          "remote_experts": 2,
+          "discovery_us": 307.8,
+          "execution_us": 779.6,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 11,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 1759.8,
+          "remote_experts": 2,
+          "discovery_us": 420.59999999999997,
+          "execution_us": 1336.3999999999999,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 12,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 2544.9,
+          "remote_experts": 2,
+          "discovery_us": 526,
+          "execution_us": 2015.7,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 13,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 1719.3,
+          "remote_experts": 2,
+          "discovery_us": 456.09999999999997,
+          "execution_us": 1260.2,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 14,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 1522.3000000000002,
+          "remote_experts": 2,
+          "discovery_us": 361.8,
+          "execution_us": 1157.7,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 15,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 1426.8,
+          "remote_experts": 2,
+          "discovery_us": 338.4,
+          "execution_us": 1085.1000000000001,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 16,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 5548.3,
+          "remote_experts": 2,
+          "discovery_us": 1162.3,
+          "execution_us": 4382.7,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 17,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 1905,
+          "remote_experts": 2,
+          "discovery_us": 547.6,
+          "execution_us": 1354.1,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 18,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 1336.8,
+          "remote_experts": 2,
+          "discovery_us": 352.6,
+          "execution_us": 981.3000000000001,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 19,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 1295,
+          "remote_experts": 2,
+          "discovery_us": 288.3,
+          "execution_us": 1004.2,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        }
+      ]
+    },
+    {
+      "input_size": 128,
+      "hidden_size": 512,
+      "experts": 16,
+      "top_k": 2,
+      "seed": 42,
+      "remote_experts": 2,
+      "cache_budget_mib": 2.0,
+      "expert_payload_bytes": 526848,
+      "local_reference_us": 227.2,
+      "ram_cache_cold_us": 10592.6,
+      "warm_mean_us": 3843.2263157894745,
+      "max_abs_error": 0.0,
+      "client_final": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "server_final": {
+        "hits": 38,
+        "misses": 2,
+        "loads": 2,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 1053732,
+        "resident_bytes": 1053696,
+        "peak_payload_bytes": 1053696
+      },
+      "runs": [
+        {
+          "command": "run-distributed",
+          "iteration": 0,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 10592.6,
+          "remote_experts": 2,
+          "discovery_us": 3761.2000000000003,
+          "execution_us": 6823.7,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 1,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 3692.1,
+          "remote_experts": 2,
+          "discovery_us": 534,
+          "execution_us": 3153.8,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 2,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 3208.2999999999997,
+          "remote_experts": 2,
+          "discovery_us": 423.4,
+          "execution_us": 2781,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 3,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 3481.4,
+          "remote_experts": 2,
+          "discovery_us": 381.3,
+          "execution_us": 3096.4,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 4,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 2517.1,
+          "remote_experts": 2,
+          "discovery_us": 675.7,
+          "execution_us": 1837.4,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 5,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 2580.4,
+          "remote_experts": 2,
+          "discovery_us": 562.0999999999999,
+          "execution_us": 2014.6999999999998,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 6,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 2810.5,
+          "remote_experts": 2,
+          "discovery_us": 661.6999999999999,
+          "execution_us": 2144.1,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 7,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 4288.6,
+          "remote_experts": 2,
+          "discovery_us": 1067.1999999999998,
+          "execution_us": 3214.5,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 8,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 4794.2,
+          "remote_experts": 2,
+          "discovery_us": 818.8,
+          "execution_us": 3969.9,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 9,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 4052.4,
+          "remote_experts": 2,
+          "discovery_us": 963.8,
+          "execution_us": 3083,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 10,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 14926.800000000001,
+          "remote_experts": 2,
+          "discovery_us": 1251.2,
+          "execution_us": 13667.300000000001,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 11,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 3381.1000000000004,
+          "remote_experts": 2,
+          "discovery_us": 1204.4,
+          "execution_us": 2171.9,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 12,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 2595.3,
+          "remote_experts": 2,
+          "discovery_us": 521.5,
+          "execution_us": 2069.3,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 13,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 2996.6,
+          "remote_experts": 2,
+          "discovery_us": 628.1999999999999,
+          "execution_us": 2363.4,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 14,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 3023.4,
+          "remote_experts": 2,
+          "discovery_us": 804,
+          "execution_us": 2214.9,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 15,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 1951.6,
+          "remote_experts": 2,
+          "discovery_us": 487.3,
+          "execution_us": 1460,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 16,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 2071.2999999999997,
+          "remote_experts": 2,
+          "discovery_us": 404.2,
+          "execution_us": 1663,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 17,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 3854.1,
+          "remote_experts": 2,
+          "discovery_us": 774.3,
+          "execution_us": 3075,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 18,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 4353.3,
+          "remote_experts": 2,
+          "discovery_us": 1038,
+          "execution_us": 3308,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 19,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 2442.8,
+          "remote_experts": 2,
+          "discovery_us": 649.5999999999999,
+          "execution_us": 1788.7,
+          "cache": {
+            "hits": 0,
+            "misses": 0,
+            "loads": 0,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 0,
+            "resident_bytes": 0,
+            "peak_payload_bytes": 0
+          }
+        }
+      ]
+    },
+    {
+      "input_size": 512,
+      "hidden_size": 2048,
+      "experts": 16,
+      "top_k": 2,
+      "seed": 42,
+      "remote_experts": 1,
+      "cache_budget_mib": 17.0,
+      "expert_payload_bytes": 8398848,
+      "local_reference_us": 7161.5,
+      "ram_cache_cold_us": 66340.1,
+      "warm_mean_us": 8031.352631578947,
+      "max_abs_error": 0.0,
+      "client_final": {
+        "hits": 19,
+        "misses": 1,
+        "loads": 1,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 8398866,
+        "resident_bytes": 8398848,
+        "peak_payload_bytes": 8398848
+      },
+      "server_final": {
+        "hits": 19,
+        "misses": 1,
+        "loads": 1,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 8398866,
+        "resident_bytes": 8398848,
+        "peak_payload_bytes": 8398848
+      },
+      "runs": [
+        {
+          "command": "run-distributed",
+          "iteration": 0,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 66340.1,
+          "remote_experts": 1,
+          "discovery_us": 4930.900000000001,
+          "execution_us": 61395.7,
+          "cache": {
+            "hits": 0,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 1,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 7986.999999999999,
+          "remote_experts": 1,
+          "discovery_us": 1267.2,
+          "execution_us": 6707,
+          "cache": {
+            "hits": 1,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 2,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 8605.3,
+          "remote_experts": 1,
+          "discovery_us": 975.6,
+          "execution_us": 7617.5,
+          "cache": {
+            "hits": 2,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 3,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 9337.4,
+          "remote_experts": 1,
+          "discovery_us": 1192.2,
+          "execution_us": 8131.8,
+          "cache": {
+            "hits": 3,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 4,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 6554.599999999999,
+          "remote_experts": 1,
+          "discovery_us": 760.5,
+          "execution_us": 5783.5,
+          "cache": {
+            "hits": 4,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 5,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 7745.5,
+          "remote_experts": 1,
+          "discovery_us": 933.6,
+          "execution_us": 6799.2,
+          "cache": {
+            "hits": 5,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 6,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 6580.1,
+          "remote_experts": 1,
+          "discovery_us": 871.1,
+          "execution_us": 5698.2,
+          "cache": {
+            "hits": 6,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 7,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 7805.099999999999,
+          "remote_experts": 1,
+          "discovery_us": 1045.5,
+          "execution_us": 6741.099999999999,
+          "cache": {
+            "hits": 7,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 8,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 6105,
+          "remote_experts": 1,
+          "discovery_us": 994.6,
+          "execution_us": 5096.9,
+          "cache": {
+            "hits": 8,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 9,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 5893.1,
+          "remote_experts": 1,
+          "discovery_us": 761.8,
+          "execution_us": 5120.5,
+          "cache": {
+            "hits": 9,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 10,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 7491,
+          "remote_experts": 1,
+          "discovery_us": 1315.8,
+          "execution_us": 6161.9,
+          "cache": {
+            "hits": 10,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 11,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 6006.5,
+          "remote_experts": 1,
+          "discovery_us": 1012.0999999999999,
+          "execution_us": 4983.5,
+          "cache": {
+            "hits": 11,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 12,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 8895.6,
+          "remote_experts": 1,
+          "discovery_us": 986.7,
+          "execution_us": 7898.000000000001,
+          "cache": {
+            "hits": 12,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 13,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 6208.9,
+          "remote_experts": 1,
+          "discovery_us": 1028.4,
+          "execution_us": 5163.400000000001,
+          "cache": {
+            "hits": 13,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 14,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 7263.099999999999,
+          "remote_experts": 1,
+          "discovery_us": 939.7,
+          "execution_us": 6313.9,
+          "cache": {
+            "hits": 14,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 15,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 5412.1,
+          "remote_experts": 1,
+          "discovery_us": 931.1,
+          "execution_us": 4470.3,
+          "cache": {
+            "hits": 15,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 16,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 9006.1,
+          "remote_experts": 1,
+          "discovery_us": 917.5,
+          "execution_us": 8078,
+          "cache": {
+            "hits": 16,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 17,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 8298.4,
+          "remote_experts": 1,
+          "discovery_us": 903.4,
+          "execution_us": 7374.4,
+          "cache": {
+            "hits": 17,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 18,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 9162.6,
+          "remote_experts": 1,
+          "discovery_us": 1261.5,
+          "execution_us": 7889.3,
+          "cache": {
+            "hits": 18,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          }
+        },
+        {
+          "command": "run-distributed",
+          "iteration": 19,
+          "transport": "loopback-plaintext",
+          "elapsed_us": 18238.3,
+          "remote_experts": 1,
+          "discovery_us": 981.0999999999999,
+          "execution_us": 17245.4,
+          "cache": {
+            "hits": 19,
+            "misses": 1,
+            "loads": 1,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 8398866,
+            "resident_bytes": 8398848,
+            "peak_payload_bytes": 8398848
+          }
+        }
+      ]
+    }
+  ]
+}

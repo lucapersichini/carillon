@@ -1,0 +1,1095 @@
+{
+  "experiment": {
+    "cold_definition": "empty decoded cache, not flushed OS/storage cache",
+    "decoded_expert_bytes": 25165824,
+    "key_initialization_ms": 0.0213,
+    "order": "cyclic rotation of four variants; empty then replay per variant",
+    "rss_measured": false,
+    "runs": [
+      {
+        "cache_metrics": null,
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 0,
+        "decoded_cache_initialization_ms": 9.999999999999999e-05,
+        "expert_execution_ms": 170.7283,
+        "kv_initialization_ms": 0.0487,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 0,
+        "phase": "empty",
+        "provider_prepare_ms": 1013.5181,
+        "source_load_ms": 1013.5027,
+        "source_loads": 48,
+        "trial": 0,
+        "variant": "streamed",
+        "wall_ms": 1284.4683
+      },
+      {
+        "cache_metrics": null,
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 0,
+        "decoded_cache_initialization_ms": 0.0,
+        "expert_execution_ms": 183.96869999999996,
+        "kv_initialization_ms": 0.0505,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 0,
+        "phase": "replay",
+        "provider_prepare_ms": 1073.8606000000002,
+        "source_load_ms": 1073.8459,
+        "source_loads": 48,
+        "trial": 0,
+        "variant": "streamed",
+        "wall_ms": 1367.3993
+      },
+      {
+        "cache_metrics": {
+          "admission_rejections": 0,
+          "evictions": 46,
+          "hits": 0,
+          "load_attempts": 48,
+          "load_failures": 0,
+          "misses": 48,
+          "peak_resident_bytes": 50331648,
+          "resident_bytes": 50331648
+        },
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 50331648,
+        "decoded_cache_initialization_ms": 0.0006,
+        "expert_execution_ms": 257.62249999999995,
+        "kv_initialization_ms": 0.0257,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 1,
+        "phase": "empty",
+        "provider_prepare_ms": 1475.4359999999995,
+        "source_load_ms": 1413.1282999999999,
+        "source_loads": 48,
+        "trial": 0,
+        "variant": "lru-2",
+        "wall_ms": 1808.5911999999998
+      },
+      {
+        "cache_metrics": {
+          "admission_rejections": 0,
+          "evictions": 48,
+          "hits": 0,
+          "load_attempts": 48,
+          "load_failures": 0,
+          "misses": 48,
+          "peak_resident_bytes": 50331648,
+          "resident_bytes": 50331648
+        },
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 50331648,
+        "decoded_cache_initialization_ms": 0.0,
+        "expert_execution_ms": 210.33560000000003,
+        "kv_initialization_ms": 0.0313,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 1,
+        "phase": "replay",
+        "provider_prepare_ms": 1267.1167,
+        "source_load_ms": 1212.7966,
+        "source_loads": 48,
+        "trial": 0,
+        "variant": "lru-2",
+        "wall_ms": 1552.6273
+      },
+      {
+        "cache_metrics": {
+          "admission_rejections": 0,
+          "evictions": 40,
+          "hits": 0,
+          "load_attempts": 48,
+          "load_failures": 0,
+          "misses": 48,
+          "peak_resident_bytes": 201326592,
+          "resident_bytes": 201326592
+        },
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 201326592,
+        "decoded_cache_initialization_ms": 0.0012,
+        "expert_execution_ms": 192.02069999999998,
+        "kv_initialization_ms": 0.041699999999999994,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 2,
+        "phase": "empty",
+        "provider_prepare_ms": 1148.8739000000003,
+        "source_load_ms": 1107.5563000000002,
+        "source_loads": 48,
+        "trial": 0,
+        "variant": "lru-8",
+        "wall_ms": 1398.9504
+      },
+      {
+        "cache_metrics": {
+          "admission_rejections": 0,
+          "evictions": 48,
+          "hits": 0,
+          "load_attempts": 48,
+          "load_failures": 0,
+          "misses": 48,
+          "peak_resident_bytes": 201326592,
+          "resident_bytes": 201326592
+        },
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 201326592,
+        "decoded_cache_initialization_ms": 0.0,
+        "expert_execution_ms": 177.1168,
+        "kv_initialization_ms": 0.0223,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 2,
+        "phase": "replay",
+        "provider_prepare_ms": 1093.1525000000001,
+        "source_load_ms": 1048.2591,
+        "source_loads": 48,
+        "trial": 0,
+        "variant": "lru-8",
+        "wall_ms": 1327.6233
+      },
+      {
+        "cache_metrics": {
+          "admission_rejections": 0,
+          "evictions": 0,
+          "hits": 13,
+          "load_attempts": 35,
+          "load_failures": 0,
+          "misses": 35,
+          "peak_resident_bytes": 880803840,
+          "resident_bytes": 880803840
+        },
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 880803840,
+        "decoded_cache_initialization_ms": 0.0012,
+        "expert_execution_ms": 175.56259999999995,
+        "kv_initialization_ms": 0.018000000000000002,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 3,
+        "phase": "empty",
+        "provider_prepare_ms": 781.1988000000001,
+        "source_load_ms": 781.1274000000001,
+        "source_loads": 35,
+        "trial": 0,
+        "variant": "lru-35",
+        "wall_ms": 1012.8064999999999
+      },
+      {
+        "cache_metrics": {
+          "admission_rejections": 0,
+          "evictions": 0,
+          "hits": 48,
+          "load_attempts": 0,
+          "load_failures": 0,
+          "misses": 0,
+          "peak_resident_bytes": 880803840,
+          "resident_bytes": 880803840
+        },
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 880803840,
+        "decoded_cache_initialization_ms": 0.0,
+        "expert_execution_ms": 175.94079999999997,
+        "kv_initialization_ms": 0.0269,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 3,
+        "phase": "replay",
+        "provider_prepare_ms": 0.0454,
+        "source_load_ms": 0.0,
+        "source_loads": 0,
+        "trial": 0,
+        "variant": "lru-35",
+        "wall_ms": 238.4204
+      },
+      {
+        "cache_metrics": {
+          "admission_rejections": 0,
+          "evictions": 46,
+          "hits": 0,
+          "load_attempts": 48,
+          "load_failures": 0,
+          "misses": 48,
+          "peak_resident_bytes": 50331648,
+          "resident_bytes": 50331648
+        },
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 50331648,
+        "decoded_cache_initialization_ms": 0.0022,
+        "expert_execution_ms": 218.2952,
+        "kv_initialization_ms": 0.034999999999999996,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 0,
+        "phase": "empty",
+        "provider_prepare_ms": 1304.8860999999997,
+        "source_load_ms": 1253.3427999999997,
+        "source_loads": 48,
+        "trial": 1,
+        "variant": "lru-2",
+        "wall_ms": 1593.148
+      },
+      {
+        "cache_metrics": {
+          "admission_rejections": 0,
+          "evictions": 48,
+          "hits": 0,
+          "load_attempts": 48,
+          "load_failures": 0,
+          "misses": 48,
+          "peak_resident_bytes": 50331648,
+          "resident_bytes": 50331648
+        },
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 50331648,
+        "decoded_cache_initialization_ms": 0.0,
+        "expert_execution_ms": 185.0429,
+        "kv_initialization_ms": 0.0709,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 0,
+        "phase": "replay",
+        "provider_prepare_ms": 1141.8304999999996,
+        "source_load_ms": 1096.8597,
+        "source_loads": 48,
+        "trial": 1,
+        "variant": "lru-2",
+        "wall_ms": 1391.6959
+      },
+      {
+        "cache_metrics": {
+          "admission_rejections": 0,
+          "evictions": 40,
+          "hits": 0,
+          "load_attempts": 48,
+          "load_failures": 0,
+          "misses": 48,
+          "peak_resident_bytes": 201326592,
+          "resident_bytes": 201326592
+        },
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 201326592,
+        "decoded_cache_initialization_ms": 0.0007999999999999999,
+        "expert_execution_ms": 180.03789999999998,
+        "kv_initialization_ms": 0.0193,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 1,
+        "phase": "empty",
+        "provider_prepare_ms": 1073.6732000000002,
+        "source_load_ms": 1035.9680999999998,
+        "source_loads": 48,
+        "trial": 1,
+        "variant": "lru-8",
+        "wall_ms": 1310.1729
+      },
+      {
+        "cache_metrics": {
+          "admission_rejections": 0,
+          "evictions": 48,
+          "hits": 0,
+          "load_attempts": 48,
+          "load_failures": 0,
+          "misses": 48,
+          "peak_resident_bytes": 201326592,
+          "resident_bytes": 201326592
+        },
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 201326592,
+        "decoded_cache_initialization_ms": 0.0,
+        "expert_execution_ms": 172.926,
+        "kv_initialization_ms": 0.0245,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 1,
+        "phase": "replay",
+        "provider_prepare_ms": 1074.604,
+        "source_load_ms": 1028.1784000000002,
+        "source_loads": 48,
+        "trial": 1,
+        "variant": "lru-8",
+        "wall_ms": 1310.0976
+      },
+      {
+        "cache_metrics": {
+          "admission_rejections": 0,
+          "evictions": 0,
+          "hits": 13,
+          "load_attempts": 35,
+          "load_failures": 0,
+          "misses": 35,
+          "peak_resident_bytes": 880803840,
+          "resident_bytes": 880803840
+        },
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 880803840,
+        "decoded_cache_initialization_ms": 0.0017000000000000001,
+        "expert_execution_ms": 176.97999999999996,
+        "kv_initialization_ms": 0.0167,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 2,
+        "phase": "empty",
+        "provider_prepare_ms": 750.1473000000002,
+        "source_load_ms": 750.0778000000001,
+        "source_loads": 35,
+        "trial": 1,
+        "variant": "lru-35",
+        "wall_ms": 982.0696
+      },
+      {
+        "cache_metrics": {
+          "admission_rejections": 0,
+          "evictions": 0,
+          "hits": 48,
+          "load_attempts": 0,
+          "load_failures": 0,
+          "misses": 0,
+          "peak_resident_bytes": 880803840,
+          "resident_bytes": 880803840
+        },
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 880803840,
+        "decoded_cache_initialization_ms": 0.0,
+        "expert_execution_ms": 156.619,
+        "kv_initialization_ms": 0.0176,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 2,
+        "phase": "replay",
+        "provider_prepare_ms": 0.040999999999999995,
+        "source_load_ms": 0.0,
+        "source_loads": 0,
+        "trial": 1,
+        "variant": "lru-35",
+        "wall_ms": 210.918
+      },
+      {
+        "cache_metrics": null,
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 0,
+        "decoded_cache_initialization_ms": 0.0,
+        "expert_execution_ms": 179.313,
+        "kv_initialization_ms": 0.028,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 3,
+        "phase": "empty",
+        "provider_prepare_ms": 1059.4564,
+        "source_load_ms": 1059.4429000000002,
+        "source_loads": 48,
+        "trial": 1,
+        "variant": "streamed",
+        "wall_ms": 1344.8881
+      },
+      {
+        "cache_metrics": null,
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 0,
+        "decoded_cache_initialization_ms": 0.0,
+        "expert_execution_ms": 167.02130000000002,
+        "kv_initialization_ms": 0.0166,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 3,
+        "phase": "replay",
+        "provider_prepare_ms": 999.7674999999999,
+        "source_load_ms": 999.7544000000003,
+        "source_loads": 48,
+        "trial": 1,
+        "variant": "streamed",
+        "wall_ms": 1267.7945
+      },
+      {
+        "cache_metrics": {
+          "admission_rejections": 0,
+          "evictions": 40,
+          "hits": 0,
+          "load_attempts": 48,
+          "load_failures": 0,
+          "misses": 48,
+          "peak_resident_bytes": 201326592,
+          "resident_bytes": 201326592
+        },
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 201326592,
+        "decoded_cache_initialization_ms": 0.0005,
+        "expert_execution_ms": 173.2662,
+        "kv_initialization_ms": 0.020999999999999998,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 0,
+        "phase": "empty",
+        "provider_prepare_ms": 1057.5839,
+        "source_load_ms": 1019.0617000000001,
+        "source_loads": 48,
+        "trial": 2,
+        "variant": "lru-8",
+        "wall_ms": 1292.0619
+      },
+      {
+        "cache_metrics": {
+          "admission_rejections": 0,
+          "evictions": 48,
+          "hits": 0,
+          "load_attempts": 48,
+          "load_failures": 0,
+          "misses": 48,
+          "peak_resident_bytes": 201326592,
+          "resident_bytes": 201326592
+        },
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 201326592,
+        "decoded_cache_initialization_ms": 0.0,
+        "expert_execution_ms": 196.34099999999998,
+        "kv_initialization_ms": 0.030000000000000002,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 0,
+        "phase": "replay",
+        "provider_prepare_ms": 1206.92,
+        "source_load_ms": 1157.2915,
+        "source_loads": 48,
+        "trial": 2,
+        "variant": "lru-8",
+        "wall_ms": 1471.3981999999999
+      },
+      {
+        "cache_metrics": {
+          "admission_rejections": 0,
+          "evictions": 0,
+          "hits": 13,
+          "load_attempts": 35,
+          "load_failures": 0,
+          "misses": 35,
+          "peak_resident_bytes": 880803840,
+          "resident_bytes": 880803840
+        },
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 880803840,
+        "decoded_cache_initialization_ms": 0.0024,
+        "expert_execution_ms": 193.70060000000004,
+        "kv_initialization_ms": 0.0299,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 1,
+        "phase": "empty",
+        "provider_prepare_ms": 872.6419999999999,
+        "source_load_ms": 872.555,
+        "source_loads": 35,
+        "trial": 2,
+        "variant": "lru-35",
+        "wall_ms": 1133.3444
+      },
+      {
+        "cache_metrics": {
+          "admission_rejections": 0,
+          "evictions": 0,
+          "hits": 48,
+          "load_attempts": 0,
+          "load_failures": 0,
+          "misses": 0,
+          "peak_resident_bytes": 880803840,
+          "resident_bytes": 880803840
+        },
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 880803840,
+        "decoded_cache_initialization_ms": 0.0,
+        "expert_execution_ms": 269.5938,
+        "kv_initialization_ms": 0.0318,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 1,
+        "phase": "replay",
+        "provider_prepare_ms": 0.0865,
+        "source_load_ms": 0.0,
+        "source_loads": 0,
+        "trial": 2,
+        "variant": "lru-35",
+        "wall_ms": 361.4198
+      },
+      {
+        "cache_metrics": null,
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 0,
+        "decoded_cache_initialization_ms": 9.999999999999999e-05,
+        "expert_execution_ms": 291.56370000000004,
+        "kv_initialization_ms": 0.031,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 2,
+        "phase": "empty",
+        "provider_prepare_ms": 1697.6218999999999,
+        "source_load_ms": 1697.5978,
+        "source_loads": 48,
+        "trial": 2,
+        "variant": "streamed",
+        "wall_ms": 2158.8943999999997
+      },
+      {
+        "cache_metrics": null,
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 0,
+        "decoded_cache_initialization_ms": 0.0,
+        "expert_execution_ms": 209.51909999999992,
+        "kv_initialization_ms": 0.0317,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 2,
+        "phase": "replay",
+        "provider_prepare_ms": 1212.5986000000003,
+        "source_load_ms": 1212.5804999999998,
+        "source_loads": 48,
+        "trial": 2,
+        "variant": "streamed",
+        "wall_ms": 1551.9544
+      },
+      {
+        "cache_metrics": {
+          "admission_rejections": 0,
+          "evictions": 46,
+          "hits": 0,
+          "load_attempts": 48,
+          "load_failures": 0,
+          "misses": 48,
+          "peak_resident_bytes": 50331648,
+          "resident_bytes": 50331648
+        },
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 50331648,
+        "decoded_cache_initialization_ms": 0.0003,
+        "expert_execution_ms": 193.22519999999997,
+        "kv_initialization_ms": 0.019700000000000002,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 3,
+        "phase": "empty",
+        "provider_prepare_ms": 1208.7554,
+        "source_load_ms": 1156.0548,
+        "source_loads": 48,
+        "trial": 2,
+        "variant": "lru-2",
+        "wall_ms": 1466.1244
+      },
+      {
+        "cache_metrics": {
+          "admission_rejections": 0,
+          "evictions": 48,
+          "hits": 0,
+          "load_attempts": 48,
+          "load_failures": 0,
+          "misses": 48,
+          "peak_resident_bytes": 50331648,
+          "resident_bytes": 50331648
+        },
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 50331648,
+        "decoded_cache_initialization_ms": 0.0,
+        "expert_execution_ms": 201.66809999999998,
+        "kv_initialization_ms": 0.0244,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 3,
+        "phase": "replay",
+        "provider_prepare_ms": 1230.7602,
+        "source_load_ms": 1177.3446999999999,
+        "source_loads": 48,
+        "trial": 2,
+        "variant": "lru-2",
+        "wall_ms": 1504.4069
+      },
+      {
+        "cache_metrics": {
+          "admission_rejections": 0,
+          "evictions": 0,
+          "hits": 13,
+          "load_attempts": 35,
+          "load_failures": 0,
+          "misses": 35,
+          "peak_resident_bytes": 880803840,
+          "resident_bytes": 880803840
+        },
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 880803840,
+        "decoded_cache_initialization_ms": 0.0096,
+        "expert_execution_ms": 216.12540000000004,
+        "kv_initialization_ms": 0.0244,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 0,
+        "phase": "empty",
+        "provider_prepare_ms": 930.3463,
+        "source_load_ms": 930.2554999999998,
+        "source_loads": 35,
+        "trial": 3,
+        "variant": "lru-35",
+        "wall_ms": 1217.8420999999998
+      },
+      {
+        "cache_metrics": {
+          "admission_rejections": 0,
+          "evictions": 0,
+          "hits": 48,
+          "load_attempts": 0,
+          "load_failures": 0,
+          "misses": 0,
+          "peak_resident_bytes": 880803840,
+          "resident_bytes": 880803840
+        },
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 880803840,
+        "decoded_cache_initialization_ms": 0.0,
+        "expert_execution_ms": 201.47379999999998,
+        "kv_initialization_ms": 0.0285,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 0,
+        "phase": "replay",
+        "provider_prepare_ms": 0.0586,
+        "source_load_ms": 0.0,
+        "source_loads": 0,
+        "trial": 3,
+        "variant": "lru-35",
+        "wall_ms": 271.6538
+      },
+      {
+        "cache_metrics": null,
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 0,
+        "decoded_cache_initialization_ms": 9.999999999999999e-05,
+        "expert_execution_ms": 218.5222,
+        "kv_initialization_ms": 0.0361,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 1,
+        "phase": "empty",
+        "provider_prepare_ms": 1273.6309,
+        "source_load_ms": 1273.6143,
+        "source_loads": 48,
+        "trial": 3,
+        "variant": "streamed",
+        "wall_ms": 1621.7439
+      },
+      {
+        "cache_metrics": null,
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 0,
+        "decoded_cache_initialization_ms": 0.0,
+        "expert_execution_ms": 214.0345,
+        "kv_initialization_ms": 0.0235,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 1,
+        "phase": "replay",
+        "provider_prepare_ms": 1246.8209999999997,
+        "source_load_ms": 1246.8058000000003,
+        "source_loads": 48,
+        "trial": 3,
+        "variant": "streamed",
+        "wall_ms": 1588.6865
+      },
+      {
+        "cache_metrics": {
+          "admission_rejections": 0,
+          "evictions": 46,
+          "hits": 0,
+          "load_attempts": 48,
+          "load_failures": 0,
+          "misses": 48,
+          "peak_resident_bytes": 50331648,
+          "resident_bytes": 50331648
+        },
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 50331648,
+        "decoded_cache_initialization_ms": 0.0003,
+        "expert_execution_ms": 223.33029999999997,
+        "kv_initialization_ms": 0.027399999999999997,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 2,
+        "phase": "empty",
+        "provider_prepare_ms": 1324.1723999999997,
+        "source_load_ms": 1268.5889,
+        "source_loads": 48,
+        "trial": 3,
+        "variant": "lru-2",
+        "wall_ms": 1623.8926000000001
+      },
+      {
+        "cache_metrics": {
+          "admission_rejections": 0,
+          "evictions": 48,
+          "hits": 0,
+          "load_attempts": 48,
+          "load_failures": 0,
+          "misses": 48,
+          "peak_resident_bytes": 50331648,
+          "resident_bytes": 50331648
+        },
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 50331648,
+        "decoded_cache_initialization_ms": 0.0,
+        "expert_execution_ms": 218.04589999999996,
+        "kv_initialization_ms": 0.0279,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 2,
+        "phase": "replay",
+        "provider_prepare_ms": 1334.1675999999993,
+        "source_load_ms": 1273.4975,
+        "source_loads": 48,
+        "trial": 3,
+        "variant": "lru-2",
+        "wall_ms": 1621.3027
+      },
+      {
+        "cache_metrics": {
+          "admission_rejections": 0,
+          "evictions": 40,
+          "hits": 0,
+          "load_attempts": 48,
+          "load_failures": 0,
+          "misses": 48,
+          "peak_resident_bytes": 201326592,
+          "resident_bytes": 201326592
+        },
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 201326592,
+        "decoded_cache_initialization_ms": 0.0013,
+        "expert_execution_ms": 240.02599999999998,
+        "kv_initialization_ms": 0.025400000000000002,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 3,
+        "phase": "empty",
+        "provider_prepare_ms": 1414.2617999999998,
+        "source_load_ms": 1363.2797000000005,
+        "source_loads": 48,
+        "trial": 3,
+        "variant": "lru-8",
+        "wall_ms": 1732.5943000000002
+      },
+      {
+        "cache_metrics": {
+          "admission_rejections": 0,
+          "evictions": 48,
+          "hits": 0,
+          "load_attempts": 48,
+          "load_failures": 0,
+          "misses": 48,
+          "peak_resident_bytes": 201326592,
+          "resident_bytes": 201326592
+        },
+        "calls_per_layer": [
+          24,
+          24
+        ],
+        "comparison": {
+          "max_abs_error": 2.86102294921875e-06,
+          "values": 6144
+        },
+        "decoded_budget_bytes": 201326592,
+        "decoded_cache_initialization_ms": 0.0,
+        "expert_execution_ms": 225.0796,
+        "kv_initialization_ms": 0.0237,
+        "layer_positions": [
+          3,
+          3
+        ],
+        "order_slot": 3,
+        "phase": "replay",
+        "provider_prepare_ms": 1373.0185000000004,
+        "source_load_ms": 1315.2900999999997,
+        "source_loads": 48,
+        "trial": 3,
+        "variant": "lru-8",
+        "wall_ms": 1672.4470000000001
+      }
+    ],
+    "scope": "local first two OLMoE layers; identical three-token tokenwise replay",
+    "trials": 4
+  },
+  "initialization_ms": 113.76410000000001,
+  "schema": "decoder-cache-check-v1"
+}

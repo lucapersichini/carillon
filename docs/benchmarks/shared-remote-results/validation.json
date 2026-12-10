@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "check": "fmt",
+      "seconds": 1.2879836,
+      "exit_code": 0
+    },
+    {
+      "check": "build",
+      "seconds": 13.4066072,
+      "exit_code": 0
+    },
+    {
+      "check": "tests",
+      "seconds": 70.6055088,
+      "exit_code": 0
+    },
+    {
+      "check": "clippy",
+      "seconds": 3.7024403,
+      "exit_code": 0
+    },
+    {
+      "check": "peer-tests",
+      "seconds": 9.7054207,
+      "exit_code": 0
+    },
+    {
+      "check": "feature-clippy",
+      "seconds": 3.8665698,
+      "exit_code": 0
+    }
+  ],
+  "workspace_tests_passed": 280,
+  "optional_peer_tests_passed": 105,
+  "counts_overlap": true,
+  "powershell_benchmark_scripts_parse": "passed",
+  "numerical_runs_overlap_own_cargo": false,
+  "incremental_cache_warning": "compiler reported hard-link cache fallback to copying; command exits succeeded; no cache cleanup performed"
+}

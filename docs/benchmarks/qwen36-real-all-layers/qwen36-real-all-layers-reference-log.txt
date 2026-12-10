@@ -1,0 +1,55 @@
+[qwen-real      0s] reference: transformers' own code, float32, one layer at a time
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 15), got 248044. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 15), got 248044. This may result in unexpected behavior.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+layer 0 (linear_attention) done in 5.0 s; experts asked 96; total 5 s
+layer 1 (linear_attention) done in 5.1 s; experts asked 79; total 10 s
+layer 2 (linear_attention) done in 5.1 s; experts asked 80; total 15 s
+layer 3 (full_attention) done in 5.0 s; experts asked 74; total 20 s
+layer 4 (linear_attention) done in 5.0 s; experts asked 72; total 25 s
+layer 5 (linear_attention) done in 5.0 s; experts asked 61; total 30 s
+layer 6 (linear_attention) done in 4.9 s; experts asked 58; total 35 s
+layer 7 (full_attention) done in 4.9 s; experts asked 37; total 40 s
+layer 8 (linear_attention) done in 4.9 s; experts asked 34; total 45 s
+layer 9 (linear_attention) done in 5.0 s; experts asked 51; total 50 s
+layer 10 (linear_attention) done in 5.0 s; experts asked 53; total 55 s
+layer 11 (full_attention) done in 4.9 s; experts asked 55; total 60 s
+layer 12 (linear_attention) done in 4.9 s; experts asked 56; total 65 s
+layer 13 (linear_attention) done in 4.9 s; experts asked 48; total 70 s
+layer 14 (linear_attention) done in 4.9 s; experts asked 46; total 75 s
+layer 15 (full_attention) done in 4.9 s; experts asked 52; total 79 s
+layer 16 (linear_attention) done in 4.9 s; experts asked 44; total 84 s
+layer 17 (linear_attention) done in 5.0 s; experts asked 47; total 89 s
+layer 18 (linear_attention) done in 5.0 s; experts asked 56; total 94 s
+layer 19 (full_attention) done in 4.9 s; experts asked 56; total 99 s
+layer 20 (linear_attention) done in 4.9 s; experts asked 39; total 104 s
+layer 21 (linear_attention) done in 5.0 s; experts asked 49; total 109 s
+layer 22 (linear_attention) done in 5.0 s; experts asked 63; total 114 s
+layer 23 (full_attention) done in 4.9 s; experts asked 60; total 119 s
+layer 24 (linear_attention) done in 5.1 s; experts asked 48; total 124 s
+layer 25 (linear_attention) done in 4.9 s; experts asked 50; total 129 s
+layer 26 (linear_attention) done in 5.0 s; experts asked 57; total 134 s
+layer 27 (full_attention) done in 4.9 s; experts asked 52; total 139 s
+layer 28 (linear_attention) done in 5.0 s; experts asked 49; total 144 s
+layer 29 (linear_attention) done in 5.0 s; experts asked 48; total 149 s
+layer 30 (linear_attention) done in 4.9 s; experts asked 45; total 154 s
+layer 31 (full_attention) done in 4.9 s; experts asked 43; total 159 s
+layer 32 (linear_attention) done in 5.0 s; experts asked 53; total 164 s
+layer 33 (linear_attention) done in 4.9 s; experts asked 53; total 168 s
+layer 34 (linear_attention) done in 5.0 s; experts asked 55; total 173 s
+layer 35 (full_attention) done in 4.9 s; experts asked 54; total 178 s
+layer 36 (linear_attention) done in 5.0 s; experts asked 59; total 183 s
+layer 37 (linear_attention) done in 4.9 s; experts asked 51; total 188 s
+layer 38 (linear_attention) done in 5.0 s; experts asked 51; total 193 s
+layer 39 (full_attention) done in 4.9 s; experts asked 66; total 198 s
+reference written; {'layers': 40, 'cached_gap': 1.049041748046875e-05, 'largest_logit': 25.94406509399414, 'total_seconds': 198.3}
+[qwen-real    201s] the Rust model on the same checkpoint
+4447631836e-6,"rows_with_other_experts":0,"weights":6.258487701416016e-7},{"after":2.783133083994471e-7,"kind":"Linear","layer":17,"mixer":1.5049816965984064e-6,"rows_with_other_experts":0,"weights":5.364418029785156e-7},{"after":2.7853383244291763e-7,"kind":"Linear","layer":18,"mixer":9.5367431640625e-7,"rows_with_other_experts":0,"weights":3.2782554626464844e-7},{"after":2.786413801914023e-7,"kind":"Full","layer":19,"mixer":1.3113021850585938e-6,"rows_with_other_experts":0,"weights":6.258487701416016e-7},{"after":2.7853198503180465e-7,"kind":"Linear","layer":20,"mixer":1.2069940567016602e-6,"rows_with_other_experts":0,"weights":1.0132789611816406e-6},{"after":2.790174846722948e-7,"kind":"Linear","layer":21,"mixer":1.6689300537109375e-6,"rows_with_other_experts":0,"weights":4.76837158203125e-7},{"after":2.7979479000350693e-7,"kind":"Linear","layer":22,"mixer":1.2218952178955078e-6,"rows_with_other_experts":0,"weights":4.6938657760620117e-7},{"after":2.7999851681670407e-7,"kind":"Full","layer":23,"mixer":1.1026859283447266e-6,"rows_with_other_experts":0,"weights":6.258487701416016e-7},{"after":2.8085290182389144e-7,"kind":"Linear","layer":24,"mixer":1.7881393432617188e-6,"rows_with_other_experts":0,"weights":8.046627044677734e-7},{"after":2.4998371372930706e-7,"kind":"Linear","layer":25,"mixer":4.76837158203125e-7,"rows_with_other_experts":0,"weights":5.364418029785156e-7},{"after":2.813844730553683e-7,"kind":"Linear","layer":26,"mixer":6.770715117454529e-7,"rows_with_other_experts":0,"weights":8.195638656616211e-7},{"after":2.8264406637390493e-7,"kind":"Full","layer":27,"mixer":1.2232626431796234e-6,"rows_with_other_experts":0,"weights":5.066394805908203e-7},{"after":2.838194745891087e-7,"kind":"Linear","layer":28,"mixer":9.888361773846555e-7,"rows_with_other_experts":0,"weights":3.5762786865234375e-7},{"after":2.8498266146925744e-7,"kind":"Linear","layer":29,"mixer":6.137194077382446e-7,"rows_with_other_experts":0,"weights":3.5762786865234375e-7},{"after":2.864568102722842e-7,"kind":"Linear","layer":30,"mixer":1.156975145022443e-6,"rows_with_other_experts":0,"weights":7.450580596923828e-7},{"after":1.1291060673102038e-6,"kind":"Full","layer":31,"mixer":3.3660026588222536e-7,"rows_with_other_experts":0,"weights":8.046627044677734e-7},{"after":8.745552122491063e-7,"kind":"Linear","layer":32,"mixer":6.683324613732111e-7,"rows_with_other_experts":0,"weights":4.470348358154297e-7},{"after":2.3236184460984077e-6,"kind":"Linear","layer":33,"mixer":1.1692178532030084e-6,"rows_with_other_experts":0,"weights":4.76837158203125e-7},{"after":6.003825774314464e-7,"kind":"Linear","layer":34,"mixer":8.674621767568169e-7,"rows_with_other_experts":0,"weights":4.470348358154297e-7},{"after":1.6093496242319816e-6,"kind":"Full","layer":35,"mixer":4.7126252411544556e-7,"rows_with_other_experts":0,"weights":3.650784492492676e-7},{"after":1.7135141661128728e-6,"kind":"Linear","layer":36,"mixer":1.965058572750422e-6,"rows_with_other_experts":0,"weights":2.905726432800293e-7},{"after":1.3927599411545089e-6,"kind":"Linear","layer":37,"mixer":2.4463754471071297e-6,"rows_with_other_experts":0,"weights":3.2782554626464844e-7},{"after":1.300051167163474e-6,"kind":"Linear","layer":38,"mixer":1.1123042895633262e-6,"rows_with_other_experts":0,"weights":3.427267074584961e-7},{"after":2.1324724457372213e-6,"kind":"Full","layer":39,"mixer":6.788054065509641e-7,"rows_with_other_experts":0,"weights":3.129243850708008e-7}],"layers_with_other_experts":[],"logits_bound":0.0020000000949949026,"logits_relative":7.167978424149624e-7,"ok":true,"real_check":"chain","seconds":0.759720676,"worst_at":"layer 37 mixer","worst_relative":2.4463754471071297e-6}
+RESULT {"ok":true,"real_check":"pieces","runs":[{"same_bits":true,"threads":1},{"same_bits":true,"threads":4}],"seconds":6.594243764}
+RESULT {"bound":0.0020000000949949026,"largest_logit":25.228551864624023,"logits_relative":6.048222189747321e-7,"ok":true,"prefill":12,"real_check":"cached"}
+4 of 4 checks ok; 184 s in all
+
+[qwen-real    389s] done; errors: [] ; every check ok: True

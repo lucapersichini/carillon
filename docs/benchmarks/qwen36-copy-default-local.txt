@@ -1,0 +1,29 @@
+one-plain       copied rounds 0, drafts 0, taken 0
+one-default     copied rounds 0, drafts 0, taken 0
+one-copy1x15    copied rounds 2, drafts 24, taken 0
+one-copy1x3     copied rounds 2, drafts 6, taken 0
+one-copy2x7     copied rounds 0, drafts 0, taken 0
+one-copy6x7     copied rounds 0, drafts 0, taken 0
+split-plain     copied rounds 0, drafts 0, taken 0
+split-default   copied rounds 0, drafts 0, taken 0
+split-copy1x15  copied rounds 2, drafts 22, taken 0
+split-copy1x3   copied rounds 2, drafts 6, taken 0
+split-copy2x7   copied rounds 0, drafts 0, taken 0
+split-copy6x7   copied rounds 0, drafts 0, taken 0
+join-plain      copied rounds 0, drafts 0, taken 0
+join-default    copied rounds 0, drafts 0, taken 0
+join-copy1x15   copied rounds 2, drafts 24, taken 0
+join-copy1x3    copied rounds 2, drafts 6, taken 0
+join-copy2x7    copied rounds 0, drafts 0, taken 0
+join-copy6x7    copied rounds 0, drafts 0, taken 0
+one   every way of copying the same tokens
+split every way of copying the same tokens
+join  every way of copying the same tokens
+--no-copy-drafts: nothing copied, the same tokens
+jumbo     copied rounds 2, the longest round 7 drafts (the limit 7): the same tokens
+exact     copied rounds 4, the longest round 9 drafts (the limit 9): the same tokens
+noflight  copied rounds 2, the longest round 3 drafts (the limit 3): the same tokens
+known-3   by drafts a round (rounds, tokens): {'2': (1, 3), '3': (14, 56)}
+known-7   by drafts a round (rounds, tokens): {'2': (1, 3), '7': (7, 56)}
+known-15  by drafts a round (rounds, tokens): {'10': (1, 11), '15': (3, 48)}
+ok: every node the same tokens, copied drafts, their limits and long rounds of known drafts the same tokens

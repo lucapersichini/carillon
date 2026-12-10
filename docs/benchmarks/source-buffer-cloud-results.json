@@ -1,0 +1,1803 @@
+{
+  "schema": "mesh-source-buffer-published-v1",
+  "source_commit": "637da03c5592cb3df68818ffc81cd6059b4219d3",
+  "model": "allenai/OLMoE-1B-7B-0924",
+  "revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5",
+  "catalog_experts": 1024,
+  "activated_experts": 515,
+  "layers": 16,
+  "top_k": 8,
+  "input_size": 2048,
+  "expert_hidden_size": 1024,
+  "binary": {
+    "bytes": 13091008,
+    "sha256": "714f4649032112979473480120fa224f06e3a574a84cb91c3ca28079ad6be702",
+    "capabilities": {
+      "auto_scope": "experts-only; dense faer; reports selected backend",
+      "backends": [
+        "reference",
+        "matrix",
+        "faer",
+        "auto"
+      ],
+      "default": "reference",
+      "expert_cache_mib": {
+        "default": 420,
+        "local_only": true,
+        "max": 4096,
+        "min": 64
+      },
+      "expert_profiling": true,
+      "kernel_threads": 1,
+      "optimized_dispatch": "local-only",
+      "route_trace": true,
+      "schema": "mesh-cloud-cpu-capabilities-v1",
+      "source_buffer_reuse": {
+        "default": true,
+        "local_only": true,
+        "scope": "allocation only; every miss re-read and SHA256 verified"
+      }
+    },
+    "target": "x86_64-unknown-linux-musl",
+    "rust_source_commit": "a914671eee986795273ac61b5c4b12fc1bb38f6c",
+    "rust_source_unchanged_after_compatibility_fix": true
+  },
+  "job_lf_sha256": "84d1305d800af23acf550fbec635ca6ec1d5e20479777c75319ba16ad74f71b5",
+  "archive_sha256": "cf3fc6075a71d50cfd56fd5e070baedb127169670cddd31860371b21f594b4d5",
+  "environment": {
+    "os": "Linux",
+    "python_version": "3.9.25",
+    "cpu": "Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz",
+    "native_affinity_logical_cpus": 1,
+    "torch_threads": 4,
+    "source_dtype": "original BF16",
+    "cache_budgets_mib": [
+      420,
+      4096
+    ],
+    "cold_cache_per_process": true,
+    "os_page_cache_controlled": false,
+    "storage": "64 GiB block storage gp3; OS page cache uncontrolled",
+    "rust_toolchain": "1.98.1",
+    "faer": "0.24.4"
+  },
+  "samples": [
+    {
+      "name": "b420-r0-fresh.json",
+      "prompt": "The capital of France is",
+      "backend": "auto",
+      "source_buffer_reuse": false,
+      "cache_mib": 420,
+      "profile": false,
+      "process_seconds": 25.680426689,
+      "wall_ms": 22353.90456,
+      "initialization_ms": 2611.656716,
+      "selected_expert_backend": "OriginalBf16(Auto)",
+      "cache": {
+        "evictions": 778,
+        "hits": 211,
+        "misses": 813,
+        "peak_resident_bytes": 440401920,
+        "resident_bytes": 440401920
+      },
+      "peak_rss_kib": 2336084,
+      "steps": [
+        {
+          "step": 0,
+          "token": 7785,
+          "wall_ms": 11907.694255999999,
+          "values": 50304,
+          "logits_f32le_sha256": "07460edd19b86aa8faacc2e9f4200db0af07a8caf0268f064d6c62d7a509539b"
+        },
+        {
+          "step": 1,
+          "token": 15,
+          "wall_ms": 3501.67807,
+          "values": 50304,
+          "logits_f32le_sha256": "537d8642510e5fc4aa7af79e912e03db109009509b927f270a9da7870ecb1299"
+        },
+        {
+          "step": 2,
+          "token": 187,
+          "wall_ms": 3499.521949,
+          "values": 50304,
+          "logits_f32le_sha256": "537159677149c94df1a651ba17a6b610cdc146765acabf565da708897c5e1de3"
+        },
+        {
+          "step": 3,
+          "token": 187,
+          "wall_ms": 3437.1634719999997,
+          "values": 50304,
+          "logits_f32le_sha256": "d5fe2bb41995598287acbbeb81f3a20969d957f45adffa65f18ca896787a17a9"
+        }
+      ],
+      "raw_output_sha256": "3b20066f760b631a7c27fbb8476d11882d6524f342ab908283c55f47c6ba6b1c",
+      "source_buffer_capacity": 0,
+      "cache_entry_limit": 1024,
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": null
+    },
+    {
+      "name": "b420-r0-reuse.json",
+      "prompt": "The capital of France is",
+      "backend": "auto",
+      "source_buffer_reuse": true,
+      "cache_mib": 420,
+      "profile": false,
+      "process_seconds": 22.345623735000004,
+      "wall_ms": 19029.797876,
+      "initialization_ms": 2608.914126,
+      "selected_expert_backend": "OriginalBf16(Auto)",
+      "cache": {
+        "evictions": 778,
+        "hits": 211,
+        "misses": 813,
+        "peak_resident_bytes": 440401920,
+        "resident_bytes": 440401920
+      },
+      "peak_rss_kib": 2337880,
+      "steps": [
+        {
+          "step": 0,
+          "token": 7785,
+          "wall_ms": 10118.054634,
+          "values": 50304,
+          "logits_f32le_sha256": "07460edd19b86aa8faacc2e9f4200db0af07a8caf0268f064d6c62d7a509539b"
+        },
+        {
+          "step": 1,
+          "token": 15,
+          "wall_ms": 2963.899825,
+          "values": 50304,
+          "logits_f32le_sha256": "537d8642510e5fc4aa7af79e912e03db109009509b927f270a9da7870ecb1299"
+        },
+        {
+          "step": 2,
+          "token": 187,
+          "wall_ms": 2989.366455,
+          "values": 50304,
+          "logits_f32le_sha256": "537159677149c94df1a651ba17a6b610cdc146765acabf565da708897c5e1de3"
+        },
+        {
+          "step": 3,
+          "token": 187,
+          "wall_ms": 2950.798659,
+          "values": 50304,
+          "logits_f32le_sha256": "d5fe2bb41995598287acbbeb81f3a20969d957f45adffa65f18ca896787a17a9"
+        }
+      ],
+      "raw_output_sha256": "0725b7dcdff240535f44ac6ab06123e3327cf6e256ac93c5b2f033ade10393b5",
+      "source_buffer_capacity": 12583280,
+      "cache_entry_limit": 1024,
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": null
+    },
+    {
+      "name": "b4096-r0-reuse.json",
+      "prompt": "The capital of France is",
+      "backend": "auto",
+      "source_buffer_reuse": true,
+      "cache_mib": 4096,
+      "profile": false,
+      "process_seconds": 18.31827341500008,
+      "wall_ms": 14877.133632,
+      "initialization_ms": 2612.106593,
+      "selected_expert_backend": "OriginalBf16(Auto)",
+      "cache": {
+        "evictions": 273,
+        "hits": 410,
+        "misses": 614,
+        "peak_resident_bytes": 4290772992,
+        "resident_bytes": 4290772992
+      },
+      "peak_rss_kib": 6101636,
+      "steps": [
+        {
+          "step": 0,
+          "token": 7785,
+          "wall_ms": 10074.387724999999,
+          "values": 50304,
+          "logits_f32le_sha256": "07460edd19b86aa8faacc2e9f4200db0af07a8caf0268f064d6c62d7a509539b"
+        },
+        {
+          "step": 1,
+          "token": 15,
+          "wall_ms": 1466.763635,
+          "values": 50304,
+          "logits_f32le_sha256": "537d8642510e5fc4aa7af79e912e03db109009509b927f270a9da7870ecb1299"
+        },
+        {
+          "step": 2,
+          "token": 187,
+          "wall_ms": 1997.394994,
+          "values": 50304,
+          "logits_f32le_sha256": "537159677149c94df1a651ba17a6b610cdc146765acabf565da708897c5e1de3"
+        },
+        {
+          "step": 3,
+          "token": 187,
+          "wall_ms": 1330.648551,
+          "values": 50304,
+          "logits_f32le_sha256": "d5fe2bb41995598287acbbeb81f3a20969d957f45adffa65f18ca896787a17a9"
+        }
+      ],
+      "raw_output_sha256": "9fd9a09ddf4f6fce851f1ad094afd752c0e35632ca464ab70f7c00ea1b86c72b",
+      "source_buffer_capacity": 12583280,
+      "cache_entry_limit": 1024,
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": null
+    },
+    {
+      "name": "b4096-r0-fresh.json",
+      "prompt": "The capital of France is",
+      "backend": "auto",
+      "source_buffer_reuse": false,
+      "cache_mib": 4096,
+      "profile": false,
+      "process_seconds": 21.139733939000052,
+      "wall_ms": 17680.898912,
+      "initialization_ms": 2607.4600710000004,
+      "selected_expert_backend": "OriginalBf16(Auto)",
+      "cache": {
+        "evictions": 273,
+        "hits": 410,
+        "misses": 614,
+        "peak_resident_bytes": 4290772992,
+        "resident_bytes": 4290772992
+      },
+      "peak_rss_kib": 6099840,
+      "steps": [
+        {
+          "step": 0,
+          "token": 7785,
+          "wall_ms": 12112.109262,
+          "values": 50304,
+          "logits_f32le_sha256": "07460edd19b86aa8faacc2e9f4200db0af07a8caf0268f064d6c62d7a509539b"
+        },
+        {
+          "step": 1,
+          "token": 15,
+          "wall_ms": 1708.6994579999998,
+          "values": 50304,
+          "logits_f32le_sha256": "537d8642510e5fc4aa7af79e912e03db109009509b927f270a9da7870ecb1299"
+        },
+        {
+          "step": 2,
+          "token": 187,
+          "wall_ms": 2314.1242549999997,
+          "values": 50304,
+          "logits_f32le_sha256": "537159677149c94df1a651ba17a6b610cdc146765acabf565da708897c5e1de3"
+        },
+        {
+          "step": 3,
+          "token": 187,
+          "wall_ms": 1538.2197259999998,
+          "values": 50304,
+          "logits_f32le_sha256": "d5fe2bb41995598287acbbeb81f3a20969d957f45adffa65f18ca896787a17a9"
+        }
+      ],
+      "raw_output_sha256": "3db71a28a4ae977a16a071f24c2ef12fa174e814f05025b7fb291aa73c180ec0",
+      "source_buffer_capacity": 0,
+      "cache_entry_limit": 1024,
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": null
+    },
+    {
+      "name": "b4096-r1-fresh.json",
+      "prompt": "The capital of France is",
+      "backend": "auto",
+      "source_buffer_reuse": false,
+      "cache_mib": 4096,
+      "profile": false,
+      "process_seconds": 21.298337457999992,
+      "wall_ms": 17747.377404000003,
+      "initialization_ms": 2649.047269,
+      "selected_expert_backend": "OriginalBf16(Auto)",
+      "cache": {
+        "evictions": 273,
+        "hits": 410,
+        "misses": 614,
+        "peak_resident_bytes": 4290772992,
+        "resident_bytes": 4290772992
+      },
+      "peak_rss_kib": 6099836,
+      "steps": [
+        {
+          "step": 0,
+          "token": 7785,
+          "wall_ms": 12152.987797,
+          "values": 50304,
+          "logits_f32le_sha256": "07460edd19b86aa8faacc2e9f4200db0af07a8caf0268f064d6c62d7a509539b"
+        },
+        {
+          "step": 1,
+          "token": 15,
+          "wall_ms": 1699.6146319999998,
+          "values": 50304,
+          "logits_f32le_sha256": "537d8642510e5fc4aa7af79e912e03db109009509b927f270a9da7870ecb1299"
+        },
+        {
+          "step": 2,
+          "token": 187,
+          "wall_ms": 2356.489649,
+          "values": 50304,
+          "logits_f32le_sha256": "537159677149c94df1a651ba17a6b610cdc146765acabf565da708897c5e1de3"
+        },
+        {
+          "step": 3,
+          "token": 187,
+          "wall_ms": 1530.420425,
+          "values": 50304,
+          "logits_f32le_sha256": "d5fe2bb41995598287acbbeb81f3a20969d957f45adffa65f18ca896787a17a9"
+        }
+      ],
+      "raw_output_sha256": "ca8d0d3548b7a04a2c0c1f0aeebfb0ab20179d0d541085ffc651d84cf0300390",
+      "source_buffer_capacity": 0,
+      "cache_entry_limit": 1024,
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": null
+    },
+    {
+      "name": "b4096-r1-reuse.json",
+      "prompt": "The capital of France is",
+      "backend": "auto",
+      "source_buffer_reuse": true,
+      "cache_mib": 4096,
+      "profile": false,
+      "process_seconds": 18.609635290999904,
+      "wall_ms": 15147.437988,
+      "initialization_ms": 2644.3645770000003,
+      "selected_expert_backend": "OriginalBf16(Auto)",
+      "cache": {
+        "evictions": 273,
+        "hits": 410,
+        "misses": 614,
+        "peak_resident_bytes": 4290772992,
+        "resident_bytes": 4290772992
+      },
+      "peak_rss_kib": 6101632,
+      "steps": [
+        {
+          "step": 0,
+          "token": 7785,
+          "wall_ms": 10245.710046,
+          "values": 50304,
+          "logits_f32le_sha256": "07460edd19b86aa8faacc2e9f4200db0af07a8caf0268f064d6c62d7a509539b"
+        },
+        {
+          "step": 1,
+          "token": 15,
+          "wall_ms": 1475.524866,
+          "values": 50304,
+          "logits_f32le_sha256": "537d8642510e5fc4aa7af79e912e03db109009509b927f270a9da7870ecb1299"
+        },
+        {
+          "step": 2,
+          "token": 187,
+          "wall_ms": 2035.658535,
+          "values": 50304,
+          "logits_f32le_sha256": "537159677149c94df1a651ba17a6b610cdc146765acabf565da708897c5e1de3"
+        },
+        {
+          "step": 3,
+          "token": 187,
+          "wall_ms": 1382.622352,
+          "values": 50304,
+          "logits_f32le_sha256": "d5fe2bb41995598287acbbeb81f3a20969d957f45adffa65f18ca896787a17a9"
+        }
+      ],
+      "raw_output_sha256": "296decefbc5559601e607a12f973bd66bc33625c5e015ff5489c827870dc2f62",
+      "source_buffer_capacity": 12583280,
+      "cache_entry_limit": 1024,
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": null
+    },
+    {
+      "name": "b420-r1-reuse.json",
+      "prompt": "The capital of France is",
+      "backend": "auto",
+      "source_buffer_reuse": true,
+      "cache_mib": 420,
+      "profile": false,
+      "process_seconds": 22.869744568999977,
+      "wall_ms": 19445.888231,
+      "initialization_ms": 2696.682547,
+      "selected_expert_backend": "OriginalBf16(Auto)",
+      "cache": {
+        "evictions": 778,
+        "hits": 211,
+        "misses": 813,
+        "peak_resident_bytes": 440401920,
+        "resident_bytes": 440401920
+      },
+      "peak_rss_kib": 2337884,
+      "steps": [
+        {
+          "step": 0,
+          "token": 7785,
+          "wall_ms": 10410.041838,
+          "values": 50304,
+          "logits_f32le_sha256": "07460edd19b86aa8faacc2e9f4200db0af07a8caf0268f064d6c62d7a509539b"
+        },
+        {
+          "step": 1,
+          "token": 15,
+          "wall_ms": 3011.886449,
+          "values": 50304,
+          "logits_f32le_sha256": "537d8642510e5fc4aa7af79e912e03db109009509b927f270a9da7870ecb1299"
+        },
+        {
+          "step": 2,
+          "token": 187,
+          "wall_ms": 2994.1474340000004,
+          "values": 50304,
+          "logits_f32le_sha256": "537159677149c94df1a651ba17a6b610cdc146765acabf565da708897c5e1de3"
+        },
+        {
+          "step": 3,
+          "token": 187,
+          "wall_ms": 3021.837801,
+          "values": 50304,
+          "logits_f32le_sha256": "d5fe2bb41995598287acbbeb81f3a20969d957f45adffa65f18ca896787a17a9"
+        }
+      ],
+      "raw_output_sha256": "30921ea30d3aef96d266988ed29d9b2199a3363135b2e8a69bd8cc26239a2c84",
+      "source_buffer_capacity": 12583280,
+      "cache_entry_limit": 1024,
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": null
+    },
+    {
+      "name": "b420-r1-fresh.json",
+      "prompt": "The capital of France is",
+      "backend": "auto",
+      "source_buffer_reuse": false,
+      "cache_mib": 420,
+      "profile": false,
+      "process_seconds": 25.79321535100007,
+      "wall_ms": 22433.756554,
+      "initialization_ms": 2631.692619,
+      "selected_expert_backend": "OriginalBf16(Auto)",
+      "cache": {
+        "evictions": 778,
+        "hits": 211,
+        "misses": 813,
+        "peak_resident_bytes": 440401920,
+        "resident_bytes": 440401920
+      },
+      "peak_rss_kib": 2336088,
+      "steps": [
+        {
+          "step": 0,
+          "token": 7785,
+          "wall_ms": 11949.171413,
+          "values": 50304,
+          "logits_f32le_sha256": "07460edd19b86aa8faacc2e9f4200db0af07a8caf0268f064d6c62d7a509539b"
+        },
+        {
+          "step": 1,
+          "token": 15,
+          "wall_ms": 3507.310114,
+          "values": 50304,
+          "logits_f32le_sha256": "537d8642510e5fc4aa7af79e912e03db109009509b927f270a9da7870ecb1299"
+        },
+        {
+          "step": 2,
+          "token": 187,
+          "wall_ms": 3497.209111,
+          "values": 50304,
+          "logits_f32le_sha256": "537159677149c94df1a651ba17a6b610cdc146765acabf565da708897c5e1de3"
+        },
+        {
+          "step": 3,
+          "token": 187,
+          "wall_ms": 3472.2365809999997,
+          "values": 50304,
+          "logits_f32le_sha256": "d5fe2bb41995598287acbbeb81f3a20969d957f45adffa65f18ca896787a17a9"
+        }
+      ],
+      "raw_output_sha256": "40b591441b36317fe241ae4a28fbec71da633503b79db90aed29fb8043aac4fc",
+      "source_buffer_capacity": 0,
+      "cache_entry_limit": 1024,
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": null
+    },
+    {
+      "name": "b420-r2-fresh.json",
+      "prompt": "The capital of France is",
+      "backend": "auto",
+      "source_buffer_reuse": false,
+      "cache_mib": 420,
+      "profile": false,
+      "process_seconds": 25.3850636520001,
+      "wall_ms": 22052.665367999998,
+      "initialization_ms": 2602.5558760000004,
+      "selected_expert_backend": "OriginalBf16(Auto)",
+      "cache": {
+        "evictions": 778,
+        "hits": 211,
+        "misses": 813,
+        "peak_resident_bytes": 440401920,
+        "resident_bytes": 440401920
+      },
+      "peak_rss_kib": 2336088,
+      "steps": [
+        {
+          "step": 0,
+          "token": 7785,
+          "wall_ms": 11681.905092,
+          "values": 50304,
+          "logits_f32le_sha256": "07460edd19b86aa8faacc2e9f4200db0af07a8caf0268f064d6c62d7a509539b"
+        },
+        {
+          "step": 1,
+          "token": 15,
+          "wall_ms": 3468.801778,
+          "values": 50304,
+          "logits_f32le_sha256": "537d8642510e5fc4aa7af79e912e03db109009509b927f270a9da7870ecb1299"
+        },
+        {
+          "step": 2,
+          "token": 187,
+          "wall_ms": 3446.184179,
+          "values": 50304,
+          "logits_f32le_sha256": "537159677149c94df1a651ba17a6b610cdc146765acabf565da708897c5e1de3"
+        },
+        {
+          "step": 3,
+          "token": 187,
+          "wall_ms": 3447.64991,
+          "values": 50304,
+          "logits_f32le_sha256": "d5fe2bb41995598287acbbeb81f3a20969d957f45adffa65f18ca896787a17a9"
+        }
+      ],
+      "raw_output_sha256": "4d91e6da1737e5b5165ba9322bc64773056deebe001d2d21acab467f70677b6a",
+      "source_buffer_capacity": 0,
+      "cache_entry_limit": 1024,
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": null
+    },
+    {
+      "name": "b420-r2-reuse.json",
+      "prompt": "The capital of France is",
+      "backend": "auto",
+      "source_buffer_reuse": true,
+      "cache_mib": 420,
+      "profile": false,
+      "process_seconds": 21.90258751700003,
+      "wall_ms": 18632.809661,
+      "initialization_ms": 2568.586382,
+      "selected_expert_backend": "OriginalBf16(Auto)",
+      "cache": {
+        "evictions": 778,
+        "hits": 211,
+        "misses": 813,
+        "peak_resident_bytes": 440401920,
+        "resident_bytes": 440401920
+      },
+      "peak_rss_kib": 2337884,
+      "steps": [
+        {
+          "step": 0,
+          "token": 7785,
+          "wall_ms": 9885.643493,
+          "values": 50304,
+          "logits_f32le_sha256": "07460edd19b86aa8faacc2e9f4200db0af07a8caf0268f064d6c62d7a509539b"
+        },
+        {
+          "step": 1,
+          "token": 15,
+          "wall_ms": 2900.576005,
+          "values": 50304,
+          "logits_f32le_sha256": "537d8642510e5fc4aa7af79e912e03db109009509b927f270a9da7870ecb1299"
+        },
+        {
+          "step": 2,
+          "token": 187,
+          "wall_ms": 2921.767866,
+          "values": 50304,
+          "logits_f32le_sha256": "537159677149c94df1a651ba17a6b610cdc146765acabf565da708897c5e1de3"
+        },
+        {
+          "step": 3,
+          "token": 187,
+          "wall_ms": 2917.1342,
+          "values": 50304,
+          "logits_f32le_sha256": "d5fe2bb41995598287acbbeb81f3a20969d957f45adffa65f18ca896787a17a9"
+        }
+      ],
+      "raw_output_sha256": "428a05b4a0f2e61fd21a7eb8e9dab06bae6cf83905a75802836725590649e8f8",
+      "source_buffer_capacity": 12583280,
+      "cache_entry_limit": 1024,
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": null
+    },
+    {
+      "name": "b4096-r2-reuse.json",
+      "prompt": "The capital of France is",
+      "backend": "auto",
+      "source_buffer_reuse": true,
+      "cache_mib": 4096,
+      "profile": false,
+      "process_seconds": 18.00502717200004,
+      "wall_ms": 14608.202674,
+      "initialization_ms": 2577.861033,
+      "selected_expert_backend": "OriginalBf16(Auto)",
+      "cache": {
+        "evictions": 273,
+        "hits": 410,
+        "misses": 614,
+        "peak_resident_bytes": 4290772992,
+        "resident_bytes": 4290772992
+      },
+      "peak_rss_kib": 6101636,
+      "steps": [
+        {
+          "step": 0,
+          "token": 7785,
+          "wall_ms": 9879.765424000001,
+          "values": 50304,
+          "logits_f32le_sha256": "07460edd19b86aa8faacc2e9f4200db0af07a8caf0268f064d6c62d7a509539b"
+        },
+        {
+          "step": 1,
+          "token": 15,
+          "wall_ms": 1436.555182,
+          "values": 50304,
+          "logits_f32le_sha256": "537d8642510e5fc4aa7af79e912e03db109009509b927f270a9da7870ecb1299"
+        },
+        {
+          "step": 2,
+          "token": 187,
+          "wall_ms": 1966.622157,
+          "values": 50304,
+          "logits_f32le_sha256": "537159677149c94df1a651ba17a6b610cdc146765acabf565da708897c5e1de3"
+        },
+        {
+          "step": 3,
+          "token": 187,
+          "wall_ms": 1317.533608,
+          "values": 50304,
+          "logits_f32le_sha256": "d5fe2bb41995598287acbbeb81f3a20969d957f45adffa65f18ca896787a17a9"
+        }
+      ],
+      "raw_output_sha256": "7cb15a2804cb6833c519fd2b36ea428f8ce91b7322ead201c035ef9c790518d3",
+      "source_buffer_capacity": 12583280,
+      "cache_entry_limit": 1024,
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": null
+    },
+    {
+      "name": "b4096-r2-fresh.json",
+      "prompt": "The capital of France is",
+      "backend": "auto",
+      "source_buffer_reuse": false,
+      "cache_mib": 4096,
+      "profile": false,
+      "process_seconds": 20.61385175199996,
+      "wall_ms": 17199.530472,
+      "initialization_ms": 2597.3183510000003,
+      "selected_expert_backend": "OriginalBf16(Auto)",
+      "cache": {
+        "evictions": 273,
+        "hits": 410,
+        "misses": 614,
+        "peak_resident_bytes": 4290772992,
+        "resident_bytes": 4290772992
+      },
+      "peak_rss_kib": 6099840,
+      "steps": [
+        {
+          "step": 0,
+          "token": 7785,
+          "wall_ms": 11794.379040999998,
+          "values": 50304,
+          "logits_f32le_sha256": "07460edd19b86aa8faacc2e9f4200db0af07a8caf0268f064d6c62d7a509539b"
+        },
+        {
+          "step": 1,
+          "token": 15,
+          "wall_ms": 1646.376337,
+          "values": 50304,
+          "logits_f32le_sha256": "537d8642510e5fc4aa7af79e912e03db109009509b927f270a9da7870ecb1299"
+        },
+        {
+          "step": 2,
+          "token": 187,
+          "wall_ms": 2254.335722,
+          "values": 50304,
+          "logits_f32le_sha256": "537159677149c94df1a651ba17a6b610cdc146765acabf565da708897c5e1de3"
+        },
+        {
+          "step": 3,
+          "token": 187,
+          "wall_ms": 1496.7591579999998,
+          "values": 50304,
+          "logits_f32le_sha256": "d5fe2bb41995598287acbbeb81f3a20969d957f45adffa65f18ca896787a17a9"
+        }
+      ],
+      "raw_output_sha256": "dc5bdfc0a786f6b333e314fb566ff7c36bc3d64c054beecade41aea81e5fd90c",
+      "source_buffer_capacity": 0,
+      "cache_entry_limit": 1024,
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": null
+    },
+    {
+      "name": "b420-profile-fresh.json",
+      "prompt": "The capital of France is",
+      "backend": "auto",
+      "source_buffer_reuse": false,
+      "cache_mib": 420,
+      "profile": true,
+      "process_seconds": 25.110447878999935,
+      "wall_ms": 21806.905969,
+      "initialization_ms": 2584.672415,
+      "selected_expert_backend": "OriginalBf16(Auto)",
+      "cache": {
+        "evictions": 778,
+        "hits": 211,
+        "misses": 813,
+        "peak_resident_bytes": 440401920,
+        "resident_bytes": 440401920
+      },
+      "peak_rss_kib": 2336084,
+      "steps": [
+        {
+          "step": 0,
+          "token": 7785,
+          "wall_ms": 11623.187973,
+          "values": 50304,
+          "logits_f32le_sha256": "07460edd19b86aa8faacc2e9f4200db0af07a8caf0268f064d6c62d7a509539b"
+        },
+        {
+          "step": 1,
+          "token": 15,
+          "wall_ms": 3421.2669,
+          "values": 50304,
+          "logits_f32le_sha256": "537d8642510e5fc4aa7af79e912e03db109009509b927f270a9da7870ecb1299"
+        },
+        {
+          "step": 2,
+          "token": 187,
+          "wall_ms": 3379.067614,
+          "values": 50304,
+          "logits_f32le_sha256": "537159677149c94df1a651ba17a6b610cdc146765acabf565da708897c5e1de3"
+        },
+        {
+          "step": 3,
+          "token": 187,
+          "wall_ms": 3375.704126,
+          "values": 50304,
+          "logits_f32le_sha256": "d5fe2bb41995598287acbbeb81f3a20969d957f45adffa65f18ca896787a17a9"
+        }
+      ],
+      "raw_output_sha256": "dfcab6c2f77b8dd8f240fd2471831b4447516ecbbb3d69817e6916dc5f9e8b4f",
+      "source_buffer_capacity": 0,
+      "cache_entry_limit": 1024,
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": {
+        "cache_access_inclusive": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 19840299918
+        },
+        "decode": {
+          "calls": 813,
+          "failures": 0,
+          "wall_ns": 6215300780
+        },
+        "expert_compute": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 1316768273
+        },
+        "schema": "mesh-expert-profile-v1",
+        "scope": "catalog-experts-only",
+        "sha256": {
+          "calls": 813,
+          "failures": 0,
+          "wall_ns": 7724026350
+        },
+        "source_read": {
+          "calls": 813,
+          "failures": 0,
+          "wall_ns": 5364664880
+        },
+        "structure_validation": {
+          "calls": 813,
+          "failures": 0,
+          "wall_ns": 19706477
+        }
+      }
+    },
+    {
+      "name": "b420-profile-reuse.json",
+      "prompt": "The capital of France is",
+      "backend": "auto",
+      "source_buffer_reuse": true,
+      "cache_mib": 420,
+      "profile": true,
+      "process_seconds": 21.76599270700001,
+      "wall_ms": 18502.768205,
+      "initialization_ms": 2564.774332,
+      "selected_expert_backend": "OriginalBf16(Auto)",
+      "cache": {
+        "evictions": 778,
+        "hits": 211,
+        "misses": 813,
+        "peak_resident_bytes": 440401920,
+        "resident_bytes": 440401920
+      },
+      "peak_rss_kib": 2337876,
+      "steps": [
+        {
+          "step": 0,
+          "token": 7785,
+          "wall_ms": 9828.538816,
+          "values": 50304,
+          "logits_f32le_sha256": "07460edd19b86aa8faacc2e9f4200db0af07a8caf0268f064d6c62d7a509539b"
+        },
+        {
+          "step": 1,
+          "token": 15,
+          "wall_ms": 2882.8028999999997,
+          "values": 50304,
+          "logits_f32le_sha256": "537d8642510e5fc4aa7af79e912e03db109009509b927f270a9da7870ecb1299"
+        },
+        {
+          "step": 2,
+          "token": 187,
+          "wall_ms": 2888.8251999999998,
+          "values": 50304,
+          "logits_f32le_sha256": "537159677149c94df1a651ba17a6b610cdc146765acabf565da708897c5e1de3"
+        },
+        {
+          "step": 3,
+          "token": 187,
+          "wall_ms": 2894.802037,
+          "values": 50304,
+          "logits_f32le_sha256": "d5fe2bb41995598287acbbeb81f3a20969d957f45adffa65f18ca896787a17a9"
+        }
+      ],
+      "raw_output_sha256": "7389cc76ff6d69050239d45723948350ec8ed4b26fbe58b8263e66d0877252e6",
+      "source_buffer_capacity": 12583280,
+      "cache_entry_limit": 1024,
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": {
+        "cache_access_inclusive": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 16598004777
+        },
+        "decode": {
+          "calls": 813,
+          "failures": 0,
+          "wall_ns": 6205263635
+        },
+        "expert_compute": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 1267520829
+        },
+        "schema": "mesh-expert-profile-v1",
+        "scope": "catalog-experts-only",
+        "sha256": {
+          "calls": 813,
+          "failures": 0,
+          "wall_ns": 7689854407
+        },
+        "source_read": {
+          "calls": 813,
+          "failures": 0,
+          "wall_ns": 2434571463
+        },
+        "structure_validation": {
+          "calls": 813,
+          "failures": 0,
+          "wall_ns": 19491239
+        }
+      }
+    },
+    {
+      "name": "b4096-profile-fresh.json",
+      "prompt": "The capital of France is",
+      "backend": "auto",
+      "source_buffer_reuse": false,
+      "cache_mib": 4096,
+      "profile": true,
+      "process_seconds": 20.29892870499998,
+      "wall_ms": 16904.620286,
+      "initialization_ms": 2536.9648260000004,
+      "selected_expert_backend": "OriginalBf16(Auto)",
+      "cache": {
+        "evictions": 273,
+        "hits": 410,
+        "misses": 614,
+        "peak_resident_bytes": 4290772992,
+        "resident_bytes": 4290772992
+      },
+      "peak_rss_kib": 6099832,
+      "steps": [
+        {
+          "step": 0,
+          "token": 7785,
+          "wall_ms": 11513.538503,
+          "values": 50304,
+          "logits_f32le_sha256": "07460edd19b86aa8faacc2e9f4200db0af07a8caf0268f064d6c62d7a509539b"
+        },
+        {
+          "step": 1,
+          "token": 15,
+          "wall_ms": 1622.514925,
+          "values": 50304,
+          "logits_f32le_sha256": "537d8642510e5fc4aa7af79e912e03db109009509b927f270a9da7870ecb1299"
+        },
+        {
+          "step": 2,
+          "token": 187,
+          "wall_ms": 2263.5090959999998,
+          "values": 50304,
+          "logits_f32le_sha256": "537159677149c94df1a651ba17a6b610cdc146765acabf565da708897c5e1de3"
+        },
+        {
+          "step": 3,
+          "token": 187,
+          "wall_ms": 1497.1268049999999,
+          "values": 50304,
+          "logits_f32le_sha256": "d5fe2bb41995598287acbbeb81f3a20969d957f45adffa65f18ca896787a17a9"
+        }
+      ],
+      "raw_output_sha256": "f839917637febf0bd74c50a86bbd3113eca47dbf5a7f69ccca33d29d0e514c1f",
+      "source_buffer_capacity": 0,
+      "cache_entry_limit": 1024,
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": {
+        "cache_access_inclusive": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 14947998449
+        },
+        "decode": {
+          "calls": 614,
+          "failures": 0,
+          "wall_ns": 4678007225
+        },
+        "expert_compute": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 1313988026
+        },
+        "schema": "mesh-expert-profile-v1",
+        "scope": "catalog-experts-only",
+        "sha256": {
+          "calls": 614,
+          "failures": 0,
+          "wall_ns": 5838850843
+        },
+        "source_read": {
+          "calls": 614,
+          "failures": 0,
+          "wall_ns": 4070529054
+        },
+        "structure_validation": {
+          "calls": 614,
+          "failures": 0,
+          "wall_ns": 14864019
+        }
+      }
+    },
+    {
+      "name": "b4096-profile-reuse.json",
+      "prompt": "The capital of France is",
+      "backend": "auto",
+      "source_buffer_reuse": true,
+      "cache_mib": 4096,
+      "profile": true,
+      "process_seconds": 17.82863016300007,
+      "wall_ms": 14450.71334,
+      "initialization_ms": 2559.215621,
+      "selected_expert_backend": "OriginalBf16(Auto)",
+      "cache": {
+        "evictions": 273,
+        "hits": 410,
+        "misses": 614,
+        "peak_resident_bytes": 4290772992,
+        "resident_bytes": 4290772992
+      },
+      "peak_rss_kib": 6101628,
+      "steps": [
+        {
+          "step": 0,
+          "token": 7785,
+          "wall_ms": 9816.215396,
+          "values": 50304,
+          "logits_f32le_sha256": "07460edd19b86aa8faacc2e9f4200db0af07a8caf0268f064d6c62d7a509539b"
+        },
+        {
+          "step": 1,
+          "token": 15,
+          "wall_ms": 1403.607072,
+          "values": 50304,
+          "logits_f32le_sha256": "537d8642510e5fc4aa7af79e912e03db109009509b927f270a9da7870ecb1299"
+        },
+        {
+          "step": 2,
+          "token": 187,
+          "wall_ms": 1937.2057750000001,
+          "values": 50304,
+          "logits_f32le_sha256": "537159677149c94df1a651ba17a6b610cdc146765acabf565da708897c5e1de3"
+        },
+        {
+          "step": 3,
+          "token": 187,
+          "wall_ms": 1285.9572349999999,
+          "values": 50304,
+          "logits_f32le_sha256": "d5fe2bb41995598287acbbeb81f3a20969d957f45adffa65f18ca896787a17a9"
+        }
+      ],
+      "raw_output_sha256": "c8628664fbfe600b914891d280f82402808882d2fbd56317365a38caf3740cb7",
+      "source_buffer_capacity": 12583280,
+      "cache_entry_limit": 1024,
+      "prompt_tokens": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "catalog_model_id": "572d99b907c43dca7a1e81a1dfb2a4b1f80a43c7a6a179beb79123d8504f659a",
+      "dense_backend": "Faer",
+      "expert_profile": {
+        "cache_access_inclusive": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 12500354420
+        },
+        "decode": {
+          "calls": 614,
+          "failures": 0,
+          "wall_ns": 4726882299
+        },
+        "expert_compute": {
+          "calls": 1024,
+          "failures": 0,
+          "wall_ns": 1309415085
+        },
+        "schema": "mesh-expert-profile-v1",
+        "scope": "catalog-experts-only",
+        "sha256": {
+          "calls": 614,
+          "failures": 0,
+          "wall_ns": 5825279852
+        },
+        "source_read": {
+          "calls": 614,
+          "failures": 0,
+          "wall_ns": 1840082004
+        },
+        "structure_validation": {
+          "calls": 614,
+          "failures": 0,
+          "wall_ns": 14197836
+        }
+      }
+    }
+  ],
+  "analysis": {
+    "schema": "mesh-source-buffer-analysis-v1",
+    "passed": true,
+    "bit_exact_native_pairs": 8,
+    "rows": [
+      {
+        "cache_mib": 420,
+        "reuse": false,
+        "wall_ms": [
+          22353.90456,
+          22433.756554,
+          22052.665367999998
+        ],
+        "median_wall_ms": 22353.90456,
+        "first_prediction_ms": [
+          11907.694255999999,
+          11949.171413,
+          11681.905092
+        ],
+        "later_three_prediction_ms": [
+          10438.363491,
+          10476.755806,
+          10362.635867
+        ],
+        "peak_rss_kib": [
+          2336084,
+          2336088,
+          2336088
+        ],
+        "cache": [
+          {
+            "evictions": 778,
+            "hits": 211,
+            "misses": 813,
+            "peak_resident_bytes": 440401920,
+            "resident_bytes": 440401920
+          },
+          {
+            "evictions": 778,
+            "hits": 211,
+            "misses": 813,
+            "peak_resident_bytes": 440401920,
+            "resident_bytes": 440401920
+          },
+          {
+            "evictions": 778,
+            "hits": 211,
+            "misses": 813,
+            "peak_resident_bytes": 440401920,
+            "resident_bytes": 440401920
+          }
+        ],
+        "source_capacity": [
+          0,
+          0,
+          0
+        ],
+        "profile": {
+          "cache_access_inclusive": {
+            "calls": 1024,
+            "failures": 0,
+            "wall_ns": 19840299918
+          },
+          "decode": {
+            "calls": 813,
+            "failures": 0,
+            "wall_ns": 6215300780
+          },
+          "expert_compute": {
+            "calls": 1024,
+            "failures": 0,
+            "wall_ns": 1316768273
+          },
+          "schema": "mesh-expert-profile-v1",
+          "scope": "catalog-experts-only",
+          "sha256": {
+            "calls": 813,
+            "failures": 0,
+            "wall_ns": 7724026350
+          },
+          "source_read": {
+            "calls": 813,
+            "failures": 0,
+            "wall_ns": 5364664880
+          },
+          "structure_validation": {
+            "calls": 813,
+            "failures": 0,
+            "wall_ns": 19706477
+          }
+        }
+      },
+      {
+        "cache_mib": 420,
+        "reuse": true,
+        "wall_ms": [
+          19029.797876,
+          19445.888231,
+          18632.809661
+        ],
+        "median_wall_ms": 19029.797876,
+        "first_prediction_ms": [
+          10118.054634,
+          10410.041838,
+          9885.643493
+        ],
+        "later_three_prediction_ms": [
+          8904.064939,
+          9027.871684000002,
+          8739.478071
+        ],
+        "peak_rss_kib": [
+          2337880,
+          2337884,
+          2337884
+        ],
+        "cache": [
+          {
+            "evictions": 778,
+            "hits": 211,
+            "misses": 813,
+            "peak_resident_bytes": 440401920,
+            "resident_bytes": 440401920
+          },
+          {
+            "evictions": 778,
+            "hits": 211,
+            "misses": 813,
+            "peak_resident_bytes": 440401920,
+            "resident_bytes": 440401920
+          },
+          {
+            "evictions": 778,
+            "hits": 211,
+            "misses": 813,
+            "peak_resident_bytes": 440401920,
+            "resident_bytes": 440401920
+          }
+        ],
+        "source_capacity": [
+          12583280,
+          12583280,
+          12583280
+        ],
+        "profile": {
+          "cache_access_inclusive": {
+            "calls": 1024,
+            "failures": 0,
+            "wall_ns": 16598004777
+          },
+          "decode": {
+            "calls": 813,
+            "failures": 0,
+            "wall_ns": 6205263635
+          },
+          "expert_compute": {
+            "calls": 1024,
+            "failures": 0,
+            "wall_ns": 1267520829
+          },
+          "schema": "mesh-expert-profile-v1",
+          "scope": "catalog-experts-only",
+          "sha256": {
+            "calls": 813,
+            "failures": 0,
+            "wall_ns": 7689854407
+          },
+          "source_read": {
+            "calls": 813,
+            "failures": 0,
+            "wall_ns": 2434571463
+          },
+          "structure_validation": {
+            "calls": 813,
+            "failures": 0,
+            "wall_ns": 19491239
+          }
+        }
+      },
+      {
+        "cache_mib": 4096,
+        "reuse": false,
+        "wall_ms": [
+          17680.898912,
+          17747.377404000003,
+          17199.530472
+        ],
+        "median_wall_ms": 17680.898912,
+        "first_prediction_ms": [
+          12112.109262,
+          12152.987797,
+          11794.379040999998
+        ],
+        "later_three_prediction_ms": [
+          5561.043438999999,
+          5586.524706,
+          5397.471216999999
+        ],
+        "peak_rss_kib": [
+          6099840,
+          6099836,
+          6099840
+        ],
+        "cache": [
+          {
+            "evictions": 273,
+            "hits": 410,
+            "misses": 614,
+            "peak_resident_bytes": 4290772992,
+            "resident_bytes": 4290772992
+          },
+          {
+            "evictions": 273,
+            "hits": 410,
+            "misses": 614,
+            "peak_resident_bytes": 4290772992,
+            "resident_bytes": 4290772992
+          },
+          {
+            "evictions": 273,
+            "hits": 410,
+            "misses": 614,
+            "peak_resident_bytes": 4290772992,
+            "resident_bytes": 4290772992
+          }
+        ],
+        "source_capacity": [
+          0,
+          0,
+          0
+        ],
+        "profile": {
+          "cache_access_inclusive": {
+            "calls": 1024,
+            "failures": 0,
+            "wall_ns": 14947998449
+          },
+          "decode": {
+            "calls": 614,
+            "failures": 0,
+            "wall_ns": 4678007225
+          },
+          "expert_compute": {
+            "calls": 1024,
+            "failures": 0,
+            "wall_ns": 1313988026
+          },
+          "schema": "mesh-expert-profile-v1",
+          "scope": "catalog-experts-only",
+          "sha256": {
+            "calls": 614,
+            "failures": 0,
+            "wall_ns": 5838850843
+          },
+          "source_read": {
+            "calls": 614,
+            "failures": 0,
+            "wall_ns": 4070529054
+          },
+          "structure_validation": {
+            "calls": 614,
+            "failures": 0,
+            "wall_ns": 14864019
+          }
+        }
+      },
+      {
+        "cache_mib": 4096,
+        "reuse": true,
+        "wall_ms": [
+          14877.133632,
+          15147.437988,
+          14608.202674
+        ],
+        "median_wall_ms": 14877.133632,
+        "first_prediction_ms": [
+          10074.387724999999,
+          10245.710046,
+          9879.765424000001
+        ],
+        "later_three_prediction_ms": [
+          4794.80718,
+          4893.805753000001,
+          4720.710947
+        ],
+        "peak_rss_kib": [
+          6101636,
+          6101632,
+          6101636
+        ],
+        "cache": [
+          {
+            "evictions": 273,
+            "hits": 410,
+            "misses": 614,
+            "peak_resident_bytes": 4290772992,
+            "resident_bytes": 4290772992
+          },
+          {
+            "evictions": 273,
+            "hits": 410,
+            "misses": 614,
+            "peak_resident_bytes": 4290772992,
+            "resident_bytes": 4290772992
+          },
+          {
+            "evictions": 273,
+            "hits": 410,
+            "misses": 614,
+            "peak_resident_bytes": 4290772992,
+            "resident_bytes": 4290772992
+          }
+        ],
+        "source_capacity": [
+          12583280,
+          12583280,
+          12583280
+        ],
+        "profile": {
+          "cache_access_inclusive": {
+            "calls": 1024,
+            "failures": 0,
+            "wall_ns": 12500354420
+          },
+          "decode": {
+            "calls": 614,
+            "failures": 0,
+            "wall_ns": 4726882299
+          },
+          "expert_compute": {
+            "calls": 1024,
+            "failures": 0,
+            "wall_ns": 1309415085
+          },
+          "schema": "mesh-expert-profile-v1",
+          "scope": "catalog-experts-only",
+          "sha256": {
+            "calls": 614,
+            "failures": 0,
+            "wall_ns": 5825279852
+          },
+          "source_read": {
+            "calls": 614,
+            "failures": 0,
+            "wall_ns": 1840082004
+          },
+          "structure_validation": {
+            "calls": 614,
+            "failures": 0,
+            "wall_ns": 14197836
+          }
+        }
+      }
+    ],
+    "native_comparisons": [
+      {
+        "passed": true,
+        "cache_budget_bytes": 440401920,
+        "fresh_over_reuse": 1.1746790326234782,
+        "exact_native_logits": true
+      },
+      {
+        "passed": true,
+        "cache_budget_bytes": 4294967296,
+        "fresh_over_reuse": 1.1884613897645737,
+        "exact_native_logits": true
+      },
+      {
+        "passed": true,
+        "cache_budget_bytes": 4294967296,
+        "fresh_over_reuse": 1.1716421891318987,
+        "exact_native_logits": true
+      },
+      {
+        "passed": true,
+        "cache_budget_bytes": 440401920,
+        "fresh_over_reuse": 1.1536503906382038,
+        "exact_native_logits": true
+      },
+      {
+        "passed": true,
+        "cache_budget_bytes": 440401920,
+        "fresh_over_reuse": 1.1835394537495887,
+        "exact_native_logits": true
+      },
+      {
+        "passed": true,
+        "cache_budget_bytes": 4294967296,
+        "fresh_over_reuse": 1.1773885436715703,
+        "exact_native_logits": true
+      },
+      {
+        "passed": true,
+        "cache_budget_bytes": 440401920,
+        "fresh_over_reuse": 1.1785753205894414,
+        "exact_native_logits": true
+      },
+      {
+        "passed": true,
+        "cache_budget_bytes": 4294967296,
+        "fresh_over_reuse": 1.1698121669334838,
+        "exact_native_logits": true
+      }
+    ],
+    "independent": {
+      "generations": 16,
+      "predictions": 64,
+      "logits": 3219456,
+      "max_abs": 9.298324584960938e-06,
+      "unique_gold_runs": 1
+    },
+    "limits": [
+      "one prompt/four tokens; three repetitions per primary cell",
+      "native one logical CPU; independent gold uses four threads and different prefix batching",
+      "first prediction includes prefill; initialization excluded",
+      "OS cache uncontrolled; fresh expert application cache each process",
+      "source and SHA clocks nested inside cache access; no sum with containing wall"
+    ]
+  },
+  "conversion": {
+    "schema": "mesh-cloud-conversion-v1",
+    "experts": 1024,
+    "wall_seconds": 97.91728891700001,
+    "output_bytes": 13845285185
+  },
+  "timings": {
+    "receive_and_reference_install_seconds": 89.12392952099998,
+    "job_seconds": 555.867780545
+  },
+  "phases": [
+    {
+      "phase": "temporary-role",
+      "at_utc": "2026-10-30T10:56:21.162879+00:00"
+    },
+    {
+      "phase": "preflight",
+      "at_utc": "2026-10-30T10:56:21.702735+00:00"
+    },
+    {
+      "phase": "launching",
+      "at_utc": "2026-10-30T10:56:34.595502+00:00"
+    },
+    {
+      "phase": "remote-command-readiness",
+      "at_utc": "2026-10-30T10:59:53.232139+00:00"
+    },
+    {
+      "phase": "stage-auditor",
+      "at_utc": "2026-10-30T11:01:58.583889+00:00"
+    },
+    {
+      "phase": "cloud-source-download",
+      "at_utc": "2026-10-30T11:02:11.515842+00:00"
+    },
+    {
+      "phase": "full-model-source-buffer-sweep",
+      "at_utc": "2026-10-30T11:04:05.249121+00:00"
+    },
+    {
+      "phase": "generation-results-collected",
+      "at_utc": "2026-10-30T11:13:55.350539+00:00"
+    },
+    {
+      "phase": "deleting-owned-stack",
+      "at_utc": "2026-10-30T11:13:56.560542+00:00"
+    },
+    {
+      "phase": "finished",
+      "at_utc": "2026-10-30T11:17:28.567622+00:00"
+    }
+  ],
+  "budget": {
+    "cumulative_stressed_eur": "16.35",
+    "global_limit_eur": 50,
+    "credits_deducted": 0,
+    "is_invoice": false,
+    "quote": {
+      "usd_per_instance_hour": "0.2520000000",
+      "source": "cloud pricing API"
+    },
+    "fx": {
+      "date": "2026-10-29",
+      "usd_per_eur": "1.1130"
+    }
+  },
+  "billing": {
+    "read_at_utc": "2026-10-30T11:18:18.201046+00:00",
+    "posted_totals_usd": {
+      "Credit": "-4.1291457424",
+      "Usage": "4.1291457418"
+    },
+    "final": false,
+    "new_campaign_posting_complete": false
+  },
+  "cleanup": {
+    "verified": true,
+    "instances": 0,
+    "volumes": 0,
+    "temporary_role_deleted": true,
+    "verified_at_utc": "2026-10-30T11:17:28.567622+00:00"
+  }
+}

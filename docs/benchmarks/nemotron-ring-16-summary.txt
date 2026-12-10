@@ -1,0 +1,86 @@
+nodes with a result: 16 of 16
+share read s (min/max over nodes): 208 / 211; integer stack s: 7 / 8; waited for the ring s: 0 / 3; resident MiB after the read: 4466 / 4466
+
+scenario               agree  prompt prefill ms   pass ms    tok/s tok/pass   accept | compute   exchg | moe c/x  mamba c/x  attn c/x  head argmax | retrans
+chat-bf16-f32            yes      20       516      37.7     26.5     1.00     0.00 |    17.6    18.7 | 10.9/8.5   5.5/8.1   1.2/2.1   1.24   0.21 | 27676
+chat-bf16-f16            yes      20      4953      28.3     35.3     1.00     0.00 |    17.7     9.1 | 11.1/4.3   5.3/3.9   1.3/1.0   1.24   0.22 | 60713
+code-bf16-f32            yes     300      6101      34.5     29.0     1.00     0.00 |    18.1    14.9 | 11.3/7.0   5.3/6.2   1.5/1.6   1.23   0.27 | 139295
+code-bf16-f16            yes     300      5233      28.3     35.2     1.00     0.00 |    18.0     9.0 | 11.2/4.2   5.2/3.8   1.5/1.0   1.23   0.20 | 198759
+prose-bf16-f32           yes     900     18372      38.2     26.2     1.00     0.00 |    18.5    18.2 | 11.1/8.4   5.5/7.7   2.0/2.1   1.23   0.22 | 250694
+prose-bf16-f16           yes     900     15362      28.2     35.3     1.00     0.00 |    18.2     8.6 | 11.2/3.9   5.1/3.7   2.0/1.0   1.23   0.22 | 339328
+chat-base-f16            yes      20       188      18.4     54.1     1.00     0.00 |     8.3     8.7 |  4.8/3.9   2.7/3.8   0.7/1.0   1.24   0.30 | 356847
+code-base-f16            yes     300      2646      18.5     54.1     1.00     0.00 |     8.6     8.3 |  4.8/3.7   2.7/3.7   1.0/0.9   1.24   0.32 | 394772
+prose-base-f16           yes     900      7827      19.0     52.6     1.00     0.00 |     9.0     8.5 |  4.8/3.7   2.7/3.7   1.5/1.0   1.24   0.25 | 457205
+chat-base-f16-d4         yes      20       188      18.6     52.7     1.02     0.50 |     8.9     8.8 |  5.1/3.9   3.0/3.9   0.8/1.0   1.23   0.23 | 476219
+chat-base-f16-d8         yes      20       188      18.6     52.8     1.02     0.50 |     8.9     8.8 |  5.0/3.9   3.0/3.9   0.8/1.0   1.25   0.22 | 496797
+code-base-f16-d4         yes     300      2659      19.2     46.1     1.26     0.65 |    13.4    11.3 |  6.8/4.9   5.3/5.1   1.3/1.3   1.33   0.31 | 546507
+code-base-f16-d8         yes     300      2659      19.0     45.8     1.26     0.69 |    13.6    11.2 |  7.0/4.9   5.3/5.0   1.3/1.2   1.34   0.33 | 595951
+prose-base-f16-d4        yes     900      7753      41.9     40.2     1.47     0.62 |    18.4    14.6 |  8.5/6.4   7.5/6.6   2.3/1.6   1.42   0.37 | 669720
+prose-base-f16-d8        yes     900      7831      42.4     41.7     1.52     0.59 |    18.1    14.7 |  8.4/6.4   7.4/6.7   2.3/1.7   1.41   0.33 | 751226
+chat-base-f16-again      yes      20       188      18.4     54.3     1.00     0.00 |     8.5     8.4 |  4.9/3.7   2.8/3.7   0.8/1.0   1.23   0.24 | 768356
+
+compute spread across nodes (ms a pass, min / mean / max): the slowest node sets every layer's time
+  chat-bf16-f32          17.0 / 17.6 / 18.9
+  chat-bf16-f16          16.9 / 17.7 / 20.1
+  code-bf16-f32          17.3 / 18.1 / 19.7
+  code-bf16-f16          17.1 / 18.0 / 20.0
+  prose-bf16-f32         17.8 / 18.5 / 19.7
+  prose-bf16-f16         17.5 / 18.2 / 19.6
+  chat-base-f16          8.0 / 8.3 / 8.4
+  code-base-f16          8.4 / 8.6 / 8.7
+  prose-base-f16         8.8 / 9.0 / 9.4
+  chat-base-f16-d4       8.7 / 8.9 / 9.1
+  chat-base-f16-d8       8.7 / 8.9 / 9.0
+  code-base-f16-d4       13.1 / 13.4 / 13.7
+  code-base-f16-d8       13.3 / 13.6 / 13.8
+  prose-base-f16-d4      18.1 / 18.4 / 18.6
+  prose-base-f16-d8      17.7 / 18.1 / 19.2
+  chat-base-f16-again    8.4 / 8.5 / 8.6
+
+guesses must not change a token: every scenario with guesses against the same prompt without them (both on the integer stack):
+  chat-base-f16-d4       vs chat-base-f16    the same tokens
+  chat-base-f16-d8       vs chat-base-f16    the same tokens
+  code-base-f16-d4       vs code-base-f16    the same tokens
+  code-base-f16-d8       vs code-base-f16    the same tokens
+  prose-base-f16-d4      vs prose-base-f16   the same tokens
+  prose-base-f16-d8      vs prose-base-f16   the same tokens
+
+agreement of the continuations (tokens the same, of the tokens, and the first token that differs):
+  chat-bf16-f16          vs bf16-f32         64 / 64, first difference at token none
+  chat-base-f16          vs bf16-f32         5 / 64, first difference at token 4
+  code-bf16-f16          vs bf16-f32         64 / 64, first difference at token none
+  code-base-f16          vs bf16-f32         6 / 64, first difference at token 6
+  prose-bf16-f16         vs bf16-f32         40 / 48, first difference at token 40
+  prose-base-f16         vs bf16-f32         7 / 48, first difference at token 2
+
+[chat-bf16-f32]  Keep it concise.   Make sure not to add extra info. Just the two parts.   Check for clarity: "The sky appears blue because shorter blue light waves scatter more easily in the atmosphere. At sunset, the light travels through more atmosphere, scattering away the blue and leaving warmer colors like red and orange
+
+[chat-bf16-f16]  Keep it concise.   Make sure not to add extra info. Just the two parts.   Check for clarity: "The sky appears blue because shorter blue light waves scatter more easily in the atmosphere. At sunset, the light travels through more atmosphere, scattering away the blue and leaving warmer colors like red and orange
+
+[code-bf16-f32]  that would be required for a star hub to be exact. //! The butterfly is exact because the addition is associative and commutative and the same on every PC. //! The butterfly is exact because the addition is associative and commutative and the same on every PC. //! The butterfly is exact because the addition is associative and commut
+
+[code-bf16-f16]  that would be required for a star hub to be exact. //! The butterfly is exact because the addition is associative and commutative and the same on every PC. //! The butterfly is exact because the addition is associative and commutative and the same on every PC. //! The butterfly is exact because the addition is associative and commut
+
+[prose-bf16-f32] ` heads; the ring's `norm` is over the whole width. The ring's `norm` is used for the Mamba-2's `C` rows, and the group's norm for the MoE's `E`
+
+[prose-bf16-f16] ` heads; the ring's `norm` is over the whole width. The ring's `norm` is used for the Mamba-2's `C` rows, and the group's norm is used for the MoE's `
+
+[chat-base-f16]  Keep it concise. No extra fluff.   Double-checking: Rayleigh scattering causes blue light to scatter more, so we see blue. At sunset, longer path means blue scatters away, leaving reds and oranges. Yep, that's solid.   Make sure the response is exactly
+
+[code-base-f16]  that would be required for a hub. //! The butterfly is a perfect shuffle of the indices, so the same vector is added to every PC in the same order; the hub would need to add them in a different order for each PC. //! The butterfly is a perfect shuffle of the indices, so the same vector is
+
+[prose-base-f16] ` heads, not over the whole width. The ring's `norm` is therefore the same as the model's `norm`. The ring's `norm` is the same as the model's `norm`. The ring's `norm`
+
+[chat-base-f16-d4]  Keep it concise. No extra fluff.   Double-checking: Rayleigh scattering causes blue light to scatter more, so we see blue. At sunset, longer path means blue scatters away, leaving reds and oranges. Yep, that's solid.   Make sure the response is exactly
+
+[chat-base-f16-d8]  Keep it concise. No extra fluff.   Double-checking: Rayleigh scattering causes blue light to scatter more, so we see blue. At sunset, longer path means blue scatters away, leaving reds and oranges. Yep, that's solid.   Make sure the response is exactly
+
+[code-base-f16-d4]  that would be required for a hub. //! The butterfly is a perfect shuffle of the indices, so the same vector is added to every PC in the same order; the hub would need to add them in a different order for each PC. //! The butterfly is a perfect shuffle of the indices, so the same vector is
+
+[code-base-f16-d8]  that would be required for a hub. //! The butterfly is a perfect shuffle of the indices, so the same vector is added to every PC in the same order; the hub would need to add them in a different order for each PC. //! The butterfly is a perfect shuffle of the indices, so the same vector is
+
+[prose-base-f16-d4] ` heads, not over the whole width. The ring's `norm` is therefore the same as the model's `norm`. The ring's `norm` is the same as the model's `norm`. The ring's `norm`
+
+[prose-base-f16-d8] ` heads, not over the whole width. The ring's `norm` is therefore the same as the model's `norm`. The ring's `norm` is the same as the model's `norm`. The ring's `norm`
+
+[chat-base-f16-again]  Keep it concise. No extra fluff.   Double-checking: Rayleigh scattering causes blue light to scatter more, so we see blue. At sunset, longer path means blue scatters away, leaving reds and oranges. Yep, that's solid.   Make sure the response is exactly

@@ -1,0 +1,36 @@
+The Mamba-2 gated norm in a ring of 16 owners (ADR 0102, finding 1, PERF-209), 2026-11-21.
+
+THE PROBLEM. The real model norms the gated output of a Mamba-2 layer over a GROUP of 8 heads (512 values); with 16 owners two owners share a group (4 heads, 256 values each), and the norm needs both halves' sum of squares. The
+synthetic owner of the ring (hybrid_owner.rs) norms each owner's own 256 values: that is NOT the model (on the tiny test model the top token agreed in 20 percent of the positions: nemotron-tiny-mirror.py).
+
+THE OPTIONS, with what each costs (the model has 23 Mamba-2 layers):
+  1. one more message between the two owners of a group (8 floats a row) before the layer's output projection: one more sequential step in each of the 23 layers: 23 x 46 / 66 us (the budget model's step of 2 nodes, optimistic /
+     pessimistic, loopback) = 1.1 / 1.5 ms a pass, MORE on a real network (each step pays its latency); not built.
+  2. DUPLICATE WORK: each owner computes all 8 heads of the group (the recurrence, the norm over the whole group) and projects only its own 4 (Mamba2Shard::with_owned_heads): MEASURED below, no message, but more compute.
+  3. whole groups on half of the owners: 8 owners busy, 8 idle in the Mamba-2 layers: more than 2, not built.
+  4. each owner norms its own half: WRONG (the model changes).
+  5. THE GROUP'S NORM AFTER THE FIRST BUTTERFLY STEP (chosen): the two owners of a group are the partners of the first step of the butterfly all-reduce (indices 2g and 2g + 1). Each owner sends its output (already normed by its own
+     scale rho) with rho of each row (2 bytes a row); the pair rebuilds the group's output R * (v_a / rho_a + v_b / rho_b) with R = 1 / sqrt((1 / rho_a^2 + 1 / rho_b^2) / 2), valid because the output projection is linear and the norm
+     a scalar of the group; the other steps are the standard ones. No message, no duplicated work: the cost is 2,688 multiply-adds a row in a Mamba-2 layer (not timed). `Mamba2Shard::step_scaled` and
+     `allreduce::butterfly_sum_wire_group_norm`.
+
+MEASURED, option 2 against the cheap wrong option and the whole group (crates/mesh-engine/examples/mamba-group-bench.rs, the real widths: hidden 2688, head dim 64, state 128, kernel 4; one layer's step, 2 threads, 9 interleaved
+batches of 12 steps, median, the laptop at about 12 percent CPU before the run; cold = a sweep of 64 MB before each step, as a layer's weights are when the pass comes back to them):
+  weights   share   rows   warm ms   cold ms   MB read
+  int 6bit  half      1    0.061     0.209     2.9     (4 heads, the norm over its own 256 values: the old synthetic owner, wrong)
+  int 6bit  dup       1    0.104     0.279     4.4     (8 heads computed, 4 projected: option 2)
+  int 6bit  full      1    0.108     0.300     5.1     (8 heads computed and projected)
+  int 6bit  half      6    0.215     0.359     2.9
+  int 6bit  dup       6    0.303     0.473     4.4
+  int 6bit  full      6    0.296     0.505     5.1
+  BF16      half      1    0.121     0.285     5.5
+  BF16      dup       1    0.182     0.402     8.3
+  BF16      full      1    0.213     0.442     9.7
+  BF16      half      6    0.600     0.746     5.5
+  BF16      dup       6    0.965     1.055     8.3
+  BF16      full      6    1.166     1.173     9.7
+  Option 2 against the half share, integer base, per pass (x 23 layers): +1.0 ms warm / +1.6 ms cold at one row, +2.0 / +2.6 ms at 6 rows (DERIVED from the one-layer step).
+
+CHECKED, option 5 (test a_group_split_between_two_owners_gets_its_norm_right_after_the_first_exchange_step, 3 rows, group of 4 heads in two halves, rings of 2, 4 and 8 nodes, every node with the same bits): the sum over the ring
+against the sum of the whole groups' outputs, largest difference (scale of the output 3.7 to 8.3): FP32 wire 1.0e-6 to 1.2e-6, FP16 wire 1.7e-3 to 4.1e-3 (the FP16 wire's own rounding); the plain butterfly of the same halves, each normed
+alone: 1.9 to 2.4 off. NOT measured: the ring with it (the synthetic owner still norms its own half; the real owner is built in phase 3), a real network.

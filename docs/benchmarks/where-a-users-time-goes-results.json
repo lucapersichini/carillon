@@ -1,0 +1,188 @@
+{
+ "schema": "mesh-users-time-split-v1",
+ "date": "2026-11-03",
+ "adr": "0096",
+ "analysis_of": "PERF-137",
+ "cost_usd": 0,
+ "source": "PERF-137 count blocks (the two blocks pooled)",
+ "runs_per_users": {
+  "1": 2,
+  "2": 4,
+  "4": 8,
+  "8": 16
+ },
+ "ms_per_256_tokens": {
+  "1": {
+   "tokens_per_second": 49.44,
+   "window": 5178.2,
+   "qkv": 1032.6,
+   "dispatch": 2368.6,
+   "head": 233.1,
+   "prompt": 81.0,
+   "rest": 1462.8,
+   "session_peer_average_cpus": 1.07
+  },
+  "2": {
+   "tokens_per_second": 40.06,
+   "window": 6391.6,
+   "qkv": 1318.9,
+   "dispatch": 3070.7,
+   "head": 300.5,
+   "prompt": 105.4,
+   "rest": 1596.1,
+   "session_peer_average_cpus": 0.92
+  },
+  "4": {
+   "tokens_per_second": 30.64,
+   "window": 8355.3,
+   "qkv": 1875.7,
+   "dispatch": 4163.5,
+   "head": 369.6,
+   "prompt": 125.4,
+   "rest": 1821.0,
+   "session_peer_average_cpus": 0.76
+  },
+  "8": {
+   "tokens_per_second": 20.8,
+   "window": 12308.6,
+   "qkv": 3146.3,
+   "dispatch": 6328.6,
+   "head": 458.3,
+   "prompt": 175.1,
+   "rest": 2200.4,
+   "session_peer_average_cpus": 0.59
+  }
+ },
+ "ms_per_token": {
+  "1": {
+   "window": 20.23,
+   "qkv": 4.03,
+   "dispatch": 9.25,
+   "head": 0.91,
+   "prompt": 0.32,
+   "rest": 5.71
+  },
+  "2": {
+   "window": 24.97,
+   "qkv": 5.15,
+   "dispatch": 11.99,
+   "head": 1.17,
+   "prompt": 0.41,
+   "rest": 6.23
+  },
+  "4": {
+   "window": 32.64,
+   "qkv": 7.33,
+   "dispatch": 16.26,
+   "head": 1.44,
+   "prompt": 0.49,
+   "rest": 7.11
+  },
+  "8": {
+   "window": 48.08,
+   "qkv": 12.29,
+   "dispatch": 24.72,
+   "head": 1.79,
+   "prompt": 0.68,
+   "rest": 8.6
+  }
+ },
+ "added_from_one_user": {
+  "window_ms": 7130.4,
+  "qkv_share": 0.296,
+  "dispatch_share": 0.555,
+  "head_share": 0.032,
+  "prompt_share": 0.013,
+  "rest_share": 0.103
+ },
+ "expert_ask_ms_by_owner_role": {
+  "1": {
+   "hosts a user": 0.342,
+   "attention rows only": 0.372,
+   "plain": 0.373
+  },
+  "2": {
+   "hosts a user": 0.464,
+   "attention rows only": 0.427,
+   "plain": 0.418
+  },
+  "4": {
+   "hosts a user": 0.601,
+   "attention rows only": 0.528,
+   "plain": 0.48
+  },
+  "8": {
+   "hosts a user": 0.825,
+   "plain": 0.563
+  }
+ },
+ "attention_ask_ms_by_owner_role": {
+  "1": {
+   "hosts a user": 0.149,
+   "attention rows only": 0.183
+  },
+  "2": {
+   "hosts a user": 0.212,
+   "attention rows only": 0.203
+  },
+  "4": {
+   "hosts a user": 0.273,
+   "attention rows only": 0.24
+  },
+  "8": {
+   "hosts a user": 0.381
+  }
+ },
+ "expert_calls_max_over_mean": {
+  "1": 1.288,
+  "2": 1.199,
+  "4": 1.212,
+  "8": 1.189
+ },
+ "estimate_not_measured": {
+  "expert_asks_per_second_per_owner_at_8_users": 1500,
+  "attention_row_asks_per_second_per_row_owner_at_8_users": 2660,
+  "expert_service_ms": 0.28,
+  "attention_row_service_ms": 0.095,
+  "busy_plain_owner": 0.42,
+  "busy_row_owner": 0.67,
+  "note": "service times from PERF-136 on idle nodes"
+ },
+ "owner_cpu_ms_per_token": {
+  "source": "cgroup cpu usage of the owner process over a block / 3,840 tokens, the six blocks averaged (the blocks differ by at most 0.6 ms)",
+  "nodes_0_to_7": {
+   "mean": 12.0,
+   "min": 11.0,
+   "max": 13.8
+  },
+  "nodes_8_to_15": {
+   "mean": 8.5,
+   "min": 7.2,
+   "max": 9.4
+  },
+  "by_owner": [
+   11.2,
+   11.8,
+   11.8,
+   11.0,
+   12.2,
+   11.3,
+   13.3,
+   13.8,
+   9.4,
+   7.2,
+   8.5,
+   8.2,
+   8.3,
+   8.0,
+   9.0,
+   9.3
+  ],
+  "estimated_cores_at_8_users": {
+   "nodes_0_to_7_owner": 2.0,
+   "nodes_8_to_15_owner": 1.41,
+   "session_peer_on_nodes_0_to_7": 0.59,
+   "note": "assumes the CPU time a token takes is the same at 8 users as in the mixture of the blocks; the pure blocks of the next campaign test it"
+  }
+ }
+}

@@ -1,0 +1,2086 @@
+{
+ "summary": {
+  "tasks": 40,
+  "runs": 258,
+  "problems": [],
+  "seconds": 69.0,
+  "by_tier": {
+   "1": 10,
+   "2": 10,
+   "3": 10,
+   "4": 10
+  }
+ },
+ "runs": [
+  {
+   "task": "t01-run-length",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "ValueError: odd",
+   "exit": 0
+  },
+  {
+   "task": "t01-run-length",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: decode('a') must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t01-run-length",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t02-add-months",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: add_months('1900-01-29', 1) must be '1900-02-28', not '1900-02-29'",
+   "exit": 0
+  },
+  {
+   "task": "t02-add-months",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: add_months('0004-02-29', 1) must be '0004-03-29', not '4-03-29'",
+   "exit": 0
+  },
+  {
+   "task": "t02-add-months",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: add_months('2024-01-31', 1) must be '2024-02-29', not '2024-02-31'",
+   "exit": 0
+  },
+  {
+   "task": "t02-add-months",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: add_months('2024-1-05', 1) must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t02-add-months",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: add_months('2023-02-29', 1) must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t02-add-months",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t03-int-ranges",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: compress([1, 2]) must be '1,2', not '1-2'",
+   "exit": 0
+  },
+  {
+   "task": "t03-int-ranges",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: compress([3, 1, 2, 2]) must be '1-3', not '1,2,2,3'",
+   "exit": 0
+  },
+  {
+   "task": "t03-int-ranges",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "ValueError: invalid literal for int() with base 10: '-5--3'",
+   "exit": 0
+  },
+  {
+   "task": "t03-int-ranges",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: expand(' 1') must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t03-int-ranges",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: expand('3-1') must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t03-int-ranges",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t04-flip-one-bit",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: longest_ones_after_flip(0b1111, 4) must be 4, not 5",
+   "exit": 0
+  },
+  {
+   "task": "t04-flip-one-bit",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: longest_ones_after_flip(0b111, 4) must be 4, not 3",
+   "exit": 0
+  },
+  {
+   "task": "t04-flip-one-bit",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: longest_ones_after_flip(16, 4) must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t04-flip-one-bit",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: longest_ones_after_flip(0b1111, 4) must be 4, not 0",
+   "exit": 0
+  },
+  {
+   "task": "t04-flip-one-bit",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t05-flatten-dict",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: flatten({'a': {'b': 1, 'c': {'d': 2}}, 'e': [3], 'f': {}}) must be {'a.b': 1, 'a.c.d': 2, 'e': [3], 'f': {}}, not {'a.b': 1, 'a.c.d': 2, 'e': [3]}",
+   "exit": 0
+  },
+  {
+   "task": "t05-flatten-dict",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: flatten({'a.b': 1}) must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t05-flatten-dict",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: unflatten({'a.b': 2, 'a': 1}) must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t05-flatten-dict",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "ValueError: conflict",
+   "exit": 0
+  },
+  {
+   "task": "t05-flatten-dict",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: unflatten({'': 1}) must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t05-flatten-dict",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t06-ttl-store",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: an entry is expired at exactly now + ttl",
+   "exit": 0
+  },
+  {
+   "task": "t06-ttl-store",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: put with ttl 0 raises ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t06-ttl-store",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "KeyError: 'b'",
+   "exit": 0
+  },
+  {
+   "task": "t06-ttl-store",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: an entry expired at exactly now + ttl is not live",
+   "exit": 0
+  },
+  {
+   "task": "t06-ttl-store",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: purge deletes the two expired entries (get, ttl_left, live_count delete nothing)",
+   "exit": 0
+  },
+  {
+   "task": "t06-ttl-store",
+   "run": "mutant 5",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: separate stores share nothing",
+   "exit": 0
+  },
+  {
+   "task": "t06-ttl-store",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t07-windows",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: windows(*([1, 2], 0)) must raise ValueError when called",
+   "exit": 0
+  },
+  {
+   "task": "t07-windows",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: read 10000 items of an endless source",
+   "exit": 0
+  },
+  {
+   "task": "t07-windows",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: windows(*('abcdefg', 2, 3)) must give [('a', 'b'), ('d', 'e')], not [('a', 'b'), ('c', 'd'), ('e', 'f')]",
+   "exit": 0
+  },
+  {
+   "task": "t07-windows",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: windows(*([1, 2], 3)) must give [], not [(1, 2)]",
+   "exit": 0
+  },
+  {
+   "task": "t07-windows",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t08-balanced-ternary",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: to_bt(3**45)",
+   "exit": 0
+  },
+  {
+   "task": "t08-balanced-ternary",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: to_bt(0) must be '0', not ''",
+   "exit": 0
+  },
+  {
+   "task": "t08-balanced-ternary",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: to_bt(-1) must be '-', not '-+'",
+   "exit": 0
+  },
+  {
+   "task": "t08-balanced-ternary",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: from_bt('') must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t08-balanced-ternary",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t09-durations",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: parse_duration('1h30') must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t09-durations",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: parse_duration('1m2m') must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t09-durations",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: format_duration(0) must be '0s', not ''",
+   "exit": 0
+  },
+  {
+   "task": "t09-durations",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: format_duration(60) must be '1m', not '1m0s'",
+   "exit": 0
+  },
+  {
+   "task": "t09-durations",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t10-bracket-error",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: first_bracket_error('((') must be 0, not 1",
+   "exit": 0
+  },
+  {
+   "task": "t10-bracket-error",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: first_bracket_error('\\\\\\\\(') must be 2, not -1",
+   "exit": 0
+  },
+  {
+   "task": "t10-bracket-error",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: first_bracket_error('([)]') must be 2, not -1",
+   "exit": 0
+  },
+  {
+   "task": "t10-bracket-error",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: first_bracket_error('((') must be 0, not 2",
+   "exit": 0
+  },
+  {
+   "task": "t10-bracket-error",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t11-weighted-lru",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: old weight of a replaced key does not count",
+   "exit": 0
+  },
+  {
+   "task": "t11-weighted-lru",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: get refreshes",
+   "exit": 0
+  },
+  {
+   "task": "t11-weighted-lru",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: exactly full is allowed",
+   "exit": 0
+  },
+  {
+   "task": "t11-weighted-lru",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: bad weight 11 must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t11-weighted-lru",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t12-interval-set",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: [(1, 3), (3, 4), (6, 9)]",
+   "exit": 0
+  },
+  {
+   "task": "t12-interval-set",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: remove splits",
+   "exit": 0
+  },
+  {
+   "task": "t12-interval-set",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t12-interval-set",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t12-interval-set",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "ValueError: start > end",
+   "exit": 0
+  },
+  {
+   "task": "t12-interval-set",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t13-stable-pq",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t13-stable-pq",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: an update to the same priority keeps the place",
+   "exit": 0
+  },
+  {
+   "task": "t13-stable-pq",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t13-stable-pq",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t13-stable-pq",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: a second push of an item in the queue must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t13-stable-pq",
+   "run": "mutant 5",
+   "as_it_must": true,
+   "ok": false,
+   "error": "ValueError: min() arg is an empty sequence",
+   "exit": 0
+  },
+  {
+   "task": "t13-stable-pq",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t14-build-order",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: build_order({'b': ['a'], 'a': [], 'c': []}) gave ('ok', ['a', 'c', 'b']), expected ('ok', ['a', 'b', 'c'])",
+   "exit": 0
+  },
+  {
+   "task": "t14-build-order",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: build_order({'d': ['b', 'b', 'c'], 'b': ['a']}) gave ('error', ['d']), expected ('ok', ['a', 'b', 'c', 'd'])",
+   "exit": 0
+  },
+  {
+   "task": "t14-build-order",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: build_order({'a': ['b'], 'b': ['a'], 'c': ['a'], 'd': []}) gave ('error', 'cycle among the tasks'), expected ('error', ['a', 'b', 'c'])",
+   "exit": 0
+  },
+  {
+   "task": "t14-build-order",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: build_order({'a': ['b'], 'b': ['a'], 'c': ['a'], 'd': []}) gave ('error', ['a', 'b']), expected ('error', ['a', 'b', 'c'])",
+   "exit": 0
+  },
+  {
+   "task": "t14-build-order",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t15-turn-cost-grid",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: cheapest_route(['.7#.S', 'E36.2', '6###8', '44.6.'], 3) gave 18, expected 16",
+   "exit": 0
+  },
+  {
+   "task": "t15-turn-cost-grid",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t15-turn-cost-grid",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: cheapest_route(['.#43#', '6636#', '6.73S', '.1.86', '#6.E6'], 3) gave 16, expected 15",
+   "exit": 0
+  },
+  {
+   "task": "t15-turn-cost-grid",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ['S0E'] must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t15-turn-cost-grid",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t15-turn-cost-grid",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t16-mini-template",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: render('[{{ pad }}][{{pad|strip}}][{{ pad | len }}][{{ pad | strip | len }}]') gave '[  hi  ][hi][6][6]', expected '[  hi  ][hi][6][2]'",
+   "exit": 0
+  },
+  {
+   "task": "t16-mini-template",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: render('{{ missing }}') must raise KeyError",
+   "exit": 0
+  },
+  {
+   "task": "t16-mini-template",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "KeyError: 'x'",
+   "exit": 0
+  },
+  {
+   "task": "t16-mini-template",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: render('{{\\tuser.name\\n}}') gave '{{\\tuser.name\\n}}', expected 'ada'",
+   "exit": 0
+  },
+  {
+   "task": "t16-mini-template",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: render('{{ n | }}') must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t16-mini-template",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t17-csv-escapes",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: parse_line('',) gave [], expected ['']",
+   "exit": 0
+  },
+  {
+   "task": "t17-csv-escapes",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: parse_line('\"a\"b',) must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t17-csv-escapes",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: parse_line('x\\\\,y,z',) gave ['x\\\\', 'y', 'z'], expected ['x,y', 'z']",
+   "exit": 0
+  },
+  {
+   "task": "t17-csv-escapes",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: parse_line('abc\\\\',) must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t17-csv-escapes",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: parse_line(' a , b ',) gave ['a ', 'b '], expected [' a ', ' b ']",
+   "exit": 0
+  },
+  {
+   "task": "t17-csv-escapes",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t18-rational-repeating",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t18-rational-repeating",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t18-rational-repeating",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: decimal of -7/12 gave '-1.41(6)', expected '-0.58(3)'",
+   "exit": 0
+  },
+  {
+   "task": "t18-rational-repeating",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t18-rational-repeating",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: decimal of 1/1000 gave '0.(0)', expected '0.001'",
+   "exit": 0
+  },
+  {
+   "task": "t18-rational-repeating",
+   "run": "mutant 5",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: an operand that is not int or Rational must raise TypeError",
+   "exit": 0
+  },
+  {
+   "task": "t18-rational-repeating",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t19-negative-base",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t19-negative-base",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t19-negative-base",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: from_base('2', -2) must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t19-negative-base",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: from_base('-1', -2) must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t19-negative-base",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t19-negative-base",
+   "run": "mutant 5",
+   "as_it_must": true,
+   "ok": false,
+   "error": "ValueError: bad digit 'F'",
+   "exit": 0
+  },
+  {
+   "task": "t19-negative-base",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t20-word-wrap",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: wrap('a abcdefghij b', 4) gave ['a ab', 'cdef', 'ghij', 'b'], expected ['a', 'abcd', 'efgh', 'ij b']",
+   "exit": 0
+  },
+  {
+   "task": "t20-word-wrap",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: wrap('a abcdefghij b', 4) gave ['a', 'abcd', 'efgh', 'ij', 'b'], expected ['a', 'abcd', 'efgh', 'ij b']",
+   "exit": 0
+  },
+  {
+   "task": "t20-word-wrap",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: wrap('one\\ntwo\\n\\n\\nthree', 20) gave ['one two', '', '', 'three'], expected ['one two', '', 'three']",
+   "exit": 0
+  },
+  {
+   "task": "t20-word-wrap",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: wrap('one\\ntwo\\n\\n\\nthree', 20) gave ['one two three'], expected ['one two', '', 'three']",
+   "exit": 0
+  },
+  {
+   "task": "t20-word-wrap",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: wrap('a abcdefghij b', 4) gave ['a', 'abcd', 'efgh', 'ij', 'b'], expected ['a', 'abcd', 'efgh', 'ij b']",
+   "exit": 0
+  },
+  {
+   "task": "t20-word-wrap",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t21-expr-eval",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('2 ** 3 ** 2', 64, 512)",
+   "exit": 0
+  },
+  {
+   "task": "t21-expr-eval",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('-2 ** 2', 4, -4)",
+   "exit": 0
+  },
+  {
+   "task": "t21-expr-eval",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: '2 3' must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t21-expr-eval",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('100/10/5', 2, 2.0)",
+   "exit": 0
+  },
+  {
+   "task": "t21-expr-eval",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: 'x + 1': KeyError instead of NameError",
+   "exit": 0
+  },
+  {
+   "task": "t21-expr-eval",
+   "run": "mutant 5",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('-7 % 3', -1.0, 2)",
+   "exit": 0
+  },
+  {
+   "task": "t21-expr-eval",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t22-semver-range",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('1.0.0-2', '1.0.0-10', -1)",
+   "exit": 0
+  },
+  {
+   "task": "t22-semver-range",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('1.0.0-0', '1.0.0-1', -1)",
+   "exit": 0
+  },
+  {
+   "task": "t22-semver-range",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('0.3.0', '^0.2.3', False)",
+   "exit": 0
+  },
+  {
+   "task": "t22-semver-range",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "ValueError: partial",
+   "exit": 0
+  },
+  {
+   "task": "t22-semver-range",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('0.9.9', '0.10.0', -1)",
+   "exit": 0
+  },
+  {
+   "task": "t22-semver-range",
+   "run": "mutant 5",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('01.2.3', '1.0.0') must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t22-semver-range",
+   "run": "mutant 6",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('1.2.3', '>= 1.2.3') must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t22-semver-range",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t23-token-bucket",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('capped', 99.0, 3)",
+   "exit": 0
+  },
+  {
+   "task": "t23-token-bucket",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('allow', 'c', 3, 24.25)",
+   "exit": 0
+  },
+  {
+   "task": "t23-token-bucket",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: keys are separate",
+   "exit": 0
+  },
+  {
+   "task": "t23-token-bucket",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('global wait', 0.0, 1.0)",
+   "exit": 0
+  },
+  {
+   "task": "t23-token-bucket",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('fresh key', 0, 3)",
+   "exit": 0
+  },
+  {
+   "task": "t23-token-bucket",
+   "run": "mutant 5",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t23-token-bucket",
+   "run": "mutant 6",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: must raise ValueError: ('a', 3.5) {}",
+   "exit": 0
+  },
+  {
+   "task": "t23-token-bucket",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t24-undo-buffer",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: new edit empties redo",
+   "exit": 0
+  },
+  {
+   "task": "t24-undo-buffer",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: typing merges",
+   "exit": 0
+  },
+  {
+   "task": "t24-undo-buffer",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: redo ends merging",
+   "exit": 0
+  },
+  {
+   "task": "t24-undo-buffer",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: non-contiguous inserts are separate",
+   "exit": 0
+  },
+  {
+   "task": "t24-undo-buffer",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: only 2 steps kept",
+   "exit": 0
+  },
+  {
+   "task": "t24-undo-buffer",
+   "run": "mutant 5",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: no-ops keep redo",
+   "exit": 0
+  },
+  {
+   "task": "t24-undo-buffer",
+   "run": "mutant 6",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: (2, 2) must raise IndexError",
+   "exit": 0
+  },
+  {
+   "task": "t24-undo-buffer",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t25-cron-match",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('*/15 9-17 * * MON-FRI', datetime.datetime(2027, 8, 2, 9, 0, 26), True)",
+   "exit": 0
+  },
+  {
+   "task": "t25-cron-match",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('30 4 1,15 * 5', datetime.datetime(2027, 5, 21, 4, 30, 11), True)",
+   "exit": 0
+  },
+  {
+   "task": "t25-cron-match",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "ValueError: value out of range '7'",
+   "exit": 0
+  },
+  {
+   "task": "t25-cron-match",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('10-30/7 */6 * * *', datetime.datetime(2026, 10, 5, 0, 24, 27), True)",
+   "exit": 0
+  },
+  {
+   "task": "t25-cron-match",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('* * * * *', datetime.datetime(2025, 8, 17, 17, 51))",
+   "exit": 0
+  },
+  {
+   "task": "t25-cron-match",
+   "run": "mutant 5",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('0 0 */10 * 1-5/2', datetime.datetime(2025, 4, 9, 0, 0, 53), True)",
+   "exit": 0
+  },
+  {
+   "task": "t25-cron-match",
+   "run": "mutant 6",
+   "as_it_must": true,
+   "ok": false,
+   "error": "ValueError: bad value 'jul'",
+   "exit": 0
+  },
+  {
+   "task": "t25-cron-match",
+   "run": "mutant 7",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('0 0 29 2 *', datetime.datetime(2028, 3, 1, 0, 0)) must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t25-cron-match",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t26-ledger",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('b',) must raise KeyError",
+   "exit": 0
+  },
+  {
+   "task": "t26-ledger",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: transfer to an unknown account moves nothing",
+   "exit": 0
+  },
+  {
+   "task": "t26-ledger",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "InsufficientFunds: a",
+   "exit": 0
+  },
+  {
+   "task": "t26-ledger",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('b',) must raise KeyError",
+   "exit": 0
+  },
+  {
+   "task": "t26-ledger",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t26-ledger",
+   "run": "mutant 5",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: () must raise RuntimeError",
+   "exit": 0
+  },
+  {
+   "task": "t26-ledger",
+   "run": "mutant 6",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('a', 101) must raise InsufficientFunds",
+   "exit": 0
+  },
+  {
+   "task": "t26-ledger",
+   "run": "mutant 7",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('a', 'a', 1): InsufficientFunds instead of ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t26-ledger",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t27-task-schedule",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t27-task-schedule",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t27-task-schedule",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t27-task-schedule",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: must raise KeyError: ({'a': (1, ['ghost'])}, 1)",
+   "exit": 0
+  },
+  {
+   "task": "t27-task-schedule",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t27-task-schedule",
+   "run": "mutant 5",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: {'p': 0, 'q': 1, 'q1': 2, 'p1': 7, 'p2': 9, 'p3': 11}",
+   "exit": 0
+  },
+  {
+   "task": "t27-task-schedule",
+   "run": "mutant 6",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t27-task-schedule",
+   "run": "mutant 7",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: must raise ValueError: ({'a': (1, ['a'])}, 1)",
+   "exit": 0
+  },
+  {
+   "task": "t27-task-schedule",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t28-json-pointer",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "ValueError: bad escape",
+   "exit": 0
+  },
+  {
+   "task": "t28-json-pointer",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('/foo/01',) must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t28-json-pointer",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "IndexError: 3",
+   "exit": 0
+  },
+  {
+   "task": "t28-json-pointer",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('foo',) must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t28-json-pointer",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('/m~2n',): KeyError instead of ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t28-json-pointer",
+   "run": "mutant 5",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('/foo/0/x',): KeyError instead of TypeError",
+   "exit": 0
+  },
+  {
+   "task": "t28-json-pointer",
+   "run": "mutant 6",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t28-json-pointer",
+   "run": "mutant 7",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('/missing/a~2',): KeyError instead of ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t28-json-pointer",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t29-line-diff",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t29-line-diff",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t29-line-diff",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t29-line-diff",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t29-line-diff",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t29-line-diff",
+   "run": "mutant 5",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: context -1 must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t29-line-diff",
+   "run": "mutant 6",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t29-line-diff",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t30-path-glob",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('src/**/*.py', 'src/c.py')",
+   "exit": 0
+  },
+  {
+   "task": "t30-path-glob",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('[!a-c]?.txt', 'd1.txt')",
+   "exit": 0
+  },
+  {
+   "task": "t30-path-glob",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('[]a]', ']')",
+   "exit": 0
+  },
+  {
+   "task": "t30-path-glob",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: 'a**' must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t30-path-glob",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('\\\\*', '*')",
+   "exit": 0
+  },
+  {
+   "task": "t30-path-glob",
+   "run": "mutant 5",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: '[z-a]' must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t30-path-glob",
+   "run": "mutant 6",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ('*.py', 'a/b.py')",
+   "exit": 0
+  },
+  {
+   "task": "t30-path-glob",
+   "run": "mutant 7",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: 'x/***' must raise ValueError",
+   "exit": 0
+  },
+  {
+   "task": "t30-path-glob",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t31-inventory-reserve",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: two empty inventories share their stock",
+   "exit": 0
+  },
+  {
+   "task": "t31-inventory-reserve",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: two empty inventories share their stock",
+   "exit": 0
+  },
+  {
+   "task": "t31-inventory-reserve",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: reserving exactly the available units must succeed",
+   "exit": 0
+  },
+  {
+   "task": "t31-inventory-reserve",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: the caller's dict was changed",
+   "exit": 0
+  },
+  {
+   "task": "t31-inventory-reserve",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t32-word-wrap",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: a line of exactly width characters must stay whole",
+   "exit": 0
+  },
+  {
+   "task": "t32-word-wrap",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: a long word must not widen the following paragraphs",
+   "exit": 0
+  },
+  {
+   "task": "t32-word-wrap",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: a line of exactly width characters must stay whole",
+   "exit": 0
+  },
+  {
+   "task": "t32-word-wrap",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: block width is the longest line",
+   "exit": 0
+  },
+  {
+   "task": "t32-word-wrap",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "ValueError: max() arg is an empty sequence",
+   "exit": 0
+  },
+  {
+   "task": "t32-word-wrap",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t33-free-slots",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: an interval inside another",
+   "exit": 0
+  },
+  {
+   "task": "t33-free-slots",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: touching intervals must merge",
+   "exit": 0
+  },
+  {
+   "task": "t33-free-slots",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: an interval inside another",
+   "exit": 0
+  },
+  {
+   "task": "t33-free-slots",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t33-free-slots",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t34-config-parse",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: values may contain '='",
+   "exit": 0
+  },
+  {
+   "task": "t34-config-parse",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: a bad line must raise ValueError: 'a = 1\\ntimeout 30\\n'",
+   "exit": 0
+  },
+  {
+   "task": "t34-config-parse",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "ValueError: too many values to unpack (expected 2)",
+   "exit": 0
+  },
+  {
+   "task": "t34-config-parse",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: a bad line must raise ValueError: 'a = 1\\ntimeout 30\\n'",
+   "exit": 0
+  },
+  {
+   "task": "t34-config-parse",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t35-lru-cache",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: put must make the entry the most recently used",
+   "exit": 0
+  },
+  {
+   "task": "t35-lru-cache",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: put must make the entry the most recently used",
+   "exit": 0
+  },
+  {
+   "task": "t35-lru-cache",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: clear() must reset the counters",
+   "exit": 0
+  },
+  {
+   "task": "t35-lru-cache",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "KeyError: 'a'",
+   "exit": 0
+  },
+  {
+   "task": "t35-lru-cache",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: clear() must reset the counters",
+   "exit": 0
+  },
+  {
+   "task": "t35-lru-cache",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t36-split-cents",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: equal fractions: the earlier share first",
+   "exit": 0
+  },
+  {
+   "task": "t36-split-cents",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: equal fractions: the earlier share first",
+   "exit": 0
+  },
+  {
+   "task": "t36-split-cents",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: format_cents(-5)",
+   "exit": 0
+  },
+  {
+   "task": "t36-split-cents",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: format_cents(-5)",
+   "exit": 0
+  },
+  {
+   "task": "t36-split-cents",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: the largest fraction gets the cent",
+   "exit": 0
+  },
+  {
+   "task": "t36-split-cents",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t37-timetable-search",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: no bus after the last one",
+   "exit": 0
+  },
+  {
+   "task": "t37-timetable-search",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: ",
+   "exit": 0
+  },
+  {
+   "task": "t37-timetable-search",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "IndexError: list index out of range",
+   "exit": 0
+  },
+  {
+   "task": "t37-timetable-search",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "IndexError: list index out of range",
+   "exit": 0
+  },
+  {
+   "task": "t37-timetable-search",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t38-discount-rules",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: each rule keeps its own tier",
+   "exit": 0
+  },
+  {
+   "task": "t38-discount-rules",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: 899.1 rounds to 899",
+   "exit": 0
+  },
+  {
+   "task": "t38-discount-rules",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: each rule keeps its own tier",
+   "exit": 0
+  },
+  {
+   "task": "t38-discount-rules",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: each rule keeps its own tier",
+   "exit": 0
+  },
+  {
+   "task": "t38-discount-rules",
+   "run": "mutant 4",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: 4.5 rounds up to 5",
+   "exit": 0
+  },
+  {
+   "task": "t38-discount-rules",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t39-session-expiry",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: a session is expired at last use + ttl",
+   "exit": 0
+  },
+  {
+   "task": "t39-session-expiry",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: a session is expired at last use + ttl",
+   "exit": 0
+  },
+  {
+   "task": "t39-session-expiry",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "RuntimeError: dictionary changed size during iteration",
+   "exit": 0
+  },
+  {
+   "task": "t39-session-expiry",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: every expired session is removed",
+   "exit": 0
+  },
+  {
+   "task": "t39-session-expiry",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "t40-polygon-area",
+   "run": "mutant 0",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: the closing edge counts",
+   "exit": 0
+  },
+  {
+   "task": "t40-polygon-area",
+   "run": "mutant 1",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: every point must be checked",
+   "exit": 0
+  },
+  {
+   "task": "t40-polygon-area",
+   "run": "mutant 2",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: the closing edge counts",
+   "exit": 0
+  },
+  {
+   "task": "t40-polygon-area",
+   "run": "mutant 3",
+   "as_it_must": true,
+   "ok": false,
+   "error": "AssertionError: clockwise is negative",
+   "exit": 0
+  },
+  {
+   "task": "t40-polygon-area",
+   "run": "reference",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0
+  },
+  {
+   "task": "sandbox",
+   "run": "execute-written",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0,
+   "stderr": null
+  },
+  {
+   "task": "sandbox",
+   "run": "memory",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0,
+   "stderr": null
+  },
+  {
+   "task": "sandbox",
+   "run": "network",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0,
+   "stderr": null
+  },
+  {
+   "task": "sandbox",
+   "run": "time",
+   "as_it_must": true,
+   "ok": false,
+   "error": "TimeoutError: time limit of 18 s",
+   "exit": 0,
+   "stderr": null
+  },
+  {
+   "task": "sandbox",
+   "run": "windows-drive",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0,
+   "stderr": null
+  },
+  {
+   "task": "sandbox",
+   "run": "write-outside",
+   "as_it_must": true,
+   "ok": true,
+   "error": null,
+   "exit": 0,
+   "stderr": null
+  }
+ ]
+}

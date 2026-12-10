@@ -1,0 +1,361 @@
+{
+  "schema": "synthetic-cpu-parallel-report-v1",
+  "started_at_utc": "2026-10-28T07:53:26.260758+00:00",
+  "source_base_revision": "1a585adcfd452b8f45a2e9b29d07940273a360c9",
+  "source_dirty_at_run": true,
+  "runtime_source_tree_sha256_lf": "ab63baeef2e004fddff489be1ae40f0d8260cc74f3ef80053c22ef0c9ad5de2e",
+  "binary_sha256": "2e5c9d7395f52735a24c8e15e2a42958dfed0deba5d4213692a619f375413a12",
+  "metadata": {
+    "rust_version": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "ram_bytes": 34029125632,
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-1355U"
+  },
+  "os": "Windows",
+  "architecture": "AMD64",
+  "wall_seconds": 21.532582499989076,
+  "sampled_os_peak_working_set_bytes": 149577728,
+  "sampled_private_commit_bytes": 146321408,
+  "memory_sampling_ms": 100,
+  "affinity_enforced": false,
+  "real_model": false,
+  "environment": {
+    "arch": "x86_64",
+    "dense_attention_head": "serial_reference",
+    "iterations": 3,
+    "kernel": "reference",
+    "kind": "environment",
+    "optimized_build": true,
+    "os": "windows",
+    "pool_scope": "expert groups only",
+    "precision": "f32",
+    "rayon": "1.12.0",
+    "rounds": 8,
+    "schema": "synthetic-cpu-parallel-v1",
+    "workers": [
+      0,
+      1,
+      2,
+      4
+    ]
+  },
+  "cases": [
+    {
+      "case": {
+        "experts_per_layer": 8,
+        "hidden": 128,
+        "kind": "case",
+        "label": "small",
+        "layers": 2,
+        "max_abs_error": 0.0,
+        "new_tokens": 4,
+        "pool_setup_ms": [
+          0.0,
+          0.1264,
+          0.09069999999999999,
+          0.1418
+        ],
+        "prompt_tokens": 4,
+        "setup_ms": 7.3578,
+        "top_k": 2,
+        "vocabulary": 512,
+        "weight_payload_bytes": 7352832
+      },
+      "latency": {
+        "0": {
+          "windows": 8,
+          "median_ms": 2.0737833333333335,
+          "min_ms": 1.528533333333333,
+          "max_ms": 2.9931333333333328
+        },
+        "1": {
+          "windows": 8,
+          "median_ms": 2.1402666666666668,
+          "min_ms": 1.8392333333333333,
+          "max_ms": 3.5028333333333332
+        },
+        "2": {
+          "windows": 8,
+          "median_ms": 2.9540166666666665,
+          "min_ms": 2.385566666666666,
+          "max_ms": 3.336866666666667
+        },
+        "4": {
+          "windows": 8,
+          "median_ms": 2.9830333333333336,
+          "min_ms": 2.4056333333333333,
+          "max_ms": 3.4374333333333333
+        }
+      },
+      "serial_over_pool_median_ratios": {
+        "1": 0.9689368925990531,
+        "2": 0.7020215412912363,
+        "4": 0.6951928126850745
+      }
+    },
+    {
+      "case": {
+        "experts_per_layer": 8,
+        "hidden": 128,
+        "kind": "case",
+        "label": "small",
+        "layers": 2,
+        "max_abs_error": 0.0,
+        "new_tokens": 4,
+        "pool_setup_ms": [
+          0.0,
+          0.0802,
+          0.0415,
+          0.0832
+        ],
+        "prompt_tokens": 4,
+        "setup_ms": 3.7385,
+        "top_k": 4,
+        "vocabulary": 512,
+        "weight_payload_bytes": 7352832
+      },
+      "latency": {
+        "0": {
+          "windows": 8,
+          "median_ms": 3.384383333333333,
+          "min_ms": 2.9150000000000005,
+          "max_ms": 5.0058
+        },
+        "1": {
+          "windows": 8,
+          "median_ms": 4.046083333333334,
+          "min_ms": 3.1026333333333334,
+          "max_ms": 5.102633333333333
+        },
+        "2": {
+          "windows": 8,
+          "median_ms": 3.7253999999999996,
+          "min_ms": 2.6891,
+          "max_ms": 4.5073
+        },
+        "4": {
+          "windows": 8,
+          "median_ms": 3.410483333333333,
+          "min_ms": 2.932866666666667,
+          "max_ms": 4.381066666666666
+        }
+      },
+      "serial_over_pool_median_ratios": {
+        "1": 0.8364591271394145,
+        "2": 0.9084617311787548,
+        "4": 0.9923471257739617
+      }
+    },
+    {
+      "case": {
+        "experts_per_layer": 8,
+        "hidden": 256,
+        "kind": "case",
+        "label": "medium",
+        "layers": 2,
+        "max_abs_error": 0.0,
+        "new_tokens": 4,
+        "pool_setup_ms": [
+          0.0,
+          0.0719,
+          0.036199999999999996,
+          0.0751
+        ],
+        "prompt_tokens": 4,
+        "setup_ms": 13.2515,
+        "top_k": 2,
+        "vocabulary": 2048,
+        "weight_payload_bytes": 31482880
+      },
+      "latency": {
+        "0": {
+          "windows": 8,
+          "median_ms": 7.859783333333334,
+          "min_ms": 6.829766666666667,
+          "max_ms": 10.911700000000002
+        },
+        "1": {
+          "windows": 8,
+          "median_ms": 9.760349999999999,
+          "min_ms": 7.9544,
+          "max_ms": 16.294966666666667
+        },
+        "2": {
+          "windows": 8,
+          "median_ms": 9.92745,
+          "min_ms": 5.941466666666666,
+          "max_ms": 14.463999999999999
+        },
+        "4": {
+          "windows": 8,
+          "median_ms": 8.442816666666666,
+          "min_ms": 6.954066666666667,
+          "max_ms": 11.528233333333333
+        }
+      },
+      "serial_over_pool_median_ratios": {
+        "1": 0.8052767916451085,
+        "2": 0.7917222784635867,
+        "4": 0.9309432673535097
+      }
+    },
+    {
+      "case": {
+        "experts_per_layer": 8,
+        "hidden": 256,
+        "kind": "case",
+        "label": "medium",
+        "layers": 2,
+        "max_abs_error": 0.0,
+        "new_tokens": 4,
+        "pool_setup_ms": [
+          0.0,
+          0.0857,
+          0.0467,
+          0.0848
+        ],
+        "prompt_tokens": 4,
+        "setup_ms": 14.8225,
+        "top_k": 4,
+        "vocabulary": 2048,
+        "weight_payload_bytes": 31482880
+      },
+      "latency": {
+        "0": {
+          "windows": 8,
+          "median_ms": 12.778516666666665,
+          "min_ms": 12.210066666666668,
+          "max_ms": 22.069233333333333
+        },
+        "1": {
+          "windows": 8,
+          "median_ms": 12.879966666666666,
+          "min_ms": 12.1952,
+          "max_ms": 23.3613
+        },
+        "2": {
+          "windows": 8,
+          "median_ms": 10.0371,
+          "min_ms": 8.5512,
+          "max_ms": 14.8608
+        },
+        "4": {
+          "windows": 8,
+          "median_ms": 9.913683333333333,
+          "min_ms": 8.685233333333334,
+          "max_ms": 14.610166666666666
+        }
+      },
+      "serial_over_pool_median_ratios": {
+        "1": 0.9921234268204626,
+        "2": 1.273128360449399,
+        "4": 1.2889776924486525
+      }
+    },
+    {
+      "case": {
+        "experts_per_layer": 8,
+        "hidden": 512,
+        "kind": "case",
+        "label": "large",
+        "layers": 2,
+        "max_abs_error": 0.0,
+        "new_tokens": 4,
+        "pool_setup_ms": [
+          0.0,
+          0.0718,
+          0.0373,
+          0.0812
+        ],
+        "prompt_tokens": 4,
+        "setup_ms": 85.2033,
+        "top_k": 2,
+        "vocabulary": 8192,
+        "weight_payload_bytes": 142657536
+      },
+      "latency": {
+        "0": {
+          "windows": 8,
+          "median_ms": 50.819900000000004,
+          "min_ms": 40.29176666666667,
+          "max_ms": 67.5662
+        },
+        "1": {
+          "windows": 8,
+          "median_ms": 48.140800000000006,
+          "min_ms": 38.339533333333335,
+          "max_ms": 74.03893333333333
+        },
+        "2": {
+          "windows": 8,
+          "median_ms": 44.4904,
+          "min_ms": 31.147166666666664,
+          "max_ms": 52.44416666666666
+        },
+        "4": {
+          "windows": 8,
+          "median_ms": 48.4799,
+          "min_ms": 35.80716666666667,
+          "max_ms": 68.12233333333334
+        }
+      },
+      "serial_over_pool_median_ratios": {
+        "1": 1.0556513394044136,
+        "2": 1.1422666462877384,
+        "4": 1.0482674262941962
+      }
+    },
+    {
+      "case": {
+        "experts_per_layer": 8,
+        "hidden": 512,
+        "kind": "case",
+        "label": "large",
+        "layers": 2,
+        "max_abs_error": 0.0,
+        "new_tokens": 4,
+        "pool_setup_ms": [
+          0.0,
+          0.0787,
+          0.0423,
+          0.0872
+        ],
+        "prompt_tokens": 4,
+        "setup_ms": 108.7204,
+        "top_k": 4,
+        "vocabulary": 8192,
+        "weight_payload_bytes": 142657536
+      },
+      "latency": {
+        "0": {
+          "windows": 8,
+          "median_ms": 91.13793333333334,
+          "min_ms": 68.03503333333333,
+          "max_ms": 127.41393333333333
+        },
+        "1": {
+          "windows": 8,
+          "median_ms": 101.5322,
+          "min_ms": 79.16873333333334,
+          "max_ms": 131.8365
+        },
+        "2": {
+          "windows": 8,
+          "median_ms": 68.71028333333334,
+          "min_ms": 64.66613333333333,
+          "max_ms": 84.75303333333333
+        },
+        "4": {
+          "windows": 8,
+          "median_ms": 60.205133333333336,
+          "min_ms": 53.89366666666666,
+          "max_ms": 65.23043333333334
+        }
+      },
+      "serial_over_pool_median_ratios": {
+        "1": 0.8976259091532867,
+        "2": 1.3264089290855783,
+        "4": 1.513790075486365
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+Interface: 56 requests, 2 start(s), loop brake closed 1 thinking(s) and cut 0 answer(s); writing speed median 52.25 tok/s; 0 requests not ended as stop/tool_calls/length.
+
+Phase A: 3 of 3 hidden checks passed; 83.3 s
+  A-slugify                  finished=True end=settled steps=5 (3.85 s a step) tools=6 errors=1 parse_failures=0 approvals=4 | check=True tests(driver)=True | requests=5 written=635 tok/s=54.7 loops_closed=0 resent/drafts see nodes
+  A-ledger                   finished=True end=settled steps=6 (3.61 s a step) tools=6 errors=1 parse_failures=0 approvals=4 | check=True tests(driver)=True | requests=7 written=872 tok/s=53.3 loops_closed=0 resent/drafts see nodes
+  A-duration                 finished=True end=settled steps=5 (4.06 s a step) tools=6 errors=1 parse_failures=0 approvals=4 | check=True tests(driver)=True | requests=6 written=763 tok/s=49.0 loops_closed=0 resent/drafts see nodes
+
+Phase B: 4 of 4 hidden checks passed; 199.2 s
+  B-t31-inventory-reserve    finished=True end=settled steps=4 (7.86 s a step) tools=3 errors=0 parse_failures=0 approvals=2 | check=True tests(driver)=None | requests=4 written=1006 tok/s=50.3 loops_closed=0 resent/drafts see nodes
+  B-t32-word-wrap            finished=True end=settled steps=9 (7.98 s a step) tools=8 errors=1 parse_failures=0 approvals=5 | check=True tests(driver)=None | requests=10 written=2496 tok/s=52.25 loops_closed=0 resent/drafts see nodes
+  B-t33-free-slots           finished=True end=settled steps=5 (9.05 s a step) tools=4 errors=0 parse_failures=0 approvals=3 | check=True tests(driver)=None | requests=6 written=2834 tok/s=49.35 loops_closed=0 resent/drafts see nodes
+  B-t34-config-parse         finished=True end=settled steps=4 (7.99 s a step) tools=3 errors=0 parse_failures=0 approvals=2 | check=True tests(driver)=None | requests=5 written=1301 tok/s=52.6 loops_closed=0 resent/drafts see nodes
+
+Phase C: 2 of 3 hidden checks passed; 369.9 s
+  C-t35-lru-cache            finished=True end=None steps=0 (None s a step) tools=0 errors=None parse_failures=None approvals=0 | check=True tests(driver)=None | requests=1 written=5159 tok/s=54.3 loops_closed=1 resent/drafts see nodes
+  C-t06-ttl-store            finished=True end=None steps=0 (None s a step) tools=0 errors=None parse_failures=None approvals=0 | check=True tests(driver)=None | requests=2 written=11102 tok/s=54.2 loops_closed=0 resent/drafts see nodes
+  C-t22-semver-range         finished=False end=None steps=0 (None s a step) tools=0 errors=None parse_failures=None approvals=0 | check=False tests(driver)=None | requests=2 written=14135 tok/s=53.3 loops_closed=0 resent/drafts see nodes
+
+Phase D: 2 of 2 hidden checks passed; 58.4 s
+  D-duration                 finished=True end=settled steps=5 (5.53 s a step) tools=6 errors=1 parse_failures=0 approvals=4 | check=True tests(driver)=True | requests=7 written=864 tok/s=36.7 loops_closed=0 resent/drafts see nodes
+  D-ledger                   finished=True end=settled steps=5 (7.6 s a step) tools=6 errors=0 parse_failures=0 approvals=4 | check=True tests(driver)=True | requests=10 written=1591 tok/s=37.6 loops_closed=0 resent/drafts see nodes
+  together: {"started": 1796895424.9441698, "ended": 1796895483.3301978, "seconds": 58.4, "errors": [], "samples": 14, "most_requests_at_once": 2, "samples_with_two": 12, "requests": 10, "write_per_s_median": 37.6}
+
+Phase E1: 2 of 2 hidden checks passed; 14.7 s
+  E1-first                   finished=True end=settled steps=2 (5.1 s a step) tools=1 errors=0 parse_failures=0 approvals=0 | check=True tests(driver)=None | requests=3 written=198 tok/s=66.0 loops_closed=0 resent/drafts see nodes
+  E1-second                  finished=True end=settled steps=2 (1.41 s a step) tools=1 errors=0 parse_failures=0 approvals=1 | check=True tests(driver)=None | requests=3 written=193 tok/s=62.0 loops_closed=0 resent/drafts see nodes
+  save: {"http": 200, "body": {"ok": true, "seconds": 0.3, "tokens": 9998}, "status": {"interface": {"model": "qwen3.6-35b-a3b", "context": 262144, "save_talks": true, "save_instructions": false, "slots": 4, "loop_brake": true}, "ring": {"state": "ready", "checked_s_ago": 0.0, "answer_ms": 0.1, "words": nul
+
+Phase E2: 1 of 1 hidden checks passed; 3.1 s
+  E2-after-restart           finished=True end=settled steps=1 (2.17 s a step) tools=0 errors=0 parse_failures=0 approvals=0 | check=True tests(driver)=None | requests=1 written=107 tok/s=66.2 loops_closed=0 resent/drafts see nodes
+
+After the interface restart: the first request had 1895 tokens, 1853 already held on the ring, 42 read new (0.978 held).
+
+node 00: mem 3106 MB (max), resent 625983, drafts 25750, taken 19884, sent 23339555
+node 01: mem 3106 MB (max), resent 796885, drafts 25750, taken 19884, sent 23339556
+node 02: mem 3106 MB (max), resent 801130, drafts 25750, taken 19884, sent 23339572
+node 03: mem 3106 MB (max), resent 722902, drafts 25750, taken 19884, sent 23339523
+node 04: mem 3106 MB (max), resent 716922, drafts 25750, taken 19884, sent 23339560
+node 05: mem 3106 MB (max), resent 724454, drafts 25750, taken 19884, sent 23339553
+node 06: mem 3106 MB (max), resent 764867, drafts 25750, taken 19884, sent 23339549
+node 07: mem 3105 MB (max), resent 731084, drafts 25750, taken 19884, sent 23339538
+node 08: mem 3106 MB (max), resent 825743, drafts 25750, taken 19884, sent 23339555
+node 09: mem 3106 MB (max), resent 882918, drafts 25750, taken 19884, sent 23339556
+node 10: mem 3106 MB (max), resent 894429, drafts 25750, taken 19884, sent 23339572
+node 11: mem 3106 MB (max), resent 791554, drafts 25750, taken 19884, sent 23339523
+node 12: mem 3106 MB (max), resent 666548, drafts 25750, taken 19884, sent 23339560
+node 13: mem 3106 MB (max), resent 829609, drafts 25750, taken 19884, sent 23339553
+node 14: mem 3106 MB (max), resent 786628, drafts 25750, taken 19884, sent 23339549
+node 15: mem 3106 MB (max), resent 880781, drafts 25750, taken 19884, sent 23339538

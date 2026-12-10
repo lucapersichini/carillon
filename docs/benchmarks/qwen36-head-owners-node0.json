@@ -1,0 +1,3120 @@
+{
+  "int_kernel": "vnni",
+  "layer_bytes_at_load": 161504640,
+  "load_s": 4.8967867,
+  "model": "qwen3.6",
+  "node": 0,
+  "nodes": 4,
+  "partial": false,
+  "rss_mib": 0.0,
+  "scenarios": [
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 29.444399999999998,
+          "rounds": 7,
+          "tokens": 7
+        }
+      },
+      "cache": "int8",
+      "cores": {
+        "allowed": [],
+        "pinned": false,
+        "roles": [
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "caller"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker1"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker2"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker3"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "exchange"
+          }
+        ]
+      },
+      "decode_cpu_cores": null,
+      "decode_ms": {
+        "max": 207.11180000000002,
+        "mean": 53.14292857142857,
+        "min": 23.7944,
+        "p50": 29.444399999999998,
+        "p90": 32.4962
+      },
+      "decode_passes": 7,
+      "decode_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "draft_head": true,
+      "draft_rounds": {
+        "rounds": 3,
+        "tokens": 3
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "idle_s": 0,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 47234,
+        "ahead": 0,
+        "delivered": 6565,
+        "duplicates": 46959,
+        "rejected": 0,
+        "retransmitted": 4,
+        "sent": 6565
+      },
+      "machine": {
+        "anon_huge_kib": 0,
+        "load_1m": null,
+        "net_irqs": [],
+        "net_rx_softirqs": [],
+        "since_start_s": 9.1739204,
+        "thp": "",
+        "uptime_s": null,
+        "writing": {
+          "compact_stall": 0,
+          "machine_busy_s": 0.0,
+          "major_faults": 0,
+          "minor_faults": 0,
+          "process_cpu_s": 0.0,
+          "steal_s": 0.0,
+          "thp_collapse_alloc": 0,
+          "thp_fault_alloc": 0,
+          "wall_s": 0.3728062
+        }
+      },
+      "name": "warm",
+      "network": {
+        "ack_every": 16,
+        "busy_poll_micros": 50,
+        "datagram": 1436,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 0,
+          "mtu": 1500,
+          "switch": false
+        },
+        "min_datagrams": 1,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 4,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 64,
+        "wire": "int4"
+      },
+      "one_pass_rounding": true,
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.3758571428571429,
+        "draft": 27.0088,
+        "embed": 0.0021714285714285715,
+        "exchange": 12.347228571428571,
+        "experts": 4.979142857142858,
+        "head": 0.23700000000000002,
+        "in_parts": 0,
+        "kept": 0.0,
+        "mixer": 8.095985714285714,
+        "passes": 7,
+        "rows": 7,
+        "summing": 0.0,
+        "sums": 0,
+        "total": 26.10571428571429
+      },
+      "prefill_ms": 3697.9685,
+      "prefill_per_pass_ms": {
+        "argmax": 31.1302,
+        "draft": 0.0,
+        "embed": 0.5894,
+        "exchange": 3042.5745,
+        "experts": 222.71869999999998,
+        "head": 0.1968,
+        "in_parts": 1,
+        "kept": 0.0,
+        "mixer": 394.62789999999995,
+        "passes": 1,
+        "rows": 200,
+        "summing": 3611.7036000000003,
+        "sums": 64,
+        "total": 3696.717
+      },
+      "prefill_tokens_per_second": 54.08374895567661,
+      "prompt_cpu_cores": null,
+      "prompt_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "prompt_tokens": 200,
+      "round_choice": {
+        "draft_cost": 0.7200000286102295,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          false
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 8192,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {},
+      "threads": 1,
+      "tokens": [
+        2722,
+        1424,
+        561,
+        1784,
+        896,
+        3388,
+        1528,
+        3417
+      ],
+      "tokens_per_second": 18.817179009167997,
+      "written": 7
+    },
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 31.347399999999997,
+          "rounds": 1,
+          "tokens": 1
+        },
+        "1": {
+          "ms_p50": 55.5418,
+          "rounds": 1,
+          "tokens": 1
+        },
+        "2": {
+          "ms_p50": 84.0622,
+          "rounds": 1,
+          "tokens": 1
+        },
+        "3": {
+          "ms_p50": 110.9682,
+          "rounds": 20,
+          "tokens": 20
+        }
+      },
+      "cache": "int8",
+      "cores": {
+        "allowed": [],
+        "pinned": false,
+        "roles": [
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "caller"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker1"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker2"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker3"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "exchange"
+          }
+        ]
+      },
+      "decode_cpu_cores": null,
+      "decode_ms": {
+        "max": 2771.922,
+        "mean": 219.55105652173913,
+        "min": 31.347399999999997,
+        "p50": 109.7453,
+        "p90": 119.3277
+      },
+      "decode_passes": 23,
+      "decode_slow_waits": {
+        "count": 2,
+        "first": [
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 876.6188354492188,
+            "partner": 1,
+            "retransmitted": 192,
+            "swap": 0
+          },
+          {
+            "ahead": 0,
+            "duplicates": 65,
+            "ms": 726.7576904296875,
+            "partner": 2,
+            "retransmitted": 64,
+            "swap": 1
+          }
+        ]
+      },
+      "draft_head": true,
+      "draft_rounds": {
+        "rounds": 22,
+        "tokens": 22
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "idle_s": 0,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 8767,
+        "ahead": 0,
+        "delivered": 124798,
+        "duplicates": 3598,
+        "rejected": 0,
+        "retransmitted": 4073,
+        "sent": 124798
+      },
+      "machine": {
+        "anon_huge_kib": 0,
+        "load_1m": null,
+        "net_irqs": [],
+        "net_rx_softirqs": [],
+        "since_start_s": 31.046607,
+        "thp": "",
+        "uptime_s": null,
+        "writing": {
+          "compact_stall": 0,
+          "machine_busy_s": 0.0,
+          "major_faults": 0,
+          "minor_faults": 0,
+          "process_cpu_s": 0.0,
+          "steal_s": 0.0,
+          "thp_collapse_alloc": 0,
+          "thp_fault_alloc": 0,
+          "wall_s": 5.0504125
+        }
+      },
+      "name": "below-before-0",
+      "network": {
+        "ack_every": 16,
+        "busy_poll_micros": 50,
+        "datagram": 1436,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 1000,
+          "mtu": 1500,
+          "switch": true
+        },
+        "min_datagrams": 1,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 4,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 64,
+        "wire": "int4"
+      },
+      "one_pass_rounding": true,
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.5843130434782609,
+        "draft": 137.44893478260872,
+        "embed": 0.008378260869565217,
+        "exchange": 14.338417391304349,
+        "experts": 20.56986086956522,
+        "head": 0.37923913043478263,
+        "in_parts": 22,
+        "kept": 0.0,
+        "mixer": 45.517882608695665,
+        "passes": 23,
+        "rows": 86,
+        "summing": 64.42203913043478,
+        "sums": 59,
+        "total": 82.00150434782608
+      },
+      "prefill_ms": 16816.6352,
+      "prefill_per_pass_ms": {
+        "argmax": 0.05756666666666666,
+        "draft": 0.0,
+        "embed": 2.2652666666666668,
+        "exchange": 97.84143333333334,
+        "experts": 1795.4745666666668,
+        "head": 0.04303333333333333,
+        "in_parts": 3,
+        "kept": 0.0,
+        "mixer": 3648.6037,
+        "passes": 3,
+        "rows": 3000,
+        "summing": 4063.848733333333,
+        "sums": 64,
+        "total": 5598.0156
+      },
+      "prefill_tokens_per_second": 178.39478375555177,
+      "prompt_cpu_cores": null,
+      "prompt_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "prompt_tokens": 3000,
+      "round_choice": {
+        "draft_cost": 0.7200000286102295,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          false
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 8192,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {},
+      "threads": 1,
+      "tokens": [
+        1319,
+        2464,
+        2922,
+        141,
+        3566,
+        2763,
+        250,
+        1035,
+        3510,
+        3192,
+        613,
+        2960,
+        2469,
+        2962,
+        3947,
+        3314,
+        1119,
+        347,
+        2802,
+        434,
+        3114,
+        1602,
+        2065,
+        3756
+      ],
+      "tokens_per_second": 4.55474920431997,
+      "written": 23
+    },
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 29.5898,
+          "rounds": 1,
+          "tokens": 1
+        },
+        "1": {
+          "ms_p50": 57.312599999999996,
+          "rounds": 1,
+          "tokens": 1
+        },
+        "2": {
+          "ms_p50": 88.301,
+          "rounds": 1,
+          "tokens": 1
+        },
+        "3": {
+          "ms_p50": 116.5402,
+          "rounds": 20,
+          "tokens": 20
+        }
+      },
+      "cache": "int8",
+      "cores": {
+        "allowed": [],
+        "pinned": false,
+        "roles": [
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "caller"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker1"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker2"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker3"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "exchange"
+          }
+        ]
+      },
+      "decode_cpu_cores": null,
+      "decode_ms": {
+        "max": 1496.5520999999999,
+        "mean": 169.1072869565217,
+        "min": 29.5898,
+        "p50": 115.1142,
+        "p90": 126.0838
+      },
+      "decode_passes": 23,
+      "decode_slow_waits": {
+        "count": 2,
+        "first": [
+          {
+            "ahead": 0,
+            "duplicates": 64,
+            "ms": 161.98159790039062,
+            "partner": 2,
+            "retransmitted": 0,
+            "swap": 0
+          },
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 151.29849243164062,
+            "partner": 1,
+            "retransmitted": 64,
+            "swap": 1
+          }
+        ]
+      },
+      "draft_head": true,
+      "draft_rounds": {
+        "rounds": 22,
+        "tokens": 22
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "idle_s": 0,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 8375,
+        "ahead": 0,
+        "delivered": 96987,
+        "duplicates": 4032,
+        "rejected": 0,
+        "retransmitted": 5537,
+        "sent": 96987
+      },
+      "machine": {
+        "anon_huge_kib": 0,
+        "load_1m": null,
+        "net_irqs": [],
+        "net_rx_softirqs": [],
+        "since_start_s": 56.1893565,
+        "thp": "",
+        "uptime_s": null,
+        "writing": {
+          "compact_stall": 0,
+          "machine_busy_s": 0.0,
+          "major_faults": 0,
+          "minor_faults": 0,
+          "process_cpu_s": 0.0,
+          "steal_s": 0.0,
+          "thp_collapse_alloc": 0,
+          "thp_fault_alloc": 0,
+          "wall_s": 3.8901198
+        }
+      },
+      "name": "below-owners-0",
+      "network": {
+        "ack_every": 16,
+        "busy_poll_micros": 50,
+        "datagram": 1436,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 1000,
+          "mtu": 1500,
+          "switch": true
+        },
+        "min_datagrams": 1,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 4,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 64,
+        "wire": "int4"
+      },
+      "one_pass_rounding": true,
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.6627,
+        "draft": 83.84033043478262,
+        "embed": 0.009539130434782607,
+        "exchange": 14.806060869565217,
+        "experts": 21.733521739130435,
+        "head": 0.4181869565217391,
+        "in_parts": 22,
+        "kept": 0.0,
+        "mixer": 46.82645217391304,
+        "passes": 23,
+        "rows": 86,
+        "summing": 64.47189999999999,
+        "sums": 59,
+        "total": 85.18647391304349
+      },
+      "prefill_ms": 21241.8129,
+      "prefill_per_pass_ms": {
+        "argmax": 1.8877333333333333,
+        "draft": 0.0,
+        "embed": 2.7522333333333333,
+        "exchange": 377.7734666666667,
+        "experts": 2010.1077666666667,
+        "head": 0.07853333333333333,
+        "in_parts": 3,
+        "kept": 0.0,
+        "mixer": 4617.8304,
+        "passes": 3,
+        "rows": 3000,
+        "summing": 5844.2847,
+        "sums": 64,
+        "total": 7071.816666666667
+      },
+      "prefill_tokens_per_second": 141.23088335835968,
+      "prompt_cpu_cores": null,
+      "prompt_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "prompt_tokens": 3000,
+      "round_choice": {
+        "draft_cost": 0.7200000286102295,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          false
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 8192,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {},
+      "threads": 1,
+      "tokens": [
+        1319,
+        2464,
+        2922,
+        141,
+        3566,
+        2763,
+        250,
+        1035,
+        3510,
+        3192,
+        613,
+        2960,
+        2469,
+        2962,
+        3947,
+        3314,
+        1119,
+        347,
+        2802,
+        434,
+        3114,
+        1602,
+        2065,
+        3756
+      ],
+      "tokens_per_second": 5.913405731931024,
+      "written": 23
+    },
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 34.4017,
+          "rounds": 1,
+          "tokens": 1
+        },
+        "1": {
+          "ms_p50": 65.4328,
+          "rounds": 1,
+          "tokens": 1
+        },
+        "2": {
+          "ms_p50": 97.02850000000001,
+          "rounds": 1,
+          "tokens": 1
+        },
+        "3": {
+          "ms_p50": 123.8378,
+          "rounds": 20,
+          "tokens": 20
+        }
+      },
+      "cache": "int8",
+      "cores": {
+        "allowed": [],
+        "pinned": false,
+        "roles": [
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "caller"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker1"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker2"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker3"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "exchange"
+          }
+        ]
+      },
+      "decode_cpu_cores": null,
+      "decode_ms": {
+        "max": 5704.6666000000005,
+        "mean": 359.04383478260877,
+        "min": 34.4017,
+        "p50": 120.5893,
+        "p90": 134.3614
+      },
+      "decode_passes": 23,
+      "decode_slow_waits": {
+        "count": 3,
+        "first": [
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 808.0388793945312,
+            "partner": 1,
+            "retransmitted": 64,
+            "swap": 0
+          },
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 652.0184936523438,
+            "partner": 2,
+            "retransmitted": 0,
+            "swap": 1
+          },
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 288.47052001953125,
+            "partner": 1,
+            "retransmitted": 64,
+            "swap": 2
+          }
+        ]
+      },
+      "draft_head": true,
+      "draft_rounds": {
+        "rounds": 22,
+        "tokens": 22
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "idle_s": 0,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 10480,
+        "ahead": 0,
+        "delivered": 136337,
+        "duplicates": 4718,
+        "rejected": 0,
+        "retransmitted": 5470,
+        "sent": 136337
+      },
+      "machine": {
+        "anon_huge_kib": 0,
+        "load_1m": null,
+        "net_irqs": [],
+        "net_rx_softirqs": [],
+        "since_start_s": 83.677344,
+        "thp": "",
+        "uptime_s": null,
+        "writing": {
+          "compact_stall": 0,
+          "machine_busy_s": 0.0,
+          "major_faults": 0,
+          "minor_faults": 0,
+          "process_cpu_s": 0.0,
+          "steal_s": 0.0,
+          "thp_collapse_alloc": 0,
+          "thp_fault_alloc": 0,
+          "wall_s": 8.2588287
+        }
+      },
+      "name": "beyond-before-0",
+      "network": {
+        "ack_every": 16,
+        "busy_poll_micros": 50,
+        "datagram": 1436,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 1000,
+          "mtu": 1500,
+          "switch": true
+        },
+        "min_datagrams": 1,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 4,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 64,
+        "wire": "int4"
+      },
+      "one_pass_rounding": true,
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.7299391304347828,
+        "draft": 267.7621869565217,
+        "embed": 0.013230434782608696,
+        "exchange": 16.384478260869564,
+        "experts": 25.08321304347826,
+        "head": 0.43040869565217393,
+        "in_parts": 22,
+        "kept": 0.0,
+        "mixer": 47.744543478260866,
+        "passes": 23,
+        "rows": 86,
+        "summing": 70.80086086956523,
+        "sums": 66,
+        "total": 91.13768260869564
+      },
+      "prefill_ms": 19222.7733,
+      "prefill_per_pass_ms": {
+        "argmax": 0.9894333333333334,
+        "draft": 0.0,
+        "embed": 2.8083333333333336,
+        "exchange": 249.40106666666665,
+        "experts": 2209.8714,
+        "head": 0.13269999999999998,
+        "in_parts": 3,
+        "kept": 0.0,
+        "mixer": 3871.6603,
+        "passes": 3,
+        "rows": 3000,
+        "summing": 4822.4824,
+        "sums": 70,
+        "total": 6399.014533333334
+      },
+      "prefill_tokens_per_second": 156.06488997089716,
+      "prompt_cpu_cores": null,
+      "prompt_slow_waits": {
+        "count": 3,
+        "first": [
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 118.89630889892578,
+            "partner": 1,
+            "retransmitted": 25,
+            "swap": 248
+          },
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 114.25419616699219,
+            "partner": 1,
+            "retransmitted": 30,
+            "swap": 249
+          },
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 123.82329559326172,
+            "partner": 1,
+            "retransmitted": 30,
+            "swap": 250
+          }
+        ]
+      },
+      "prompt_tokens": 3000,
+      "round_choice": {
+        "draft_cost": 0.7200000286102295,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          false
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 750,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {},
+      "threads": 1,
+      "tokens": [
+        1319,
+        3880,
+        651,
+        2651,
+        1579,
+        746,
+        2333,
+        473,
+        894,
+        1472,
+        1488,
+        674,
+        1754,
+        3395,
+        3191,
+        2663,
+        1005,
+        333,
+        3389,
+        2743,
+        5,
+        570,
+        1330,
+        2258
+      ],
+      "tokens_per_second": 2.7851752435896096,
+      "written": 23
+    },
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 31.6583,
+          "rounds": 1,
+          "tokens": 1
+        },
+        "1": {
+          "ms_p50": 55.2256,
+          "rounds": 1,
+          "tokens": 1
+        },
+        "2": {
+          "ms_p50": 76.6972,
+          "rounds": 1,
+          "tokens": 1
+        },
+        "3": {
+          "ms_p50": 109.29129999999999,
+          "rounds": 20,
+          "tokens": 20
+        }
+      },
+      "cache": "int8",
+      "cores": {
+        "allowed": [],
+        "pinned": false,
+        "roles": [
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "caller"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker1"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker2"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker3"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "exchange"
+          }
+        ]
+      },
+      "decode_cpu_cores": null,
+      "decode_ms": {
+        "max": 1482.9379000000001,
+        "mean": 163.34592173913046,
+        "min": 31.6583,
+        "p50": 108.14450000000001,
+        "p90": 122.0764
+      },
+      "decode_passes": 23,
+      "decode_slow_waits": {
+        "count": 1,
+        "first": [
+          {
+            "ahead": 0,
+            "duplicates": 64,
+            "ms": 187.62110900878906,
+            "partner": 2,
+            "retransmitted": 0,
+            "swap": 0
+          }
+        ]
+      },
+      "draft_head": true,
+      "draft_rounds": {
+        "rounds": 22,
+        "tokens": 22
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "idle_s": 0,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 8224,
+        "ahead": 0,
+        "delivered": 96027,
+        "duplicates": 3894,
+        "rejected": 0,
+        "retransmitted": 3292,
+        "sent": 96027
+      },
+      "machine": {
+        "anon_huge_kib": 0,
+        "load_1m": null,
+        "net_irqs": [],
+        "net_rx_softirqs": [],
+        "since_start_s": 106.0764526,
+        "thp": "",
+        "uptime_s": null,
+        "writing": {
+          "compact_stall": 0,
+          "machine_busy_s": 0.0,
+          "major_faults": 0,
+          "minor_faults": 0,
+          "process_cpu_s": 0.0,
+          "steal_s": 0.0,
+          "thp_collapse_alloc": 0,
+          "thp_fault_alloc": 0,
+          "wall_s": 3.7575599
+        }
+      },
+      "name": "beyond-owners-0",
+      "network": {
+        "ack_every": 16,
+        "busy_poll_micros": 50,
+        "datagram": 1436,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 1000,
+          "mtu": 1500,
+          "switch": true
+        },
+        "min_datagrams": 1,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 4,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 64,
+        "wire": "int4"
+      },
+      "one_pass_rounding": true,
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.6503043478260869,
+        "draft": 82.75766086956521,
+        "embed": 0.010452173913043478,
+        "exchange": 15.88113913043478,
+        "experts": 21.041530434782608,
+        "head": 0.4303,
+        "in_parts": 22,
+        "kept": 0.0,
+        "mixer": 41.78751739130435,
+        "passes": 23,
+        "rows": 86,
+        "summing": 63.67697391304347,
+        "sums": 66,
+        "total": 80.47476086956522
+      },
+      "prefill_ms": 18631.786900000003,
+      "prefill_per_pass_ms": {
+        "argmax": 0.24370000000000003,
+        "draft": 0.0,
+        "embed": 3.2561,
+        "exchange": 484.21430000000004,
+        "experts": 2005.3937999999998,
+        "head": 0.0673,
+        "in_parts": 3,
+        "kept": 0.0,
+        "mixer": 3648.7402,
+        "passes": 3,
+        "rows": 3000,
+        "summing": 4778.466133333333,
+        "sums": 70,
+        "total": 6201.551533333334
+      },
+      "prefill_tokens_per_second": 161.01515201421714,
+      "prompt_cpu_cores": null,
+      "prompt_slow_waits": {
+        "count": 1,
+        "first": [
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 112.69619750976562,
+            "partner": 1,
+            "retransmitted": 0,
+            "swap": 48
+          }
+        ]
+      },
+      "prompt_tokens": 3000,
+      "round_choice": {
+        "draft_cost": 0.7200000286102295,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          false
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 750,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {},
+      "threads": 1,
+      "tokens": [
+        1319,
+        3880,
+        651,
+        2651,
+        1579,
+        746,
+        2333,
+        473,
+        894,
+        1472,
+        1488,
+        674,
+        1754,
+        3395,
+        3191,
+        2663,
+        1005,
+        333,
+        3389,
+        2743,
+        5,
+        570,
+        1330,
+        2258
+      ],
+      "tokens_per_second": 6.121977147351358,
+      "written": 23
+    },
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 33.0917,
+          "rounds": 1,
+          "tokens": 1
+        },
+        "1": {
+          "ms_p50": 62.2106,
+          "rounds": 1,
+          "tokens": 1
+        },
+        "2": {
+          "ms_p50": 88.7898,
+          "rounds": 1,
+          "tokens": 1
+        },
+        "3": {
+          "ms_p50": 117.1823,
+          "rounds": 20,
+          "tokens": 20
+        }
+      },
+      "cache": "int8",
+      "cores": {
+        "allowed": [],
+        "pinned": false,
+        "roles": [
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "caller"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker1"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker2"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker3"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "exchange"
+          }
+        ]
+      },
+      "decode_cpu_cores": null,
+      "decode_ms": {
+        "max": 1578.5081,
+        "mean": 174.1704,
+        "min": 33.0917,
+        "p50": 112.8766,
+        "p90": 138.0227
+      },
+      "decode_passes": 23,
+      "decode_slow_waits": {
+        "count": 1,
+        "first": [
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 266.04522705078125,
+            "partner": 2,
+            "retransmitted": 64,
+            "swap": 0
+          }
+        ]
+      },
+      "draft_head": true,
+      "draft_rounds": {
+        "rounds": 22,
+        "tokens": 22
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "idle_s": 0,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 11087,
+        "ahead": 0,
+        "delivered": 96027,
+        "duplicates": 6753,
+        "rejected": 0,
+        "retransmitted": 4004,
+        "sent": 96027
+      },
+      "machine": {
+        "anon_huge_kib": 0,
+        "load_1m": null,
+        "net_irqs": [],
+        "net_rx_softirqs": [],
+        "since_start_s": 129.1669347,
+        "thp": "",
+        "uptime_s": null,
+        "writing": {
+          "compact_stall": 0,
+          "machine_busy_s": 0.0,
+          "major_faults": 0,
+          "minor_faults": 0,
+          "process_cpu_s": 0.0,
+          "steal_s": 0.0,
+          "thp_collapse_alloc": 0,
+          "thp_fault_alloc": 0,
+          "wall_s": 4.0067262
+        }
+      },
+      "name": "beyond-owners-1",
+      "network": {
+        "ack_every": 16,
+        "busy_poll_micros": 50,
+        "datagram": 1436,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 1000,
+          "mtu": 1500,
+          "switch": true
+        },
+        "min_datagrams": 1,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 4,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 64,
+        "wire": "int4"
+      },
+      "one_pass_rounding": true,
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.7315217391304347,
+        "draft": 87.48018695652173,
+        "embed": 0.012339130434782608,
+        "exchange": 17.13845217391304,
+        "experts": 23.207547826086955,
+        "head": 0.4483478260869565,
+        "in_parts": 22,
+        "kept": 0.0,
+        "mixer": 44.34190434782609,
+        "passes": 23,
+        "rows": 86,
+        "summing": 69.31682608695652,
+        "sums": 66,
+        "total": 86.5895695652174
+      },
+      "prefill_ms": 19073.9287,
+      "prefill_per_pass_ms": {
+        "argmax": 0.10076666666666666,
+        "draft": 0.0,
+        "embed": 3.037266666666667,
+        "exchange": 300.3891333333333,
+        "experts": 2209.2741666666666,
+        "head": 0.09499999999999999,
+        "in_parts": 3,
+        "kept": 0.0,
+        "mixer": 3772.8599,
+        "passes": 3,
+        "rows": 3000,
+        "summing": 4539.794266666667,
+        "sums": 70,
+        "total": 6348.726633333333
+      },
+      "prefill_tokens_per_second": 157.28275213695227,
+      "prompt_cpu_cores": null,
+      "prompt_slow_waits": {
+        "count": 1,
+        "first": [
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 159.7161865234375,
+            "partner": 1,
+            "retransmitted": 3,
+            "swap": 48
+          }
+        ]
+      },
+      "prompt_tokens": 3000,
+      "round_choice": {
+        "draft_cost": 0.7200000286102295,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          false
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 750,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {},
+      "threads": 1,
+      "tokens": [
+        1319,
+        3880,
+        651,
+        2651,
+        1579,
+        746,
+        2333,
+        473,
+        894,
+        1472,
+        1488,
+        674,
+        1754,
+        3395,
+        3191,
+        2663,
+        1005,
+        333,
+        3389,
+        2743,
+        5,
+        570,
+        1330,
+        2258
+      ],
+      "tokens_per_second": 5.7415037227910135,
+      "written": 23
+    },
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 37.4981,
+          "rounds": 1,
+          "tokens": 1
+        },
+        "1": {
+          "ms_p50": 55.6401,
+          "rounds": 1,
+          "tokens": 1
+        },
+        "2": {
+          "ms_p50": 95.23089999999999,
+          "rounds": 1,
+          "tokens": 1
+        },
+        "3": {
+          "ms_p50": 125.99869999999999,
+          "rounds": 20,
+          "tokens": 20
+        }
+      },
+      "cache": "int8",
+      "cores": {
+        "allowed": [],
+        "pinned": false,
+        "roles": [
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "caller"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker1"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker2"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker3"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "exchange"
+          }
+        ]
+      },
+      "decode_cpu_cores": null,
+      "decode_ms": {
+        "max": 5978.775900000001,
+        "mean": 371.7848652173914,
+        "min": 37.4981,
+        "p50": 125.79679999999999,
+        "p90": 133.1708
+      },
+      "decode_passes": 23,
+      "decode_slow_waits": {
+        "count": 3,
+        "first": [
+          {
+            "ahead": 0,
+            "duplicates": 64,
+            "ms": 800.8401489257812,
+            "partner": 1,
+            "retransmitted": 128,
+            "swap": 0
+          },
+          {
+            "ahead": 0,
+            "duplicates": 256,
+            "ms": 697.6875,
+            "partner": 2,
+            "retransmitted": 0,
+            "swap": 1
+          },
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 158.11111450195312,
+            "partner": 1,
+            "retransmitted": 0,
+            "swap": 2
+          }
+        ]
+      },
+      "draft_head": true,
+      "draft_rounds": {
+        "rounds": 22,
+        "tokens": 22
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "idle_s": 0,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 13603,
+        "ahead": 0,
+        "delivered": 136337,
+        "duplicates": 7793,
+        "rejected": 0,
+        "retransmitted": 2021,
+        "sent": 136337
+      },
+      "machine": {
+        "anon_huge_kib": 0,
+        "load_1m": null,
+        "net_irqs": [],
+        "net_rx_softirqs": [],
+        "since_start_s": 159.0435277,
+        "thp": "",
+        "uptime_s": null,
+        "writing": {
+          "compact_stall": 0,
+          "machine_busy_s": 0.0,
+          "major_faults": 0,
+          "minor_faults": 0,
+          "process_cpu_s": 0.0,
+          "steal_s": 0.0,
+          "thp_collapse_alloc": 0,
+          "thp_fault_alloc": 0,
+          "wall_s": 8.5516971
+        }
+      },
+      "name": "beyond-before-1",
+      "network": {
+        "ack_every": 16,
+        "busy_poll_micros": 50,
+        "datagram": 1436,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 1000,
+          "mtu": 1500,
+          "switch": true
+        },
+        "min_datagrams": 1,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 4,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 64,
+        "wire": "int4"
+      },
+      "one_pass_rounding": true,
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.6893347826086956,
+        "draft": 280.7163391304348,
+        "embed": 0.010900000000000002,
+        "exchange": 17.86946086956522,
+        "experts": 24.055265217391305,
+        "head": 0.5550434782608695,
+        "in_parts": 22,
+        "kept": 0.0,
+        "mixer": 46.9816652173913,
+        "passes": 23,
+        "rows": 86,
+        "summing": 73.87774347826087,
+        "sums": 66,
+        "total": 90.88076956521739
+      },
+      "prefill_ms": 21315.5596,
+      "prefill_per_pass_ms": {
+        "argmax": 5.016633333333333,
+        "draft": 0.0,
+        "embed": 3.389333333333333,
+        "exchange": 150.4607,
+        "experts": 2634.4366333333332,
+        "head": 0.06546666666666666,
+        "in_parts": 3,
+        "kept": 0.0,
+        "mixer": 4233.321533333333,
+        "passes": 3,
+        "rows": 3000,
+        "summing": 4024.772966666667,
+        "sums": 70,
+        "total": 7095.277866666667
+      },
+      "prefill_tokens_per_second": 140.7422585330577,
+      "prompt_cpu_cores": null,
+      "prompt_slow_waits": {
+        "count": 2,
+        "first": [
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 105.56330108642578,
+            "partner": 1,
+            "retransmitted": 56,
+            "swap": 385
+          },
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 126.56990051269531,
+            "partner": 1,
+            "retransmitted": 56,
+            "swap": 386
+          }
+        ]
+      },
+      "prompt_tokens": 3000,
+      "round_choice": {
+        "draft_cost": 0.7200000286102295,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          false
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 750,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {},
+      "threads": 1,
+      "tokens": [
+        1319,
+        3880,
+        651,
+        2651,
+        1579,
+        746,
+        2333,
+        473,
+        894,
+        1472,
+        1488,
+        674,
+        1754,
+        3395,
+        3191,
+        2663,
+        1005,
+        333,
+        3389,
+        2743,
+        5,
+        570,
+        1330,
+        2258
+      ],
+      "tokens_per_second": 2.6897275643947376,
+      "written": 23
+    },
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 34.4304,
+          "rounds": 1,
+          "tokens": 1
+        },
+        "1": {
+          "ms_p50": 55.5687,
+          "rounds": 1,
+          "tokens": 1
+        },
+        "2": {
+          "ms_p50": 92.6324,
+          "rounds": 1,
+          "tokens": 1
+        },
+        "3": {
+          "ms_p50": 155.78,
+          "rounds": 20,
+          "tokens": 20
+        }
+      },
+      "cache": "int8",
+      "cores": {
+        "allowed": [],
+        "pinned": false,
+        "roles": [
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "caller"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker1"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker2"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker3"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "exchange"
+          }
+        ]
+      },
+      "decode_cpu_cores": null,
+      "decode_ms": {
+        "max": 2122.7227000000003,
+        "mean": 216.83871304347826,
+        "min": 34.4304,
+        "p50": 130.38350000000003,
+        "p90": 178.9309
+      },
+      "decode_passes": 23,
+      "decode_slow_waits": {
+        "count": 2,
+        "first": [
+          {
+            "ahead": 0,
+            "duplicates": 64,
+            "ms": 323.0133056640625,
+            "partner": 2,
+            "retransmitted": 0,
+            "swap": 0
+          },
+          {
+            "ahead": 0,
+            "duplicates": 128,
+            "ms": 217.44871520996094,
+            "partner": 1,
+            "retransmitted": 0,
+            "swap": 1
+          }
+        ]
+      },
+      "draft_head": true,
+      "draft_rounds": {
+        "rounds": 22,
+        "tokens": 22
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "idle_s": 0,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 8653,
+        "ahead": 0,
+        "delivered": 96987,
+        "duplicates": 4304,
+        "rejected": 0,
+        "retransmitted": 4483,
+        "sent": 96987
+      },
+      "machine": {
+        "anon_huge_kib": 0,
+        "load_1m": null,
+        "net_irqs": [],
+        "net_rx_softirqs": [],
+        "since_start_s": 187.7382016,
+        "thp": "",
+        "uptime_s": null,
+        "writing": {
+          "compact_stall": 0,
+          "machine_busy_s": 0.0,
+          "major_faults": 0,
+          "minor_faults": 0,
+          "process_cpu_s": 0.0,
+          "steal_s": 0.0,
+          "thp_collapse_alloc": 0,
+          "thp_fault_alloc": 0,
+          "wall_s": 4.9878903999999995
+        }
+      },
+      "name": "below-owners-1",
+      "network": {
+        "ack_every": 16,
+        "busy_poll_micros": 50,
+        "datagram": 1436,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 1000,
+          "mtu": 1500,
+          "switch": true
+        },
+        "min_datagrams": 1,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 4,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 64,
+        "wire": "int4"
+      },
+      "one_pass_rounding": true,
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.7100869565217391,
+        "draft": 111.95733913043478,
+        "embed": 0.01087826086956522,
+        "exchange": 19.341982608695652,
+        "experts": 26.74392173913044,
+        "head": 0.44873478260869565,
+        "in_parts": 22,
+        "kept": 0.0,
+        "mixer": 56.684665217391306,
+        "passes": 23,
+        "rows": 86,
+        "summing": 84.56389565217391,
+        "sums": 59,
+        "total": 104.74128260869566
+      },
+      "prefill_ms": 23696.272100000002,
+      "prefill_per_pass_ms": {
+        "argmax": 1.7582333333333333,
+        "draft": 0.0,
+        "embed": 3.0415000000000005,
+        "exchange": 435.25696666666664,
+        "experts": 2508.6772666666666,
+        "head": 0.09926666666666666,
+        "in_parts": 3,
+        "kept": 0.0,
+        "mixer": 4873.7699999999995,
+        "passes": 3,
+        "rows": 3000,
+        "summing": 5761.3236,
+        "sums": 64,
+        "total": 7890.458566666665
+      },
+      "prefill_tokens_per_second": 126.60219241827492,
+      "prompt_cpu_cores": null,
+      "prompt_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "prompt_tokens": 3000,
+      "round_choice": {
+        "draft_cost": 0.7200000286102295,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          false
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 8192,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {},
+      "threads": 1,
+      "tokens": [
+        1319,
+        2464,
+        2922,
+        141,
+        3566,
+        2763,
+        250,
+        1035,
+        3510,
+        3192,
+        613,
+        2960,
+        2469,
+        2962,
+        3947,
+        3314,
+        1119,
+        347,
+        2802,
+        434,
+        3114,
+        1602,
+        2065,
+        3756
+      ],
+      "tokens_per_second": 4.611722629987618,
+      "written": 23
+    },
+    {
+      "attention_threads": 0,
+      "by_drafts": {
+        "0": {
+          "ms_p50": 37.365700000000004,
+          "rounds": 1,
+          "tokens": 1
+        },
+        "1": {
+          "ms_p50": 65.2458,
+          "rounds": 1,
+          "tokens": 1
+        },
+        "2": {
+          "ms_p50": 95.7955,
+          "rounds": 1,
+          "tokens": 1
+        },
+        "3": {
+          "ms_p50": 128.0704,
+          "rounds": 20,
+          "tokens": 20
+        }
+      },
+      "cache": "int8",
+      "cores": {
+        "allowed": [],
+        "pinned": false,
+        "roles": [
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "caller"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker1"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker2"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "worker3"
+          },
+          {
+            "beside_exchange": 0,
+            "busy_ms": 0.0,
+            "on_cpu": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pieces": 0,
+            "role": "exchange"
+          }
+        ]
+      },
+      "decode_cpu_cores": null,
+      "decode_ms": {
+        "max": 3197.2594,
+        "mean": 250.9326391304348,
+        "min": 37.365700000000004,
+        "p50": 122.1232,
+        "p90": 136.0676
+      },
+      "decode_passes": 23,
+      "decode_slow_waits": {
+        "count": 2,
+        "first": [
+          {
+            "ahead": 0,
+            "duplicates": 128,
+            "ms": 743.8663940429688,
+            "partner": 1,
+            "retransmitted": 0,
+            "swap": 0
+          },
+          {
+            "ahead": 0,
+            "duplicates": 0,
+            "ms": 881.6776733398438,
+            "partner": 2,
+            "retransmitted": 0,
+            "swap": 1
+          }
+        ]
+      },
+      "draft_head": true,
+      "draft_rounds": {
+        "rounds": 22,
+        "tokens": 22
+      },
+      "further_7_bit": {
+        "down": true,
+        "head": true,
+        "router": true
+      },
+      "guess": false,
+      "guesses": {
+        "made": 0,
+        "right": 0
+      },
+      "head_certainty": null,
+      "idle_s": 0,
+      "integer_parts": "IntParts { routed: true, shared: true, mamba: true, attention: true, mamba_bits: 6, attention_bits: 6 }",
+      "leave_out": 0.0,
+      "left_out": null,
+      "links_delta": {
+        "acks_alone": 9856,
+        "ahead": 0,
+        "delivered": 124798,
+        "duplicates": 4718,
+        "rejected": 0,
+        "retransmitted": 4146,
+        "sent": 124798
+      },
+      "machine": {
+        "anon_huge_kib": 0,
+        "load_1m": null,
+        "net_irqs": [],
+        "net_rx_softirqs": [],
+        "since_start_s": 215.2451746,
+        "thp": "",
+        "uptime_s": null,
+        "writing": {
+          "compact_stall": 0,
+          "machine_busy_s": 0.0,
+          "major_faults": 0,
+          "minor_faults": 0,
+          "process_cpu_s": 0.0,
+          "steal_s": 0.0,
+          "thp_collapse_alloc": 0,
+          "thp_fault_alloc": 0,
+          "wall_s": 5.7721829
+        }
+      },
+      "name": "below-before-1",
+      "network": {
+        "ack_every": 16,
+        "busy_poll_micros": 50,
+        "datagram": 1436,
+        "halving": true,
+        "link": {
+          "delay_us": 0,
+          "mbps": 1000,
+          "mtu": 1500,
+          "switch": true
+        },
+        "min_datagrams": 1,
+        "overlap": null,
+        "pieces": 1,
+        "radix": 4,
+        "read_ahead": true,
+        "read_parts": 4,
+        "rto_min_us": 300,
+        "send_together": true,
+        "window": 64,
+        "wire": "int4"
+      },
+      "one_pass_rounding": true,
+      "part_times": null,
+      "per_pass_ms": {
+        "argmax": 0.798708695652174,
+        "draft": 158.90785652173915,
+        "embed": 0.012595652173913044,
+        "exchange": 18.099321739130435,
+        "experts": 23.11880434782609,
+        "head": 0.42814347826086957,
+        "in_parts": 22,
+        "kept": 0.0,
+        "mixer": 48.729365217391305,
+        "passes": 23,
+        "rows": 86,
+        "summing": 73.80687391304347,
+        "sums": 59,
+        "total": 91.92016956521739
+      },
+      "prefill_ms": 21724.6161,
+      "prefill_per_pass_ms": {
+        "argmax": 1.3470333333333333,
+        "draft": 0.0,
+        "embed": 3.2113,
+        "exchange": 239.5942,
+        "experts": 2124.8824666666665,
+        "head": 0.0734,
+        "in_parts": 3,
+        "kept": 0.0,
+        "mixer": 4794.307733333334,
+        "passes": 3,
+        "rows": 3000,
+        "summing": 5158.970366666667,
+        "sums": 64,
+        "total": 7231.304800000001
+      },
+      "prefill_tokens_per_second": 138.09219855443155,
+      "prompt_cpu_cores": null,
+      "prompt_slow_waits": {
+        "count": 0,
+        "first": []
+      },
+      "prompt_tokens": 3000,
+      "round_choice": {
+        "draft_cost": 0.7200000286102295,
+        "flight_for_1_2_3_drafts": [
+          false,
+          false,
+          false
+        ],
+        "parts_for_1_2_3_drafts": [
+          2,
+          3,
+          4
+        ],
+        "timed": null
+      },
+      "split_from": 8192,
+      "stopped": false,
+      "sums": null,
+      "system_counted": {},
+      "threads": 1,
+      "tokens": [
+        1319,
+        2464,
+        2922,
+        141,
+        3566,
+        2763,
+        250,
+        1035,
+        3510,
+        3192,
+        613,
+        2960,
+        2469,
+        2962,
+        3947,
+        3314,
+        1119,
+        347,
+        2802,
+        434,
+        3114,
+        1602,
+        2065,
+        3756
+      ],
+      "tokens_per_second": 3.9851332352193527,
+      "written": 23
+    }
+  ],
+  "split_embedding": false,
+  "threads": 1,
+  "waited_for_ring_s": 0.0383394,
+  "wall_s": 215.2922779,
+  "wire_choice": {
+    "chosen": "int4",
+    "int4_ms_a_token": 4.640039920806885,
+    "q8_ms_a_token": 6.045720100402832
+  }
+}

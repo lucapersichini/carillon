@@ -1,0 +1,90 @@
+{
+  "schema": "private-guest-campaign-v1",
+  "status": "passed",
+  "physical_lan": false,
+  "xdp": false,
+  "elapsed_ms": 313781.25430000003,
+  "deployment_estimate_bytes": 3686821208,
+  "stages": [
+    {
+      "stage": "boot-and-session",
+      "guest": 0,
+      "ms": 34792.356400000004
+    },
+    {
+      "stage": "boot-and-session",
+      "guest": 1,
+      "ms": 33789.2832
+    },
+    {
+      "stage": "deployment-and-integrity",
+      "guest": 0,
+      "ms": 25997.8646,
+      "proof": {
+        "verified_files": 191,
+        "expert_files": 122,
+        "disjoint_parity_verified": true,
+        "bytes": 2308812744
+      }
+    },
+    {
+      "stage": "deployment-and-integrity",
+      "guest": 1,
+      "ms": 16836.174600000002,
+      "proof": {
+        "verified_files": 114,
+        "expert_files": 102,
+        "disjoint_parity_verified": true,
+        "bytes": 1302227096
+      }
+    }
+  ],
+  "trials": [
+    {
+      "transport": "tls",
+      "state": "passed",
+      "host_wall_ms": 65746.05440000001,
+      "worker_stop_verified": true,
+      "worker_samples": 101,
+      "worker_peak_resident_bytes": 456175616,
+      "initial_worker_startup_ms": 224.3279,
+      "restarted_worker_startup_ms": 101.34150000000001
+    },
+    {
+      "transport": "persistent",
+      "state": "passed",
+      "host_wall_ms": 53908.0982,
+      "worker_stop_verified": true,
+      "worker_samples": 100,
+      "worker_peak_resident_bytes": 456011776,
+      "initial_worker_startup_ms": 106.1376,
+      "restarted_worker_startup_ms": 110.098
+    },
+    {
+      "transport": "quic",
+      "state": "passed",
+      "host_wall_ms": 57086.5717,
+      "worker_stop_verified": true,
+      "worker_samples": 103,
+      "worker_peak_resident_bytes": 457248768,
+      "initial_worker_startup_ms": 111.2612,
+      "restarted_worker_startup_ms": 93.37180000000001
+    }
+  ],
+  "cleanup": [
+    {
+      "guest": 0,
+      "remaining_rules": 0,
+      "stopped_owned_processes": 0
+    },
+    {
+      "guest": 1,
+      "remaining_rules": 0,
+      "stopped_owned_processes": 0
+    }
+  ],
+  "final_vm_states": [
+    "Off",
+    "Off"
+  ]
+}

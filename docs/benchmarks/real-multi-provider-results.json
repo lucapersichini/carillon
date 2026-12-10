@@ -1,0 +1,1578 @@
+{
+  "schema": "real-multi-provider-evidence-v1",
+  "date": "2026-10-26",
+  "hardware": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "architecture": "AMD64",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+    "ram_bytes": 34029125632,
+    "storage_type": "unmeasured",
+    "network": "local loopback; no physical LAN/cloud claim"
+  },
+  "source_commit": "024046a766c2689dafcefb96ba6aca6fd9c18664",
+  "binary_sha256": "44b073ce3a481111cb36c9c2983a127c6bb4758178aa7d8f489fb5f8b0b624ac",
+  "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "backend": "reference Rust F32, BF16 source weights, no quantized arithmetic",
+  "source_hashes": {
+    "apps/mesh-peer/examples/multi-model-peer.rs": "9799715f9e4d8dc137794d544e4f777fa435d3a9b83421a0ec09f6c6531ce707",
+    "apps/mesh-peer/examples/multi_support/dispatch.rs": "2424d051148e7a5e95116592864d6ce4c6b4b745430184166ba81fa3716f06e5",
+    "apps/mesh-peer/examples/multi_support/remote.rs": "ef5c65465fd59cacb1b471a9b2646f4eb8975ed48687218772e3c4b4e5144142",
+    "crates/mesh-model/examples/compare-generation.rs": "efa8a0d4917335f49c49987a7cde04b7292dcf31aa1715abf32abe352b3f2360"
+  },
+  "model": "allenai/OLMoE-1B-7B-0924",
+  "revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5",
+  "method": {
+    "processes": 3,
+    "physical_hosts": 1,
+    "placement": "odd IDs local, even IDs modulo four on two distinct pinned remote peers",
+    "storage": "hardlinks to disjoint selected files, same physical storage; not capacity proof",
+    "order_tls": "parallel,serial,serial,parallel; separate recovery excluded from comparison",
+    "other_transports": "parallel correctness and independent fresh-process recovery only",
+    "wall_scope": "includes decoder initialization, two accepted predictions, intentional failed/replayed append and transport disconnect; excludes peer/admission setup",
+    "limits": "single-host loopback, no CPU affinity/thermal/OS page-cache control, one small campaign; no physical LAN/cloud scaling claim",
+    "python_harness": "development only, no download or provisioning"
+  },
+  "tls_comparison": {
+    "serial_ms": [
+      19937.0442,
+      20751.6408
+    ],
+    "parallel_ms": [
+      14266.6695,
+      14895.112799999999
+    ],
+    "serial_mean_ms": 20344.3425,
+    "parallel_mean_ms": 14580.89115,
+    "observed_reduction_percent": 28.329504136100738
+  },
+  "samples": [
+    {
+      "transport": "tls",
+      "dispatch": "parallel",
+      "label": "tls-0-parallel",
+      "process_wall_ms": 14376.416099999915,
+      "native": {
+        "dispatch": "parallel",
+        "groups": {
+          "dispatch_wall_ms": 11240.925799999999,
+          "groups": 48,
+          "lane_calls": [
+            214,
+            82,
+            88
+          ],
+          "lane_ms": [
+            10555.0693,
+            4541.5957,
+            4625.6038
+          ],
+          "max_helper_threads": 2,
+          "max_lanes": 3,
+          "parallel_groups": 48,
+          "three_lane_groups": 34
+        },
+        "report": {
+          "cache": {
+            "evictions": 179,
+            "hits": 0,
+            "misses": 214,
+            "peak_resident_bytes": 880803840,
+            "resident_bytes": 880803840
+          },
+          "cache_payload_bytes": 524288,
+          "dense_weight_payload_bytes": 1494761472,
+          "generated_ids": [
+            510,
+            806,
+            2181
+          ],
+          "grouped_provider": true,
+          "initialization_ms": 1535.7821000000001,
+          "rss_measured": false,
+          "runs": [
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 5.435943603515625e-05,
+                "original_component_tolerance_violations": 27,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 424.3508,
+              "head_ms": 113.1119,
+              "hidden_comparison": {
+                "max_abs_error": 3.24249267578125e-05,
+                "values": 2048
+              },
+              "input_token": 510,
+              "layer_positions": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "next_token_id": 806,
+              "position": 0,
+              "provider_prepare_ms": 2466.2133,
+              "rejected_wall_ms": null,
+              "wall_ms": 3432.0229
+            },
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 2.765655517578125e-05,
+                "original_component_tolerance_violations": 0,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 687.7854999999998,
+              "head_ms": 117.7381,
+              "hidden_comparison": {
+                "max_abs_error": 1.9073486328125e-06,
+                "values": 2048
+              },
+              "input_token": 806,
+              "layer_positions": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "next_token_id": 2181,
+              "position": 1,
+              "provider_prepare_ms": 3443.184800000001,
+              "rejected_wall_ms": 4145.438999999999,
+              "wall_ms": 4921.2654
+            }
+          ],
+          "schema": "full-generation-check-v1",
+          "scope": "two full-depth CPU greedy predictions; one feedback token, position-one causal attention; no arbitrary prompt",
+          "stack_workspace_bytes": 2644096
+        },
+        "schema": "multi-model-peer-check-v1",
+        "scope": "fixed two-step trace plus rejected-append replay; same-token three-lane execution, no general chat or LAN scaling claim",
+        "setup_ms": 27.056,
+        "transport": "tls",
+        "wall_ms": 14266.6695,
+        "workers": [
+          {
+            "calls": 82,
+            "invocation_ms": 4541.4131,
+            "shard": 0
+          },
+          {
+            "calls": 88,
+            "invocation_ms": 4625.413699999998,
+            "shard": 2
+          }
+        ]
+      }
+    },
+    {
+      "transport": "tls",
+      "dispatch": "serial",
+      "label": "tls-1-serial",
+      "process_wall_ms": 20018.065999998726,
+      "native": {
+        "dispatch": "serial",
+        "groups": {
+          "dispatch_wall_ms": 16862.0207,
+          "groups": 48,
+          "lane_calls": [
+            214,
+            82,
+            88
+          ],
+          "lane_ms": [
+            9130.424200000003,
+            3728.2752,
+            4002.1772999999994
+          ],
+          "max_helper_threads": 2,
+          "max_lanes": 3,
+          "parallel_groups": 0,
+          "three_lane_groups": 0
+        },
+        "report": {
+          "cache": {
+            "evictions": 179,
+            "hits": 0,
+            "misses": 214,
+            "peak_resident_bytes": 880803840,
+            "resident_bytes": 880803840
+          },
+          "cache_payload_bytes": 524288,
+          "dense_weight_payload_bytes": 1494761472,
+          "generated_ids": [
+            510,
+            806,
+            2181
+          ],
+          "grouped_provider": true,
+          "initialization_ms": 1609.2932,
+          "rss_measured": false,
+          "runs": [
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 5.435943603515625e-05,
+                "original_component_tolerance_violations": 27,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 477.39939999999996,
+              "head_ms": 151.7295,
+              "hidden_comparison": {
+                "max_abs_error": 3.24249267578125e-05,
+                "values": 2048
+              },
+              "input_token": 510,
+              "layer_positions": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "next_token_id": 806,
+              "position": 0,
+              "provider_prepare_ms": 2224.3784000000005,
+              "rejected_wall_ms": null,
+              "wall_ms": 5708.0496
+            },
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 2.765655517578125e-05,
+                "original_component_tolerance_violations": 0,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 608.1143000000002,
+              "head_ms": 144.6462,
+              "hidden_comparison": {
+                "max_abs_error": 1.9073486328125e-06,
+                "values": 2048
+              },
+              "input_token": 806,
+              "layer_positions": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "next_token_id": 2181,
+              "position": 1,
+              "provider_prepare_ms": 2681.078500000001,
+              "rejected_wall_ms": 6017.1657,
+              "wall_ms": 6439.9483
+            }
+          ],
+          "schema": "full-generation-check-v1",
+          "scope": "two full-depth CPU greedy predictions; one feedback token, position-one causal attention; no arbitrary prompt",
+          "stack_workspace_bytes": 2644096
+        },
+        "schema": "multi-model-peer-check-v1",
+        "scope": "fixed two-step trace plus rejected-append replay; same-token three-lane execution, no general chat or LAN scaling claim",
+        "setup_ms": 28.6586,
+        "transport": "tls",
+        "wall_ms": 19937.0442,
+        "workers": [
+          {
+            "calls": 82,
+            "invocation_ms": 3728.1919,
+            "shard": 0
+          },
+          {
+            "calls": 88,
+            "invocation_ms": 4002.0925000000007,
+            "shard": 2
+          }
+        ]
+      }
+    },
+    {
+      "transport": "tls",
+      "dispatch": "serial",
+      "label": "tls-2-serial",
+      "process_wall_ms": 20845.895000000382,
+      "native": {
+        "dispatch": "serial",
+        "groups": {
+          "dispatch_wall_ms": 17717.4947,
+          "groups": 48,
+          "lane_calls": [
+            214,
+            82,
+            88
+          ],
+          "lane_ms": [
+            9660.802100000003,
+            3975.9185,
+            4079.5600000000004
+          ],
+          "max_helper_threads": 2,
+          "max_lanes": 3,
+          "parallel_groups": 0,
+          "three_lane_groups": 0
+        },
+        "report": {
+          "cache": {
+            "evictions": 179,
+            "hits": 0,
+            "misses": 214,
+            "peak_resident_bytes": 880803840,
+            "resident_bytes": 880803840
+          },
+          "cache_payload_bytes": 524288,
+          "dense_weight_payload_bytes": 1494761472,
+          "generated_ids": [
+            510,
+            806,
+            2181
+          ],
+          "grouped_provider": true,
+          "initialization_ms": 1574.0275000000001,
+          "rss_measured": false,
+          "runs": [
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 5.435943603515625e-05,
+                "original_component_tolerance_violations": 27,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 506.24029999999993,
+              "head_ms": 137.2665,
+              "hidden_comparison": {
+                "max_abs_error": 3.24249267578125e-05,
+                "values": 2048
+              },
+              "input_token": 510,
+              "layer_positions": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "next_token_id": 806,
+              "position": 0,
+              "provider_prepare_ms": 2290.1044000000006,
+              "rejected_wall_ms": null,
+              "wall_ms": 5897.868100000001
+            },
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 2.765655517578125e-05,
+                "original_component_tolerance_violations": 0,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 627.2889999999999,
+              "head_ms": 126.7605,
+              "hidden_comparison": {
+                "max_abs_error": 1.9073486328125e-06,
+                "values": 2048
+              },
+              "input_token": 806,
+              "layer_positions": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "next_token_id": 2181,
+              "position": 1,
+              "provider_prepare_ms": 2697.255099999999,
+              "rejected_wall_ms": 6572.144200000001,
+              "wall_ms": 6561.641500000001
+            }
+          ],
+          "schema": "full-generation-check-v1",
+          "scope": "two full-depth CPU greedy predictions; one feedback token, position-one causal attention; no arbitrary prompt",
+          "stack_workspace_bytes": 2644096
+        },
+        "schema": "multi-model-peer-check-v1",
+        "scope": "fixed two-step trace plus rejected-append replay; same-token three-lane execution, no general chat or LAN scaling claim",
+        "setup_ms": 35.5416,
+        "transport": "tls",
+        "wall_ms": 20751.6408,
+        "workers": [
+          {
+            "calls": 82,
+            "invocation_ms": 3975.835099999999,
+            "shard": 0
+          },
+          {
+            "calls": 88,
+            "invocation_ms": 4079.4801999999986,
+            "shard": 2
+          }
+        ]
+      }
+    },
+    {
+      "transport": "tls",
+      "dispatch": "parallel",
+      "label": "tls-3-parallel",
+      "process_wall_ms": 14990.119100000811,
+      "native": {
+        "dispatch": "parallel",
+        "groups": {
+          "dispatch_wall_ms": 11759.7545,
+          "groups": 48,
+          "lane_calls": [
+            214,
+            82,
+            88
+          ],
+          "lane_ms": [
+            11045.771100000004,
+            4923.6286,
+            5013.583299999999
+          ],
+          "max_helper_threads": 2,
+          "max_lanes": 3,
+          "parallel_groups": 48,
+          "three_lane_groups": 34
+        },
+        "report": {
+          "cache": {
+            "evictions": 179,
+            "hits": 0,
+            "misses": 214,
+            "peak_resident_bytes": 880803840,
+            "resident_bytes": 880803840
+          },
+          "cache_payload_bytes": 524288,
+          "dense_weight_payload_bytes": 1494761472,
+          "generated_ids": [
+            510,
+            806,
+            2181
+          ],
+          "grouped_provider": true,
+          "initialization_ms": 1610.8358,
+          "rss_measured": false,
+          "runs": [
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 5.435943603515625e-05,
+                "original_component_tolerance_violations": 27,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 577.9727,
+              "head_ms": 130.9793,
+              "hidden_comparison": {
+                "max_abs_error": 3.24249267578125e-05,
+                "values": 2048
+              },
+              "input_token": 510,
+              "layer_positions": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "next_token_id": 806,
+              "position": 0,
+              "provider_prepare_ms": 2922.7656999999995,
+              "rejected_wall_ms": null,
+              "wall_ms": 4163.648
+            },
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 2.765655517578125e-05,
+                "original_component_tolerance_violations": 0,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 691.4241000000001,
+              "head_ms": 144.648,
+              "hidden_comparison": {
+                "max_abs_error": 1.9073486328125e-06,
+                "values": 2048
+              },
+              "input_token": 806,
+              "layer_positions": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "next_token_id": 2181,
+              "position": 1,
+              "provider_prepare_ms": 3158.6038,
+              "rejected_wall_ms": 4269.9857999999995,
+              "wall_ms": 4671.1219
+            }
+          ],
+          "schema": "full-generation-check-v1",
+          "scope": "two full-depth CPU greedy predictions; one feedback token, position-one causal attention; no arbitrary prompt",
+          "stack_workspace_bytes": 2644096
+        },
+        "schema": "multi-model-peer-check-v1",
+        "scope": "fixed two-step trace plus rejected-append replay; same-token three-lane execution, no general chat or LAN scaling claim",
+        "setup_ms": 34.6275,
+        "transport": "tls",
+        "wall_ms": 14895.112799999999,
+        "workers": [
+          {
+            "calls": 82,
+            "invocation_ms": 4923.412800000001,
+            "shard": 0
+          },
+          {
+            "calls": 88,
+            "invocation_ms": 5013.3733999999995,
+            "shard": 2
+          }
+        ]
+      }
+    },
+    {
+      "transport": "tls",
+      "dispatch": "parallel",
+      "label": "tls-recovery",
+      "process_wall_ms": 13963.152000000264,
+      "native": {
+        "dispatch": "parallel",
+        "groups": {
+          "dispatch_wall_ms": 10923.4137,
+          "groups": 48,
+          "lane_calls": [
+            214,
+            82,
+            88
+          ],
+          "lane_ms": [
+            10253.867700000003,
+            4825.5117,
+            4974.179900000001
+          ],
+          "max_helper_threads": 2,
+          "max_lanes": 3,
+          "parallel_groups": 48,
+          "three_lane_groups": 34
+        },
+        "report": {
+          "cache": {
+            "evictions": 179,
+            "hits": 0,
+            "misses": 214,
+            "peak_resident_bytes": 880803840,
+            "resident_bytes": 880803840
+          },
+          "cache_payload_bytes": 524288,
+          "dense_weight_payload_bytes": 1494761472,
+          "generated_ids": [
+            510,
+            806,
+            2181
+          ],
+          "grouped_provider": true,
+          "initialization_ms": 1579.9080999999999,
+          "rss_measured": false,
+          "runs": [
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 5.435943603515625e-05,
+                "original_component_tolerance_violations": 27,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 501.0674,
+              "head_ms": 110.6256,
+              "hidden_comparison": {
+                "max_abs_error": 3.24249267578125e-05,
+                "values": 2048
+              },
+              "input_token": 510,
+              "layer_positions": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "next_token_id": 806,
+              "position": 0,
+              "provider_prepare_ms": 2577.6021,
+              "rejected_wall_ms": null,
+              "wall_ms": 3635.742
+            },
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 2.765655517578125e-05,
+                "original_component_tolerance_violations": 0,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 662.2883999999999,
+              "head_ms": 135.96800000000002,
+              "hidden_comparison": {
+                "max_abs_error": 1.9073486328125e-06,
+                "values": 2048
+              },
+              "input_token": 806,
+              "layer_positions": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "next_token_id": 2181,
+              "position": 1,
+              "provider_prepare_ms": 2984.8580999999995,
+              "rejected_wall_ms": 4109.2636999999995,
+              "wall_ms": 4386.85
+            }
+          ],
+          "schema": "full-generation-check-v1",
+          "scope": "two full-depth CPU greedy predictions; one feedback token, position-one causal attention; no arbitrary prompt",
+          "stack_workspace_bytes": 2644096
+        },
+        "schema": "multi-model-peer-check-v1",
+        "scope": "fixed two-step trace plus rejected-append replay; same-token three-lane execution, no general chat or LAN scaling claim",
+        "setup_ms": 30.827099999999998,
+        "transport": "tls",
+        "wall_ms": 13878.8422,
+        "workers": [
+          {
+            "calls": 82,
+            "invocation_ms": 4825.2789999999995,
+            "shard": 0
+          },
+          {
+            "calls": 88,
+            "invocation_ms": 4973.9638,
+            "shard": 2
+          }
+        ]
+      }
+    },
+    {
+      "transport": "persistent",
+      "dispatch": "parallel",
+      "label": "persistent-0-parallel",
+      "process_wall_ms": 11550.195599998915,
+      "native": {
+        "dispatch": "parallel",
+        "groups": {
+          "dispatch_wall_ms": 9054.6591,
+          "groups": 48,
+          "lane_calls": [
+            214,
+            82,
+            88
+          ],
+          "lane_ms": [
+            8559.191700000001,
+            3722.9875,
+            3752.515500000001
+          ],
+          "max_helper_threads": 2,
+          "max_lanes": 3,
+          "parallel_groups": 48,
+          "three_lane_groups": 34
+        },
+        "report": {
+          "cache": {
+            "evictions": 179,
+            "hits": 0,
+            "misses": 214,
+            "peak_resident_bytes": 880803840,
+            "resident_bytes": 880803840
+          },
+          "cache_payload_bytes": 524288,
+          "dense_weight_payload_bytes": 1494761472,
+          "generated_ids": [
+            510,
+            806,
+            2181
+          ],
+          "grouped_provider": true,
+          "initialization_ms": 1168.0241,
+          "rss_measured": false,
+          "runs": [
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 5.435943603515625e-05,
+                "original_component_tolerance_violations": 27,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 287.96330000000006,
+              "head_ms": 156.297,
+              "hidden_comparison": {
+                "max_abs_error": 3.24249267578125e-05,
+                "values": 2048
+              },
+              "input_token": 510,
+              "layer_positions": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "next_token_id": 806,
+              "position": 0,
+              "provider_prepare_ms": 1825.1270999999995,
+              "rejected_wall_ms": null,
+              "wall_ms": 2566.465
+            },
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 2.765655517578125e-05,
+                "original_component_tolerance_violations": 0,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 574.5631000000001,
+              "head_ms": 147.4745,
+              "hidden_comparison": {
+                "max_abs_error": 1.9073486328125e-06,
+                "values": 2048
+              },
+              "input_token": 806,
+              "layer_positions": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "next_token_id": 2181,
+              "position": 1,
+              "provider_prepare_ms": 2741.9315,
+              "rejected_wall_ms": 3574.8860000000004,
+              "wall_ms": 3985.649
+            }
+          ],
+          "schema": "full-generation-check-v1",
+          "scope": "two full-depth CPU greedy predictions; one feedback token, position-one causal attention; no arbitrary prompt",
+          "stack_workspace_bytes": 2644096
+        },
+        "schema": "multi-model-peer-check-v1",
+        "scope": "fixed two-step trace plus rejected-append replay; same-token three-lane execution, no general chat or LAN scaling claim",
+        "setup_ms": 24.6415,
+        "transport": "persistent",
+        "wall_ms": 11445.189400000001,
+        "workers": [
+          {
+            "calls": 82,
+            "invocation_ms": 3722.8223999999996,
+            "shard": 0
+          },
+          {
+            "calls": 88,
+            "invocation_ms": 3752.356300000001,
+            "shard": 2
+          }
+        ]
+      }
+    },
+    {
+      "transport": "persistent",
+      "dispatch": "parallel",
+      "label": "persistent-recovery",
+      "process_wall_ms": 11169.198900000993,
+      "native": {
+        "dispatch": "parallel",
+        "groups": {
+          "dispatch_wall_ms": 8707.594300000002,
+          "groups": 48,
+          "lane_calls": [
+            214,
+            82,
+            88
+          ],
+          "lane_ms": [
+            8271.914100000002,
+            3377.183299999999,
+            3493.5091000000007
+          ],
+          "max_helper_threads": 2,
+          "max_lanes": 3,
+          "parallel_groups": 48,
+          "three_lane_groups": 34
+        },
+        "report": {
+          "cache": {
+            "evictions": 179,
+            "hits": 0,
+            "misses": 214,
+            "peak_resident_bytes": 880803840,
+            "resident_bytes": 880803840
+          },
+          "cache_payload_bytes": 524288,
+          "dense_weight_payload_bytes": 1494761472,
+          "generated_ids": [
+            510,
+            806,
+            2181
+          ],
+          "grouped_provider": true,
+          "initialization_ms": 1225.7537,
+          "rss_measured": false,
+          "runs": [
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 5.435943603515625e-05,
+                "original_component_tolerance_violations": 27,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 276.8938,
+              "head_ms": 92.4829,
+              "hidden_comparison": {
+                "max_abs_error": 3.24249267578125e-05,
+                "values": 2048
+              },
+              "input_token": 510,
+              "layer_positions": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "next_token_id": 806,
+              "position": 0,
+              "provider_prepare_ms": 1623.5808999999997,
+              "rejected_wall_ms": null,
+              "wall_ms": 2225.2255
+            },
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 2.765655517578125e-05,
+                "original_component_tolerance_violations": 0,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 534.3704,
+              "head_ms": 87.41680000000001,
+              "hidden_comparison": {
+                "max_abs_error": 1.9073486328125e-06,
+                "values": 2048
+              },
+              "input_token": 806,
+              "layer_positions": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "next_token_id": 2181,
+              "position": 1,
+              "provider_prepare_ms": 2616.365,
+              "rejected_wall_ms": 3727.1288999999997,
+              "wall_ms": 3775.3915
+            }
+          ],
+          "schema": "full-generation-check-v1",
+          "scope": "two full-depth CPU greedy predictions; one feedback token, position-one causal attention; no arbitrary prompt",
+          "stack_workspace_bytes": 2644096
+        },
+        "schema": "multi-model-peer-check-v1",
+        "scope": "fixed two-step trace plus rejected-append replay; same-token three-lane execution, no general chat or LAN scaling claim",
+        "setup_ms": 22.4605,
+        "transport": "persistent",
+        "wall_ms": 11077.206699999999,
+        "workers": [
+          {
+            "calls": 82,
+            "invocation_ms": 3377.0276999999987,
+            "shard": 0
+          },
+          {
+            "calls": 88,
+            "invocation_ms": 3493.3625999999995,
+            "shard": 2
+          }
+        ]
+      }
+    },
+    {
+      "transport": "quic",
+      "dispatch": "parallel",
+      "label": "quic-0-parallel",
+      "process_wall_ms": 12044.169599999805,
+      "native": {
+        "dispatch": "parallel",
+        "groups": {
+          "dispatch_wall_ms": 9323.3037,
+          "groups": 48,
+          "lane_calls": [
+            214,
+            82,
+            88
+          ],
+          "lane_ms": [
+            8826.435399999998,
+            3597.916599999999,
+            3711.5142000000014
+          ],
+          "max_helper_threads": 2,
+          "max_lanes": 3,
+          "parallel_groups": 48,
+          "three_lane_groups": 34
+        },
+        "report": {
+          "cache": {
+            "evictions": 179,
+            "hits": 0,
+            "misses": 214,
+            "peak_resident_bytes": 880803840,
+            "resident_bytes": 880803840
+          },
+          "cache_payload_bytes": 524288,
+          "dense_weight_payload_bytes": 1494761472,
+          "generated_ids": [
+            510,
+            806,
+            2181
+          ],
+          "grouped_provider": true,
+          "initialization_ms": 1369.1107,
+          "rss_measured": false,
+          "runs": [
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 5.435943603515625e-05,
+                "original_component_tolerance_violations": 27,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 368.93320000000006,
+              "head_ms": 137.4409,
+              "hidden_comparison": {
+                "max_abs_error": 3.24249267578125e-05,
+                "values": 2048
+              },
+              "input_token": 510,
+              "layer_positions": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "next_token_id": 806,
+              "position": 0,
+              "provider_prepare_ms": 1922.7576999999994,
+              "rejected_wall_ms": null,
+              "wall_ms": 2734.5483000000004
+            },
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 2.765655517578125e-05,
+                "original_component_tolerance_violations": 0,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 546.8057000000001,
+              "head_ms": 86.69630000000001,
+              "hidden_comparison": {
+                "max_abs_error": 1.9073486328125e-06,
+                "values": 2048
+              },
+              "input_token": 806,
+              "layer_positions": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "next_token_id": 2181,
+              "position": 1,
+              "provider_prepare_ms": 2579.4917000000005,
+              "rejected_wall_ms": 3960.4482000000003,
+              "wall_ms": 3759.1483000000003
+            }
+          ],
+          "schema": "full-generation-check-v1",
+          "scope": "two full-depth CPU greedy predictions; one feedback token, position-one causal attention; no arbitrary prompt",
+          "stack_workspace_bytes": 2644096
+        },
+        "schema": "multi-model-peer-check-v1",
+        "scope": "fixed two-step trace plus rejected-append replay; same-token three-lane execution, no general chat or LAN scaling claim",
+        "setup_ms": 33.6601,
+        "transport": "quic",
+        "wall_ms": 11940.7123,
+        "workers": [
+          {
+            "calls": 82,
+            "invocation_ms": 3597.770200000001,
+            "shard": 0
+          },
+          {
+            "calls": 88,
+            "invocation_ms": 3711.3577000000005,
+            "shard": 2
+          }
+        ]
+      }
+    },
+    {
+      "transport": "quic",
+      "dispatch": "parallel",
+      "label": "quic-recovery",
+      "process_wall_ms": 11456.69799999996,
+      "native": {
+        "dispatch": "parallel",
+        "groups": {
+          "dispatch_wall_ms": 8951.7434,
+          "groups": 48,
+          "lane_calls": [
+            214,
+            82,
+            88
+          ],
+          "lane_ms": [
+            8500.701100000002,
+            3549.5439999999994,
+            3379.5677999999994
+          ],
+          "max_helper_threads": 2,
+          "max_lanes": 3,
+          "parallel_groups": 48,
+          "three_lane_groups": 34
+        },
+        "report": {
+          "cache": {
+            "evictions": 179,
+            "hits": 0,
+            "misses": 214,
+            "peak_resident_bytes": 880803840,
+            "resident_bytes": 880803840
+          },
+          "cache_payload_bytes": 524288,
+          "dense_weight_payload_bytes": 1494761472,
+          "generated_ids": [
+            510,
+            806,
+            2181
+          ],
+          "grouped_provider": true,
+          "initialization_ms": 1237.6716000000001,
+          "rss_measured": false,
+          "runs": [
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 5.435943603515625e-05,
+                "original_component_tolerance_violations": 27,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 289.16440000000006,
+              "head_ms": 110.4288,
+              "hidden_comparison": {
+                "max_abs_error": 3.24249267578125e-05,
+                "values": 2048
+              },
+              "input_token": 510,
+              "layer_positions": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "next_token_id": 806,
+              "position": 0,
+              "provider_prepare_ms": 1644.4326999999994,
+              "rejected_wall_ms": null,
+              "wall_ms": 2276.5545
+            },
+            {
+              "comparison": {
+                "absolute_tolerance": 0.0001,
+                "max_abs_error": 2.765655517578125e-05,
+                "original_component_tolerance_violations": 0,
+                "relative_tolerance": 0.0002,
+                "values": 50304
+              },
+              "decoded_bytes": 6,
+              "expert_execution_ms": 603.0971000000001,
+              "head_ms": 92.4798,
+              "hidden_comparison": {
+                "max_abs_error": 1.9073486328125e-06,
+                "values": 2048
+              },
+              "input_token": 806,
+              "layer_positions": [
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2,
+                2
+              ],
+              "next_token_id": 2181,
+              "position": 1,
+              "provider_prepare_ms": 2838.946700000001,
+              "rejected_wall_ms": 3584.3276,
+              "wall_ms": 4111.008400000001
+            }
+          ],
+          "schema": "full-generation-check-v1",
+          "scope": "two full-depth CPU greedy predictions; one feedback token, position-one causal attention; no arbitrary prompt",
+          "stack_workspace_bytes": 2644096
+        },
+        "schema": "multi-model-peer-check-v1",
+        "scope": "fixed two-step trace plus rejected-append replay; same-token three-lane execution, no general chat or LAN scaling claim",
+        "setup_ms": 29.1859,
+        "transport": "quic",
+        "wall_ms": 11349.3523,
+        "workers": [
+          {
+            "calls": 82,
+            "invocation_ms": 3549.3953,
+            "shard": 0
+          },
+          {
+            "calls": 88,
+            "invocation_ms": 3379.4081000000015,
+            "shard": 2
+          }
+        ]
+      }
+    }
+  ],
+  "faults": [
+    {
+      "transport": "tls",
+      "case": "worker-0-loss-after-admission-at-first-group",
+      "expected_failure": true,
+      "failure_wall_ms": 2348.9073000000644,
+      "exit_code": 1
+    },
+    {
+      "transport": "persistent",
+      "case": "worker-0-loss-after-admission-at-first-group",
+      "expected_failure": true,
+      "failure_wall_ms": 297.52299999927345,
+      "exit_code": 1
+    },
+    {
+      "transport": "quic",
+      "case": "worker-0-loss-after-admission-at-first-group",
+      "expected_failure": true,
+      "failure_wall_ms": 2202.834300000177,
+      "exit_code": 1
+    }
+  ],
+  "admissions": [
+    {
+      "transport": "tls",
+      "case": "duplicate-pins",
+      "rejected": true,
+      "wall_ms": 68.80590000037046,
+      "exit_code": 1
+    },
+    {
+      "transport": "tls",
+      "case": "swapped-inventories",
+      "rejected": true,
+      "wall_ms": 66.631799998504,
+      "exit_code": 1
+    }
+  ],
+  "cleanup_verified": true,
+  "checks": [
+    {
+      "check": "fmt",
+      "exit_code": 0,
+      "wall_seconds": 0.7304579999999987
+    },
+    {
+      "check": "build",
+      "exit_code": 0,
+      "wall_seconds": 7.125425199999881
+    },
+    {
+      "check": "test",
+      "exit_code": 0,
+      "wall_seconds": 57.177960600000006
+    },
+    {
+      "check": "clippy",
+      "exit_code": 0,
+      "wall_seconds": 4.594529100000727
+    },
+    {
+      "check": "model-tests",
+      "exit_code": 0,
+      "wall_seconds": 7.358515300000363
+    },
+    {
+      "check": "multi-tests",
+      "exit_code": 0,
+      "wall_seconds": 7.981570500000089
+    },
+    {
+      "check": "session-tests",
+      "exit_code": 0,
+      "wall_seconds": 3.0371546000005765
+    },
+    {
+      "check": "adapter-clippy",
+      "exit_code": 0,
+      "wall_seconds": 3.036729800000103
+    },
+    {
+      "check": "legacy-build",
+      "exit_code": 0,
+      "wall_seconds": 15.974231299998792
+    },
+    {
+      "check": "legacy-oracle",
+      "exit_code": 0,
+      "wall_seconds": 21.477399299999888
+    }
+  ],
+  "scalar_regression": {
+    "cache": {
+      "evictions": 349,
+      "hits": 0,
+      "misses": 384,
+      "peak_resident_bytes": 880803840,
+      "resident_bytes": 880803840
+    },
+    "cache_payload_bytes": 524288,
+    "dense_weight_payload_bytes": 1494761472,
+    "generated_ids": [
+      510,
+      806,
+      2181
+    ],
+    "grouped_provider": false,
+    "initialization_ms": 1489.4827,
+    "rss_measured": false,
+    "runs": [
+      {
+        "comparison": {
+          "absolute_tolerance": 0.0001,
+          "max_abs_error": 5.435943603515625e-05,
+          "original_component_tolerance_violations": 27,
+          "relative_tolerance": 0.0002,
+          "values": 50304
+        },
+        "decoded_bytes": 6,
+        "expert_execution_ms": 889.9917999999999,
+        "head_ms": 154.7017,
+        "hidden_comparison": {
+          "max_abs_error": 3.24249267578125e-05,
+          "values": 2048
+        },
+        "input_token": 510,
+        "layer_positions": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "next_token_id": 806,
+        "position": 0,
+        "provider_prepare_ms": 4529.6435999999985,
+        "rejected_wall_ms": null,
+        "wall_ms": 5877.8893
+      },
+      {
+        "comparison": {
+          "absolute_tolerance": 0.0001,
+          "max_abs_error": 2.765655517578125e-05,
+          "original_component_tolerance_violations": 0,
+          "relative_tolerance": 0.0002,
+          "values": 50304
+        },
+        "decoded_bytes": 6,
+        "expert_execution_ms": 1212.9878999999996,
+        "head_ms": 147.35000000000002,
+        "hidden_comparison": {
+          "max_abs_error": 1.9073486328125e-06,
+          "values": 2048
+        },
+        "input_token": 806,
+        "layer_positions": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "next_token_id": 2181,
+        "position": 1,
+        "provider_prepare_ms": 5347.6754,
+        "rejected_wall_ms": 6572.9049,
+        "wall_ms": 7121.900799999999
+      }
+    ],
+    "schema": "full-generation-check-v1",
+    "scope": "two full-depth CPU greedy predictions; one feedback token, position-one causal attention; no arbitrary prompt",
+    "stack_workspace_bytes": 1591424
+  }
+}

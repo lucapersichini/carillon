@@ -1,0 +1,542 @@
+{
+ "schema": "mesh-ask-floor-results-v1",
+ "date": "2026-11-03",
+ "kit_revision": "6ad9aad",
+ "binaries_built_from": "6ad9aad",
+ "topology": "three non-interruptible 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD EPYC 9R14, four cores, DDR5) in the cluster placement group; no model; a client on one node and echoes on the other two, three rotations of the roles",
+ "method": {
+  "program": "ask-floor (standard library only): an echo of zero frames and a client that times thread hand-offs, TCP round trips at the sizes of a decode ask (8,200 B out, 3,080 back), of five tokens and of sixteen, and the fan-out of an ask to 2, 4, 8 and 16 connections serially, from one thread (scatter and gather) and with a thread each",
+  "statistic": "median of the p50 of the three rotations, microseconds"
+ },
+ "minutes_launch_to_cleanup": 14.1,
+ "launches": 1,
+ "compute_disks_endpoints_upper_bound_usd": 0.23,
+ "product_numbers_used_from_perf_129": {
+  "decode_ask_provider_us": 311,
+  "lane_round_trip_us": 199,
+  "owner_computation_us": 74,
+  "extra_token_outside_owners_us": 190
+ },
+ "rotations": [
+  {
+   "rep": 0,
+   "client": 0,
+   "servers": [
+    1,
+    2
+   ]
+  },
+  {
+   "rep": 1,
+   "client": 1,
+   "servers": [
+    2,
+    0
+   ]
+  },
+  {
+   "rep": 2,
+   "client": 2,
+   "servers": [
+    0,
+    1
+   ]
+  }
+ ],
+ "cpus": 4,
+ "medians": {
+  "threads": {
+   "spinning_pingpong": {
+    "median_of_p50": 0.1,
+    "by_rotation": [
+     0.1,
+     0.1,
+     0.1
+    ],
+    "p99_worst": 0.2
+   },
+   "sleeping_fan_k2": {
+    "median_of_p50": 6.4,
+    "by_rotation": [
+     6.5,
+     6.4,
+     6.4
+    ],
+    "p99_worst": 9.8
+   },
+   "sleeping_fan_k4": {
+    "median_of_p50": 7.1,
+    "by_rotation": [
+     7.7,
+     6.9,
+     7.1
+    ],
+    "p99_worst": 12.1
+   },
+   "sleeping_fan_k8": {
+    "median_of_p50": 17.4,
+    "by_rotation": [
+     17.4,
+     17.1,
+     17.9
+    ],
+    "p99_worst": 34.9
+   },
+   "sleeping_fan_k16": {
+    "median_of_p50": 33.0,
+    "by_rotation": [
+     33.9,
+     32.5,
+     33.0
+    ],
+    "p99_worst": 55.3
+   }
+  },
+  "tcp_loopback": {
+   "tiny": {
+    "median_of_p50": 13.6,
+    "by_rotation": [
+     13.8,
+     13.5,
+     13.6
+    ],
+    "p99_worst": 14.9
+   },
+   "decode": {
+    "median_of_p50": 16.0,
+    "by_rotation": [
+     16.1,
+     15.8,
+     16.0
+    ],
+    "p99_worst": 17.7
+   },
+   "prompt5": {
+    "median_of_p50": 23.4,
+    "by_rotation": [
+     23.4,
+     23.4,
+     23.0
+    ],
+    "p99_worst": 26.8
+   },
+   "prompt16": {
+    "median_of_p50": 42.5,
+    "by_rotation": [
+     43.1,
+     42.5,
+     42.5
+    ],
+    "p99_worst": 51.6
+   }
+  },
+  "tcp_remote": {
+   "tiny": {
+    "median_of_p50": 50.7,
+    "by_rotation": [
+     49.5,
+     50.7,
+     52.1
+    ],
+    "p99_worst": 99.9
+   },
+   "decode": {
+    "median_of_p50": 59.7,
+    "by_rotation": [
+     59.7,
+     59.0,
+     60.4
+    ],
+    "p99_worst": 72.4
+   },
+   "prompt5": {
+    "median_of_p50": 81.2,
+    "by_rotation": [
+     81.2,
+     80.6,
+     84.4
+    ],
+    "p99_worst": 123.8
+   },
+   "prompt16": {
+    "median_of_p50": 131.9,
+    "by_rotation": [
+     118.4,
+     131.9,
+     139.5
+    ],
+    "p99_worst": 179.8
+   }
+  },
+  "tcp_remote_polling": {
+   "tiny": {
+    "median_of_p50": 49.1,
+    "by_rotation": [
+     49.1,
+     48.5,
+     50.3
+    ],
+    "p99_worst": 61.1
+   },
+   "decode": {
+    "median_of_p50": 57.7,
+    "by_rotation": [
+     57.7,
+     56.8,
+     58.5
+    ],
+    "p99_worst": 66.2
+   },
+   "prompt5": {
+    "median_of_p50": 81.8,
+    "by_rotation": [
+     83.6,
+     80.3,
+     81.8
+    ],
+    "p99_worst": 116.3
+   }
+  },
+  "fan": {
+   "serial_decode_k1": {
+    "median_of_p50": 16.2,
+    "by_rotation": [
+     16.2,
+     16.4,
+     16.0
+    ],
+    "p99_worst": 17.4
+   },
+   "scatter_decode_k1": {
+    "median_of_p50": 16.2,
+    "by_rotation": [
+     16.2,
+     16.2,
+     16.0
+    ],
+    "p99_worst": 17.6
+   },
+   "serial_decode_k2": {
+    "median_of_p50": 77.2,
+    "by_rotation": [
+     77.2,
+     75.6,
+     98.2
+    ],
+    "p99_worst": 106.1
+   },
+   "scatter_decode_k2": {
+    "median_of_p50": 65.8,
+    "by_rotation": [
+     65.8,
+     65.0,
+     98.2
+    ],
+    "p99_worst": 106.1
+   },
+   "threads_decode_k2": {
+    "median_of_p50": 66.2,
+    "by_rotation": [
+     66.2,
+     66.2,
+     67.7
+    ],
+    "p99_worst": 76.7
+   },
+   "serial_decode_k4": {
+    "median_of_p50": 204.1,
+    "by_rotation": [
+     204.1,
+     203.5,
+     205.4
+    ],
+    "p99_worst": 224.3
+   },
+   "scatter_decode_k4": {
+    "median_of_p50": 97.6,
+    "by_rotation": [
+     98.2,
+     74.8,
+     97.6
+    ],
+    "p99_worst": 118.2
+   },
+   "threads_decode_k4": {
+    "median_of_p50": 98.2,
+    "by_rotation": [
+     98.3,
+     98.2,
+     93.5
+    ],
+    "p99_worst": 142.2
+   },
+   "serial_decode_k8": {
+    "median_of_p50": 455.7,
+    "by_rotation": [
+     485.9,
+     454.0,
+     455.7
+    ],
+    "p99_worst": 516.1
+   },
+   "scatter_decode_k8": {
+    "median_of_p50": 98.5,
+    "by_rotation": [
+     127.4,
+     98.5,
+     98.0
+    ],
+    "p99_worst": 142.1
+   },
+   "threads_decode_k8": {
+    "median_of_p50": 123.1,
+    "by_rotation": [
+     142.7,
+     122.5,
+     123.1
+    ],
+    "p99_worst": 171.9
+   },
+   "serial_decode_k16": {
+    "median_of_p50": 976.1,
+    "by_rotation": [
+     976.1,
+     977.0,
+     965.3
+    ],
+    "p99_worst": 1033.9
+   },
+   "scatter_decode_k16": {
+    "median_of_p50": 169.6,
+    "by_rotation": [
+     183.7,
+     169.6,
+     150.7
+    ],
+    "p99_worst": 202.4
+   },
+   "threads_decode_k16": {
+    "median_of_p50": 163.8,
+    "by_rotation": [
+     152.1,
+     163.8,
+     171.5
+    ],
+    "p99_worst": 195.6
+   },
+   "serial_prompt5_k1": {
+    "median_of_p50": 23.1,
+    "by_rotation": [
+     23.3,
+     22.9,
+     23.1
+    ],
+    "p99_worst": 25.4
+   },
+   "scatter_prompt5_k1": {
+    "median_of_p50": 23.1,
+    "by_rotation": [
+     23.2,
+     22.9,
+     23.1
+    ],
+    "p99_worst": 25.7
+   },
+   "serial_prompt5_k2": {
+    "median_of_p50": 107.2,
+    "by_rotation": [
+     107.2,
+     104.8,
+     109.8
+    ],
+    "p99_worst": 153.0
+   },
+   "scatter_prompt5_k2": {
+    "median_of_p50": 95.3,
+    "by_rotation": [
+     97.0,
+     90.8,
+     95.3
+    ],
+    "p99_worst": 135.4
+   },
+   "threads_prompt5_k2": {
+    "median_of_p50": 93.4,
+    "by_rotation": [
+     90.2,
+     93.4,
+     121.6
+    ],
+    "p99_worst": 137.4
+   },
+   "serial_prompt5_k4": {
+    "median_of_p50": 348.6,
+    "by_rotation": [
+     347.4,
+     374.7,
+     348.6
+    ],
+    "p99_worst": 464.2
+   },
+   "scatter_prompt5_k4": {
+    "median_of_p50": 146.8,
+    "by_rotation": [
+     150.5,
+     146.8,
+     120.2
+    ],
+    "p99_worst": 191.0
+   },
+   "threads_prompt5_k4": {
+    "median_of_p50": 135.4,
+    "by_rotation": [
+     120.1,
+     137.3,
+     135.4
+    ],
+    "p99_worst": 169.8
+   },
+   "serial_prompt5_k8": {
+    "median_of_p50": 794.0,
+    "by_rotation": [
+     810.3,
+     705.6,
+     794.0
+    ],
+    "p99_worst": 1005.1
+   },
+   "scatter_prompt5_k8": {
+    "median_of_p50": 196.1,
+    "by_rotation": [
+     210.0,
+     193.5,
+     196.1
+    ],
+    "p99_worst": 245.7
+   },
+   "threads_prompt5_k8": {
+    "median_of_p50": 186.9,
+    "by_rotation": [
+     186.9,
+     188.3,
+     185.3
+    ],
+    "p99_worst": 226.7
+   },
+   "serial_prompt5_k16": {
+    "median_of_p50": 1642.2,
+    "by_rotation": [
+     1596.0,
+     1699.4,
+     1642.2
+    ],
+    "p99_worst": 2086.5
+   },
+   "scatter_prompt5_k16": {
+    "median_of_p50": 396.8,
+    "by_rotation": [
+     396.8,
+     393.6,
+     400.0
+    ],
+    "p99_worst": 448.0
+   },
+   "threads_prompt5_k16": {
+    "median_of_p50": 395.3,
+    "by_rotation": [
+     395.3,
+     394.2,
+     395.5
+    ],
+    "p99_worst": 442.6
+   }
+  }
+ },
+ "fan_decode_and_prompt5": {
+  "decode_k2": {
+   "threads": 66.2,
+   "scatter": 65.8,
+   "serial": 77.2,
+   "threads_minus_scatter": 0.4,
+   "one_round_trip": 59.7
+  },
+  "decode_k4": {
+   "threads": 98.2,
+   "scatter": 97.6,
+   "serial": 204.1,
+   "threads_minus_scatter": 0.6,
+   "one_round_trip": 59.7
+  },
+  "decode_k8": {
+   "threads": 123.1,
+   "scatter": 98.5,
+   "serial": 455.7,
+   "threads_minus_scatter": 24.6,
+   "one_round_trip": 59.7
+  },
+  "decode_k16": {
+   "threads": 163.8,
+   "scatter": 169.6,
+   "serial": 976.1,
+   "threads_minus_scatter": -5.8,
+   "one_round_trip": 59.7
+  },
+  "prompt5_k2": {
+   "threads": 93.4,
+   "scatter": 95.3,
+   "serial": 107.2,
+   "threads_minus_scatter": -1.9,
+   "one_round_trip": 81.2
+  },
+  "prompt5_k4": {
+   "threads": 135.4,
+   "scatter": 146.8,
+   "serial": 348.6,
+   "threads_minus_scatter": -11.4,
+   "one_round_trip": 81.2
+  },
+  "prompt5_k8": {
+   "threads": 186.9,
+   "scatter": 196.1,
+   "serial": 794.0,
+   "threads_minus_scatter": -9.2,
+   "one_round_trip": 81.2
+  },
+  "prompt5_k16": {
+   "threads": 395.3,
+   "scatter": 396.8,
+   "serial": 1642.2,
+   "threads_minus_scatter": -1.5,
+   "one_round_trip": 81.2
+  }
+ },
+ "decisions": {
+  "D1_scatter_beats_threads_by_50us_in_every_rotation": {
+   "value_by_rotation": [
+    15.3,
+    24.0,
+    25.1
+   ],
+   "holds": false
+  },
+  "D2_thread_machinery_is_not_the_lever_under_20us": {
+   "value": 24.0,
+   "holds": false
+  },
+  "D3_stack_overhead_apart_from_the_network_at_least_40us": {
+   "product_non_computation_us": 125.0,
+   "floor_remote_decode_round_trip_us": 59.7,
+   "value": 65.3,
+   "holds": true
+  },
+  "D4_polling_saves_at_least_30us": {
+   "value": 2.0,
+   "holds": false
+  },
+  "D5_raw_cost_of_an_extra_token_us": {
+   "value": 5.4,
+   "product_us": 190.0,
+   "reading": "not on the wire: copies, encryption or the join"
+  }
+ }
+}

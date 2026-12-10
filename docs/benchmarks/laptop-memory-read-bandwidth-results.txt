@@ -1,0 +1,16 @@
+Memory read bandwidth of an ordinary laptop (2026-11-18, PERF-178): the first number for the question "what does a normal PC stream", asked after the owner said the project must run on ordinary PCs and not on bigger cloud nodes.
+Machine: 13th Gen Intel Core i7-1355U (2 performance + 8 efficiency cores, 12 logical), ONE 32 GB DDR5 module at 5,200 MT/s (one module: 64 bits wide, 41.6 GB/s peak), Windows 11, the machine quiet (total CPU load 8 to 18 percent before each run; the power source was not recorded).
+Program: crates/mesh-engine/examples/stream-read-bench.rs (every thread sums its own slice of one 1 GiB buffer of u64 with 8 independent accumulators; best of 6 passes; 1 GB = 1e9 bytes). A plain read, NOT the engine's kernels: on a cloud node those read 11.7 / 19 / 23 GB/s at 1 / 2 / 4 threads against 31 for a stream (PERF-100, PERF-106).
+Command: cargo run --release -p mesh-engine --example stream-read-bench
+MEASURED, three runs (GB/s by threads):
+  threads   run 1   run 2   run 3
+        1    22.3    24.2    21.2
+        2    31.6    33.0    33.3
+        4    33.5    36.3    33.1
+        6    34.7    37.1    34.1
+        8    34.0    37.9    34.4
+       10    35.6    37.5    35.2
+       12    36.0    37.3    36.6
+(run 1 was a standalone build of the same loop written with chunks_exact and an index loop; runs 2 and 3 are the example as committed)
+Reading: this PC reads about 21 to 24 GB/s with one thread and about 33 to 37 GB/s from two threads up, 80 to 90 percent of its 41.6 GB/s peak; more cores add nothing (12 threads are 5 to 10 percent above 4). That is the same as the cloud node of the lab (a 4 vCPU / 32 GiB (AMD EPYC 9R14), 4 cores: about 31 GB/s on a stream, 23 on the engine's expert kernel), so the engine's cap of four threads is right here and a node of this kind does NOT give the 2 to 4 times more bandwidth that 70 tokens a second needed in hybrid-70-budget-results.txt. A desktop or a laptop with two memory channels (two modules or soldered LPDDR5 of 128 bits) would read about twice as much; not measured here.
+Not measured: any other PC, the engine's own kernels on this machine at these thread counts, a PC under the load of its owner's other programs.

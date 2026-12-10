@@ -1,0 +1,583 @@
+{
+  "cases": [
+    {
+      "accuracy": [
+        {
+          "backend": "F32(Faer)",
+          "logit_values": 2048,
+          "max_abs": 4.76837158203125e-7,
+          "method": "f32-faer",
+          "pass": true,
+          "tokens": [
+            280,
+            280,
+            227,
+            280
+          ]
+        },
+        {
+          "backend": "OriginalBf16(Auto)",
+          "logit_values": 2048,
+          "max_abs": 5.364418029785156e-7,
+          "method": "bf16",
+          "pass": true,
+          "tokens": [
+            280,
+            280,
+            227,
+            280
+          ]
+        },
+        {
+          "backend": "F32(Faer)",
+          "logit_values": 2048,
+          "max_abs": 4.76837158203125e-7,
+          "method": "auto",
+          "pass": true,
+          "tokens": [
+            280,
+            280,
+            227,
+            280
+          ]
+        }
+      ],
+      "cache": [
+        {
+          "evictions": 0,
+          "hits": 576,
+          "loads": 12,
+          "peak_bytes": 4718592,
+          "resident_bytes": 4718592
+        },
+        {
+          "evictions": 0,
+          "hits": 576,
+          "loads": 12,
+          "peak_bytes": 2359296,
+          "resident_bytes": 2359296
+        },
+        {
+          "evictions": 0,
+          "hits": 576,
+          "loads": 12,
+          "peak_bytes": 4718592,
+          "resident_bytes": 4718592
+        }
+      ],
+      "experts_per_layer": 8,
+      "hidden": 256,
+      "input": 128,
+      "layers": 2,
+      "new_tokens": 4,
+      "pass": true,
+      "prompt_tokens": 4,
+      "top_k": 2,
+      "vocabulary": 512,
+      "windows": [
+        {
+          "iterations": 2,
+          "method": "f32-faer",
+          "per_generation_ms": 1.8417,
+          "round": 0,
+          "slot": 0
+        },
+        {
+          "iterations": 2,
+          "method": "bf16",
+          "per_generation_ms": 1.60985,
+          "round": 0,
+          "slot": 1
+        },
+        {
+          "iterations": 2,
+          "method": "auto",
+          "per_generation_ms": 1.75535,
+          "round": 0,
+          "slot": 2
+        },
+        {
+          "iterations": 2,
+          "method": "auto",
+          "per_generation_ms": 1.7366000000000001,
+          "round": 0,
+          "slot": 3
+        },
+        {
+          "iterations": 2,
+          "method": "bf16",
+          "per_generation_ms": 1.6974,
+          "round": 0,
+          "slot": 4
+        },
+        {
+          "iterations": 2,
+          "method": "f32-faer",
+          "per_generation_ms": 1.75735,
+          "round": 0,
+          "slot": 5
+        },
+        {
+          "iterations": 2,
+          "method": "bf16",
+          "per_generation_ms": 1.5765,
+          "round": 1,
+          "slot": 0
+        },
+        {
+          "iterations": 2,
+          "method": "auto",
+          "per_generation_ms": 1.7403,
+          "round": 1,
+          "slot": 1
+        },
+        {
+          "iterations": 2,
+          "method": "f32-faer",
+          "per_generation_ms": 1.8154,
+          "round": 1,
+          "slot": 2
+        },
+        {
+          "iterations": 2,
+          "method": "f32-faer",
+          "per_generation_ms": 1.8217,
+          "round": 1,
+          "slot": 3
+        },
+        {
+          "iterations": 2,
+          "method": "auto",
+          "per_generation_ms": 1.7384,
+          "round": 1,
+          "slot": 4
+        },
+        {
+          "iterations": 2,
+          "method": "bf16",
+          "per_generation_ms": 1.54495,
+          "round": 1,
+          "slot": 5
+        },
+        {
+          "iterations": 2,
+          "method": "auto",
+          "per_generation_ms": 1.69015,
+          "round": 2,
+          "slot": 0
+        },
+        {
+          "iterations": 2,
+          "method": "f32-faer",
+          "per_generation_ms": 1.70645,
+          "round": 2,
+          "slot": 1
+        },
+        {
+          "iterations": 2,
+          "method": "bf16",
+          "per_generation_ms": 1.5126,
+          "round": 2,
+          "slot": 2
+        },
+        {
+          "iterations": 2,
+          "method": "bf16",
+          "per_generation_ms": 1.3856,
+          "round": 2,
+          "slot": 3
+        },
+        {
+          "iterations": 2,
+          "method": "f32-faer",
+          "per_generation_ms": 1.5497999999999998,
+          "round": 2,
+          "slot": 4
+        },
+        {
+          "iterations": 2,
+          "method": "auto",
+          "per_generation_ms": 1.5067499999999998,
+          "round": 2,
+          "slot": 5
+        },
+        {
+          "iterations": 2,
+          "method": "f32-faer",
+          "per_generation_ms": 1.5337999999999998,
+          "round": 3,
+          "slot": 0
+        },
+        {
+          "iterations": 2,
+          "method": "bf16",
+          "per_generation_ms": 1.3740999999999999,
+          "round": 3,
+          "slot": 1
+        },
+        {
+          "iterations": 2,
+          "method": "auto",
+          "per_generation_ms": 1.4514,
+          "round": 3,
+          "slot": 2
+        },
+        {
+          "iterations": 2,
+          "method": "auto",
+          "per_generation_ms": 1.3714,
+          "round": 3,
+          "slot": 3
+        },
+        {
+          "iterations": 2,
+          "method": "bf16",
+          "per_generation_ms": 1.2925499999999999,
+          "round": 3,
+          "slot": 4
+        },
+        {
+          "iterations": 2,
+          "method": "f32-faer",
+          "per_generation_ms": 1.4016000000000002,
+          "round": 3,
+          "slot": 5
+        },
+        {
+          "iterations": 2,
+          "method": "bf16",
+          "per_generation_ms": 1.2525,
+          "round": 4,
+          "slot": 0
+        },
+        {
+          "iterations": 2,
+          "method": "auto",
+          "per_generation_ms": 1.3774000000000002,
+          "round": 4,
+          "slot": 1
+        },
+        {
+          "iterations": 2,
+          "method": "f32-faer",
+          "per_generation_ms": 1.4204499999999998,
+          "round": 4,
+          "slot": 2
+        },
+        {
+          "iterations": 2,
+          "method": "f32-faer",
+          "per_generation_ms": 1.3084,
+          "round": 4,
+          "slot": 3
+        },
+        {
+          "iterations": 2,
+          "method": "auto",
+          "per_generation_ms": 1.3794,
+          "round": 4,
+          "slot": 4
+        },
+        {
+          "iterations": 2,
+          "method": "bf16",
+          "per_generation_ms": 1.36565,
+          "round": 4,
+          "slot": 5
+        }
+      ]
+    },
+    {
+      "accuracy": [
+        {
+          "backend": "F32(Faer)",
+          "logit_values": 32768,
+          "max_abs": 1.3709068298339844e-6,
+          "method": "f32-faer",
+          "pass": true,
+          "tokens": [
+            2757,
+            4501,
+            1995,
+            4501
+          ]
+        },
+        {
+          "backend": "OriginalBf16(Auto)",
+          "logit_values": 32768,
+          "max_abs": 1.3113021850585938e-6,
+          "method": "bf16",
+          "pass": true,
+          "tokens": [
+            2757,
+            4501,
+            1995,
+            4501
+          ]
+        },
+        {
+          "backend": "OriginalBf16(Auto)",
+          "logit_values": 32768,
+          "max_abs": 1.3113021850585938e-6,
+          "method": "auto",
+          "pass": true,
+          "tokens": [
+            2757,
+            4501,
+            1995,
+            4501
+          ]
+        }
+      ],
+      "cache": [
+        {
+          "evictions": 0,
+          "hits": 580,
+          "loads": 8,
+          "peak_bytes": 50331648,
+          "resident_bytes": 50331648
+        },
+        {
+          "evictions": 0,
+          "hits": 580,
+          "loads": 8,
+          "peak_bytes": 25165824,
+          "resident_bytes": 25165824
+        },
+        {
+          "evictions": 0,
+          "hits": 580,
+          "loads": 8,
+          "peak_bytes": 25165824,
+          "resident_bytes": 25165824
+        }
+      ],
+      "experts_per_layer": 8,
+      "hidden": 1024,
+      "input": 512,
+      "layers": 2,
+      "new_tokens": 4,
+      "pass": true,
+      "prompt_tokens": 4,
+      "top_k": 2,
+      "vocabulary": 8192,
+      "windows": [
+        {
+          "iterations": 2,
+          "method": "f32-faer",
+          "per_generation_ms": 17.766799999999996,
+          "round": 0,
+          "slot": 0
+        },
+        {
+          "iterations": 2,
+          "method": "bf16",
+          "per_generation_ms": 14.2657,
+          "round": 0,
+          "slot": 1
+        },
+        {
+          "iterations": 2,
+          "method": "auto",
+          "per_generation_ms": 15.45885,
+          "round": 0,
+          "slot": 2
+        },
+        {
+          "iterations": 2,
+          "method": "auto",
+          "per_generation_ms": 16.0443,
+          "round": 0,
+          "slot": 3
+        },
+        {
+          "iterations": 2,
+          "method": "bf16",
+          "per_generation_ms": 16.87515,
+          "round": 0,
+          "slot": 4
+        },
+        {
+          "iterations": 2,
+          "method": "f32-faer",
+          "per_generation_ms": 18.1832,
+          "round": 0,
+          "slot": 5
+        },
+        {
+          "iterations": 2,
+          "method": "bf16",
+          "per_generation_ms": 15.12175,
+          "round": 1,
+          "slot": 0
+        },
+        {
+          "iterations": 2,
+          "method": "auto",
+          "per_generation_ms": 15.733600000000001,
+          "round": 1,
+          "slot": 1
+        },
+        {
+          "iterations": 2,
+          "method": "f32-faer",
+          "per_generation_ms": 18.15305,
+          "round": 1,
+          "slot": 2
+        },
+        {
+          "iterations": 2,
+          "method": "f32-faer",
+          "per_generation_ms": 17.75615,
+          "round": 1,
+          "slot": 3
+        },
+        {
+          "iterations": 2,
+          "method": "auto",
+          "per_generation_ms": 15.1317,
+          "round": 1,
+          "slot": 4
+        },
+        {
+          "iterations": 2,
+          "method": "bf16",
+          "per_generation_ms": 15.148800000000001,
+          "round": 1,
+          "slot": 5
+        },
+        {
+          "iterations": 2,
+          "method": "auto",
+          "per_generation_ms": 14.92845,
+          "round": 2,
+          "slot": 0
+        },
+        {
+          "iterations": 2,
+          "method": "f32-faer",
+          "per_generation_ms": 18.1884,
+          "round": 2,
+          "slot": 1
+        },
+        {
+          "iterations": 2,
+          "method": "bf16",
+          "per_generation_ms": 15.10915,
+          "round": 2,
+          "slot": 2
+        },
+        {
+          "iterations": 2,
+          "method": "bf16",
+          "per_generation_ms": 18.89875,
+          "round": 2,
+          "slot": 3
+        },
+        {
+          "iterations": 2,
+          "method": "f32-faer",
+          "per_generation_ms": 18.7891,
+          "round": 2,
+          "slot": 4
+        },
+        {
+          "iterations": 2,
+          "method": "auto",
+          "per_generation_ms": 15.36035,
+          "round": 2,
+          "slot": 5
+        },
+        {
+          "iterations": 2,
+          "method": "f32-faer",
+          "per_generation_ms": 17.756,
+          "round": 3,
+          "slot": 0
+        },
+        {
+          "iterations": 2,
+          "method": "bf16",
+          "per_generation_ms": 14.78605,
+          "round": 3,
+          "slot": 1
+        },
+        {
+          "iterations": 2,
+          "method": "auto",
+          "per_generation_ms": 14.81645,
+          "round": 3,
+          "slot": 2
+        },
+        {
+          "iterations": 2,
+          "method": "auto",
+          "per_generation_ms": 14.440449999999998,
+          "round": 3,
+          "slot": 3
+        },
+        {
+          "iterations": 2,
+          "method": "bf16",
+          "per_generation_ms": 14.61595,
+          "round": 3,
+          "slot": 4
+        },
+        {
+          "iterations": 2,
+          "method": "f32-faer",
+          "per_generation_ms": 17.8041,
+          "round": 3,
+          "slot": 5
+        },
+        {
+          "iterations": 2,
+          "method": "bf16",
+          "per_generation_ms": 14.672500000000001,
+          "round": 4,
+          "slot": 0
+        },
+        {
+          "iterations": 2,
+          "method": "auto",
+          "per_generation_ms": 14.46185,
+          "round": 4,
+          "slot": 1
+        },
+        {
+          "iterations": 2,
+          "method": "f32-faer",
+          "per_generation_ms": 17.40755,
+          "round": 4,
+          "slot": 2
+        },
+        {
+          "iterations": 2,
+          "method": "f32-faer",
+          "per_generation_ms": 17.40815,
+          "round": 4,
+          "slot": 3
+        },
+        {
+          "iterations": 2,
+          "method": "auto",
+          "per_generation_ms": 14.96715,
+          "round": 4,
+          "slot": 4
+        },
+        {
+          "iterations": 2,
+          "method": "bf16",
+          "per_generation_ms": 15.76625,
+          "round": 4,
+          "slot": 5
+        }
+      ]
+    }
+  ],
+  "os": "windows",
+  "pass": true,
+  "schema": "mesh-generation-bf16-v1",
+  "source_sha256": "3318935a70d7a0d801f671126003222b571c65143dbfb9e3486012387ba8f0b6",
+  "wall_seconds": 1.8507392999999999
+}

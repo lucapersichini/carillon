@@ -1,0 +1,257 @@
+{
+  "schema": "full-model-process-trial-v1",
+  "transport": "tls",
+  "users": 2,
+  "scope": "Windows processes on one physical host; loopback; no LAN or distributed capacity claim",
+  "wall_ms": 29161.91,
+  "launch_offsets_ms": [
+    94.1402,
+    114.7333
+  ],
+  "resident_sample_interval_ms": 100,
+  "sampled_combined_peak_resident_bytes": 5286670336,
+  "sampled_process_peaks": [
+    {
+      "resident_bytes": 456589312,
+      "role": "server"
+    },
+    {
+      "resident_bytes": 2422099968,
+      "role": "client-0"
+    },
+    {
+      "resident_bytes": 2421784576,
+      "role": "client-1"
+    }
+  ],
+  "reports": [
+    {
+      "describe_ms": 13.7573,
+      "remote_calls": 170,
+      "remote_invocation_ms": 11509.141099999999,
+      "report": {
+        "cache": {
+          "evictions": 179,
+          "hits": 0,
+          "misses": 214,
+          "peak_resident_bytes": 880803840,
+          "resident_bytes": 880803840
+        },
+        "cache_payload_bytes": 524288,
+        "dense_weight_payload_bytes": 1494761472,
+        "generated_ids": [
+          510,
+          806,
+          2181
+        ],
+        "initialization_ms": 2397.9089999999997,
+        "rss_measured": false,
+        "runs": [
+          {
+            "comparison": {
+              "absolute_tolerance": 0.0001,
+              "max_abs_error": 5.435943603515625e-05,
+              "original_component_tolerance_violations": 27,
+              "relative_tolerance": 0.0002,
+              "values": 50304
+            },
+            "decoded_bytes": 6,
+            "expert_execution_ms": 613.5074999999997,
+            "head_ms": 131.8414,
+            "hidden_comparison": {
+              "max_abs_error": 3.24249267578125e-05,
+              "values": 2048
+            },
+            "input_token": 510,
+            "layer_positions": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "next_token_id": 806,
+            "position": 0,
+            "provider_prepare_ms": 3679.966599999999,
+            "rejected_wall_ms": null,
+            "wall_ms": 9044.6126
+          },
+          {
+            "comparison": {
+              "absolute_tolerance": 0.0001,
+              "max_abs_error": 2.765655517578125e-05,
+              "original_component_tolerance_violations": 0,
+              "relative_tolerance": 0.0002,
+              "values": 50304
+            },
+            "decoded_bytes": 6,
+            "expert_execution_ms": 667.7265000000001,
+            "head_ms": 131.1842,
+            "hidden_comparison": {
+              "max_abs_error": 1.9073486328125e-06,
+              "values": 2048
+            },
+            "input_token": 806,
+            "layer_positions": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "next_token_id": 2181,
+            "position": 1,
+            "provider_prepare_ms": 4316.216300000001,
+            "rejected_wall_ms": 7604.9708,
+            "wall_ms": 9409.4534
+          }
+        ],
+        "schema": "full-generation-check-v1",
+        "scope": "two full-depth CPU greedy predictions; one feedback token, position-one causal attention; no arbitrary prompt",
+        "stack_workspace_bytes": 1591424
+      },
+      "schema": "full-model-peer-check-v1",
+      "scope": "two processes on one Windows host; no physical LAN or capacity scaling claim",
+      "setup_ms": 23.5332,
+      "transport": "tls",
+      "wall_ms": 28822.900400000002
+    },
+    {
+      "describe_ms": 9.755700000000001,
+      "remote_calls": 170,
+      "remote_invocation_ms": 11451.900500000003,
+      "report": {
+        "cache": {
+          "evictions": 179,
+          "hits": 0,
+          "misses": 214,
+          "peak_resident_bytes": 880803840,
+          "resident_bytes": 880803840
+        },
+        "cache_payload_bytes": 524288,
+        "dense_weight_payload_bytes": 1494761472,
+        "generated_ids": [
+          510,
+          806,
+          2181
+        ],
+        "initialization_ms": 2377.1288,
+        "rss_measured": false,
+        "runs": [
+          {
+            "comparison": {
+              "absolute_tolerance": 0.0001,
+              "max_abs_error": 5.435943603515625e-05,
+              "original_component_tolerance_violations": 27,
+              "relative_tolerance": 0.0002,
+              "values": 50304
+            },
+            "decoded_bytes": 6,
+            "expert_execution_ms": 628.3220999999999,
+            "head_ms": 137.6162,
+            "hidden_comparison": {
+              "max_abs_error": 3.24249267578125e-05,
+              "values": 2048
+            },
+            "input_token": 510,
+            "layer_positions": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "next_token_id": 806,
+            "position": 0,
+            "provider_prepare_ms": 3710.4543,
+            "rejected_wall_ms": null,
+            "wall_ms": 9055.396
+          },
+          {
+            "comparison": {
+              "absolute_tolerance": 0.0001,
+              "max_abs_error": 2.765655517578125e-05,
+              "original_component_tolerance_violations": 0,
+              "relative_tolerance": 0.0002,
+              "values": 50304
+            },
+            "decoded_bytes": 6,
+            "expert_execution_ms": 665.5789999999997,
+            "head_ms": 134.6543,
+            "hidden_comparison": {
+              "max_abs_error": 1.9073486328125e-06,
+              "values": 2048
+            },
+            "input_token": 806,
+            "layer_positions": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "next_token_id": 2181,
+            "position": 1,
+            "provider_prepare_ms": 4335.5784,
+            "rejected_wall_ms": 7603.9663,
+            "wall_ms": 9427.5699
+          }
+        ],
+        "schema": "full-generation-check-v1",
+        "scope": "two full-depth CPU greedy predictions; one feedback token, position-one causal attention; no arbitrary prompt",
+        "stack_workspace_bytes": 1591424
+      },
+      "schema": "full-model-peer-check-v1",
+      "scope": "two processes on one Windows host; no physical LAN or capacity scaling claim",
+      "setup_ms": 21.857000000000003,
+      "transport": "tls",
+      "wall_ms": 28830.751500000002
+    }
+  ],
+  "queue_wait_measured": false,
+  "fairness_guaranteed": false
+}

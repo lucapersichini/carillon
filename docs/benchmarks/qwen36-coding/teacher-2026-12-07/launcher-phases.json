@@ -1,0 +1,93 @@
+{
+ "note": "the launcher phases of the run (status polls counted, not listed; bucket names left out)",
+ "status_polls": 9,
+ "phases": [
+  {
+   "phase": "temporary-role",
+   "at_utc": "2026-12-07T12:58:43.439851+00:00"
+  },
+  {
+   "phase": "preflight",
+   "at_utc": "2026-12-07T12:58:43.961218+00:00"
+  },
+  {
+   "phase": "access-propagation",
+   "at_utc": "2026-12-07T12:58:50.482606+00:00"
+  },
+  {
+   "phase": "launching",
+   "at_utc": "2026-12-07T12:59:35.486010+00:00",
+   "envelope_usd": "9.29",
+   "nodes": 1
+  },
+  {
+   "phase": "remote-command-readiness",
+   "at_utc": "2026-12-07T13:02:56.358635+00:00"
+  },
+  {
+   "phase": "stage-runtime",
+   "at_utc": "2026-12-07T13:04:00.319659+00:00",
+   "archive_bytes": 72379
+  },
+  {
+   "phase": "wheel-download",
+   "at_utc": "2026-12-07T13:04:02.821788+00:00",
+   "files": 23,
+   "bytes": 255002071
+  },
+  {
+   "phase": "qwen-real-python",
+   "at_utc": "2026-12-07T13:04:08.033882+00:00"
+  },
+  {
+   "phase": "qwen-real-python-done",
+   "at_utc": "2026-12-07T13:04:55.867547+00:00",
+   "python": "Python 3.13.18",
+   "versions": "2.15.0+cpu 5.24.1 0.8.0 2.5.5",
+   "seconds": 46.6
+  },
+  {
+   "phase": "cloud-source-download",
+   "at_utc": "2026-12-07T13:04:55.870317+00:00",
+   "files": 27,
+   "bytes": 71903780462
+  },
+  {
+   "phase": "ring-prepare",
+   "at_utc": "2026-12-07T13:08:09.678431+00:00"
+  },
+  {
+   "phase": "qwen-real-start",
+   "at_utc": "2026-12-07T13:10:33.405020+00:00",
+   "minutes": 50
+  },
+  {
+   "phase": "real-collected",
+   "at_utc": "2026-12-07T13:20:09.576987+00:00",
+   "collected": true,
+   "files": [
+    "teacher-teacher.json",
+    "teacher.json"
+   ],
+   "complete": true,
+   "all_ok": true
+  },
+  {
+   "phase": "real-check-done",
+   "at_utc": "2026-12-07T13:20:09.581830+00:00",
+   "collected": true,
+   "all_ok": true
+  },
+  {
+   "phase": "deleting-owned-stack",
+   "at_utc": "2026-12-07T13:20:10.051410+00:00"
+  },
+  {
+   "phase": "finished",
+   "at_utc": "2026-12-07T13:23:41.716394+00:00",
+   "bundles_built": true,
+   "cleanup_verified": true,
+   "temporary_role_deleted": true
+  }
+ ]
+}

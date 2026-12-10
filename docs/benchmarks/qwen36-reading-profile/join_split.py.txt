@@ -1,0 +1,148 @@
+"""PERF-300: the draft head's input matrix (`join`, 4,096 to 2,048, BF16) of the rows it reads at once is computed in sixteenths, one among the nodes, and put together by a sum on the exact wire of the parts (every output value is one node's)."""
+import pathlib
+
+ROOT = pathlib.Path('.')  # run from the repository root
+
+
+def edit(path, pairs):
+    p = ROOT / path
+    data = p.read_bytes().decode('utf-8')
+    nl = '\r\n' if '\r\n' in data else '\n'
+    t = data.replace('\r\n', '\n')
+    for old, new in pairs:
+        assert t.count(old) == 1, (path, old[:90], t.count(old))
+        t = t.replace(old, new)
+    p.write_bytes(t.replace('\n', nl).encode('utf-8'))
+
+
+edit('crates/mesh-engine/src/qwen36.rs', [
+    ("""    norm: Vec<f32>,
+    positions: usize,
+    base: usize,
+}""", """    norm: Vec<f32>,
+    positions: usize,
+    base: usize,
+    /// This node's share of `join` for rows read many at a time: the first output unit it computes, and the matrix of its rows (`Qwen36Node::add_draft_share`); `None` on a ring of one.
+    join_part: Option<(usize, Matrix)>,
+}"""),
+    ("join: Matrix::Words(w.join.clone().into()), layer, norm: w.norm.clone(), positions: 0, base: 0 })",
+     "join: Matrix::Words(w.join.clone().into()), layer, norm: w.norm.clone(), positions: 0, base: 0, join_part: None })"),
+    ("""    /// The layer's input for rows of (the next token's embedding, `rows * hidden`; the model's hidden state there, `rows * hidden`).
+    fn input(&self, cfg: &Qwen36Config, embedded: &[f32], hidden: &[f32], threads: usize) -> Result<Vec<f32>> {
+        let h = cfg.hidden;
+        check_len(embedded.len(), hidden.len())?;
+        let rows = hidden.len() / h;
+        let mut joined = vec![0_f32; rows * 2 * h];
+        for (r, out) in joined.chunks_exact_mut(2 * h).enumerate() {
+            let (first, second) = out.split_at_mut(h);
+            centred_norm(&embedded[r * h..(r + 1) * h], &self.embedding_norm, cfg.eps, first);
+            centred_norm(&hidden[r * h..(r + 1) * h], &self.hidden_norm, cfg.eps, second);
+        }
+        self.join.project_rows(2 * h, h, &joined, rows, threads)
+    }""", """    /// The two normed halves of the layer's input for rows of (the next token's embedding, `rows * hidden`; the model's hidden state there, `rows * hidden`): `rows * 2 * hidden` values, and the number of rows.
+    fn joined(&self, cfg: &Qwen36Config, embedded: &[f32], hidden: &[f32]) -> Result<(Vec<f32>, usize)> {
+        let h = cfg.hidden;
+        check_len(embedded.len(), hidden.len())?;
+        let rows = hidden.len() / h;
+        let mut joined = vec![0_f32; rows * 2 * h];
+        for (r, out) in joined.chunks_exact_mut(2 * h).enumerate() {
+            let (first, second) = out.split_at_mut(h);
+            centred_norm(&embedded[r * h..(r + 1) * h], &self.embedding_norm, cfg.eps, first);
+            centred_norm(&hidden[r * h..(r + 1) * h], &self.hidden_norm, cfg.eps, second);
+        }
+        Ok((joined, rows))
+    }
+
+    /// The layer's input for rows of (the next token's embedding, `rows * hidden`; the model's hidden state there, `rows * hidden`).
+    fn input(&self, cfg: &Qwen36Config, embedded: &[f32], hidden: &[f32], threads: usize) -> Result<Vec<f32>> {
+        let h = cfg.hidden;
+        let (joined, rows) = self.joined(cfg, embedded, hidden)?;
+        self.join.project_rows(2 * h, h, &joined, rows, threads)
+    }"""),
+])
+
+edit('crates/mesh-engine/src/qwen36/ring.rs', [
+    ("""    /// The most rows of a long read the draft head reads (`set_draft_window`, `DRAFT_WINDOW`); 0: all of them.
+    draft_window: usize,""", """    /// The most rows of a long read the draft head reads (`set_draft_window`, `DRAFT_WINDOW`); 0: all of them.
+    draft_window: usize,
+    /// Whether the draft head's input matrix is computed in sixteenths among the nodes for rows read many at a time (`set_split_join`, on).
+    split_join: bool,"""),
+    ("draft_window: DRAFT_WINDOW", "draft_window: DRAFT_WINDOW, split_join: true"),
+    ("""const DRAFT_WINDOW: usize = 8192;""", """const DRAFT_WINDOW: usize = 8192;
+/// The rows from which the draft head's input matrix is computed in sixteenths among the nodes and put together by a sum (PERF-300): one row costs the whole matrix 0.5 ms and the sum about 0.1 ms and a fixed 0.5 to 1
+/// ms, so a few rows are better computed whole by every node.
+const SPLIT_JOIN_ROWS: usize = 8;"""),
+    ("""    /// The positions this node's draft head has read or skipped.""", """    /// Whether the draft head's input matrix, for the rows it reads at least `SPLIT_JOIN_ROWS` at a time, is computed in sixteenths among the nodes and put together by one sum of the parts on the exact wire (PERF-300; on
+    /// unless turned off: the same bits, and the same on every node). A ring of one computes it whole.
+    pub fn set_split_join(&mut self, on: bool) {
+        self.split_join = on;
+    }
+
+    /// The positions this node's draft head has read or skipped."""),
+    ("""        let local = draft_config(&self.local);
+        let draft = self.draft.as_deref_mut().ok_or(EngineError::InvalidConfig("this node has no draft head"))?;
+        let mut stream = draft.input(&local, &embedded, hidden, threads)?;
+        let (first, total) = (draft.held(), rows);""", """        let local = draft_config(&self.local);
+        let splitting = self.split_join && nodes > 1 && rows >= SPLIT_JOIN_ROWS;
+        let draft = self.draft.as_deref_mut().ok_or(EngineError::InvalidConfig("this node has no draft head"))?;
+        let mut stream = match draft.join_part.clone().filter(|_| splitting) {
+            // each node computes its sixteenth of the input matrix's outputs for all the rows and the nodes' parts, which are disjoint, are put together by a sum on the exact wire (every value is one node's and zeros: the bits of
+            // the whole matrix; a long message goes by halving). The rows to read few at a time are cheaper computed whole.
+            Some((first_unit, part)) => {
+                let (joined, rows) = draft.joined(&local, &embedded, hidden)?;
+                let width = h / nodes;
+                let own = part.project_rows(2 * h, width, &joined, rows, threads)?;
+                let mut whole = vec![0_f32; rows * h];
+                for (r, row) in own.chunks_exact(width).enumerate() {
+                    whole[r * h + first_unit..r * h + first_unit + width].copy_from_slice(row);
+                }
+                butterfly_sum_wire(me, nodes, &mut whole, link, Wire::F32)?;
+                whole
+            }
+            None => draft.input(&local, &embedded, hidden, threads)?,
+        };
+        let (first, total) = (draft.held(), rows);"""),
+    ("""        self.draft = Some(Box::new(head));
+        self.writing = Writing::new();""", """        let mut head = head;
+        // this node's sixteenth of the input matrix's output units (rows of the matrix), for the rows read many at a time (`SPLIT_JOIN_ROWS`)
+        let (h, nodes) = (self.cfg.hidden, self.nodes);
+        if nodes > 1 && h % nodes == 0 {
+            let width = h / nodes;
+            let first_unit = self.me * width;
+            head.join_part = Some((first_unit, Matrix::Words(share.join[first_unit * 2 * h..(first_unit + width) * 2 * h].to_vec().into())));
+        }
+        self.draft = Some(Box::new(head));
+        self.writing = Writing::new();"""),
+])
+print('ok')
+
+# the scenario key of the node program and of the launch's check
+edit('apps/mesh-peer/examples/qwen-ring-node.rs', [
+    ("""    draft_window: Option<usize>,
+    /// For measurements: the time of every call of the mixers""", """    draft_window: Option<usize>,
+    /// Whether the draft head's input matrix is computed in sixteenths among the nodes for the rows it reads many at a time (`Qwen36Node::set_split_join`; `"split_join": false`: every node computes it whole).
+    split_join: bool,
+    /// For measurements: the time of every call of the mixers"""),
+    ('let known = ["draft_window", ', 'let known = ["split_join", "draft_window", '),
+    ("""        draft_window: number("draft_window")?.or(run_window),""", """        draft_window: number("draft_window")?.or(run_window),
+        split_join: match item.get("split_join") {
+            None | Some(Value::Null) => true,
+            Some(value) => value.as_bool().ok_or("split_join is true or false")?,
+        },"""),
+    ("gate, draft_window, time_parts: false, attention, parts, more }]", "gate, draft_window, split_join: true, time_parts: false, attention, parts, more }]"),
+    ("s.time_parts, s.gate, s.draft_window), run(", "s.time_parts, s.gate, s.draft_window, s.split_join), run("),
+    ("    node.set_draft_window(s.draft_window);\n", "    node.set_draft_window(s.draft_window);\n    node.set_split_join(s.split_join);\n"),
+])
+edit('cloud-pilot/full_checkpoint/census.py', [
+    ('"certainty", "time_parts", "gate", "draft_window"}', '"certainty", "time_parts", "gate", "draft_window", "split_join"}'),
+    ("""        # the most rows of a long read the draft head reads (0: all of them)""", """        # whether the draft head's input matrix is computed in sixteenths among the nodes (PERF-300)
+        if type(s.get("split_join", True)) is not bool:
+            raise ValueError("ring scenario split_join: true or false")
+        # the most rows of a long read the draft head reads (0: all of them)"""),
+    ("`draft_window`, the most rows of a long read the head reads, 0: all of them;", "`draft_window`, the most rows of a long read the head reads, 0: all of them; `split_join`, false: every node computes the head's input matrix whole;"),
+])
+edit('cloud-pilot/tests/test_model_census.py', [
+    ("time_parts=True, gate=False, draft_window=512)", "time_parts=True, gate=False, draft_window=512, split_join=False)"),
+    ('[dict(name="a", prompt=[1], tokens=1, draft_window=-1)],', '[dict(name="a", prompt=[1], tokens=1, split_join=0)], [dict(name="a", prompt=[1], tokens=1, draft_window=-1)],'),
+])
+print('plumbing ok')

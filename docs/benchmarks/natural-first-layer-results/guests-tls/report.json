@@ -1,0 +1,195 @@
+{
+  "status": "passed",
+  "run_id": "natural-tls",
+  "transport": "tls",
+  "topology": "two private Hyper-V Windows11 guests",
+  "physical_lan": false,
+  "xdp": false,
+  "binary_sha256": "91DE5CBE99CC0EAA8FEB06A927A0FE5C7A02FC96CC11041C4D60EBF17E723272",
+  "guest_root": "C:\\MeshLab\\natural-tls",
+  "cases": [
+    {
+      "server": 0,
+      "provider_startup_seconds": 0.3616353,
+      "result": {
+        "connections": 1,
+        "describe_ms": 12.819600000000001,
+        "endpoint_setup_ms": 0.0005,
+        "requests": 9,
+        "reused_requests": 8,
+        "samples": [
+          {
+            "max_abs_error": 8.940696716308594e-08,
+            "output_elements": 2048,
+            "remote_experts": 4,
+            "sample": "text-a",
+            "wall_ms": 469.48440000000005
+          },
+          {
+            "max_abs_error": 2.1606683731079102e-07,
+            "output_elements": 2048,
+            "remote_experts": 4,
+            "sample": "text-b",
+            "wall_ms": 259.6237
+          }
+        ],
+        "status": "passed",
+        "transport": "tls"
+      },
+      "process_seconds": 1.4721699,
+      "client": 1
+    },
+    {
+      "server": 1,
+      "provider_startup_seconds": 0.5101895,
+      "result": {
+        "connections": 1,
+        "describe_ms": 13.156899999999998,
+        "endpoint_setup_ms": 0.0005,
+        "requests": 9,
+        "reused_requests": 8,
+        "samples": [
+          {
+            "max_abs_error": 8.940696716308594e-08,
+            "output_elements": 2048,
+            "remote_experts": 4,
+            "sample": "text-a",
+            "wall_ms": 420.0913
+          },
+          {
+            "max_abs_error": 2.1606683731079102e-07,
+            "output_elements": 2048,
+            "remote_experts": 4,
+            "sample": "text-b",
+            "wall_ms": 291.4226
+          }
+        ],
+        "status": "passed",
+        "transport": "tls"
+      },
+      "process_seconds": 0.8166125999999999,
+      "client": 0
+    }
+  ],
+  "faults": [
+    {
+      "exit_code": 2,
+      "watchdog_killed": false,
+      "error": "remote model mismatch",
+      "case": "catalog-mismatch",
+      "stdout_empty": true,
+      "seconds": 0.0792066
+    },
+    {
+      "exit_code": 2,
+      "watchdog_killed": false,
+      "error": "remote expert error 1",
+      "case": "missing-remote-weights",
+      "stdout_empty": true,
+      "seconds": 0.08149809999999999
+    },
+    {
+      "exit_code": 2,
+      "watchdog_killed": false,
+      "error": "connection timed out",
+      "case": "disconnected-peer",
+      "stdout_empty": true,
+      "seconds": 2.0541253999999998
+    }
+  ],
+  "stages": [
+    {
+      "seconds": 46.453347199999996,
+      "guest": 0,
+      "stage": "boot-and-session"
+    },
+    {
+      "seconds": 51.6306107,
+      "guest": 1,
+      "stage": "boot-and-session"
+    },
+    {
+      "seconds": 46.8040283,
+      "guest": 0,
+      "file_hashes": {
+        "expert-24.safetensors": "084280B6F59EBD1B4D8149E8C4E993B54B3438E95E1A12CCEAA1B5E526222139",
+        "expert-60.safetensors": "7EB24B95C4858E1AABB6A3121386EC14E38ED35FBCA104A7D3B4B7209C4B3AE6",
+        "expert-6.safetensors": "C92384D6BB1284EFBB9CDE9AE0F52091CF13EB8A24FCE244313C218B4BA8F019",
+        "oracle.json": "5D430646BED4D10A02FF440256BD9CBEFE3D5D09674E3854C0C0A05B7E219665",
+        "expert-30.safetensors": "494B3B878D4DD96B6299C31987D803EF010C41F4CAAF7CC5562E1958AE78FF48",
+        "router.safetensors": "78A840C90A9E1B9D4FA6FCB68663052FE5EC8F359975A7B4CA19BC67394F47D6",
+        "expert-42.safetensors": "E34877389AA4FD9685F1D66548F2F704A5FE4D1F4CFB1D1ECA4C14BDF9D90377",
+        "expert-36.safetensors": "B9C6580168A0A8FEF0AFCAF6A2FF06F01C6D386ED45677546D08A6206E054904",
+        "catalog.json": "4FC9644004C6B926EB53F2B17660BB4D94C07F8C34EDE47C87F4B8D5001C3479"
+      },
+      "stage": "copy-hash-and-prepare",
+      "expert_ids": [
+        "expert-24.safetensors",
+        "expert-30.safetensors",
+        "expert-36.safetensors",
+        "expert-42.safetensors",
+        "expert-6.safetensors",
+        "expert-60.safetensors"
+      ]
+    },
+    {
+      "seconds": 36.8059754,
+      "guest": 1,
+      "file_hashes": {
+        "expert-23.safetensors": "13AD909C22ADE8CE7E89716D866B3A10BE6E0FCBEE5148492789AFA6D49EEB01",
+        "expert-45.safetensors": "EDC95B526E1BE4C777B1E82AFB3C99FA0E4024BA17AA6C96249039143B388345",
+        "expert-63.safetensors": "827FCCF67F72961DD94D71BBB37ABC347D93877DA024C32D5AF4E3B886BD3D17",
+        "oracle.json": "5D430646BED4D10A02FF440256BD9CBEFE3D5D09674E3854C0C0A05B7E219665",
+        "expert-53.safetensors": "B27AA73CE342D088284F520C55B6F9A254CA2455128CC57DAFBD0492156E9F02",
+        "router.safetensors": "78A840C90A9E1B9D4FA6FCB68663052FE5EC8F359975A7B4CA19BC67394F47D6",
+        "expert-15.safetensors": "83DFDEA92E699BE1D927955A3038292C962537F34A39013769120355E9C47783",
+        "expert-19.safetensors": "CE452CF2538B31051B898E3D6044DDFFD01EBA7201544C244D3EAF82982357D7",
+        "catalog.json": "4FC9644004C6B926EB53F2B17660BB4D94C07F8C34EDE47C87F4B8D5001C3479"
+      },
+      "stage": "copy-hash-and-prepare",
+      "expert_ids": [
+        "expert-15.safetensors",
+        "expert-19.safetensors",
+        "expert-23.safetensors",
+        "expert-45.safetensors",
+        "expert-53.safetensors",
+        "expert-63.safetensors"
+      ]
+    }
+  ],
+  "cleanup": [
+    {
+      "result": {
+        "remaining_processes": 0,
+        "remaining_rules": 0,
+        "remaining_listeners": 0
+      },
+      "guest": 0
+    },
+    {
+      "result": {
+        "remaining_processes": 0,
+        "remaining_rules": 0,
+        "remaining_listeners": 0
+      },
+      "guest": 1
+    }
+  ],
+  "error": null,
+  "elapsed_seconds": 227.50075009999998,
+  "boot_wait": {
+    "guest": 1,
+    "seconds": 48.6484368,
+    "last_error": "An error has occurred which Windows PowerShell cannot handle. A remote session might have ended."
+  },
+  "final_vm_states": [
+    {
+      "Name": "Windows-guest-0",
+      "state": "Off"
+    },
+    {
+      "Name": "Windows-guest-1",
+      "state": "Off"
+    }
+  ]
+}

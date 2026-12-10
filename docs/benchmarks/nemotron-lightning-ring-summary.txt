@@ -1,0 +1,118 @@
+== summarize_lightning.py ==
+nodes with a result: 16 of 16
+
+scenario                   agree plain=    tok/s tok/pass  pass ms | chance of draft 1..4 | verif ms draft ms  retrans
+chatsky-bf16-f32             yes    ref     33.4     1.00     30.0 |                      |      0.0      0.0    41981
+chatcode-bf16-f32            yes    ref     33.6     1.00     29.8 |                      |      0.0      0.0    75739
+code-bf16-f32                yes    ref     34.0     1.00     29.5 |                      |      0.0      0.0   140032
+prose-bf16-f32               yes    ref     32.8     1.00     30.5 |                      |      0.0      0.0   221484
+chatsky-bf16-f16-mtp3        yes    yes     35.9     3.34     93.0 | 0.89 0.91 0.87       |     78.6     14.4   238217
+chatcode-bf16-f16-mtp3       yes    yes     37.4     3.53     94.4 | 1.00 0.89 0.72       |     79.6     14.8   256102
+code-bf16-f16-mtp3           yes     NO     20.5     1.90     92.4 | 0.57 0.39 0.53       |     79.9     12.5   307275
+prose-bf16-f16-mtp3          yes     NO     26.8     2.49     92.9 | 0.71 0.67 0.67       |     79.5     13.4   367744
+chatsky-base-f16             yes    ref     53.1     1.00     18.8 |                      |      0.0      0.0   394113
+chatsky-base-f16-mtp1        yes    yes     59.0     1.90     32.1 | 0.90                 |     27.7      4.5   429892
+chatsky-base-f16-mtp2        yes    yes     55.2     2.70     48.9 | 0.89 0.90            |     40.2      8.7   460020
+chatsky-base-f16-mtp3        yes    yes     49.6     3.10     62.4 | 0.80 0.85 0.89       |     50.0     12.4   489989
+chatsky-base-f16-mtp4        yes    yes     54.9     3.63     66.0 | 0.80 0.89 0.84 0.86  |     50.5     15.5   520534
+chatcode-base-f16            yes    ref     55.1     1.00     18.2 |                      |      0.0      0.0   542419
+chatcode-base-f16-mtp1       yes    yes     57.8     1.84     31.9 | 0.84                 |     27.5      4.4   575536
+chatcode-base-f16-mtp2       yes    yes     53.9     2.65     49.1 | 0.88 0.93            |     40.3      8.8   601378
+chatcode-base-f16-mtp3       yes    yes     50.9     3.17     62.4 | 0.85 0.85 0.83       |     50.1     12.4   625146
+chatcode-base-f16-mtp4       yes    yes     53.9     3.63     67.3 | 0.83 0.86 0.88 0.73  |     51.5     15.8   652288
+code-base-f16                yes    ref     53.6     1.00     18.7 |                      |      0.0      0.0   696817
+code-base-f16-mtp1           yes    yes     59.7     1.84     30.8 | 0.84                 |     26.5      4.4   759407
+code-base-f16-mtp2           yes    yes     52.7     2.54     48.2 | 0.90 0.76            |     39.6      8.6   812863
+code-base-f16-mtp3           yes    yes     47.0     2.89     61.4 | 0.86 0.74 0.71       |     49.3     12.1   864365
+code-base-f16-mtp4           yes    yes     50.5     3.34     66.2 | 0.89 0.76 0.65 0.71  |     50.9     15.3   916656
+prose-base-f16               yes    ref     60.7     1.00     16.5 |                      |      0.0      0.0   979675
+prose-base-f16-mtp1          yes    yes     54.7     1.76     32.3 | 0.78                 |     27.9      4.4  1059594
+prose-base-f16-mtp2          yes    yes     44.9     2.19     48.8 | 0.74 0.65            |     40.4      8.3  1129728
+prose-base-f16-mtp3          yes    yes     41.3     2.49     60.3 | 0.80 0.59 0.54       |     48.6     11.7  1199011
+prose-base-f16-mtp4          yes    yes     38.6     2.54     65.9 | 0.78 0.56 0.59 0.54  |     51.2     14.7  1269036
+chatsky-base-f16-again       yes    yes     54.1     1.00     18.5 |                      |      0.0      0.0  1294480
+
+the integer stack (the product), tokens a second by prompt: plain, and the best with the draft layer
+  chatsky    plain  53.1   best  59.0 (chatsky-base-f16-mtp1)   x1.11
+  chatcode   plain  55.1   best  57.8 (chatcode-base-f16-mtp1)   x1.05
+  code       plain  53.6   best  59.7 (code-base-f16-mtp1)   x1.11
+  prose      plain  60.7   best  60.7 (prose-base-f16)   x1.00
+
+70 tokens a second = 14.3 ms a token: with a pass of P ms carrying the drafts and drafting of D ms, the tokens a pass must reach (P + D) / 14.3.
+
+
+== summarize_ring.py ==
+nodes with a result: 16 of 16
+share read s (min/max over nodes): 5 / 5; integer stack s: 8 / 8; waited for the ring s: 0 / 0; resident MiB after the read: 4628 / 4629
+
+scenario               agree  prompt prefill ms   pass ms    tok/s tok/pass   accept | compute   exchg | moe c/x  mamba c/x  attn c/x  head argmax | retrans
+chatsky-bf16-f32         yes      36       570      29.7     33.4     1.00     0.00 |    17.9    10.6 | 11.1/5.0   5.6/4.5   1.2/1.1   1.23   0.23 | 41981
+chatcode-bf16-f32        yes      40       602      29.7     33.6     1.00     0.00 |    17.8    10.5 | 11.0/4.9   5.5/4.5   1.2/1.1   1.23   0.21 | 75739
+code-bf16-f32            yes     300      4480      29.3     34.0     1.00     0.00 |    18.2     9.7 | 11.3/4.5   5.2/4.1   1.7/1.1   1.23   0.27 | 140032
+prose-bf16-f32           yes     600      8692      30.4     32.8     1.00     0.00 |    18.5    10.5 | 11.2/4.8   5.6/4.4   1.7/1.2   1.23   0.21 | 221484
+chatsky-bf16-f16-mtp3    yes      36       482      93.4     35.9     3.34     0.81 |    55.6    20.7 | 35.6/9.4  16.2/9.2   3.8/2.0   1.90   0.19 | 238217
+chatcode-bf16-f16-mtp3   yes      40       573      94.4     37.4     3.53     0.84 |    55.8    21.5 | 35.7/9.9  16.3/9.5   3.9/2.1   1.91   0.21 | 256102
+code-bf16-f16-mtp3       yes     300      3677      92.4     20.5     1.90     0.30 |    56.4    21.1 | 35.8/9.7  16.4/9.3   4.2/2.0   1.91   0.26 | 307275
+prose-bf16-f16-mtp3      yes     600      7376      92.8     26.8     2.49     0.50 |    55.6    21.5 | 35.7/10.5 15.7/9.0   4.2/2.0   1.91   0.23 | 367744
+chatsky-base-f16         yes      36       284      18.8     53.1     1.00     0.00 |     8.0     9.4 |  4.5/4.2   2.8/4.1   0.7/1.1   1.21   0.19 | 394113
+chatsky-base-f16-mtp1    yes      36       281      32.8     59.0     1.90     0.90 |    14.3    11.7 |  8.3/5.1   4.7/5.4   1.3/1.2   1.35   0.24 | 429892
+chatsky-base-f16-mtp2    yes      36       282      48.8     55.2     2.70     0.85 |    22.4    15.9 | 12.5/6.8   7.9/7.5   2.0/1.6   1.55   0.22 | 460020
+chatsky-base-f16-mtp3    yes      36       279      62.7     49.6     3.10     0.70 |    27.8    19.9 | 15.8/8.7   9.4/9.2   2.5/2.1   1.91   0.26 | 489989
+chatsky-base-f16-mtp4    yes      36       281      66.6     54.9     3.63     0.66 |    31.2    16.5 | 18.6/6.8  10.1/8.1   2.5/1.7   2.22   0.35 | 520534
+chatcode-base-f16        yes      40       355      18.1     55.1     1.00     0.00 |     7.4     9.3 |  4.5/4.2   2.4/4.0   0.6/1.0   1.22   0.19 | 542419
+chatcode-base-f16-mtp1   yes      40       347      32.3     57.8     1.84     0.84 |    14.2    11.6 |  8.1/5.0   4.8/5.4   1.3/1.3   1.35   0.23 | 575536
+chatcode-base-f16-mtp2   yes      40       345      49.3     53.9     2.65     0.84 |    22.6    15.8 | 12.3/6.8   8.1/7.4   2.2/1.6   1.55   0.22 | 601378
+chatcode-base-f16-mtp3   yes      40       352      62.8     50.9     3.17     0.72 |    28.0    19.7 | 15.8/8.6   9.6/9.1   2.6/2.0   1.92   0.28 | 625146
+chatcode-base-f16-mtp4   yes      40       349      67.5     53.9     3.63     0.66 |    31.2    17.6 | 18.5/7.3  10.3/8.5   2.5/1.8   2.21   0.24 | 652288
+code-base-f16            yes     300      2342      18.6     53.6     1.00     0.00 |     7.8     9.4 |  4.5/4.3   2.4/4.1   0.9/1.1   1.24   0.23 | 696817
+code-base-f16-mtp1       yes     300      2389      31.1     59.7     1.84     0.84 |    13.6    11.2 |  7.9/4.7   4.4/5.3   1.3/1.2   1.34   0.22 | 759407
+code-base-f16-mtp2       yes     300      2377      48.3     52.7     2.54     0.79 |    21.9    15.8 | 12.1/6.7   7.4/7.4   2.4/1.6   1.55   0.20 | 812863
+code-base-f16-mtp3       yes     300      2387      61.9     47.0     2.89     0.65 |    27.3    19.6 | 15.4/8.6   9.2/9.1   2.7/2.0   1.90   0.20 | 864365
+code-base-f16-mtp4       yes     300      2388      66.7     50.5     3.34     0.59 |    32.0    16.3 | 18.6/6.6  10.4/8.0   3.0/1.6   2.20   0.22 | 916656
+prose-base-f16           yes     600      4732      16.4     60.7     1.00     0.00 |     8.2     6.8 |  4.5/3.0   2.6/3.0   1.1/0.8   1.22   0.21 | 979675
+prose-base-f16-mtp1      yes     600      4785      33.2     54.7     1.76     0.78 |    14.8    11.4 |  8.3/4.9   4.7/5.3   1.8/1.2   1.33   0.21 | 1059594
+prose-base-f16-mtp2      yes     600      4727      48.9     44.9     2.19     0.61 |    22.6    15.9 | 12.4/6.8   7.4/7.4   2.8/1.6   1.55   0.22 | 1129728
+prose-base-f16-mtp3      yes     600      4756      60.5     41.3     2.49     0.51 |    27.9    18.4 | 15.5/7.8   9.3/8.6   3.2/1.9   1.91   0.24 | 1199011
+prose-base-f16-mtp4      yes     600      4719      65.6     38.6     2.54     0.41 |    32.0    16.5 | 18.2/6.7  10.3/8.1   3.6/1.7   2.21   0.26 | 1269036
+chatsky-base-f16-again   yes      36       289      18.4     54.1     1.00     0.00 |     7.7     9.3 |  4.5/4.2   2.5/4.0   0.6/1.0   1.22   0.26 | 1294480
+
+compute spread across nodes (ms a pass, min / mean / max): the slowest node sets every layer's time
+  chatsky-bf16-f32       17.1 / 17.9 / 19.0
+  chatcode-bf16-f32      16.9 / 17.8 / 18.9
+  code-bf16-f32          17.4 / 18.2 / 19.3
+  prose-bf16-f32         17.7 / 18.5 / 19.8
+  chatsky-bf16-f16-mtp3  53.7 / 55.6 / 57.3
+  chatcode-bf16-f16-mtp3 53.6 / 55.8 / 57.3
+  code-bf16-f16-mtp3     54.6 / 56.4 / 58.0
+  prose-bf16-f16-mtp3    53.4 / 55.6 / 60.6
+  chatsky-base-f16       7.8 / 8.0 / 8.4
+  chatsky-base-f16-mtp1  14.0 / 14.3 / 14.9
+  chatsky-base-f16-mtp2  21.7 / 22.4 / 23.2
+  chatsky-base-f16-mtp3  27.1 / 27.8 / 28.7
+  chatsky-base-f16-mtp4  30.5 / 31.2 / 32.2
+  chatcode-base-f16      7.3 / 7.4 / 7.7
+  chatcode-base-f16-mtp1 13.9 / 14.2 / 14.6
+  chatcode-base-f16-mtp2 22.1 / 22.6 / 23.4
+  chatcode-base-f16-mtp3 27.5 / 28.0 / 28.7
+  chatcode-base-f16-mtp4 30.6 / 31.2 / 32.1
+  code-base-f16          7.5 / 7.8 / 8.0
+  code-base-f16-mtp1     13.2 / 13.6 / 14.2
+  code-base-f16-mtp2     21.3 / 21.9 / 22.3
+  code-base-f16-mtp3     26.6 / 27.3 / 27.7
+  code-base-f16-mtp4     31.1 / 32.0 / 32.5
+  prose-base-f16         8.0 / 8.2 / 8.4
+  prose-base-f16-mtp1    14.3 / 14.8 / 15.3
+  prose-base-f16-mtp2    21.9 / 22.6 / 23.1
+  prose-base-f16-mtp3    27.1 / 27.9 / 28.5
+  prose-base-f16-mtp4    31.2 / 32.0 / 32.6
+  chatsky-base-f16-again 7.5 / 7.7 / 7.9
+
+guesses must not change a token: every scenario with guesses against the same prompt without them (both on the integer stack):
+
+agreement of the continuations (tokens the same, of the tokens, and the first token that differs):
+  chatcode-base-f16      vs bf16-f32         64 / 128, first difference at token 63
+  chatsky-base-f16       vs bf16-f32         79 / 128, first difference at token 13
+  code-base-f16          vs bf16-f32         3 / 128, first difference at token 2
+  prose-base-f16         vs bf16-f32         33 / 128, first difference at token 2
+
+

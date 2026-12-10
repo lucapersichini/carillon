@@ -1,0 +1,380 @@
+{
+  "schema": "mesh-core-separation-results-v1",
+  "date": "2026-11-01",
+  "topology": "four peers, 8 vCPU / 64 GiB (AMD EPYC 9R14) (AMD EPYC 9R14, eight cores, DDR5), each the owner of one quarter of the experts (CPUs 0-3) and the host of at most one user; persistent TLS; row-sharded vocabulary head",
+  "kit_revision": "1d56a41",
+  "configuration": {
+    "owner_connections": 8,
+    "owner_cpus": 4,
+    "owner_cpu_range": "0-3",
+    "user_cpus": 4,
+    "user_cpu_range": "0-3 (shared) or 4-7 (separate)",
+    "expert_threads": 4,
+    "dense_threads": 2,
+    "layout": "split12 (default)",
+    "decoded_payload_budget_mib": 2400,
+    "generations_per_user": 8,
+    "tokens_per_generation": 32,
+    "users": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "repetitions": 2,
+    "cpu_watch": "every node, from 3s to 9s after the common start, in each of the 16 rounds"
+  },
+  "rounds": 16,
+  "user_runs": 40,
+  "groups": {
+    "1-separate": {
+      "users": 1,
+      "placement": "separate",
+      "rounds": 2,
+      "per_user_tokens_per_second": {
+        "median": 22.22,
+        "min": 21.82,
+        "max": 22.63,
+        "n": 2
+      },
+      "total_tokens_per_second": 22.22,
+      "per_user_vs_one_user_shared": 1.01,
+      "total_vs_one_user_shared": 1.01,
+      "step_median_ms": 40.6,
+      "step_p95_ms": 42.9,
+      "per_token_ms": {
+        "total": 45.0,
+        "expert_dispatch": 22.8,
+        "head": 2.0,
+        "the_rest_on_the_users_node": 20.2
+      },
+      "cpus_busy": {
+        "session_peer": 1.08,
+        "owner_on_node_with_user": 0.83,
+        "owner_on_node_without_user": 0.85,
+        "node_with_user": 1.87,
+        "node_with_user_cpus_0_3": 0.79,
+        "node_with_user_cpus_4_7": 1.08,
+        "node_without_user": 0.9
+      },
+      "owner_cpu_ms_per_token_of_the_mesh": {
+        "on_node_with_user": 37.4,
+        "on_node_without_user": 38.3
+      },
+      "throttled_ms": {
+        "session_peer": 0.0,
+        "owner": 0.0
+      },
+      "worst_cpu_steal_share": 0.0017,
+      "cpu_waiting_share": 0.002,
+      "all_logits_equal_to_single_stream": true
+    },
+    "1-shared": {
+      "users": 1,
+      "placement": "shared",
+      "rounds": 2,
+      "per_user_tokens_per_second": {
+        "median": 22.0,
+        "min": 21.67,
+        "max": 22.34,
+        "n": 2
+      },
+      "total_tokens_per_second": 22.0,
+      "per_user_vs_one_user_shared": 1.0,
+      "total_vs_one_user_shared": 1.0,
+      "step_median_ms": 41.1,
+      "step_p95_ms": 43.4,
+      "per_token_ms": {
+        "total": 45.5,
+        "expert_dispatch": 23.0,
+        "head": 2.1,
+        "the_rest_on_the_users_node": 20.4
+      },
+      "cpus_busy": {
+        "session_peer": 1.06,
+        "owner_on_node_with_user": 0.7,
+        "owner_on_node_without_user": 0.83,
+        "node_with_user": 1.79,
+        "node_with_user_cpus_0_3": 1.78,
+        "node_with_user_cpus_4_7": 0.01,
+        "node_without_user": 0.83
+      },
+      "owner_cpu_ms_per_token_of_the_mesh": {
+        "on_node_with_user": 31.8,
+        "on_node_without_user": 37.7
+      },
+      "throttled_ms": {
+        "session_peer": 0.0,
+        "owner": 0.0
+      },
+      "worst_cpu_steal_share": 0.0,
+      "cpu_waiting_share": 0.002,
+      "all_logits_equal_to_single_stream": true
+    },
+    "2-separate": {
+      "users": 2,
+      "placement": "separate",
+      "rounds": 2,
+      "per_user_tokens_per_second": {
+        "median": 18.25,
+        "min": 17.77,
+        "max": 18.79,
+        "n": 4
+      },
+      "total_tokens_per_second": 36.53,
+      "per_user_vs_one_user_shared": 0.83,
+      "total_vs_one_user_shared": 1.66,
+      "step_median_ms": 49.8,
+      "step_p95_ms": 52.7,
+      "per_token_ms": {
+        "total": 54.8,
+        "expert_dispatch": 29.0,
+        "head": 2.5,
+        "the_rest_on_the_users_node": 23.3
+      },
+      "cpus_busy": {
+        "session_peer": 1.01,
+        "owner_on_node_with_user": 1.49,
+        "owner_on_node_without_user": 1.38,
+        "node_with_user": 2.54,
+        "node_with_user_cpus_0_3": 1.5,
+        "node_with_user_cpus_4_7": 1.04,
+        "node_without_user": 1.4
+      },
+      "owner_cpu_ms_per_token_of_the_mesh": {
+        "on_node_with_user": 40.8,
+        "on_node_without_user": 37.8
+      },
+      "throttled_ms": {
+        "session_peer": 0.0,
+        "owner": 0.0
+      },
+      "worst_cpu_steal_share": 0.0017,
+      "cpu_waiting_share": 0.019,
+      "all_logits_equal_to_single_stream": true
+    },
+    "2-shared": {
+      "users": 2,
+      "placement": "shared",
+      "rounds": 2,
+      "per_user_tokens_per_second": {
+        "median": 17.9,
+        "min": 17.34,
+        "max": 18.36,
+        "n": 4
+      },
+      "total_tokens_per_second": 35.75,
+      "per_user_vs_one_user_shared": 0.814,
+      "total_vs_one_user_shared": 1.625,
+      "step_median_ms": 50.9,
+      "step_p95_ms": 54.2,
+      "per_token_ms": {
+        "total": 55.9,
+        "expert_dispatch": 30.6,
+        "head": 2.7,
+        "the_rest_on_the_users_node": 22.6
+      },
+      "cpus_busy": {
+        "session_peer": 0.92,
+        "owner_on_node_with_user": 1.13,
+        "owner_on_node_without_user": 1.35,
+        "node_with_user": 2.06,
+        "node_with_user_cpus_0_3": 2.04,
+        "node_with_user_cpus_4_7": 0.02,
+        "node_without_user": 1.34
+      },
+      "owner_cpu_ms_per_token_of_the_mesh": {
+        "on_node_with_user": 31.6,
+        "on_node_without_user": 37.8
+      },
+      "throttled_ms": {
+        "session_peer": 0.0,
+        "owner": 0.0
+      },
+      "worst_cpu_steal_share": 0.0034,
+      "cpu_waiting_share": 0.054,
+      "all_logits_equal_to_single_stream": true
+    },
+    "3-separate": {
+      "users": 3,
+      "placement": "separate",
+      "rounds": 2,
+      "per_user_tokens_per_second": {
+        "median": 15.54,
+        "min": 15.2,
+        "max": 15.97,
+        "n": 6
+      },
+      "total_tokens_per_second": 46.64,
+      "per_user_vs_one_user_shared": 0.706,
+      "total_vs_one_user_shared": 2.12,
+      "step_median_ms": 58.9,
+      "step_p95_ms": 63.1,
+      "per_token_ms": {
+        "total": 64.4,
+        "expert_dispatch": 36.4,
+        "head": 2.7,
+        "the_rest_on_the_users_node": 25.3
+      },
+      "cpus_busy": {
+        "session_peer": 0.93,
+        "owner_on_node_with_user": 1.91,
+        "owner_on_node_without_user": 1.59,
+        "node_with_user": 2.89,
+        "node_with_user_cpus_0_3": 1.95,
+        "node_with_user_cpus_4_7": 0.94,
+        "node_without_user": 1.62
+      },
+      "owner_cpu_ms_per_token_of_the_mesh": {
+        "on_node_with_user": 41.0,
+        "on_node_without_user": 34.1
+      },
+      "throttled_ms": {
+        "session_peer": 0.0,
+        "owner": 0.0
+      },
+      "worst_cpu_steal_share": 0.0,
+      "cpu_waiting_share": 0.043,
+      "all_logits_equal_to_single_stream": true
+    },
+    "3-shared": {
+      "users": 3,
+      "placement": "shared",
+      "rounds": 2,
+      "per_user_tokens_per_second": {
+        "median": 15.23,
+        "min": 14.75,
+        "max": 15.53,
+        "n": 6
+      },
+      "total_tokens_per_second": 45.49,
+      "per_user_vs_one_user_shared": 0.692,
+      "total_vs_one_user_shared": 2.068,
+      "step_median_ms": 60.5,
+      "step_p95_ms": 64.6,
+      "per_token_ms": {
+        "total": 65.7,
+        "expert_dispatch": 38.6,
+        "head": 2.9,
+        "the_rest_on_the_users_node": 24.2
+      },
+      "cpus_busy": {
+        "session_peer": 0.82,
+        "owner_on_node_with_user": 1.52,
+        "owner_on_node_without_user": 1.56,
+        "node_with_user": 2.42,
+        "node_with_user_cpus_0_3": 2.4,
+        "node_with_user_cpus_4_7": 0.02,
+        "node_without_user": 1.56
+      },
+      "owner_cpu_ms_per_token_of_the_mesh": {
+        "on_node_with_user": 33.4,
+        "on_node_without_user": 34.3
+      },
+      "throttled_ms": {
+        "session_peer": 0.0,
+        "owner": 0.0
+      },
+      "worst_cpu_steal_share": 0.0,
+      "cpu_waiting_share": 0.148,
+      "all_logits_equal_to_single_stream": true
+    },
+    "4-separate": {
+      "users": 4,
+      "placement": "separate",
+      "rounds": 2,
+      "per_user_tokens_per_second": {
+        "median": 13.52,
+        "min": 13.29,
+        "max": 13.75,
+        "n": 8
+      },
+      "total_tokens_per_second": 54.07,
+      "per_user_vs_one_user_shared": 0.615,
+      "total_vs_one_user_shared": 2.458,
+      "step_median_ms": 67.6,
+      "step_p95_ms": 72.5,
+      "per_token_ms": {
+        "total": 74.0,
+        "expert_dispatch": 44.6,
+        "head": 2.8,
+        "the_rest_on_the_users_node": 26.6
+      },
+      "cpus_busy": {
+        "session_peer": 0.86,
+        "owner_on_node_with_user": 2.16,
+        "owner_on_node_without_user": null,
+        "node_with_user": 3.07,
+        "node_with_user_cpus_0_3": 2.2,
+        "node_with_user_cpus_4_7": 0.86,
+        "node_without_user": null
+      },
+      "owner_cpu_ms_per_token_of_the_mesh": {
+        "on_node_with_user": 39.9,
+        "on_node_without_user": null
+      },
+      "throttled_ms": {
+        "session_peer": 0.0,
+        "owner": 0.0
+      },
+      "worst_cpu_steal_share": 0.0052,
+      "cpu_waiting_share": 0.07,
+      "all_logits_equal_to_single_stream": true
+    },
+    "4-shared": {
+      "users": 4,
+      "placement": "shared",
+      "rounds": 2,
+      "per_user_tokens_per_second": {
+        "median": 13.17,
+        "min": 12.89,
+        "max": 13.39,
+        "n": 8
+      },
+      "total_tokens_per_second": 52.64,
+      "per_user_vs_one_user_shared": 0.599,
+      "total_vs_one_user_shared": 2.393,
+      "step_median_ms": 69.3,
+      "step_p95_ms": 75.1,
+      "per_token_ms": {
+        "total": 75.9,
+        "expert_dispatch": 47.0,
+        "head": 3.0,
+        "the_rest_on_the_users_node": 25.9
+      },
+      "cpus_busy": {
+        "session_peer": 0.73,
+        "owner_on_node_with_user": 1.76,
+        "owner_on_node_without_user": null,
+        "node_with_user": 2.55,
+        "node_with_user_cpus_0_3": 2.54,
+        "node_with_user_cpus_4_7": 0.01,
+        "node_without_user": null
+      },
+      "owner_cpu_ms_per_token_of_the_mesh": {
+        "on_node_with_user": 33.4,
+        "on_node_without_user": null
+      },
+      "throttled_ms": {
+        "session_peer": 0.0,
+        "owner": 0.0
+      },
+      "worst_cpu_steal_share": 0.0017,
+      "cpu_waiting_share": 0.184,
+      "all_logits_equal_to_single_stream": true
+    }
+  },
+  "differences": {
+    "separate_over_shared_per_user": {
+      "1": 1.01,
+      "2": 1.02,
+      "3": 1.02,
+      "4": 1.027
+    }
+  },
+  "reading": {
+    "cores_not_saturated": "with four users the four owner CPUs of a node are busy 2.2 (separate) to 2.5 (shared) CPUs on average, never throttled, steal under 1%",
+    "owner_cpu_time_per_token_constant": "an owner spends 34 to 41 ms of CPU per generated token of the mesh whatever the number of users",
+    "owner_waits": "the owners are about half idle while the dispatch of each user takes twice as long"
+  }
+}

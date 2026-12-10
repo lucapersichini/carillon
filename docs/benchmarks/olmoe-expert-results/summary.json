@@ -1,0 +1,359 @@
+{
+  "date": "2026-10-24",
+  "cpu": "Intel Core i7-1355U",
+  "os": "Windows 11",
+  "rustc": "1.98.1 (48a229cea 2026-09-01)",
+  "scope": "single pretrained expert0 and full router on artificial inputs; no Transformer forward",
+  "metadata": {
+    "model": "allenai/OLMoE-1B-7B-0924",
+    "revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5",
+    "license": "Apache-2.0",
+    "torch": "2.12.0+cpu",
+    "torch_threads": 1,
+    "source_dtype": "BF16",
+    "execution_dtype": "F32",
+    "bundle_sha256": "65a80e7b1d52e4136034ff1deb5e3e58b0bfe5335e97b3485765e8e7f4393990",
+    "bundle_bytes": 12845664,
+    "names": [
+      "model.layers.0.mlp.experts.0.gate_proj.weight",
+      "model.layers.0.mlp.experts.0.up_proj.weight",
+      "model.layers.0.mlp.experts.0.down_proj.weight",
+      "model.layers.0.mlp.gate.weight"
+    ],
+    "input_scope": "artificial deterministic vectors, not captured Transformer activations",
+    "normalization": "full-softmax",
+    "reference_samples": [
+      {
+        "name": "zero",
+        "routes": [
+          {
+            "expert": 0,
+            "weight": 0.015625
+          },
+          {
+            "expert": 1,
+            "weight": 0.015625
+          },
+          {
+            "expert": 2,
+            "weight": 0.015625
+          },
+          {
+            "expert": 3,
+            "weight": 0.015625
+          },
+          {
+            "expert": 4,
+            "weight": 0.015625
+          },
+          {
+            "expert": 5,
+            "weight": 0.015625
+          },
+          {
+            "expert": 6,
+            "weight": 0.015625
+          },
+          {
+            "expert": 7,
+            "weight": 0.015625
+          }
+        ],
+        "reference_seconds": 0.001805800000056479
+      },
+      {
+        "name": "pattern",
+        "routes": [
+          {
+            "expert": 28,
+            "weight": 0.05517681688070297
+          },
+          {
+            "expert": 33,
+            "weight": 0.04628531634807587
+          },
+          {
+            "expert": 31,
+            "weight": 0.0434703566133976
+          },
+          {
+            "expert": 5,
+            "weight": 0.03757584095001221
+          },
+          {
+            "expert": 16,
+            "weight": 0.03681208938360214
+          },
+          {
+            "expert": 14,
+            "weight": 0.03632841631770134
+          },
+          {
+            "expert": 7,
+            "weight": 0.03562531992793083
+          },
+          {
+            "expert": 19,
+            "weight": 0.031146544963121414
+          }
+        ],
+        "reference_seconds": 0.0010968000001412292
+      },
+      {
+        "name": "small",
+        "routes": [
+          {
+            "expert": 34,
+            "weight": 0.019942764192819595
+          },
+          {
+            "expert": 22,
+            "weight": 0.018446629866957664
+          },
+          {
+            "expert": 10,
+            "weight": 0.018286479637026787
+          },
+          {
+            "expert": 19,
+            "weight": 0.01777794398367405
+          },
+          {
+            "expert": 29,
+            "weight": 0.017494309693574905
+          },
+          {
+            "expert": 30,
+            "weight": 0.017370115965604782
+          },
+          {
+            "expert": 28,
+            "weight": 0.01702985353767872
+          },
+          {
+            "expert": 36,
+            "weight": 0.016872411593794823
+          }
+        ],
+        "reference_seconds": 0.0010526999999456166
+      }
+    ]
+  },
+  "downloads": [
+    {
+      "file": "README.md",
+      "start": null,
+      "bytes": 7270,
+      "sha256": "a2896dce1cf6b9f1ed32c09bda64eb7be3db3ad49ac4bceef15996a197806608",
+      "seconds": 0.3125521000001754
+    },
+    {
+      "file": "config.json",
+      "start": null,
+      "bytes": 759,
+      "sha256": "3643aa880d2f1c9b418156269ae791c73e5612d6b6b6fde0724d927cf89b6335",
+      "seconds": 0.30102020000003904
+    },
+    {
+      "file": "index.json",
+      "start": null,
+      "bytes": 287214,
+      "sha256": "0e2e1e0d8d357ac7af817cff28410c3dbad398f060c517a433e4076b2aae5579",
+      "seconds": 0.46963880000021163
+    },
+    {
+      "file": "prefix.bin",
+      "start": 0,
+      "bytes": 8,
+      "sha256": "71697e8f00c3a0d72413b2c12c98fa78e2d031c00916f0cff1e56e817a11fe0d",
+      "seconds": 0.6937093999999888
+    },
+    {
+      "file": "header.json",
+      "start": 8,
+      "bytes": 141536,
+      "sha256": "f9e6e03aefba711c3b41815c69cf192dbb3cf11dcb1bd20fd2c9b59020524b96",
+      "seconds": 0.8299311000000671
+    },
+    {
+      "file": "tensor-0.bin",
+      "start": 210385128,
+      "bytes": 4194304,
+      "sha256": "c80b99afc5bff98376125025135afb7fa60c776babc974e95c6492b7b4648552",
+      "seconds": 2.512428099999852
+    },
+    {
+      "file": "tensor-1.bin",
+      "start": 214579432,
+      "bytes": 4194304,
+      "sha256": "7ceddc9116e7d54a0c14cfcb375f2ee021c1ecb8017e43c03b3408c4b6be872f",
+      "seconds": 2.4706953999998404
+    },
+    {
+      "file": "tensor-2.bin",
+      "start": 206190824,
+      "bytes": 4194304,
+      "sha256": "53868306b7aa400a120c1d81b0d1b2cc191df44c24d1d0a7fff1170afe2e2f6f",
+      "seconds": 2.3834232999997766
+    },
+    {
+      "file": "tensor-3.bin",
+      "start": 1011497192,
+      "bytes": 262144,
+      "sha256": "47f3f3e386a8c32721e594c2043c2a59445bc735d19b59bd5c6d0deb47017141",
+      "seconds": 0.88737140000012
+    }
+  ],
+  "downloaded_payload_bytes": 13281843,
+  "download_seconds": 10.860769800000071,
+  "debug": {
+    "decoded_payload_bytes": 25690112,
+    "loading_ms": 545.0571,
+    "samples": [
+      {
+        "execution_ms": 92.2997,
+        "max_abs_error": 0.0,
+        "max_route_abs_error": 0.0,
+        "output_elements": 2048,
+        "route_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "sample": "zero"
+      },
+      {
+        "execution_ms": 94.1291,
+        "max_abs_error": 2.7939677238464355e-07,
+        "max_route_abs_error": 1.2665987014770508e-07,
+        "output_elements": 2048,
+        "route_ids": [
+          28,
+          33,
+          31,
+          5,
+          16,
+          14,
+          7,
+          19
+        ],
+        "sample": "pattern"
+      },
+      {
+        "execution_ms": 95.1485,
+        "max_abs_error": 2.2118911147117615e-09,
+        "max_route_abs_error": 1.862645149230957e-09,
+        "output_elements": 2048,
+        "route_ids": [
+          34,
+          22,
+          10,
+          19,
+          29,
+          30,
+          28,
+          36
+        ],
+        "sample": "small"
+      }
+    ],
+    "source_bytes": 12845664,
+    "status": "passed"
+  },
+  "release": {
+    "decoded_payload_bytes": 25690112,
+    "loading_ms": 41.4507,
+    "samples": [
+      {
+        "execution_ms": 5.5165,
+        "max_abs_error": 0.0,
+        "max_route_abs_error": 0.0,
+        "output_elements": 2048,
+        "route_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "sample": "zero"
+      },
+      {
+        "execution_ms": 5.1008,
+        "max_abs_error": 2.7939677238464355e-07,
+        "max_route_abs_error": 1.2665987014770508e-07,
+        "output_elements": 2048,
+        "route_ids": [
+          28,
+          33,
+          31,
+          5,
+          16,
+          14,
+          7,
+          19
+        ],
+        "sample": "pattern"
+      },
+      {
+        "execution_ms": 4.853599999999999,
+        "max_abs_error": 2.2118911147117615e-09,
+        "max_route_abs_error": 1.862645149230957e-09,
+        "output_elements": 2048,
+        "route_ids": [
+          34,
+          22,
+          10,
+          19,
+          29,
+          30,
+          28,
+          36
+        ],
+        "sample": "small"
+      }
+    ],
+    "source_bytes": 12845664,
+    "status": "passed"
+  },
+  "validation": {
+    "total_tests_passed": 236,
+    "failed": 0,
+    "stages": [
+      {
+        "stage": "fmt",
+        "command": "cargo fmt --all -- --check",
+        "exit_code": 0,
+        "wall_seconds": 0.8534766
+      },
+      {
+        "stage": "build",
+        "command": "cargo build --workspace --offline",
+        "exit_code": 0,
+        "wall_seconds": 31.683998
+      },
+      {
+        "stage": "test",
+        "command": "cargo test --workspace --offline",
+        "exit_code": 0,
+        "wall_seconds": 80.0134062
+      },
+      {
+        "stage": "clippy",
+        "command": "cargo clippy --workspace --all-targets --offline -- -D warnings",
+        "exit_code": 0,
+        "wall_seconds": 18.4511142
+      }
+    ],
+    "python_syntax": "ast.parse passed",
+    "local_logs": ".local-lab/olmoe-real-6d84c485/validation-*.log"
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "schema": "mesh-dispatch-layers-results-v1",
+  "date": "2026-11-01",
+  "topology": "four peers, 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD EPYC 9R14, four cores, DDR5), each the owner of one quarter of the experts (id % 4) and of one quarter of the rows of the query, key and value matrices, and the host of at most one user; persistent TLS; row-sharded vocabulary head",
+  "kit_revision": "c04bc91",
+  "configuration": {
+    "users": 1,
+    "runs": 12,
+    "generations_per_run": 8,
+    "tokens_per_generation": 32,
+    "settings": "every setting at its default (long-lived threads for the experts and the rows)"
+  },
+  "measured": {
+    "runs": 12,
+    "layer_dispatches": 55296,
+    "tokens": 3072,
+    "dispatches_per_generated_token": 18.0,
+    "all_logits_equal_to_single_stream": true,
+    "per_dispatch_ms": {
+      "wall": 1.216,
+      "slowest_lane": 1.195,
+      "outside_the_slowest_lane": 0.022
+    },
+    "per_generated_token_ms": {
+      "wall": 21.89,
+      "slowest_lane": 21.5,
+      "outside_the_slowest_lane": 0.39
+    },
+    "busiest_lane_experts": {
+      "distribution": {
+        "2": 0.0508,
+        "3": 0.5747,
+        "4": 0.2964,
+        "5": 0.0725,
+        "6": 0.0056
+      },
+      "mean": 3.408
+    },
+    "lane_call_ms_by_experts": {
+      "1": {
+        "calls": 58032,
+        "mean_ms": 0.43
+      },
+      "2": {
+        "calls": 76440,
+        "mean_ms": 0.7293
+      },
+      "3": {
+        "calls": 47928,
+        "mean_ms": 1.0453
+      },
+      "4": {
+        "calls": 16440,
+        "mean_ms": 1.3589
+      },
+      "5": {
+        "calls": 4008,
+        "mean_ms": 1.6779
+      },
+      "6": {
+        "calls": 312,
+        "mean_ms": 1.9627
+      }
+    },
+    "fit_lane_call": {
+      "fixed_ms": 0.1149,
+      "per_expert_ms": 0.31,
+      "over_experts": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "derived_per_dispatch_ms": {
+      "slowest_lane_by_fit": 1.171,
+      "if_every_lane_at_most_3": 1.029,
+      "if_perfectly_balanced_2": 0.735,
+      "fixed_cost_of_a_call": 0.115,
+      "per_expert_in_a_call": 0.31
+    },
+    "derived_per_generated_token_ms": {
+      "balanced_to_at_most_3_saves": 2.56,
+      "perfectly_balanced_saves": 7.85,
+      "fixed_cost_of_the_calls": 2.07,
+      "outside_the_slowest_lane": 0.39
+    },
+    "per_node": {
+      "0": {
+        "wall_ms_per_dispatch": 1.207,
+        "slowest_lane_ms_per_dispatch": 1.185,
+        "prompt_tokens": 5
+      },
+      "1": {
+        "wall_ms_per_dispatch": 1.198,
+        "slowest_lane_ms_per_dispatch": 1.177,
+        "prompt_tokens": 6
+      },
+      "2": {
+        "wall_ms_per_dispatch": 1.234,
+        "slowest_lane_ms_per_dispatch": 1.211,
+        "prompt_tokens": 4
+      },
+      "3": {
+        "wall_ms_per_dispatch": 1.227,
+        "slowest_lane_ms_per_dispatch": 1.206,
+        "prompt_tokens": 5
+      }
+    }
+  },
+  "simulation": {
+    "method": "8 of 64 experts of a layer chosen uniformly, 30,000 to 40,000 layers per row; each layer gets the assignment of its experts to the owners that hold them that minimizes the most experts any one owner is asked for",
+    "single_owner": {
+      "busiest_distribution": {
+        "2": 0.048,
+        "3": 0.556,
+        "4": 0.318,
+        "5": 0.068,
+        "6": 0.009,
+        "7": 0.001
+      },
+      "mean": 3.435,
+      "measured_distribution": {
+        "2": 0.0508,
+        "3": 0.5747,
+        "4": 0.2964,
+        "5": 0.0725,
+        "6": 0.0056
+      },
+      "measured_mean": 3.408
+    },
+    "two_owners_next": {
+      "busiest_distribution": {
+        "2": 0.859,
+        "3": 0.141,
+        "4": 0.001
+      },
+      "mean": 2.142,
+      "saved_ms_per_token": 7.22
+    },
+    "two_owners_plus_two": {
+      "busiest_distribution": {
+        "2": 0.293,
+        "3": 0.652,
+        "4": 0.055
+      },
+      "mean": 2.762,
+      "saved_ms_per_token": 3.76
+    },
+    "all_four_owners": {
+      "busiest_distribution": {
+        "2": 1.0
+      },
+      "mean": 2.0,
+      "saved_ms_per_token": 8.01
+    },
+    "share_replicated_on_a_second_owner": [
+      {
+        "share": 0.0,
+        "expert_ram_factor": 1.0,
+        "mean_busiest": 3.435,
+        "saved_ms_per_token": 0.0,
+        "token_ms": 40.2,
+        "tokens_per_second": 24.9
+      },
+      {
+        "share": 0.25,
+        "expert_ram_factor": 1.25,
+        "mean_busiest": 3.045,
+        "saved_ms_per_token": 2.17,
+        "token_ms": 38.0,
+        "tokens_per_second": 26.3
+      },
+      {
+        "share": 0.5,
+        "expert_ram_factor": 1.5,
+        "mean_busiest": 2.618,
+        "saved_ms_per_token": 4.56,
+        "token_ms": 35.6,
+        "tokens_per_second": 28.1
+      },
+      {
+        "share": 0.75,
+        "expert_ram_factor": 1.75,
+        "mean_busiest": 2.315,
+        "saved_ms_per_token": 6.25,
+        "token_ms": 34.0,
+        "tokens_per_second": 29.5
+      },
+      {
+        "share": 1.0,
+        "expert_ram_factor": 2.0,
+        "mean_busiest": 2.142,
+        "saved_ms_per_token": 7.21,
+        "token_ms": 33.0,
+        "tokens_per_second": 30.3
+      }
+    ],
+    "saved_ms_per_token_formula": "18 layer dispatches per generated token x 0.31 ms per expert x the drop of the mean busiest owner; the fixed 0.115 ms of a call and everything else unchanged"
+  },
+  "campaign_minutes": 29.4,
+  "first_attempt": "stopped in the download of the model by a timeout of the cloud function, before any round; no data; cleanup verified",
+  "correction": "PERF-113 reported the slowest owner at 14.2 ms per token and 7.7 ms as the rest. That figure was the largest per-owner total, not the sum over layers of the busiest owner of each layer (21.5 ms); the difference is that the busiest owner changes from layer to layer, and what lies outside the busiest owner of a layer is 0.39 ms per token"
+}

@@ -1,0 +1,233 @@
+{
+  "schema": "synthetic-cpu-faer-report-v1",
+  "started_at_utc": "2026-10-28T09:56:50.168320+00:00",
+  "source_base_revision": "2ef331de20508ce199a97eacff99df106c96ba70",
+  "source_dirty_at_run": true,
+  "runtime_source_tree_sha256_lf": "451fd815abeaf365c1ffd288fceb0c0cb6c05fb9e6909ef5ecd0a2f4bb0424c2",
+  "binary_sha256": "becef66b7024537e5582c6213ddf038e76fdec7d26d4bd832043f1300a940548",
+  "metadata": {
+    "rust_version": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "ram_bytes": 34029125632,
+    "cpu_model": "13th Gen Intel(R) Core(TM) i7-1355U"
+  },
+  "os": "Windows",
+  "architecture": "AMD64",
+  "wall_seconds": 20.680066799992346,
+  "sampled_os_peak_working_set_bytes": 151482368,
+  "sampled_private_commit_bytes": 151154688,
+  "memory_sampling_ms": 100,
+  "affinity_enforced": false,
+  "real_model": false,
+  "environment": {
+    "arch": "x86_64",
+    "faer": "0.24.4",
+    "faer_policy": "Par::Seq, default features disabled, std only",
+    "iterations": 3,
+    "kernel_threads": 1,
+    "kind": "environment",
+    "matrixmultiply": "0.3.10",
+    "modes": [
+      "reference",
+      "matrix",
+      "faer-experts",
+      "faer-dense",
+      "faer-all"
+    ],
+    "optimized_build": true,
+    "os": "windows",
+    "precision": "f32",
+    "rounds": 10,
+    "schema": "synthetic-cpu-faer-v1"
+  },
+  "cases": [
+    {
+      "case": {
+        "absolute_tolerance": 1e-05,
+        "experts_per_layer": 8,
+        "hidden": 128,
+        "intermediate": 256,
+        "kind": "case",
+        "label": "small",
+        "layers": 2,
+        "max_abs_error_by_mode": [
+          0.0,
+          6.556510925292969e-07,
+          3.5762786865234375e-07,
+          5.364418029785156e-07,
+          4.76837158203125e-07
+        ],
+        "new_tokens": 4,
+        "prompt_tokens": 4,
+        "relative_tolerance": 0.0002,
+        "setup_ms": 3.4026,
+        "top_k": 2,
+        "vocabulary": 512,
+        "weight_payload_bytes": 7352832
+      },
+      "latency": {
+        "reference": {
+          "windows": 10,
+          "median_ms": 1.7050666666666667,
+          "min_ms": 1.3729333333333333,
+          "max_ms": 2.221866666666667
+        },
+        "matrix": {
+          "windows": 10,
+          "median_ms": 1.8198166666666666,
+          "min_ms": 1.6623999999999999,
+          "max_ms": 2.2076666666666664
+        },
+        "faer-experts": {
+          "windows": 10,
+          "median_ms": 0.9002166666666667,
+          "min_ms": 0.8164333333333333,
+          "max_ms": 1.1325666666666667
+        },
+        "faer-dense": {
+          "windows": 10,
+          "median_ms": 1.8779666666666666,
+          "min_ms": 1.7444333333333333,
+          "max_ms": 2.386633333333333
+        },
+        "faer-all": {
+          "windows": 10,
+          "median_ms": 1.0356333333333332,
+          "min_ms": 0.9166666666666666,
+          "max_ms": 1.5091999999999999
+        }
+      },
+      "reference_over_mode_median_ratios": {
+        "matrix": 0.9369441976755901,
+        "faer-experts": 1.8940625404995095,
+        "faer-dense": 0.9079323381671667,
+        "faer-all": 1.6463999485017222
+      }
+    },
+    {
+      "case": {
+        "absolute_tolerance": 1e-05,
+        "experts_per_layer": 8,
+        "hidden": 256,
+        "intermediate": 512,
+        "kind": "case",
+        "label": "medium",
+        "layers": 2,
+        "max_abs_error_by_mode": [
+          0.0,
+          8.344650268554688e-07,
+          6.556510925292969e-07,
+          7.748603820800781e-07,
+          8.344650268554688e-07
+        ],
+        "new_tokens": 4,
+        "prompt_tokens": 4,
+        "relative_tolerance": 0.0002,
+        "setup_ms": 19.7383,
+        "top_k": 2,
+        "vocabulary": 2048,
+        "weight_payload_bytes": 31482880
+      },
+      "latency": {
+        "reference": {
+          "windows": 10,
+          "median_ms": 9.242766666666665,
+          "min_ms": 7.689233333333333,
+          "max_ms": 10.696233333333332
+        },
+        "matrix": {
+          "windows": 10,
+          "median_ms": 11.38665,
+          "min_ms": 9.497733333333334,
+          "max_ms": 12.249633333333335
+        },
+        "faer-experts": {
+          "windows": 10,
+          "median_ms": 5.04455,
+          "min_ms": 4.6725,
+          "max_ms": 6.0151666666666666
+        },
+        "faer-dense": {
+          "windows": 10,
+          "median_ms": 7.839933333333334,
+          "min_ms": 7.1538,
+          "max_ms": 9.7198
+        },
+        "faer-all": {
+          "windows": 10,
+          "median_ms": 4.279116666666666,
+          "min_ms": 3.5204,
+          "max_ms": 4.717533333333333
+        }
+      },
+      "reference_over_mode_median_ratios": {
+        "matrix": 0.8117195721890692,
+        "faer-experts": 1.8322281802473293,
+        "faer-dense": 1.1789343446798013,
+        "faer-all": 2.159970710465945
+      }
+    },
+    {
+      "case": {
+        "absolute_tolerance": 1e-05,
+        "experts_per_layer": 8,
+        "hidden": 512,
+        "intermediate": 1024,
+        "kind": "case",
+        "label": "large",
+        "layers": 2,
+        "max_abs_error_by_mode": [
+          0.0,
+          1.3113021850585938e-06,
+          8.046627044677734e-07,
+          1.3709068298339844e-06,
+          1.3113021850585938e-06
+        ],
+        "new_tokens": 4,
+        "prompt_tokens": 4,
+        "relative_tolerance": 0.0002,
+        "setup_ms": 87.1388,
+        "top_k": 2,
+        "vocabulary": 8192,
+        "weight_payload_bytes": 142657536
+      },
+      "latency": {
+        "reference": {
+          "windows": 10,
+          "median_ms": 59.73166666666667,
+          "min_ms": 41.037733333333335,
+          "max_ms": 255.62803333333332
+        },
+        "matrix": {
+          "windows": 10,
+          "median_ms": 71.60435,
+          "min_ms": 43.350833333333334,
+          "max_ms": 139.37836666666666
+        },
+        "faer-experts": {
+          "windows": 10,
+          "median_ms": 44.43666666666667,
+          "min_ms": 26.052233333333334,
+          "max_ms": 85.75473333333332
+        },
+        "faer-dense": {
+          "windows": 10,
+          "median_ms": 53.69985,
+          "min_ms": 37.07213333333333,
+          "max_ms": 95.62979999999999
+        },
+        "faer-all": {
+          "windows": 10,
+          "median_ms": 22.802833333333332,
+          "min_ms": 15.437633333333332,
+          "max_ms": 56.320600000000006
+        }
+      },
+      "reference_over_mode_median_ratios": {
+        "matrix": 0.834190473995877,
+        "faer-experts": 1.3441977346035556,
+        "faer-dense": 1.1123246464685967,
+        "faer-all": 2.619484420795662
+      }
+    }
+  ]
+}

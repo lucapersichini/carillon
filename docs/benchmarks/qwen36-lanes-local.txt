@@ -1,0 +1,24 @@
+PERF-320, one node (qwen36-node-read --users --wire-int4 --reps 6 --threads 2 --tokens 512), node 0's share of 16 of the stand-in at the real widths (8 layers, 16 experts), sums answered with zeros, Windows laptop (i7-1355U), no other heavy job; the best of 6 of each way, ms a row:
+
+ 2 conversations in  2 part(s)          : the pass 2.224 ms a row; computing 1.924 (mixer 1.131, experts 0.793)
+ 2 conversations in  2 part(s), by lanes: the pass 2.140 ms a row; computing 1.328 (mixer 0.780, experts 0.548)
+ 2 conversations in  2 part(s)          : the pass 1.938 ms a row; computing 1.651 (mixer 0.994, experts 0.657)
+ 2 conversations in  2 part(s), by lanes: the pass 1.980 ms a row; computing 1.247 (mixer 0.732, experts 0.515)
+ 2 conversations in  1 part(s)          : the pass 2.248 ms a row; computing 1.321 (mixer 0.726, experts 0.594)
+ 4 conversations in  4 part(s)          : the pass 1.556 ms a row; computing 1.402 (mixer 0.799, experts 0.603)
+ 4 conversations in  4 part(s), by lanes: the pass 1.366 ms a row; computing 1.144 (mixer 0.639, experts 0.505)
+ 4 conversations in  2 part(s)          : the pass 1.285 ms a row; computing 1.118 (mixer 0.600, experts 0.518)
+ 4 conversations in  2 part(s), by lanes: the pass 1.366 ms a row; computing 0.867 (mixer 0.475, experts 0.391)
+ 4 conversations in  1 part(s)          : the pass 1.449 ms a row; computing 0.855 (mixer 0.460, experts 0.395)
+ 8 conversations in  8 part(s)          : the pass 1.496 ms a row; computing 1.370 (mixer 0.813, experts 0.557)
+ 8 conversations in  8 part(s), by lanes: the pass 1.177 ms a row; computing 1.045 (mixer 0.579, experts 0.466)
+ 8 conversations in  2 part(s)          : the pass 1.006 ms a row; computing 0.887 (mixer 0.470, experts 0.417)
+ 8 conversations in  2 part(s), by lanes: the pass 1.082 ms a row; computing 0.714 (mixer 0.374, experts 0.340)
+ 8 conversations in  1 part(s)          : the pass 1.101 ms a row; computing 0.762 (mixer 0.388, experts 0.374)
+16 conversations in 16 part(s)          : the pass 1.567 ms a row; computing 1.443 (mixer 0.868, experts 0.575)
+16 conversations in 16 part(s), by lanes: the pass 1.156 ms a row; computing 1.054 (mixer 0.598, experts 0.456)
+16 conversations in  2 part(s)          : the pass 0.962 ms a row; computing 0.871 (mixer 0.446, experts 0.424)
+16 conversations in  2 part(s), by lanes: the pass 1.009 ms a row; computing 0.716 (mixer 0.392, experts 0.323)
+16 conversations in  1 part(s)          : the pass 1.075 ms a row; computing 0.771 (mixer 0.402, experts 0.369)
+
+Also: 2 processes with 8 users and an emulated 1 Gbit/s (script qwen36-lanes-local.py, each node half the model): 37.0 tokens a second as now, 35.5 by lanes (four runs each, spread 30.8 to 41.5): no gain there.

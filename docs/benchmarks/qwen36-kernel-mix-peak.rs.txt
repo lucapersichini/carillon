@@ -1,0 +1,184 @@
+//! The most multiply-adds a second one core can do with AVX-VNNI on 256-bit vectors (ten independent chains of vpdpbusd, nothing loaded), and with the instructions the integer kernel does around them for each
+//! group of 32 columns (eight broadcasts of the input, eight multiply-adds, then the sum made float, scaled and added), nothing read from further than the nearest cache.
+use std::arch::x86_64::*;
+use std::hint::black_box;
+use std::time::Instant;
+
+#[target_feature(enable = "avx2,avxvnni")]
+unsafe fn bare(iterations: u64) -> i32 {
+    let u = black_box(_mm256_set1_epi8(3));
+    let s = black_box(_mm256_set1_epi8(5));
+    let mut a = [_mm256_setzero_si256(); 10];
+    for _ in 0..iterations {
+        for k in 0..10 {
+            a[k] = _mm256_dpbusd_avx_epi32(a[k], u, s);
+        }
+    }
+    let mut all = a[0];
+    for k in 1..10 {
+        all = _mm256_add_epi32(all, a[k]);
+    }
+    _mm256_extract_epi32::<0>(all)
+}
+
+/// The kernel's work on two inputs at a time for `groups` groups of one block of 8 rows: codes and inputs from small buffers that stay in the nearest cache.
+#[target_feature(enable = "avx2,avxvnni")]
+unsafe fn as_the_kernel(iterations: u64, codes: &[u8], inputs: &[i8], groups: usize) -> f32 {
+    unsafe {
+        let mut acc = [_mm256_setzero_ps(); 2];
+        let mut g = 0_usize;
+        // the scales of a group: eight BF16 words made float, as the kernel does
+        let words: Vec<u16> = (0..groups * 8).map(|i| 0x3c00 + (i % 100) as u16).collect();
+        for _ in 0..iterations {
+            g += 1;
+            if g == groups {
+                g = 0;
+                acc = [_mm256_setzero_ps(); 2].map(|z| black_box(z));
+            }
+            let at = codes.as_ptr().add(g * 256);
+            let low: [__m256i; 4] = std::array::from_fn(|j| _mm256_loadu_si256(at.add(32 * j).cast()));
+            let high: [__m256i; 4] = std::array::from_fn(|j| _mm256_loadu_si256(at.add(128 + 32 * j).cast()));
+            let scales = _mm256_castsi256_ps(_mm256_slli_epi32::<16>(_mm256_cvtepu16_epi32(_mm_loadu_si128(words.as_ptr().add(g * 8).cast()))));
+            for t in 0..2 {
+                let x = inputs.as_ptr().add(t * groups * 32 + g * 32).cast::<i32>();
+                let mut a = _mm256_setzero_si256();
+                let mut c = _mm256_setzero_si256();
+                for j in 0..4 {
+                    a = _mm256_dpbusd_avx_epi32(a, low[j], _mm256_set1_epi32(x.add(j).read_unaligned()));
+                    c = _mm256_dpbusd_avx_epi32(c, high[j], _mm256_set1_epi32(x.add(4 + j).read_unaligned()));
+                }
+                let p = _mm256_add_epi32(a, c);
+                let d = _mm256_sub_epi32(_mm256_add_epi32(p, p), _mm256_set1_epi32(63 * x.read_unaligned()));
+                let scale = _mm256_mul_ps(scales, _mm256_set1_ps(0.5));
+                acc[t] = _mm256_add_ps(acc[t], _mm256_mul_ps(_mm256_cvtepi32_ps(d), scale));
+            }
+        }
+        let all = _mm256_add_ps(acc[0], acc[1]);
+        _mm256_cvtss_f32(all)
+    }
+}
+
+/// The same with the codes doubled beforehand and the group's constant (`-(2^bits - 1) * sum(q)`) read from a table as one sum's start, so that doubling and subtracting are not done after the products.
+#[target_feature(enable = "avx2,avxvnni")]
+unsafe fn rearranged(iterations: u64, codes: &[u8], inputs: &[i8], offsets: &[i32], groups: usize) -> f32 {
+    unsafe {
+        let mut acc = [_mm256_setzero_ps(); 2];
+        let mut g = 0_usize;
+        let words: Vec<u16> = (0..groups * 8).map(|i| 0x3c00 + (i % 100) as u16).collect();
+        for _ in 0..iterations {
+            g += 1;
+            if g == groups {
+                g = 0;
+                acc = [_mm256_setzero_ps(); 2].map(|z| black_box(z));
+            }
+            let at = codes.as_ptr().add(g * 256);
+            let low: [__m256i; 4] = std::array::from_fn(|j| _mm256_loadu_si256(at.add(32 * j).cast()));
+            let high: [__m256i; 4] = std::array::from_fn(|j| _mm256_loadu_si256(at.add(128 + 32 * j).cast()));
+            let scales = _mm256_castsi256_ps(_mm256_slli_epi32::<16>(_mm256_cvtepu16_epi32(_mm_loadu_si128(words.as_ptr().add(g * 8).cast()))));
+            for t in 0..2 {
+                let x = inputs.as_ptr().add(t * groups * 32 + g * 32).cast::<i32>();
+                let mut a = _mm256_set1_epi32(*offsets.get_unchecked(t * groups + g));
+                let mut c = _mm256_setzero_si256();
+                for j in 0..4 {
+                    a = _mm256_dpbusd_avx_epi32(a, low[j], _mm256_set1_epi32(x.add(j).read_unaligned()));
+                    c = _mm256_dpbusd_avx_epi32(c, high[j], _mm256_set1_epi32(x.add(4 + j).read_unaligned()));
+                }
+                let d = _mm256_add_epi32(a, c);
+                let scale = _mm256_mul_ps(scales, _mm256_set1_ps(0.5));
+                acc[t] = _mm256_add_ps(acc[t], _mm256_mul_ps(_mm256_cvtepi32_ps(d), scale));
+            }
+        }
+        let all = _mm256_add_ps(acc[0], acc[1]);
+        _mm256_cvtss_f32(all)
+    }
+}
+
+/// The weights kept as signed bytes (`2 * code - (2^bits - 1)`) read straight from memory as the signed operand, the input shifted to unsigned (`q + 128`), and each sum starting from a constant of the weights
+/// alone (`-128 * sum` of the group's weights, once for all the inputs): the same integer, nothing doubled or subtracted after; four inputs at a time, as the registers allow.
+#[target_feature(enable = "avx2,avxvnni")]
+unsafe fn signed_weights(iterations: u64, weights: &[i8], inputs: &[u8], constants: &[i32], groups: usize) -> f32 {
+    unsafe {
+        const T: usize = 4;
+        let mut acc = [_mm256_setzero_ps(); T];
+        let mut g = 0_usize;
+        let words: Vec<u16> = (0..groups * 8).map(|i| 0x3c00 + (i % 100) as u16).collect();
+        for _ in 0..iterations {
+            g += 1;
+            if g == groups {
+                g = 0;
+                acc = [_mm256_setzero_ps(); T].map(|z| black_box(z));
+            }
+            let w = weights.as_ptr().add(g * 256).cast::<__m256i>();
+            let start = _mm256_loadu_si256(constants.as_ptr().add(g * 8).cast());
+            let scales = _mm256_castsi256_ps(_mm256_slli_epi32::<16>(_mm256_cvtepu16_epi32(_mm_loadu_si128(words.as_ptr().add(g * 8).cast()))));
+            let mut a = [start; T];
+            let mut c = [_mm256_setzero_si256(); T];
+            for j in 0..4 {
+                for t in 0..T {
+                    let x = inputs.as_ptr().add(t * groups * 32 + g * 32).cast::<i32>();
+                    a[t] = _mm256_dpbusd_avx_epi32(a[t], _mm256_set1_epi32(x.add(j).read_unaligned()), _mm256_loadu_si256(w.add(j)));
+                    c[t] = _mm256_dpbusd_avx_epi32(c[t], _mm256_set1_epi32(x.add(4 + j).read_unaligned()), _mm256_loadu_si256(w.add(4 + j)));
+                }
+            }
+            for t in 0..T {
+                let d = _mm256_add_epi32(a[t], c[t]);
+                let scale = _mm256_mul_ps(scales, _mm256_set1_ps(0.5));
+                acc[t] = _mm256_add_ps(acc[t], _mm256_mul_ps(_mm256_cvtepi32_ps(d), scale));
+            }
+        }
+        let all = _mm256_add_ps(_mm256_add_ps(acc[0], acc[1]), _mm256_add_ps(acc[2], acc[3]));
+        _mm256_cvtss_f32(all)
+    }
+}
+
+/// The two ways must give the same integers: `2 * sum(code * q) - top * sum(q)` and `sum((2 * code - top) * (q + 128)) - 128 * sum(2 * code - top)`.
+fn same_integers() -> bool {
+    (0..2000_u64).all(|seed| {
+        let mut s = seed.wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1;
+        let mut next = move || {
+            s = s.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            (s >> 33) as i64
+        };
+        let top = [15_i64, 31, 63, 127][(seed % 4) as usize];
+        let pairs: Vec<(i64, i64)> = (0..32).map(|_| (next() % (top + 1), next() % 255 - 127)).collect();
+        let plain: i64 = 2 * pairs.iter().map(|(c, q)| c * q).sum::<i64>() - top * pairs.iter().map(|(_, q)| q).sum::<i64>();
+        let other: i64 = pairs.iter().map(|(c, q)| (2 * c - top) * (q + 128)).sum::<i64>() - 128 * pairs.iter().map(|(c, _)| 2 * c - top).sum::<i64>();
+        plain == other
+    })
+}
+
+fn main() {
+    assert!(std::arch::is_x86_feature_detected!("avxvnni"));
+    assert!(same_integers());
+    let weights: Vec<i8> = (0..64 * 256 + 64).map(|i| ((i * 7 % 127) as i32 - 63) as i8).collect();
+    let shifted: Vec<u8> = (0..4 * 64 * 32 + 64).map(|i| (i * 13 % 255) as u8).collect();
+    let constants: Vec<i32> = (0..64 * 8 + 8).map(|i| (i * 97 % 1000) as i32).collect();
+    let offsets: Vec<i32> = (0..2 * 64).map(|i| -(i * 31 % 500)).collect();
+    let groups = 64;
+    let codes: Vec<u8> = (0..groups * 256 + 64).map(|i| (i * 7 % 63) as u8).collect();
+    let inputs: Vec<i8> = (0..2 * groups * 32 + 64).map(|i| (i * 13 % 127) as i8).collect();
+    let mut best = [0_f64; 4];
+    for _ in 0..7 {
+        let n = 2_000_000_u64;
+        let t = Instant::now();
+        // SAFETY: the feature was checked; the buffers hold `groups` groups of four inputs and a margin.
+        black_box(unsafe { signed_weights(black_box(n), &weights, &shifted, &constants, groups) });
+        best[3] = best[3].max((n * 4 * 256) as f64 / t.elapsed().as_secs_f64() / 1e9);
+        let n = 4_000_000_u64;
+        let t = Instant::now();
+        // SAFETY: the feature was checked; the buffers hold `groups` groups and a margin.
+        black_box(unsafe { rearranged(black_box(n), &codes, &inputs, &offsets, groups) });
+        best[2] = best[2].max((n * 2 * 256) as f64 / t.elapsed().as_secs_f64() / 1e9);
+        let n = 30_000_000_u64;
+        let t = Instant::now();
+        // SAFETY: the feature was checked above.
+        black_box(unsafe { bare(black_box(n)) });
+        best[0] = best[0].max((n * 10 * 32) as f64 / t.elapsed().as_secs_f64() / 1e9);
+        let n = 4_000_000_u64;
+        let t = Instant::now();
+        // SAFETY: the feature was checked; the buffers hold `groups` groups and a margin.
+        black_box(unsafe { as_the_kernel(black_box(n), &codes, &inputs, groups) });
+        best[1] = best[1].max((n * 2 * 256) as f64 / t.elapsed().as_secs_f64() / 1e9);
+    }
+    println!("nothing but the multiply-adds: {:.0} G a second; the kernel's own instructions around them, all in the nearest cache: {:.0} G a second; rearranged: {:.0} G a second; signed weights from memory, four inputs: {:.0} G a second", best[0], best[1], best[2], best[3]);
+}

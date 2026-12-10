@@ -1,0 +1,27 @@
+PERF-351, 2026-12-05. The 16 node files of the random stand-in of PERF-349 (4 layers, 16 heads, experts of width 512, vocabulary 4,096, a draft head), written by qwen36-ring-bundle --nodes 16, read by
+qwen36-node-files-duplicates.py. Its output:
+
+16 files of 2.17 GB, split attention True, split embedding False
+
+the real model, carried over (GB): in the 16 files, and every different array once
+  embedding table                16.27    1.02
+  final norm                      0.00    0.00
+  output head                     1.02    1.02
+  norm attention                  0.01    0.00
+  experts_norm expert weights     0.01    0.00
+  linear attention                2.03    2.03
+  experts expert weights         65.35   64.72
+  full attention                  4.36    0.55
+  draft head                      2.34    1.69
+  all                            91.38   71.01   (22% is the same bytes again)
+  one node's file 5.71 GB, of which only its own (no other node holds the same) 4.33 GB
+
+The real files' measured size (PERF-283): 91.4 GB. In memory a node of the ring of 16 holds 1,709,460,960 bytes of layers with the whole-number kernel on (qwen36-users-ring-node0.json), 4,264,218,080 without it
+(qwen36-ring-16-node0.json).
+
+A PC with its pair of files only (qwen36-node-files-local.py --pairs):
+
+files of 16 nodes: 2.17 GB
+ring of 8, every node with all 16 files: 48 tokens, first [1270, 1908, 1014, 285, 3809, 4029]; node 0: reading its share from 2 of the files in files-16
+ring of 8, every node with its pair only (0.27 GB each): 48 tokens; node 0: reading its share from 2 of the files in pair-0
+the same tokens: yes

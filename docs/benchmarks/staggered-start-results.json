@@ -1,0 +1,321 @@
+{
+  "schema": "mesh-staggered-start-results-v1",
+  "date": "2026-11-01",
+  "topology": "four peers, 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD EPYC 9R14, four cores, DDR5), each the owner of one quarter of the experts and the host of at most one user; persistent TLS; row-sharded vocabulary head",
+  "kit_revision": "c1fa6c5",
+  "configuration": {
+    "owner_connections": 8,
+    "owner_cpus": 4,
+    "user_cpus": 4,
+    "expert_threads": 4,
+    "dense_threads": 2,
+    "layout": "split12 (default)",
+    "decoded_payload_budget_mib": 2400,
+    "generations_per_user": 8,
+    "tokens_per_generation": 32,
+    "users": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "repetitions": 3,
+    "starts": "at the same instant (sync) or spread over 72ms: user i of K starts i x 72/K ms after the first (stagger)",
+    "cpu_watch": "every node, from 3s to 9s after the common start, in each of the 21 rounds"
+  },
+  "rounds": 21,
+  "user_runs": 57,
+  "groups": {
+    "1-sync": {
+      "users": 1,
+      "start": "sync",
+      "rounds": 3,
+      "per_user_tokens_per_second": {
+        "median": 21.68,
+        "min": 20.93,
+        "max": 21.77,
+        "n": 3
+      },
+      "total_tokens_per_second": 21.68,
+      "step_median_ms": 42.6,
+      "step_p95_ms": 45.4,
+      "per_token_ms": {
+        "total": 46.1,
+        "expert_dispatch": 23.7,
+        "head": 2.6
+      },
+      "owner_cpus_busy_on_node_with_user": 0.7,
+      "node_with_user_cpus_busy": 1.78,
+      "cpu_waiting_share": 0.002,
+      "alignment": null,
+      "all_logits_equal_to_single_stream": true
+    },
+    "2-stagger": {
+      "users": 2,
+      "start": "stagger",
+      "rounds": 3,
+      "per_user_tokens_per_second": {
+        "median": 17.41,
+        "min": 16.77,
+        "max": 17.63,
+        "n": 6
+      },
+      "total_tokens_per_second": 34.75,
+      "step_median_ms": 52.6,
+      "step_p95_ms": 56.6,
+      "per_token_ms": {
+        "total": 57.4,
+        "expert_dispatch": 32.3,
+        "head": 2.8
+      },
+      "owner_cpus_busy_on_node_with_user": 1.14,
+      "node_with_user_cpus_busy": 2.05,
+      "cpu_waiting_share": 0.059,
+      "alignment": {
+        "first_third": {
+          "median": 0.299,
+          "min": 0.271,
+          "max": 0.414,
+          "n": 3
+        },
+        "last_third": {
+          "median": 0.301,
+          "min": 0.216,
+          "max": 0.302,
+          "n": 3
+        }
+      },
+      "all_logits_equal_to_single_stream": true
+    },
+    "2-sync": {
+      "users": 2,
+      "start": "sync",
+      "rounds": 3,
+      "per_user_tokens_per_second": {
+        "median": 17.39,
+        "min": 16.76,
+        "max": 17.61,
+        "n": 6
+      },
+      "total_tokens_per_second": 34.74,
+      "step_median_ms": 52.7,
+      "step_p95_ms": 56.6,
+      "per_token_ms": {
+        "total": 57.5,
+        "expert_dispatch": 32.3,
+        "head": 2.8
+      },
+      "owner_cpus_busy_on_node_with_user": 1.14,
+      "node_with_user_cpus_busy": 2.08,
+      "cpu_waiting_share": 0.059,
+      "alignment": {
+        "first_third": {
+          "median": 0.328,
+          "min": 0.293,
+          "max": 0.333,
+          "n": 3
+        },
+        "last_third": {
+          "median": 0.263,
+          "min": 0.13,
+          "max": 0.288,
+          "n": 3
+        }
+      },
+      "all_logits_equal_to_single_stream": true
+    },
+    "3-stagger": {
+      "users": 3,
+      "start": "stagger",
+      "rounds": 3,
+      "per_user_tokens_per_second": {
+        "median": 14.66,
+        "min": 14.16,
+        "max": 14.83,
+        "n": 9
+      },
+      "total_tokens_per_second": 43.67,
+      "step_median_ms": 63.0,
+      "step_p95_ms": 67.6,
+      "per_token_ms": {
+        "total": 68.2,
+        "expert_dispatch": 40.8,
+        "head": 2.9
+      },
+      "owner_cpus_busy_on_node_with_user": 1.45,
+      "node_with_user_cpus_busy": 2.27,
+      "cpu_waiting_share": 0.155,
+      "alignment": {
+        "first_third": {
+          "median": 0.274,
+          "min": 0.231,
+          "max": 0.274,
+          "n": 3
+        },
+        "last_third": {
+          "median": 0.282,
+          "min": 0.277,
+          "max": 0.294,
+          "n": 3
+        }
+      },
+      "all_logits_equal_to_single_stream": true
+    },
+    "3-sync": {
+      "users": 3,
+      "start": "sync",
+      "rounds": 3,
+      "per_user_tokens_per_second": {
+        "median": 14.65,
+        "min": 14.22,
+        "max": 14.8,
+        "n": 9
+      },
+      "total_tokens_per_second": 43.71,
+      "step_median_ms": 62.6,
+      "step_p95_ms": 67.6,
+      "per_token_ms": {
+        "total": 68.2,
+        "expert_dispatch": 40.9,
+        "head": 2.9
+      },
+      "owner_cpus_busy_on_node_with_user": 1.45,
+      "node_with_user_cpus_busy": 2.28,
+      "cpu_waiting_share": 0.155,
+      "alignment": {
+        "first_third": {
+          "median": 0.261,
+          "min": 0.194,
+          "max": 0.285,
+          "n": 3
+        },
+        "last_third": {
+          "median": 0.253,
+          "min": 0.242,
+          "max": 0.296,
+          "n": 3
+        }
+      },
+      "all_logits_equal_to_single_stream": true
+    },
+    "4-stagger": {
+      "users": 4,
+      "start": "stagger",
+      "rounds": 3,
+      "per_user_tokens_per_second": {
+        "median": 12.61,
+        "min": 12.34,
+        "max": 12.77,
+        "n": 12
+      },
+      "total_tokens_per_second": 50.35,
+      "step_median_ms": 72.2,
+      "step_p95_ms": 78.5,
+      "per_token_ms": {
+        "total": 79.3,
+        "expert_dispatch": 49.7,
+        "head": 3.1
+      },
+      "owner_cpus_busy_on_node_with_user": 1.67,
+      "node_with_user_cpus_busy": 2.39,
+      "cpu_waiting_share": 0.192,
+      "alignment": {
+        "first_third": {
+          "median": 0.248,
+          "min": 0.247,
+          "max": 0.273,
+          "n": 3
+        },
+        "last_third": {
+          "median": 0.278,
+          "min": 0.27,
+          "max": 0.284,
+          "n": 3
+        }
+      },
+      "all_logits_equal_to_single_stream": true
+    },
+    "4-sync": {
+      "users": 4,
+      "start": "sync",
+      "rounds": 3,
+      "per_user_tokens_per_second": {
+        "median": 12.64,
+        "min": 12.27,
+        "max": 12.78,
+        "n": 12
+      },
+      "total_tokens_per_second": 50.37,
+      "step_median_ms": 72.4,
+      "step_p95_ms": 78.3,
+      "per_token_ms": {
+        "total": 79.1,
+        "expert_dispatch": 49.8,
+        "head": 3.1
+      },
+      "owner_cpus_busy_on_node_with_user": 1.67,
+      "node_with_user_cpus_busy": 2.4,
+      "cpu_waiting_share": 0.192,
+      "alignment": {
+        "first_third": {
+          "median": 0.245,
+          "min": 0.244,
+          "max": 0.271,
+          "n": 3
+        },
+        "last_third": {
+          "median": 0.236,
+          "min": 0.209,
+          "max": 0.293,
+          "n": 3
+        }
+      },
+      "all_logits_equal_to_single_stream": true
+    }
+  },
+  "stagger_over_sync_per_user": {
+    "2": 1.001,
+    "3": 1.001,
+    "4": 0.998
+  },
+  "alignment_scale": "mean distance, in steps of the other user, from the end of each token step to the nearest end of a step of another user: 0 in step, 0.25 unrelated, 0.5 in opposite phase",
+  "per_call": {
+    "points": [
+      {
+        "users": 1,
+        "calls_per_second_reaching_one_owner": 774,
+        "ms_per_call_measured": 0.368,
+        "owner_busy_share_model": 0.24,
+        "ms_per_call_model": 0.408
+      },
+      {
+        "users": 2,
+        "calls_per_second_reaching_one_owner": 1241,
+        "ms_per_call_measured": 0.484,
+        "owner_busy_share_model": 0.38,
+        "ms_per_call_model": 0.504
+      },
+      {
+        "users": 3,
+        "calls_per_second_reaching_one_owner": 1571,
+        "ms_per_call_measured": 0.602,
+        "owner_busy_share_model": 0.49,
+        "ms_per_call_model": 0.604
+      },
+      {
+        "users": 4,
+        "calls_per_second_reaching_one_owner": 1813,
+        "ms_per_call_measured": 0.728,
+        "owner_busy_share_model": 0.56,
+        "ms_per_call_model": 0.708
+      }
+    ],
+    "model": "ms per call = a + S / (1 - rho), rho = calls per second reaching an owner x S: one shared server per owner",
+    "fit": {
+      "fixed_ms": 0.0,
+      "service_ms": 0.31
+    },
+    "expert_bytes_split_layout": 9500000.0,
+    "bandwidth_implied_gb_per_second": 30.6
+  }
+}

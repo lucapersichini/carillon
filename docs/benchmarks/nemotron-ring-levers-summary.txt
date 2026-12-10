@@ -1,0 +1,82 @@
+nodes with a result: 16 of 16
+integer kernel by node: ['vnni512']
+
+scenario               kernel   rows rec   dgram passes  busy |  pass ms  compute exchange | misses agree
+oracle                 vnni512     1 -      8192    199     - |     20.3      8.6     10.2 |      0   yes
+ping-floor             (ping) busy poll off
+ping-busy50            (ping) busy poll applied on 16 of 16 nodes
+ping-busy200           (ping) busy poll applied on 16 of 16 nodes
+rows-r1-busy0          vnni512     1 no     8192    191     0 |     20.3      8.6     10.2 |      0   yes
+rows-r1-busy50         vnni512     1 no     8192    191    50 |     18.5      8.3      8.7 |      0   yes
+rows-r4-busy0          vnni512     4 no     8192     48     0 |     50.8     27.7     20.7 |      0   yes
+rows-r4-busy50         vnni512     4 no     8192     48    50 |     47.9     28.2     17.4 |      0   yes
+rows-r2                vnni512     2 no     8192     96     - |     28.4     12.9     13.7 |      0   yes
+rows-r2-rec-copy       vnni512     2 yes    8192     96     - |     35.2     16.8     13.9 |      0   yes
+rows-r2-rec            vnni512     2 yes    8192     96     - |     29.1     13.3     14.0 |      0   yes
+rows-r4                vnni512     4 no     8192     48     - |     51.1     28.0     20.7 |      0   yes
+rows-r4-rec-copy       vnni512     4 yes    8192     48     - |     62.1     35.2     21.2 |      0   yes
+rows-r4-rec            vnni512     4 yes    8192     48     - |     51.5     28.1     21.1 |      0   yes
+rows-r8                vnni512     8 no     8192     24     - |     88.1     51.3     32.9 |      0   yes
+rows-r8-rec-copy       vnni512     8 yes    8192     24     - |    105.9     64.7     32.5 |      0   yes
+rows-r8-rec            vnni512     8 yes    8192     24     - |     86.9     50.4     32.5 |      0   yes
+rows-r4-rec-busy50     vnni512     4 yes    8192     48    50 |     49.0     29.1     17.6 |      0   yes
+rows-r8-rec-busy50     vnni512     8 yes    8192     24    50 |     84.6     52.8     27.8 |      0   yes
+dgram-8896-r4          vnni512     4 no     8896     48     - |     51.7     28.0     21.4 |      0   yes
+dgram-8896-r8          vnni512     8 no     8896     24     - |     87.6     50.6     33.0 |      0   yes
+rows-r1-busy0-again    vnni512     1 no     8192    191     0 |     19.9      8.2     10.1 |      0   yes
+rows-r1-busy50-again   vnni512     1 no     8192    191    50 |     18.4      8.2      8.7 |      0   yes
+
+the exchange step alone (microseconds a swap, median over nodes of each node's p10 / p50 / p90; both sides send and receive at once):
+  ping-floor
+    partner at distance  1,     64 bytes: p10    5.6  p50   31.3  p90   46.3  mean   26.1
+    partner at distance  1,   1344 bytes: p10    8.4  p50   24.2  p90   40.8  mean   24.7
+    partner at distance  1,   5376 bytes: p10   20.6  p50   44.4  p90   59.2  mean   41.3
+    partner at distance  1,   8192 bytes: p10    9.3  p50   33.5  p90   53.9  mean   34.1
+    partner at distance  1,  10752 bytes: p10   24.0  p50   40.8  p90   56.0  mean   42.1
+    partner at distance  8,     64 bytes: p10    6.9  p50   23.0  p90   43.5  mean   23.8
+    partner at distance  8,   1344 bytes: p10    8.1  p50   24.3  p90   39.8  mean   24.5
+    partner at distance  8,   5376 bytes: p10   18.2  p50   39.0  p90   59.6  mean   39.6
+    partner at distance  8,   8192 bytes: p10   17.9  p50   38.1  p90   54.2  mean   36.1
+    partner at distance  8,  10752 bytes: p10   27.6  p50   45.7  p90   58.0  mean   43.6
+  ping-busy50
+    partner at distance  1,     64 bytes: p10    6.1  p50   20.0  p90   33.7  mean   20.5
+    partner at distance  1,   1344 bytes: p10    6.7  p50   21.1  p90   35.4  mean   21.5
+    partner at distance  1,   5376 bytes: p10   18.9  p50   36.3  p90   53.7  mean   37.0
+    partner at distance  1,   8192 bytes: p10   10.2  p50   28.8  p90   47.7  mean   29.2
+    partner at distance  1,  10752 bytes: p10   25.5  p50   34.8  p90   44.2  mean   35.4
+    partner at distance  8,     64 bytes: p10    7.6  p50   18.6  p90   31.1  mean   19.1
+    partner at distance  8,   1344 bytes: p10    7.2  p50   20.2  p90   32.9  mean   20.5
+    partner at distance  8,   5376 bytes: p10   19.1  p50   34.6  p90   50.0  mean   35.2
+    partner at distance  8,   8192 bytes: p10   19.8  p50   33.1  p90   47.5  mean   33.3
+    partner at distance  8,  10752 bytes: p10   25.6  p50   34.9  p90   45.2  mean   35.5
+  ping-busy200
+    partner at distance  1,     64 bytes: p10    6.1  p50   19.5  p90   32.4  mean   19.5
+    partner at distance  1,   1344 bytes: p10    6.7  p50   20.7  p90   34.8  mean   20.9
+    partner at distance  1,   5376 bytes: p10   18.1  p50   34.7  p90   51.9  mean   35.3
+    partner at distance  1,   8192 bytes: p10   10.3  p50   28.6  p90   47.3  mean   29.1
+    partner at distance  1,  10752 bytes: p10   25.9  p50   34.7  p90   43.8  mean   35.2
+    partner at distance  8,     64 bytes: p10    6.1  p50   19.2  p90   32.7  mean   19.6
+    partner at distance  8,   1344 bytes: p10    6.8  p50   20.7  p90   34.5  mean   20.9
+    partner at distance  8,   5376 bytes: p10   18.5  p50   34.9  p90   51.4  mean   35.3
+    partner at distance  8,   8192 bytes: p10   20.6  p50   33.8  p90   47.8  mean   34.1
+    partner at distance  8,  10752 bytes: p10   24.4  p50   34.9  p90   46.1  mean   35.5
+
+busy polling, off -> on (pass ms, exchange ms):
+  rows 1: 20.3 / 10.2 -> 18.5 / 8.7
+  rows 4: 50.8 / 20.7 -> 47.9 / 17.4
+  rows 1 again: 19.9 / 10.1 -> 18.4 / 8.7
+
+what keeping the Mamba-2 states costs, in this run, the two ways (pass ms: no states / the old copy a row / the new one copy and replay; PERF-218 saw +7.5 / +10.1 / +19.5 with the old way):
+  rows 2: 28.4 / 35.2 (+6.8, compute +3.9) / 29.1 (+0.7, compute +0.4)
+  rows 4: 51.1 / 62.1 (+11.0, compute +7.1) / 51.5 (+0.4, compute +0.0)
+  rows 8: 88.1 / 105.9 (+17.8, compute +13.4) / 86.9 (+-1.1, compute +-0.9)
+
+both levers on together (states kept the new way and busy polling 50) against the new way alone (pass ms / exchange ms):
+  rows 4: 51.5 / 21.1 -> 49.0 / 17.6
+  rows 8: 86.9 / 32.5 -> 84.6 / 27.8
+
+the datagram payload 8,896 against 8,192 (pass ms, exchange ms):
+  rows 4: 8192 51.1 / 20.7   8896 51.7 / 21.4
+  rows 8: 8192 88.1 / 32.9   8896 87.6 / 33.0
+
+retransmitted datagrams (cumulative counters of all links) at the end of the first and the last scenario: 51944 879764

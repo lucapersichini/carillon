@@ -1,0 +1,656 @@
+{
+  "format_version": 1,
+  "attempts": [
+    {
+      "attempt_id": "controlled-discovery-f39c9d844ed240aeaf7e45f5d98abf14",
+      "utc": "2026-10-23T07:09:08.5803514Z",
+      "source_head": "2c37e98e5cbdc9b39e39e4903146498689903c36",
+      "source_dirty": true,
+      "profile": "debug test executable",
+      "rust": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "os": "Microsoft Windows NT 10.0.26300.0",
+      "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+      "ram_bytes": 34029125632,
+      "test_binary_sha256": "cee22b765d4d84277b33a377848f979403e5fa267019eb1fbe8661838799da70",
+      "cargo_lock_sha256": "86baf3b77fc9494fcdc50b24342dffb4d03f3b15e9bdcf03572e742a69b481f5",
+      "network": "Controlled loopback TCP/Noise/Yamux/Kademlia and mutual TLS; real production requester, protocol-compatible test fixtures",
+      "iterations_requested": 5,
+      "validation_only": true,
+      "latency_benchmark": false,
+      "runs": [
+        {
+          "iteration": 1,
+          "exit": 0,
+          "timed_out": false,
+          "validation_wall_ms": 3246.3053,
+          "reports": [
+            {
+              "case": "real_dht_tls_controlled_overlap",
+              "result": "pass",
+              "events": [
+                {
+                  "event": "B_Describe",
+                  "elapsed_us": 104785
+                },
+                {
+                  "event": "C_resume",
+                  "elapsed_us": 105058
+                },
+                {
+                  "event": "new_hint_seen_while_B_pending",
+                  "elapsed_us": 132321
+                },
+                {
+                  "event": "B_Failure",
+                  "elapsed_us": 132371
+                },
+                {
+                  "event": "selected_C",
+                  "elapsed_us": 195032
+                },
+                {
+                  "event": "Execute_C_finished",
+                  "elapsed_us": 235924
+                }
+              ],
+              "metadata_rounds": 2,
+              "probes": 2,
+              "providers_seen": 2,
+              "providers_during_metadata": 1,
+              "b_describe": 1,
+              "b_execute": 0,
+              "c_accepted": 3,
+              "c_completed": 3,
+              "c_failed": 0,
+              "c_execute": 2,
+              "query_readmission": true
+            },
+            {
+              "case": "real_dht_tls_deadline_while_describe_stalled",
+              "result": "pass",
+              "events": [
+                {
+                  "event": "B_Describe",
+                  "elapsed_us": 177616
+                },
+                {
+                  "event": "C_resume",
+                  "elapsed_us": 177711
+                },
+                {
+                  "event": "new_hint_seen_while_B_pending",
+                  "elapsed_us": 206441
+                },
+                {
+                  "event": "deadline_rejected",
+                  "elapsed_us": 2099510
+                },
+                {
+                  "event": "B_cleanup_after_deadline",
+                  "elapsed_us": 2099528
+                }
+              ],
+              "phases": {
+                "setup_us": 0,
+                "providers_us": 2016279.8,
+                "bindings_us": 13844,
+                "shutdown_us": 0,
+                "first_provider_us": 53093.6,
+                "provider_tail_us": 1963186.2,
+                "provider_requests": 3,
+                "provider_successes": 2,
+                "provider_failures": 0,
+                "provider_pending": 1,
+                "provider_terminal_event": false,
+                "provider_cap": false,
+                "binding_attempts": [
+                  {
+                    "elapsed_us": 13844,
+                    "success": true
+                  }
+                ],
+                "overlapped": true,
+                "metadata_us": 1926714.9,
+                "metadata_rounds": 1,
+                "provider_cancelled": true,
+                "providers_seen": 2,
+                "provider_failed": false,
+                "providers_during_metadata": 1
+              },
+              "probes": 1,
+              "providers_seen": 2,
+              "providers_during_metadata": 1,
+              "b_describe": 1,
+              "b_execute": 0,
+              "c_accepted": 0,
+              "c_completed": 0,
+              "c_failed": 0,
+              "c_execute": 0,
+              "query_readmission": true
+            }
+          ],
+          "stdout": [
+            "",
+            "running 2 tests",
+            "test discovery::early::interleaving::real_dht_hint_arriving_during_describe_survives_and_executes_alternate ... INTERLEAVING_REPORT {\"case\":\"real_dht_tls_controlled_overlap\",\"result\":\"pass\",\"events\":[{\"event\":\"B_Describe\",\"elapsed_us\":104785},{\"event\":\"C_resume\",\"elapsed_us\":105058},{\"event\":\"new_hint_seen_while_B_pending\",\"elapsed_us\":132321},{\"event\":\"B_Failure\",\"elapsed_us\":132371},{\"event\":\"selected_C\",\"elapsed_us\":195032},{\"event\":\"Execute_C_finished\",\"elapsed_us\":235924}],\"metadata_rounds\":2,\"probes\":2,\"providers_seen\":2,\"providers_during_metadata\":1,\"b_describe\":1,\"b_execute\":0,\"c_accepted\":3,\"c_completed\":3,\"c_failed\":0,\"c_execute\":2,\"query_readmission\":true}",
+            "ok",
+            "test discovery::early::interleaving::real_dht_hint_during_stalled_describe_cannot_execute_after_deadline ... INTERLEAVING_REPORT {\"case\":\"real_dht_tls_deadline_while_describe_stalled\",\"result\":\"pass\",\"events\":[{\"event\":\"B_Describe\",\"elapsed_us\":177616},{\"event\":\"C_resume\",\"elapsed_us\":177711},{\"event\":\"new_hint_seen_while_B_pending\",\"elapsed_us\":206441},{\"event\":\"deadline_rejected\",\"elapsed_us\":2099510},{\"event\":\"B_cleanup_after_deadline\",\"elapsed_us\":2099528}],\"phases\":{\"setup_us\":0,\"providers_us\":2016279.8,\"bindings_us\":13844,\"shutdown_us\":0,\"first_provider_us\":53093.6,\"provider_tail_us\":1963186.2,\"provider_requests\":3,\"provider_successes\":2,\"provider_failures\":0,\"provider_pending\":1,\"provider_terminal_event\":false,\"provider_cap\":false,\"binding_attempts\":[{\"elapsed_us\":13844,\"success\":true}],\"overlapped\":true,\"metadata_us\":1926714.9,\"metadata_rounds\":1,\"provider_cancelled\":true,\"providers_seen\":2,\"provider_failed\":false,\"providers_during_metadata\":1},\"probes\":1,\"providers_seen\":2,\"providers_during_metadata\":1,\"b_describe\":1,\"b_execute\":0,\"c_accepted\":0,\"c_completed\":0,\"c_failed\":0,\"c_execute\":0,\"query_readmission\":true}",
+            "ok",
+            "",
+            "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 2.38s",
+            ""
+          ],
+          "stderr": null
+        },
+        {
+          "iteration": 2,
+          "exit": 0,
+          "timed_out": false,
+          "validation_wall_ms": 2559.4662,
+          "reports": [
+            {
+              "case": "real_dht_tls_controlled_overlap",
+              "result": "pass",
+              "events": [
+                {
+                  "event": "B_Describe",
+                  "elapsed_us": 134274
+                },
+                {
+                  "event": "C_resume",
+                  "elapsed_us": 134444
+                },
+                {
+                  "event": "new_hint_seen_while_B_pending",
+                  "elapsed_us": 190956
+                },
+                {
+                  "event": "B_Failure",
+                  "elapsed_us": 191009
+                },
+                {
+                  "event": "selected_C",
+                  "elapsed_us": 252832
+                },
+                {
+                  "event": "Execute_C_finished",
+                  "elapsed_us": 291415
+                }
+              ],
+              "metadata_rounds": 2,
+              "probes": 2,
+              "providers_seen": 2,
+              "providers_during_metadata": 1,
+              "b_describe": 1,
+              "b_execute": 0,
+              "c_accepted": 3,
+              "c_completed": 3,
+              "c_failed": 0,
+              "c_execute": 2,
+              "query_readmission": true
+            },
+            {
+              "case": "real_dht_tls_deadline_while_describe_stalled",
+              "result": "pass",
+              "events": [
+                {
+                  "event": "B_Describe",
+                  "elapsed_us": 129022
+                },
+                {
+                  "event": "C_resume",
+                  "elapsed_us": 129317
+                },
+                {
+                  "event": "new_hint_seen_while_B_pending",
+                  "elapsed_us": 168735
+                },
+                {
+                  "event": "deadline_rejected",
+                  "elapsed_us": 2078332
+                },
+                {
+                  "event": "B_cleanup_after_deadline",
+                  "elapsed_us": 2078379
+                }
+              ],
+              "phases": {
+                "setup_us": 0,
+                "providers_us": 2010717.9,
+                "bindings_us": 18448.9,
+                "shutdown_us": 0,
+                "first_provider_us": 24353.6,
+                "provider_tail_us": 1986364.2999999998,
+                "provider_requests": 3,
+                "provider_successes": 2,
+                "provider_failures": 0,
+                "provider_pending": 1,
+                "provider_terminal_event": false,
+                "provider_cap": false,
+                "binding_attempts": [
+                  {
+                    "elapsed_us": 18448.9,
+                    "success": true
+                  }
+                ],
+                "overlapped": true,
+                "metadata_us": 1965635,
+                "metadata_rounds": 1,
+                "provider_cancelled": true,
+                "providers_seen": 2,
+                "provider_failed": false,
+                "providers_during_metadata": 1
+              },
+              "probes": 1,
+              "providers_seen": 2,
+              "providers_during_metadata": 1,
+              "b_describe": 1,
+              "b_execute": 0,
+              "c_accepted": 0,
+              "c_completed": 0,
+              "c_failed": 0,
+              "c_execute": 0,
+              "query_readmission": true
+            }
+          ],
+          "stdout": [
+            "",
+            "running 2 tests",
+            "test discovery::early::interleaving::real_dht_hint_arriving_during_describe_survives_and_executes_alternate ... INTERLEAVING_REPORT {\"case\":\"real_dht_tls_controlled_overlap\",\"result\":\"pass\",\"events\":[{\"event\":\"B_Describe\",\"elapsed_us\":134274},{\"event\":\"C_resume\",\"elapsed_us\":134444},{\"event\":\"new_hint_seen_while_B_pending\",\"elapsed_us\":190956},{\"event\":\"B_Failure\",\"elapsed_us\":191009},{\"event\":\"selected_C\",\"elapsed_us\":252832},{\"event\":\"Execute_C_finished\",\"elapsed_us\":291415}],\"metadata_rounds\":2,\"probes\":2,\"providers_seen\":2,\"providers_during_metadata\":1,\"b_describe\":1,\"b_execute\":0,\"c_accepted\":3,\"c_completed\":3,\"c_failed\":0,\"c_execute\":2,\"query_readmission\":true}",
+            "ok",
+            "test discovery::early::interleaving::real_dht_hint_during_stalled_describe_cannot_execute_after_deadline ... INTERLEAVING_REPORT {\"case\":\"real_dht_tls_deadline_while_describe_stalled\",\"result\":\"pass\",\"events\":[{\"event\":\"B_Describe\",\"elapsed_us\":129022},{\"event\":\"C_resume\",\"elapsed_us\":129317},{\"event\":\"new_hint_seen_while_B_pending\",\"elapsed_us\":168735},{\"event\":\"deadline_rejected\",\"elapsed_us\":2078332},{\"event\":\"B_cleanup_after_deadline\",\"elapsed_us\":2078379}],\"phases\":{\"setup_us\":0,\"providers_us\":2010717.9,\"bindings_us\":18448.9,\"shutdown_us\":0,\"first_provider_us\":24353.6,\"provider_tail_us\":1986364.2999999998,\"provider_requests\":3,\"provider_successes\":2,\"provider_failures\":0,\"provider_pending\":1,\"provider_terminal_event\":false,\"provider_cap\":false,\"binding_attempts\":[{\"elapsed_us\":18448.9,\"success\":true}],\"overlapped\":true,\"metadata_us\":1965635,\"metadata_rounds\":1,\"provider_cancelled\":true,\"providers_seen\":2,\"provider_failed\":false,\"providers_during_metadata\":1},\"probes\":1,\"providers_seen\":2,\"providers_during_metadata\":1,\"b_describe\":1,\"b_execute\":0,\"c_accepted\":0,\"c_completed\":0,\"c_failed\":0,\"c_execute\":0,\"query_readmission\":true}",
+            "ok",
+            "",
+            "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 2.42s",
+            ""
+          ],
+          "stderr": null
+        },
+        {
+          "iteration": 3,
+          "exit": 0,
+          "timed_out": false,
+          "validation_wall_ms": 2469.7843,
+          "reports": [
+            {
+              "case": "real_dht_tls_controlled_overlap",
+              "result": "pass",
+              "events": [
+                {
+                  "event": "B_Describe",
+                  "elapsed_us": 126961
+                },
+                {
+                  "event": "C_resume",
+                  "elapsed_us": 127103
+                },
+                {
+                  "event": "new_hint_seen_while_B_pending",
+                  "elapsed_us": 153871
+                },
+                {
+                  "event": "B_Failure",
+                  "elapsed_us": 153890
+                },
+                {
+                  "event": "selected_C",
+                  "elapsed_us": 217052
+                },
+                {
+                  "event": "Execute_C_finished",
+                  "elapsed_us": 271595
+                }
+              ],
+              "metadata_rounds": 2,
+              "probes": 2,
+              "providers_seen": 2,
+              "providers_during_metadata": 1,
+              "b_describe": 1,
+              "b_execute": 0,
+              "c_accepted": 3,
+              "c_completed": 3,
+              "c_failed": 0,
+              "c_execute": 2,
+              "query_readmission": true
+            },
+            {
+              "case": "real_dht_tls_deadline_while_describe_stalled",
+              "result": "pass",
+              "events": [
+                {
+                  "event": "B_Describe",
+                  "elapsed_us": 73605
+                },
+                {
+                  "event": "C_resume",
+                  "elapsed_us": 73711
+                },
+                {
+                  "event": "new_hint_seen_while_B_pending",
+                  "elapsed_us": 101587
+                },
+                {
+                  "event": "deadline_rejected",
+                  "elapsed_us": 2032889
+                },
+                {
+                  "event": "B_cleanup_after_deadline",
+                  "elapsed_us": 2032934
+                }
+              ],
+              "phases": {
+                "setup_us": 0,
+                "providers_us": 2007517,
+                "bindings_us": 8552.300000000001,
+                "shutdown_us": 0,
+                "first_provider_us": 19216.6,
+                "provider_tail_us": 1988300.4,
+                "provider_requests": 3,
+                "provider_successes": 2,
+                "provider_failures": 0,
+                "provider_pending": 1,
+                "provider_terminal_event": false,
+                "provider_cap": false,
+                "binding_attempts": [
+                  {
+                    "elapsed_us": 8552.300000000001,
+                    "success": true
+                  }
+                ],
+                "overlapped": true,
+                "metadata_us": 1976771.7999999998,
+                "metadata_rounds": 1,
+                "provider_cancelled": true,
+                "providers_seen": 2,
+                "provider_failed": false,
+                "providers_during_metadata": 1
+              },
+              "probes": 1,
+              "providers_seen": 2,
+              "providers_during_metadata": 1,
+              "b_describe": 1,
+              "b_execute": 0,
+              "c_accepted": 0,
+              "c_completed": 0,
+              "c_failed": 0,
+              "c_execute": 0,
+              "query_readmission": true
+            }
+          ],
+          "stdout": [
+            "",
+            "running 2 tests",
+            "test discovery::early::interleaving::real_dht_hint_arriving_during_describe_survives_and_executes_alternate ... INTERLEAVING_REPORT {\"case\":\"real_dht_tls_controlled_overlap\",\"result\":\"pass\",\"events\":[{\"event\":\"B_Describe\",\"elapsed_us\":126961},{\"event\":\"C_resume\",\"elapsed_us\":127103},{\"event\":\"new_hint_seen_while_B_pending\",\"elapsed_us\":153871},{\"event\":\"B_Failure\",\"elapsed_us\":153890},{\"event\":\"selected_C\",\"elapsed_us\":217052},{\"event\":\"Execute_C_finished\",\"elapsed_us\":271595}],\"metadata_rounds\":2,\"probes\":2,\"providers_seen\":2,\"providers_during_metadata\":1,\"b_describe\":1,\"b_execute\":0,\"c_accepted\":3,\"c_completed\":3,\"c_failed\":0,\"c_execute\":2,\"query_readmission\":true}",
+            "ok",
+            "test discovery::early::interleaving::real_dht_hint_during_stalled_describe_cannot_execute_after_deadline ... INTERLEAVING_REPORT {\"case\":\"real_dht_tls_deadline_while_describe_stalled\",\"result\":\"pass\",\"events\":[{\"event\":\"B_Describe\",\"elapsed_us\":73605},{\"event\":\"C_resume\",\"elapsed_us\":73711},{\"event\":\"new_hint_seen_while_B_pending\",\"elapsed_us\":101587},{\"event\":\"deadline_rejected\",\"elapsed_us\":2032889},{\"event\":\"B_cleanup_after_deadline\",\"elapsed_us\":2032934}],\"phases\":{\"setup_us\":0,\"providers_us\":2007517,\"bindings_us\":8552.300000000001,\"shutdown_us\":0,\"first_provider_us\":19216.6,\"provider_tail_us\":1988300.4,\"provider_requests\":3,\"provider_successes\":2,\"provider_failures\":0,\"provider_pending\":1,\"provider_terminal_event\":false,\"provider_cap\":false,\"binding_attempts\":[{\"elapsed_us\":8552.300000000001,\"success\":true}],\"overlapped\":true,\"metadata_us\":1976771.7999999998,\"metadata_rounds\":1,\"provider_cancelled\":true,\"providers_seen\":2,\"provider_failed\":false,\"providers_during_metadata\":1},\"probes\":1,\"providers_seen\":2,\"providers_during_metadata\":1,\"b_describe\":1,\"b_execute\":0,\"c_accepted\":0,\"c_completed\":0,\"c_failed\":0,\"c_execute\":0,\"query_readmission\":true}",
+            "ok",
+            "",
+            "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 2.35s",
+            ""
+          ],
+          "stderr": null
+        },
+        {
+          "iteration": 4,
+          "exit": 0,
+          "timed_out": false,
+          "validation_wall_ms": 2487.2094,
+          "reports": [
+            {
+              "case": "real_dht_tls_controlled_overlap",
+              "result": "pass",
+              "events": [
+                {
+                  "event": "B_Describe",
+                  "elapsed_us": 69808
+                },
+                {
+                  "event": "C_resume",
+                  "elapsed_us": 69853
+                },
+                {
+                  "event": "new_hint_seen_while_B_pending",
+                  "elapsed_us": 99453
+                },
+                {
+                  "event": "B_Failure",
+                  "elapsed_us": 99504
+                },
+                {
+                  "event": "selected_C",
+                  "elapsed_us": 163548
+                },
+                {
+                  "event": "Execute_C_finished",
+                  "elapsed_us": 216715
+                }
+              ],
+              "metadata_rounds": 2,
+              "probes": 2,
+              "providers_seen": 2,
+              "providers_during_metadata": 1,
+              "b_describe": 1,
+              "b_execute": 0,
+              "c_accepted": 3,
+              "c_completed": 3,
+              "c_failed": 0,
+              "c_execute": 2,
+              "query_readmission": true
+            },
+            {
+              "case": "real_dht_tls_deadline_while_describe_stalled",
+              "result": "pass",
+              "events": [
+                {
+                  "event": "B_Describe",
+                  "elapsed_us": 107712
+                },
+                {
+                  "event": "C_resume",
+                  "elapsed_us": 107810
+                },
+                {
+                  "event": "new_hint_seen_while_B_pending",
+                  "elapsed_us": 165776
+                },
+                {
+                  "event": "deadline_rejected",
+                  "elapsed_us": 2072478
+                },
+                {
+                  "event": "B_cleanup_after_deadline",
+                  "elapsed_us": 2072549
+                }
+              ],
+              "phases": {
+                "setup_us": 0,
+                "providers_us": 2016778.7000000002,
+                "bindings_us": 9041.5,
+                "shutdown_us": 0,
+                "first_provider_us": 18187.7,
+                "provider_tail_us": 1998591.0000000002,
+                "provider_requests": 3,
+                "provider_successes": 2,
+                "provider_failures": 0,
+                "provider_pending": 1,
+                "provider_terminal_event": false,
+                "provider_cap": false,
+                "binding_attempts": [
+                  {
+                    "elapsed_us": 9041.5,
+                    "success": true
+                  }
+                ],
+                "overlapped": true,
+                "metadata_us": 1975188.6,
+                "metadata_rounds": 1,
+                "provider_cancelled": true,
+                "providers_seen": 2,
+                "provider_failed": false,
+                "providers_during_metadata": 1
+              },
+              "probes": 1,
+              "providers_seen": 2,
+              "providers_during_metadata": 1,
+              "b_describe": 1,
+              "b_execute": 0,
+              "c_accepted": 0,
+              "c_completed": 0,
+              "c_failed": 0,
+              "c_execute": 0,
+              "query_readmission": true
+            }
+          ],
+          "stdout": [
+            "",
+            "running 2 tests",
+            "test discovery::early::interleaving::real_dht_hint_arriving_during_describe_survives_and_executes_alternate ... INTERLEAVING_REPORT {\"case\":\"real_dht_tls_controlled_overlap\",\"result\":\"pass\",\"events\":[{\"event\":\"B_Describe\",\"elapsed_us\":69808},{\"event\":\"C_resume\",\"elapsed_us\":69853},{\"event\":\"new_hint_seen_while_B_pending\",\"elapsed_us\":99453},{\"event\":\"B_Failure\",\"elapsed_us\":99504},{\"event\":\"selected_C\",\"elapsed_us\":163548},{\"event\":\"Execute_C_finished\",\"elapsed_us\":216715}],\"metadata_rounds\":2,\"probes\":2,\"providers_seen\":2,\"providers_during_metadata\":1,\"b_describe\":1,\"b_execute\":0,\"c_accepted\":3,\"c_completed\":3,\"c_failed\":0,\"c_execute\":2,\"query_readmission\":true}",
+            "ok",
+            "test discovery::early::interleaving::real_dht_hint_during_stalled_describe_cannot_execute_after_deadline ... INTERLEAVING_REPORT {\"case\":\"real_dht_tls_deadline_while_describe_stalled\",\"result\":\"pass\",\"events\":[{\"event\":\"B_Describe\",\"elapsed_us\":107712},{\"event\":\"C_resume\",\"elapsed_us\":107810},{\"event\":\"new_hint_seen_while_B_pending\",\"elapsed_us\":165776},{\"event\":\"deadline_rejected\",\"elapsed_us\":2072478},{\"event\":\"B_cleanup_after_deadline\",\"elapsed_us\":2072549}],\"phases\":{\"setup_us\":0,\"providers_us\":2016778.7000000002,\"bindings_us\":9041.5,\"shutdown_us\":0,\"first_provider_us\":18187.7,\"provider_tail_us\":1998591.0000000002,\"provider_requests\":3,\"provider_successes\":2,\"provider_failures\":0,\"provider_pending\":1,\"provider_terminal_event\":false,\"provider_cap\":false,\"binding_attempts\":[{\"elapsed_us\":9041.5,\"success\":true}],\"overlapped\":true,\"metadata_us\":1975188.6,\"metadata_rounds\":1,\"provider_cancelled\":true,\"providers_seen\":2,\"provider_failed\":false,\"providers_during_metadata\":1},\"probes\":1,\"providers_seen\":2,\"providers_during_metadata\":1,\"b_describe\":1,\"b_execute\":0,\"c_accepted\":0,\"c_completed\":0,\"c_failed\":0,\"c_execute\":0,\"query_readmission\":true}",
+            "ok",
+            "",
+            "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 2.34s",
+            ""
+          ],
+          "stderr": null
+        },
+        {
+          "iteration": 5,
+          "exit": 0,
+          "timed_out": false,
+          "validation_wall_ms": 2486.2446,
+          "reports": [
+            {
+              "case": "real_dht_tls_controlled_overlap",
+              "result": "pass",
+              "events": [
+                {
+                  "event": "B_Describe",
+                  "elapsed_us": 66068
+                },
+                {
+                  "event": "C_resume",
+                  "elapsed_us": 66157
+                },
+                {
+                  "event": "new_hint_seen_while_B_pending",
+                  "elapsed_us": 110664
+                },
+                {
+                  "event": "B_Failure",
+                  "elapsed_us": 110778
+                },
+                {
+                  "event": "selected_C",
+                  "elapsed_us": 173145
+                },
+                {
+                  "event": "Execute_C_finished",
+                  "elapsed_us": 227062
+                }
+              ],
+              "metadata_rounds": 2,
+              "probes": 2,
+              "providers_seen": 2,
+              "providers_during_metadata": 1,
+              "b_describe": 1,
+              "b_execute": 0,
+              "c_accepted": 3,
+              "c_completed": 3,
+              "c_failed": 0,
+              "c_execute": 2,
+              "query_readmission": true
+            },
+            {
+              "case": "real_dht_tls_deadline_while_describe_stalled",
+              "result": "pass",
+              "events": [
+                {
+                  "event": "B_Describe",
+                  "elapsed_us": 197044
+                },
+                {
+                  "event": "C_resume",
+                  "elapsed_us": 197129
+                },
+                {
+                  "event": "new_hint_seen_while_B_pending",
+                  "elapsed_us": 241879
+                },
+                {
+                  "event": "deadline_rejected",
+                  "elapsed_us": 2103693
+                },
+                {
+                  "event": "B_cleanup_after_deadline",
+                  "elapsed_us": 2103814
+                }
+              ],
+              "phases": {
+                "setup_us": 0,
+                "providers_us": 2004863.6,
+                "bindings_us": 15814.1,
+                "shutdown_us": 0,
+                "first_provider_us": 50535.9,
+                "provider_tail_us": 1954327.7000000002,
+                "provider_requests": 3,
+                "provider_successes": 2,
+                "provider_failures": 0,
+                "provider_pending": 1,
+                "provider_terminal_event": false,
+                "provider_cap": false,
+                "binding_attempts": [
+                  {
+                    "elapsed_us": 15814.1,
+                    "success": true
+                  }
+                ],
+                "overlapped": true,
+                "metadata_us": 1924175.4,
+                "metadata_rounds": 1,
+                "provider_cancelled": true,
+                "providers_seen": 2,
+                "provider_failed": false,
+                "providers_during_metadata": 1
+              },
+              "probes": 1,
+              "providers_seen": 2,
+              "providers_during_metadata": 1,
+              "b_describe": 1,
+              "b_execute": 0,
+              "c_accepted": 0,
+              "c_completed": 0,
+              "c_failed": 0,
+              "c_execute": 0,
+              "query_readmission": true
+            }
+          ],
+          "stdout": [
+            "",
+            "running 2 tests",
+            "test discovery::early::interleaving::real_dht_hint_arriving_during_describe_survives_and_executes_alternate ... INTERLEAVING_REPORT {\"case\":\"real_dht_tls_controlled_overlap\",\"result\":\"pass\",\"events\":[{\"event\":\"B_Describe\",\"elapsed_us\":66068},{\"event\":\"C_resume\",\"elapsed_us\":66157},{\"event\":\"new_hint_seen_while_B_pending\",\"elapsed_us\":110664},{\"event\":\"B_Failure\",\"elapsed_us\":110778},{\"event\":\"selected_C\",\"elapsed_us\":173145},{\"event\":\"Execute_C_finished\",\"elapsed_us\":227062}],\"metadata_rounds\":2,\"probes\":2,\"providers_seen\":2,\"providers_during_metadata\":1,\"b_describe\":1,\"b_execute\":0,\"c_accepted\":3,\"c_completed\":3,\"c_failed\":0,\"c_execute\":2,\"query_readmission\":true}",
+            "ok",
+            "test discovery::early::interleaving::real_dht_hint_during_stalled_describe_cannot_execute_after_deadline ... INTERLEAVING_REPORT {\"case\":\"real_dht_tls_deadline_while_describe_stalled\",\"result\":\"pass\",\"events\":[{\"event\":\"B_Describe\",\"elapsed_us\":197044},{\"event\":\"C_resume\",\"elapsed_us\":197129},{\"event\":\"new_hint_seen_while_B_pending\",\"elapsed_us\":241879},{\"event\":\"deadline_rejected\",\"elapsed_us\":2103693},{\"event\":\"B_cleanup_after_deadline\",\"elapsed_us\":2103814}],\"phases\":{\"setup_us\":0,\"providers_us\":2004863.6,\"bindings_us\":15814.1,\"shutdown_us\":0,\"first_provider_us\":50535.9,\"provider_tail_us\":1954327.7000000002,\"provider_requests\":3,\"provider_successes\":2,\"provider_failures\":0,\"provider_pending\":1,\"provider_terminal_event\":false,\"provider_cap\":false,\"binding_attempts\":[{\"elapsed_us\":15814.1,\"success\":true}],\"overlapped\":true,\"metadata_us\":1924175.4,\"metadata_rounds\":1,\"provider_cancelled\":true,\"providers_seen\":2,\"provider_failed\":false,\"providers_during_metadata\":1},\"probes\":1,\"providers_seen\":2,\"providers_during_metadata\":1,\"b_describe\":1,\"b_execute\":0,\"c_accepted\":0,\"c_completed\":0,\"c_failed\":0,\"c_execute\":0,\"query_readmission\":true}",
+            "ok",
+            "",
+            "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 2.38s",
+            ""
+          ],
+          "stderr": null
+        }
+      ],
+      "failed": false,
+      "limitations": "Synchronization gates establish event order; debug wall time is validation cost, not inference throughput or a release speedup. No physical LAN, WAN loss, RSS or traffic measurement.",
+      "workload": {
+        "hidden_size": 16,
+        "seed": 42,
+        "input_size": 8,
+        "quantization": "none",
+        "memory_budget_bytes": 1048576,
+        "top_k": 2,
+        "experts": 4,
+        "backend": "reference-rust-f32"
+      }
+    }
+  ]
+}

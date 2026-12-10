@@ -1,0 +1,55 @@
+{
+  "checks": [
+    {
+      "seconds": 1.6276465,
+      "exit_code": 0,
+      "check": "fmt"
+    },
+    {
+      "seconds": 1.1987263,
+      "exit_code": 0,
+      "check": "build"
+    },
+    {
+      "seconds": 53.5982884,
+      "exit_code": 0,
+      "check": "tests"
+    },
+    {
+      "seconds": 2.1959709,
+      "exit_code": 0,
+      "check": "clippy"
+    },
+    {
+      "seconds": 32.1272538,
+      "exit_code": 0,
+      "check": "peer-tests"
+    },
+    {
+      "seconds": 7.338164,
+      "exit_code": 0,
+      "check": "model-tests"
+    },
+    {
+      "seconds": 11.126227,
+      "exit_code": 0,
+      "check": "lane-tests"
+    },
+    {
+      "seconds": 2.1826519,
+      "exit_code": 0,
+      "check": "feature-clippy"
+    }
+  ],
+  "passed_counts": {
+    "tests": 283,
+    "peer-tests": 105,
+    "model-tests": 41,
+    "lane-tests": 3
+  },
+  "counts_overlap": true,
+  "python_statistical_tests_passed": 2,
+  "powershell_benchmark_parsing": "passed",
+  "incremental_observer_overhead_isolated": false,
+  "numerical_runs_overlap_own_cargo": false
+}

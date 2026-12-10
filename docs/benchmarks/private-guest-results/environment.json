@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-25",
+  "cpu": [
+    {
+      "Name": "13th Gen Intel(R) Core(TM) i7-1355U",
+      "NumberOfLogicalProcessors": 12
+    }
+  ],
+  "ram_bytes": 34029125632,
+  "os": {
+    "Caption": "Microsoft Windows 11 Enterprise",
+    "Version": "10.0.26300"
+  },
+  "rust": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "backend": "CPU F32 scalar reference; BF16 source promoted to F32",
+  "scope": "two dedicated Windows11 guests on one physical host, shared coordinator plus even-expert worker, three local control clients per trial",
+  "rss_measured": "separate coordinator nominal200ms and worker nominal500ms polling plus observer/PowerShell Direct overhead; peaks not synchronized",
+  "binary_sha256": "3ca470ea0fae6c208aaa9990deafe06a53e8b2dad85c7df93b2b8acab04d8ffb",
+  "network": "private Hyper-V switch; expert TLS/persistent TLS/QUIC; control loopback inside coordinator; no physical LAN",
+  "storage_type": "not independently recorded",
+  "samples_per_trial": "one two-prediction cycle per three users plus abandonment recovery, worker loss and explicit restart recovery; one run per transport in fixed order",
+  "worker_binary_sha256": "f1e65eabc8f126f82c7fb202ae9a44d623d9c5b43e8baceaa5d874fa05c3f39d",
+  "model_repository": "allenai/OLMoE-1B-7B-0924",
+  "model_revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5",
+  "source_base_commit": "c0a60c1fa7dfe87f8662745e2605278fde156301",
+  "guests": [
+    {
+      "ordinal": 0,
+      "memory_startup_bytes": 4294967296,
+      "vcpus": 2,
+      "os": {
+        "Caption": "Microsoft Windows 11 Enterprise Evaluation",
+        "Version": "10.0.26300",
+        "TotalVisibleMemorySize": 4193172
+      }
+    },
+    {
+      "ordinal": 1,
+      "memory_startup_bytes": 4294967296,
+      "vcpus": 2,
+      "os": {
+        "Caption": "Microsoft Windows 11 Enterprise Evaluation",
+        "Version": "10.0.26300",
+        "TotalVisibleMemorySize": 4193172
+      }
+    }
+  ],
+  "binary_source_note": "Recorded executables were measured before final usage-text and IPv6-loopback bind-helper corrections; measured private IPv4 dispatch and numerical code are unchanged. Final helper/example unit tests and Clippy were rerun."
+}

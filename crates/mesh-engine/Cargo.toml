@@ -1,0 +1,45 @@
+[package]
+name = "mesh-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[features]
+bench-allocation-metrics = []
+parallel-cpu = ["dep:rayon"]
+faer-cpu = ["dep:faer"]
+bf16-cpu = []
+
+[dependencies]
+matrixmultiply = "=0.3.10"
+sha2 = "=0.10.9"
+rayon = { version = "=1.12.0", optional = true }
+
+faer = { version = "=0.24.4", optional = true, default-features = false, features = ["std"] }
+# The sine and the cosine of the rotary embedding, the same bits on every C library (ADR 0093).
+libm = { version = "=0.2.16", default-features = false }
+
+[[example]]
+name = "dense-thread-bench"
+required-features = ["faer-cpu"]
+
+[[example]]
+name = "expert-thread-bench"
+required-features = ["bf16-cpu"]
+
+[[example]]
+name = "expert-warm-bench"
+required-features = ["bf16-cpu"]
+
+[[example]]
+name = "bf16-kernel-bench"
+required-features = ["bf16-cpu"]
+
+[[example]]
+name = "kernel-vs-stream-bench"
+required-features = ["bf16-cpu"]
+
+[[example]]
+name = "dense-lowbit-bench"
+required-features = ["bf16-cpu"]

@@ -1,0 +1,29 @@
+nodes with a result: 16 of 16
+kernel: ['vnni512'] | busy polling taken: [True]
+
+scenario                 rows |      p50     mean      p90 exchange | misses agree
+oracle                      1 |     19.6     19.4     20.7      9.2 |      0   yes
+rows-r4-rec-default-1       4 |     49.8     50.8     53.4     19.4 |      0   yes
+rows-r4-rec-off-1           4 |     52.6     54.7     53.2     23.1 |      0   yes
+rows-r4-rec-off-2           4 |     51.6     52.4     53.0     21.8 |      0   yes
+rows-r4-rec-default-2       4 |     48.6     49.5     49.6     18.6 |      0   yes
+rows-r4-rec-default-3       4 |     48.1     48.2     48.5     17.5 |      0   yes
+rows-r4-rec-off-3           4 |     51.9     52.1     52.4     21.5 |      0   yes
+rows-r4-rec-off-4           4 |     51.6     51.7     52.2     21.2 |      0   yes
+rows-r4-rec-default-4       4 |     48.3     48.5     49.3     17.7 |      0   yes
+rows-r1-default-1           1 |     19.1     18.5     19.6      8.8 |      0   yes
+rows-r1-off-1               1 |     20.7     20.3     21.0     10.3 |      0   yes
+rows-r1-off-2               1 |     21.7     21.4     22.2     10.4 |      0   yes
+rows-r1-default-2           1 |     18.9     18.5     19.5      8.8 |      0   yes
+rows-r1-default-3           1 |     19.3     18.7     19.9      8.9 |      0   yes
+rows-r1-off-3               1 |     20.4     19.9     20.7     10.2 |      0   yes
+rows-r1-off-4               1 |     20.7     20.3     21.2     10.3 |      0   yes
+rows-r1-default-4           1 |     19.0     18.4     19.4      8.7 |      0   yes
+
+4 rows, states kept: default (on) 50.8 49.5 48.2 48.5   off 54.7 52.4 52.1 51.7
+  mean on 49.22 ms (81.3 tokens a second)   mean off 52.72 ms (75.9 tokens a second)   off - on = 3.50 ms (6.6 percent); exchange on 18.3 off 21.9
+  spread: on min 48.2 max 50.8, off min 51.7 max 54.7; in the order they ran (D O O D D O O D): D50.8 O54.7 O52.4 D49.5 D48.2 O52.1 O51.7 D48.5
+
+one row: default (on) 18.5 18.5 18.7 18.4   off 20.3 21.4 19.9 20.3
+  mean on 18.52 ms (54.0 tokens a second)   mean off 20.45 ms (48.9 tokens a second)   off - on = 1.93 ms (9.4 percent); exchange on 8.8 off 10.3
+  spread: on min 18.4 max 18.7, off min 19.9 max 21.4; in the order they ran (D O O D D O O D): D18.5 O20.3 O21.4 D18.5 D18.7 O19.9 O20.3 D18.4

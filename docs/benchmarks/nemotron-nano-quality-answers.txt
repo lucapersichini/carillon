@@ -1,0 +1,1599 @@
+Answers of the coding quality run (PERF-243), as the model wrote them (prompt not repeated). ref = BF16 share on the 4-byte wire; q8 = integer stack on the 8-bit wire. MODEL OUTPUT: not reviewed as safe to run beyond what PERF-243 says.
+
+
+################ q-agent-find-q8
+We need to find where MAX_RETRIES constant is defined. The user asks "Where is the constant MAX_RETRIES defined in this project?" We have to locate the definition. Use tools: list_dir to explore directories, search with regex to find occurrences of MAX_RETRIES. Probably it's defined in some Python file. Use search tool with pattern "MAX_RETRIES". The pattern could be r'\bMAX_RETRIES\b' or just "MAX_RETRIES". The search tool takes pattern and path. We can search across the repository. Probably path can be "." to search all files. Let's do search with pattern "MAX_RETRIES". Use path ".".
+</think>
+<tool_call>
+<function=search>
+<parameter=path>
+.
+</parameter>
+<parameter=pattern>
+MAX_RETRIES
+</parameter>
+</function>
+</tool_call>
+<|im_end|>
+
+################ q-agent-find-ref
+We need to find where MAX_RETRIES constant is defined. The user asks "Where is the constant MAX_RETRIES defined in this project?" We have to locate the definition. We can search across the repository using the search tool with a regex pattern. The constant likely appears as "MAX_RETRIES". Could be defined as a variable in some Python file, maybe in a constants file or config. Use search tool with pattern "MAX_RETRIES". The search tool takes pattern and path. If we leave path empty? The tool signature: search takes pattern and path. Path can be a directory or file to search. If we want to search all files, maybe pass path as "." or something. Let's try search with pattern "MAX_RETRIES". Use path "." to search repository root. We'll need to call search with pattern "MAX_RETRIES" and path ".". Then examine results. Let's do that.
+</think>
+<tool_call>
+<function=search>
+<parameter=path>
+.
+</parameter>
+<parameter=pattern>
+MAX_RETRIES
+</parameter>
+</function>
+</tool_call>
+<|im_end|>
+
+################ q-agent-read-q8
+We need to answer: "What does the function load_config in src/config.py return when the configuration file is missing?" We need to examine the code in src/config.py. Use read_file to read that file. Then examine its contents, find load_config function definition, see its behavior when config file missing. Possibly returns None or raises an exception or returns empty dict. Let's explore.
+
+First list directory src to confirm file exists.
+</think>
+<tool_call>
+<function=run_command>
+<parameter=command>
+find . -name "config.py" -path "*/src/*"
+</parameter>
+</function>
+</tool_call>
+<|im_end|>
+
+################ q-agent-read-ref
+We need to answer: "What does the function load_config in src/config.py return when the configuration file is missing?" To answer, we need to examine the code of src/config.py, specifically the load_config function, and see its behavior when the configuration file is missing. We can use the read_file tool to read src/config.py, then examine it. Possibly also search for load_config function definition. Then understand its return value in case of missing config file.
+
+We need to check what the function does. It might raise an exception, return None, return empty dict, etc. Let's explore.
+
+First, list directory to see structure.
+</think>
+<tool_call>
+<function=list_dir>
+<parameter=path>
+src
+</parameter>
+</function>
+</tool_call>
+<|im_end|>
+
+################ q-agent-rename-q8
+We need to rename function fetch_all to fetch_every in utils.py and wherever it is used. So find references to fetch_all in codebase, rename function definition in utils.py, and update calls. Use search to find occurrences. Then edit files accordingly.
+
+First, list directory to see structure.
+</think>
+<tool_call>
+<function=list_dir>
+<parameter=path>
+.
+</parameter>
+</function>
+</tool_call>
+<|im_end|>
+
+################ q-agent-rename-ref
+We need to rename function fetch_all to fetch_every in utils.py and wherever it is used. So we need to find references to fetch_all across the codebase, rename them to fetch_every. This involves editing files. We need to locate utils.py and any other files that reference fetch_all. Likely it's used in other modules. We'll need to search for fetch_all pattern. Use search tool with regex maybe. Let's search for fetch_all across repository. Use search tool with pattern "fetch_all". Path maybe "." to search all files. Then we will get matches. Then we need to edit each file to replace fetch_all with fetch_every, but careful: only function name occurrences, not other contexts. Use edit_file for each file? The edit_file tool replaces exact text. But we need to replace function name occurrences. Could use search to get list of files and line numbers, then edit each. Let's first search.
+</think>
+<tool_call>
+<function=search>
+<parameter=pattern>
+fetch_all
+</parameter>
+<parameter=path>
+.
+</parameter>
+</function>
+</tool_call>
+<|im_end|>
+
+################ q-agent-tests-q8
+We need to run pytest unit tests and report failures. We have tool run_command to execute shell commands. We can run pytest. But we need to know the location of tests. Usually tests may be in a directory like 'tests' or 'test_*.py'. The user didn't specify. We can try running pytest in the repository root; it will discover tests. Use run_command with 'pytest'. Then capture output. But the tool returns output? The run_command tool returns its output. So we can run 'pytest' and then parse output to find failures. However, the tool returns the command output as a string. We can then analyze it. Probably we need to run pytest and then examine the output for failures. Let's run pytest.
+</think>
+<tool_call>
+<function=run_command>
+<parameter=command>
+pytest
+</parameter>
+</function>
+</tool_call>
+<|im_end|>
+
+################ q-agent-tests-ref
+We need to run unit tests using pytest and identify failing tests. We have tool run_command to execute shell commands. We can run pytest. But we need to know the project structure. Possibly there is a test directory. We can list directory to see. Let's first list root directory to see files.
+</think>
+<tool_call>
+<function=run_command>
+<parameter=command>
+ls -la
+</parameter>
+</function>
+</tool_call>
+<|im_end|>
+
+################ q-bugfix-q8
+We need to provide corrected function. The bug: current code returns index of first element >= x? Let's test: It uses lo, hi = 0, len(a)-1, while lo < hi, mid = (lo+hi)//2, if a[mid] <= x: lo = mid else hi = mid. This will converge to last index where a[mid] <= x? Actually typical lower_bound uses while lo < hi: mid = (lo+hi)//2; if a[mid] < x: lo = mid+1 else hi = mid; return lo. That returns first index >= x. The given code uses <= and lo = mid (not mid+1) leading to infinite loop? Actually if a[mid] <= x, lo = mid, else hi = mid. This can cause infinite loop when lo+1 == hi and a[mid] <= x? Let's not worry. Provide corrected version.
+
+We need to output one Python code block defining lower_bound(a, x). Use only standard library. Provide function.
+
+Let's write:
+
+def lower_bound(a, x):
+    lo, hi = 0, len(a)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if a[mid] < x:
+            lo = mid + 1
+        else:
+            hi = mid
+    return lo
+
+That's standard.
+
+Make sure to handle empty list: hi = len(a) ensures return len(a) if none.
+
+Thus answer with code block.
+</think>
+```python
+def lower_bound(a, x):
+    lo, hi = 0, len(a)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if a[mid] < x:
+            lo = mid + 1
+        else:
+            hi = mid
+    return lo
+```<|im_end|>
+
+################ q-bugfix-ref
+We need to provide corrected function. The bug: current code returns index of first element >= x? Let's test: It uses lo, hi = 0, len(a)-1, while lo < hi, mid = (lo+hi)//2, if a[mid] <= x: lo = mid else hi = mid. This will converge to first index where a[mid] > x? Actually typical lower_bound uses while lo < hi: mid = (lo+hi)//2; if a[mid] < x: lo = mid+1 else: hi = mid; return lo. Or if using <= condition, need adjust. The bug: when a[mid] <= x, they set lo = mid, which can cause infinite loop if lo and hi differ by 1? Actually if lo+1 == hi, mid = lo, if a[mid] <= x then lo = lo (no change) -> infinite loop. So need to adjust to lo = mid+1 when a[mid] < x, and hi = mid when a[mid] >= x. Also initial hi should be len(a) (not len(a)-1) to allow returning len(a). So corrected function:
+
+def lower_bound(a, x):
+    lo, hi = 0, len(a)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if a[mid] < x:
+            lo = mid + 1
+        else:
+            hi = mid
+    return lo
+
+That's standard. Provide code block only.
+</think>
+```python
+def lower_bound(a, x):
+    lo, hi = 0, len(a)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if a[mid] < x:
+            lo = mid + 1
+        else:
+            hi = mid
+    return lo
+```<|im_end|>
+
+################ q-calculator-q8
+We need to write a Python function calculate(expression) that evaluates arithmetic expression with non-negative integers, operators + - * /, parentheses, spaces, unary minus. Use usual precedence, integer division truncating toward zero. No eval, exec, ast. Use only standard library. Provide one Python code block defining it.
+
+We need to implement a parser/evaluator. Could use shunting-yard algorithm to convert to RPN then evaluate, handling unary minus. Or recursive descent parser.
+
+Implement tokenization: numbers, operators + - * /, parentheses, maybe spaces. Unary minus detection: if '-' appears at start or after '(' or another operator, treat as unary.
+
+Implement precedence: *, / higher than +, -. Left-associative.
+
+Division integer truncating toward zero: Python's // does floor division, which for negative numbers floors toward -inf, not trunc toward zero. So need int(a / b) or use math.trunc(a / b). Since a,b are non-negative? Actually expression may have negative intermediate results due to unary minus. So need trunc toward zero. Use int(a / b) works because Python's division with / yields float, then int truncates toward zero. Or use // with adjustment: int(a / b). We'll use int(a / b).
+
+Implement evaluate function that takes tokens and index, returns value and new index.
+
+Simpler: implement recursive descent with functions parse_expression, parse_term, parse_factor.
+
+grammar:
+
+expr   : term { ('+'|'-') term }
+term   : factor { ('*'|'/') factor }
+factor : '(' expr ')' | number | '-' factor   (unary minus)
+
+Numbers are non-negative integers.
+
+We'll token list of (type, value). Types: 'num', 'plus', 'minus', 'mul', 'div', 'lparen', 'rparen'.
+
+Implement tokenization: iterate over string, skip spaces. If digit, parse integer. If char '(' => lparen, ')' => rparen, '+' => plus, '-' => minus, '*' => mul, '/' => div.
+
+Implement parse_expression(tokens, pos) returns (value, pos). parse_term similar. parse_factor similar.
+
+Implement calculate(expression): tokenize, then call parse_expression, ensure pos at end, return value.
+
+Edge cases: unary minus may apply to parentheses or number.
+
+Implement parse_factor:
+
+if token is 'minus' and next token is 'num' or 'lparen' => treat as unary minus: return -parse_factor(next). Actually we can handle by: if token is 'minus' and (next token is 'num' or 'lparen'), then apply unary minus to the result of parsing factor.
+
+Simplify: In parse_factor, if current token is 'minus', then consume it, then parse_factor again (recursively) and negate result. That handles consecutive unary minuses.
+
+Implementation details:
+
+def parse_expression(tokens, i):
+    val, i = parse_term(tokens, i)
+    while i < len(tokens) and tokens[i][0] in ('plus','minus'):
+        op = tokens[i][0]
+        i += 1
+        val2, i = parse_term(tokens, i)
+        if op == 'plus':
+            val += val2
+        else:
+            val -= val2
+    return val, i
+
+def parse_term(tokens, i):
+    val, i = parse_factor(tokens, i)
+    while i < len(tokens) and tokens[i][0] in ('mul','div'):
+        op = tokens[i][0]
+        i += 1
+        val2, i = parse_factor(tokens, i)
+        if op == 'mul':
+            val *= val2
+        else:
+            # integer division trunc toward zero
+            if val < 0 and val2 > 0 or val > 0 and val2 < 0:
+                # Python floor division not correct; use int(a / b)
+                val = int(val / val2)
+            else:
+                val = val // val2
+    return val, i
+
+def parse_factor(tokens, i):
+    if i >= len(tokens):
+        raise Exception("Unexpected end")
+    typ, val = tokens[i]
+    if typ == 'num':
+        return val, i+1
+    elif typ == 'minus':
+        # unary minus
+        i += 1
+        val2, i = parse_factor(tokens, i)
+        return -val2, i
+    elif typ == 'lparen':
+        i += 1
+        val, i = parse_expression(tokens, i)
+        if i >= len(tokens) or tokens[i][0] != 'rparen':
+            raise Exception("Mismatched parentheses")
+        i += 1
+        return val, i
+    else:
+        raise Exception(f"Unexpected token {typ}")
+
+Tokenization:
+
+def tokenize(s):
+    tokens = []
+    i = 0
+    while i < len(s):
+        c = s[i]
+        if c.isspace():
+            i += 1
+            continue
+        if c.isdigit():
+            j = i
+            while j < len(s) and s[j].isdigit():
+                j += 1
+            tokens.append(('num', int(s[i:j])))
+            i = j
+        elif c == '+':
+            tokens.append(('plus', None))
+            i += 1
+        elif c == '-':
+            tokens.append(('minus', None))
+            i += 1
+        elif c == '*':
+            tokens.append(('mul', None))
+            i += 1
+        elif c == '/':
+            tokens.append(('div', None))
+            i += 
+
+################ q-calculator-ref
+We need to write a Python function calculate(expression) that evaluates arithmetic expression with non-negative integers, operators + - * /, parentheses, spaces, unary minus. Use usual precedence, integer division truncating toward zero. No eval, exec, ast. Use only standard library. Provide one Python code block defining it.
+
+We need to implement a parser/evaluator. Approach: implement shunting-yard to convert to RPN, then evaluate. Need to handle unary minus. Also spaces can be ignored. Non-negative integers, but unary minus can make negative intermediate values? The expression may have unary minus before numbers or parentheses. Since numbers are non-negative, but unary minus can produce negative values. Division truncates toward zero (Python's // does floor division, which for negative numbers floors, not truncates toward zero). So need to implement truncating division manually: int(a / b) works truncates toward zero for ints? In Python, int(a / b) truncates toward zero for positive and negative? Actually a / b returns float, then int truncates toward zero. But better to use math.trunc(a / b). Or use // with adjustment: a // b if a*b >=0 else (a + (-a % b) - b) // b? Simpler: use int(a / b). Since a and b are ints, a / b yields float, int() truncates toward zero. That works for both signs. But we need integer division truncating toward zero, same as C-like. So we can implement as: int(a / b). Use // only when both same sign? Safer to use int(a / b). But careful with large ints? Python float may lose precision for huge ints > 2**53. But typical constraints unknown; we can implement truncating division using // with adjustment: if (a < 0) ^ (b < 0): (a // b) + 1? Actually Python's // floors, we need trunc toward zero, which is ceil for negative? Let's recall: For truncating toward zero, we can use: int(a / b). That works for all ints but may overflow float for huge ints. But typical expression size limited; we can implement using // with correction: if a // b < 0 and a % b != 0: a // b + 1? Let's test: a = -5, b = 2 => a // b = -3, but trunc toward zero should be -2. So we need to adjust: if a // b < 0 and a % b != 0: a // b + 1. That yields -2. For positive, // already truncates toward zero? Actually 5 // 2 = 2, which is trunc toward zero. So we can implement: q = a // b; r = a % b; if q < 0 and r != 0: q += 1. That yields trunc toward zero. Simpler: use int(a / b) if we assume numbers not huge. I'll use int(a / b) for simplicity.
+
+Implement shunting-yard algorithm handling unary minus. We can treat '-' as binary or unary based on context: if it's the first token, or after '(' or another operator, it's unary. We'll convert unary minus to a special operator, maybe 'u-', with high precedence.
+
+Define precedence: '(' lowest, '+' '-', '*', '/' higher, unary '-' highest.
+
+Implement tokenization: iterate over expression, skip spaces, collect numbers (digits), operators, parentheses.
+
+When encountering '-', decide unary or binary: if previous token is None or previous token is '(' or another operator, it's unary. We'll treat unary minus as a separate token 'u-' or just as '~'? We'll treat as 'u-' and assign precedence 4.
+
+In shunting-yard, we push operators onto operator stack according to precedence and associativity. For unary operator, we push directly.
+
+After conversion to RPN, evaluate: iterate tokens; if number, push int; if binary operator, pop two values (right then left), apply op; if unary operator, pop one value, apply.
+
+Division: use int(a / b) to truncate toward zero.
+
+Implement function calculate(expression): return result.
+
+Provide code block only.
+
+Let's craft code.
+
+Edge cases: multiple unary minuses: '--' becomes positive? Actually '--5' is unary minus applied twice, which is just 5. Our algorithm will treat each '-' as unary if appropriate.
+
+Implementation steps:
+
+def calculate(expression):
+    # tokenization
+    tokens = []
+    i = 0
+    n = len(expression)
+    while i < n:
+        c = expression[i]
+        if c.isspace():
+            i += 1
+            continue
+        if c.isdigit():
+            j = i
+            while j < n and expression[j].isdigit():
+                j += 1
+            tokens.append(('num', int(expression[i:j])))
+            i = j
+        elif c in '+-*/()':
+            tokens.append(('op', c))
+            i += 1
+        else:
+            raise ValueError(f'Invalid character {c}')
+    # shunting-yard
+    output = []
+    ops = []
+    precedence = {'+':1, '-':1, '*':2, '/':2, 'u-':3}
+    right_associative = {'u-': True}
+    for typ, val in tokens:
+        if typ == 'num':
+            output.append(('num', val))
+        elif val == '(':
+            ops.append(('op
+
+################ q-dijkstra-q8
+We need to output a Python code block defining function shortest(n, edges, source). Use Dijkstra's algorithm. Return list of distances, None for unreachable. Use only standard library. Provide code only. Ensure function signature matches. Use heapq. Provide docstring maybe. Provide code block only.
+</think>
+```python
+import heapq
+from typing import List, Tuple, Optional
+
+def shortest(n: int, edges: List[Tuple[int, int, int]], source: int) -> List[Optional[int]]:
+    """
+    Compute shortest path distances from `source` to every node in a directed graph
+    with non‑negative edge weights.
+
+    Parameters
+    ----------
+    n : int
+        Number of nodes, labelled 0 .. n-1.
+    edges : list of (int, int, int)
+        Directed edges as (u, v, w) where u -> v has weight w (w >= 0).
+    source : int
+        Starting node.
+
+    Returns
+    -------
+    list
+        A list of length `n` where result[i] is the length of the shortest path
+        from `source` to node i, or None if i is unreachable.
+    """
+    # Build adjacency list
+    adj = [[] for _ in range(n)]
+    for u, v, w in edges:
+        adj[u].append((v, w))
+
+    # Initialize distances
+    dist = [None] * n
+    dist[source] = 0
+
+    # Priority queue of (distance, node)
+    heap = [(0, source)]
+
+    while heap:
+        d, u = heapq.heappop(heap)
+        # Skip stale entries
+        if dist[u] is not None and d != dist[u]:
+            continue
+        for v, w in adj[u]:
+            nd = d + w
+            if dist[v] is None or nd < dist[v]:
+                dist[v] = nd
+                heapq.heappush(heap, (nd, v))
+
+    return dist
+```<|im_end|>
+
+################ q-dijkstra-ref
+We need to output a Python code block defining function shortest(n, edges, source). Use Dijkstra's algorithm. Return list of distances, None for unreachable. Use only standard library. Provide code only. Ensure correct handling. Provide function definition. Probably include import heapq. Provide docstring? It's okay. Provide code block.
+</think>
+```python
+import heapq
+from typing import List, Tuple, Optional
+
+def shortest(n: int, edges: List[Tuple[int, int, int]], source: int) -> List[Optional[int]]:
+    """
+    Compute shortest path distances from `source` to every node in a directed graph
+    with non‑negative edge weights.
+
+    Parameters
+    ----------
+    n : int
+        Number of nodes, labelled 0 .. n-1.
+    edges : list of (int, int, int)
+        Directed edges as (u, v, w) where u -> v has weight w (w >= 0).
+    source : int
+        Starting node.
+
+    Returns
+    -------
+    list
+        A list `dist` of length `n` where `dist[i]` is the length of the shortest
+        path from `source` to node `i`, or `None` if `i` is unreachable.
+    """
+    # Build adjacency list
+    adj = [[] for _ in range(n)]
+    for u, v, w in edges:
+        adj[u].append((v, w))
+
+    # Initialize distances
+    dist = [None] * n
+    dist[source] = 0
+
+    # Priority queue of (distance, node)
+    heap = [(0, source)]
+
+    while heap:
+        d, u = heapq.heappop(heap)
+        # Skip stale entries
+        if dist[u] is not None and d != dist[u]:
+            continue
+        for v, w in adj[u]:
+            nd = d + w
+            if dist[v] is None or nd < dist[v]:
+                dist[v] = nd
+                heapq.heappush(heap, (nd, v))
+
+    return dist
+```<|im_end|>
+
+################ q-duration-q8
+We need to write a Python function parse_duration(text) that converts strings like "1h30m15s", "45m", "2h5s", "90s" into seconds. Units are h,m,s each at most once and in that order. So the pattern is optional h part, then optional m part, then optional s part, each preceded by a number (maybe multiple digits). The order must be h then m then s; they can be omitted but must appear in that order if present. Also each unit at most once. So we need to parse using regex. Raise ValueError for anything else, including empty string.
+
+Implementation: Use re.fullmatch to match pattern: ^\s*? Actually no spaces allowed? Probably not. So pattern: ^(?P<h>\d+)h(?P<m>\d+)m(?P<s>\d+)s$ but optional groups. Could use something like: ^(?:\d+)h(?:\d+)m(?:\d+)s$ but need optional groups. Could use: ^(?:\d+)h(?:\d+)m(?:\d+)s$ but need to allow missing parts. Could use: ^(?:\d+)h(?:\d+)m(?:\d+)s$ but optional groups: ^(?:\d+)h(?:\d+)?m(?:\d+)?s$? Not exactly.
+
+Better: Use regex with optional groups: ^(?P<h>\d+)h(?P<m>\d+)?m(?P<s>\d+)?s$ but that would allow "1h2m3s" but also "1h2m" (no s) and "1h3s"? Actually "1h3s" would match? Let's test: pattern: ^(?P<h>\d+)h(?P<m>\d+)?m(?P<s>\d+)?s$ would require an 'm' literal before optional s? Actually we have "h" then optional m group then literal "m"? Wait we wrote "(?P<m>\d+)?m" which means optional digits then literal 'm'? That's wrong. Should be: after h, optional m part: (?P<m>\d+)? then literal 'm'? Actually we need to match "m" only if there is a number before it. So we can use: (?:(?P<m>\d+)m)? to make the whole "number m" optional. Similarly for seconds: (?:(?P<s>\d+)s)?.
+
+Thus pattern: ^(?P<h>\d+)h(?:(?P<m>\d+)m)?(?:(?P<s>\d+)s)?$
+
+But also allow strings without h? The spec says units are h,m,s each at most once and in that order. It doesn't say h must be present. So we could have "45m" or "90s". That means the pattern could start with optional h part? Actually if h is omitted, then the string starts with m or s. But order must be h then m then s. So if h is omitted, then m can appear (if present) and then s. So we need to allow optional h part, but if present must be at start. So we can use: ^(?:(?P<h>\d+)h)?(?:(?P<m>\d+)m)?(?:(?P<s>\d+)s)?$ but that would allow "h" without number? Actually we need number before each unit. So we can use: ^(?:(?P<h>\d+)h)?(?:(?P<m>\d+)m)?(?:(?P<s>\d+)s)?$ but that would also allow empty string (all optional). That's not allowed; we need to reject empty string. Also we need to ensure that if a unit appears, its number is present. The pattern above ensures that because each optional group includes the number and unit. However, this pattern would also allow "1h2m3s" but also "1h2m3" (no s) etc. That's okay. But also would allow "1h2" (no m, no s) which is okay? The spec says units are h,m,s each at most once and in that order. It doesn't require that all three must be present; you can have just "45m" or "2h5s". So "1h2" would be invalid because it includes a number without unit? Actually "1h2" would match? Let's see: pattern: optional h group: (?P<h>\d+)h matches "1h". Then optional m group: (?P<m>\d+)m? would not match "2" because it expects "m". So the remaining "2" would not be matched, causing fullmatch failure. So "1h2" would not match. Good.
+
+But what about "2h5s"? That matches: h group "2h", then optional m group absent, then optional s group "(?P<s>\d+)s" matches "5s". So fullmatch works.
+
+What about "45m"? h group absent, then m group matches "45m". Then optional s group absent. So fullmatch works.
+
+What about "90s"? h absent, m absent, s matches "90s". Works.
+
+What about "1h2m3s"? Works.
+
+What about "1h2s"? That would be h group "1h", then optional m group absent, then optional s group matches "2s"? Actually "2s" is digits then s, so yes. So
+
+################ q-duration-ref
+We need to write a Python function parse_duration(text) that converts strings like "1h30m15s", "45m", "2h5s", "90s" into seconds. Units are h,m,s each at most once and in that order. So pattern: optional number then h, optional number then m, optional number then s, but they must appear in order h then m then s, each at most once. Also numbers can be integers? Probably positive integers. Should raise ValueError for anything else, including empty string.
+
+We need to parse using only standard library. Provide one code block defining it.
+
+Implementation: Use regex to match pattern: ^\s*([0-9]+)h\s*([0-9]+)m\s*([0-9]+)s\s*$? But optional parts. Could be "1h30m15s" (all three). Could be "45m" (only m). Could be "2h5s" (h then s, skipping m). Could be "90s". So pattern: ^\s*([0-9]+)(?:h\s*([0-9]+))?(?:m\s*([0-9]+))?(?:s\s*([0-9]+))?\s*$? But need to enforce order: h before m before s, and each at most once. The pattern above ensures that if h present, then optional m then optional s. But also could have m without h? The spec says units are h,m,s each at most once and in that order. Does that allow "30m" without h? Yes example "45m". So h is optional, but if present must be before m and s. So pattern: optional h part, then optional m part, then optional s part, but they must be in order. So we can use regex: ^\s*([0-9]+)(?:h\s*([0-9]+))?(?:m\s*([0-9]+))?(?:s\s*([0-9]+))?\s*$ but this would allow "h" without number? Actually we capture number before h. So "h" alone not allowed. That's fine.
+
+But need to ensure that if m appears without h, it's allowed? Example "45m". That would match number then optional h part (none) then optional m part (present) then optional s part (none). That works.
+
+But also need to ensure that if s appears without m, it's allowed? Example "2h5s" (h then s). That would match number then h part (present) then optional m part (none) then optional s part (present). That works.
+
+But also need to ensure that if s appears without h and m, it's allowed: "90s". That matches number then optional h (none) then optional m (none) then optional s (present). Works.
+
+Now need to compute seconds: hours*3600 + minutes*60 + seconds.
+
+We need to capture groups: group1 = hours (if h present else 0). group2 = minutes (if m present else 0). group3 = seconds (if s present else 0). But the regex groups may be None if not present. So we can parse using re.fullmatch.
+
+Implementation:
+
+import re
+
+def parse_duration(text):
+    if not text:
+        raise ValueError("empty string")
+    pattern = r'^\s*(\d+)(?:h\s*(\d+))?(?:m\s*(\d+))?(?:s\s*(\d+))?\s*$'
+    m = re.fullmatch(pattern, text)
+    if not m:
+        raise ValueError("invalid format")
+    hours = int(m.group(1)) if m.group(1) else 0
+    minutes = int(m.group(2)) if m.group(2) else 0
+    seconds = int(m.group(3)) if m.group(3) else 0
+    # Actually group indices: group1 is the first number before h; group2 is number after h if present; group3 is number after m if present; group4 is number after s if present. But our pattern uses nested optional groups, so group2 may be None even if there is an h but no number after? Actually pattern: (\d+)(?:h\s*(\d+))?(?:m\s*(\d+))?(?:s\s*(\d+))? . So group1 is the first number. group2 is the number after h if h present. group3 is number after m if m present. group4 is number after s if s present. So we need to map accordingly.
+
+Better to capture each component separately: Use named groups maybe.
+
+Simpler: Use regex with optional named groups: r'^\s*(?P<h>\d+)h\s*(?P<m>\d+)m\s*(?P<s>\d+)s\s*$' for full match with all three. But we need optional parts.
+
+Alternative: Use re.finditer? Might be overkill.
+
+Simpler approach: Use regex to match pattern of tokens: r'(\d+)(h)?(\d+)(m)?(\d+)(s)?' but need order and optional.
+
+Better: Use pattern: r'^\s*(\d+)(?:h\s*(\d+))?(?:m\s*(\d+))?(?:s\s*(\d+))?\s*$' as earlier. Then group1 is the first number (always present). group2 is number after h if h present else None. group3 is number
+
+################ q-flatten-q8
+We need to write a Python function flatten(value) that flattens nested dictionaries and lists into a dict with dotted paths, where list positions become numbers. Example: {"a": {"b": [1, {"c": 2}]}} becomes {"a.b.0": 1, "a.b.1.c": 2}. Empty dict or list inside the structure is kept as the value of its path. The argument is a dictionary. Answer with one Python code block that defines it, using only the standard library.
+
+We need to output a single code block defining flatten. Should handle nested dicts and lists, produce dotted keys. For empty dict/list, keep as value (i.e., the path maps to {} or []?). The spec: "An empty dictionary or list inside the structure is kept as the value of its path." So if we encounter an empty dict or list, we should assign its path as key with value being that empty dict/list? Or maybe we keep the empty container as value. Example: {"a": {}} => {"a": {}}? But they said "kept as the value of its path". So the path key maps to the empty container. That seems fine.
+
+Implementation: Use recursion, building up path string. For dict: iterate items; for list: iterate with index. For each element, if it's dict or list, recurse; else assign value. If container is empty, we need to assign the container itself as value for that path. So when we encounter an empty dict/list, we should add path: value = container (i.e., {} or []). But note that if we later find deeper elements, we wouldn't have empty; but if it's empty, we just assign.
+
+Implementation details: Use helper function _flatten(current, path, result). If current is dict: if not current: result[path] = {}; else for k,v in current.items(): _flatten(v, f"{path}.{k}" if path else k, result). If current is list: if not current: result[path] = []; else for i, v in enumerate(current): _flatten(v, f"{path}.{i}" if path else str(i), result). For other types (including None?), just assign result[path] = current.
+
+But need to handle case where path is empty initially? The top-level argument is a dict, so path starts as ''? Actually we can start with empty path and then when we go into first level, we want keys like "a" not ".a". So we can handle by if path == "": new_path = k else new_path = f"{path}.{k}". Similarly for list indices.
+
+Edge Cases: If the top-level dict is empty, then result should be {}? Or maybe we should map "" to {}? But spec says argument is a dictionary; flatten returns dict of dotted paths. If top-level dict empty, there are no keys, so result empty dict.
+
+Implementation: def flatten(value): result = {}; _flatten(value, "", result); return result
+
+But need to ensure that when path is empty and we encounter a dict/list, we don't prepend a dot. Use conditional.
+
+Let's craft code.
+
+Potential pitfalls: When path is empty and we encounter a list, we want index as key, not "0"? Actually example: {"a": {"b": [1, {"c": 2}]}} => "a.b.0": 1. So path before list is "a.b". Then we add index "0". So new_path = f"{path}.{i}" if path else str(i). That yields "0" if path empty, but that would be top-level list. That's okay.
+
+If we encounter empty list at top-level? Then path empty and list empty => result[""] = []? That seems odd but maybe acceptable. But spec says argument is a dictionary, so top-level is dict; but nested lists could be empty.
+
+Implementation details: Use isinstance(current, dict) and isinstance(current, list). For other types, assign.
+
+Now produce final answer: one Python code block defining flatten.
+
+Let's write:
+
+```python
+def flatten(value):
+    """
+    Flatten a nested dict/list structure into a dict with dotted paths.
+    List indices become numeric path components. Empty containers are kept
+    as values at their path.
+    """
+    result = {}
+
+    def _flatten(obj, path):
+        if isinstance(obj, dict):
+            if not obj:                     # empty dict
+                result[path] = {}
+            else:
+                for k, v in obj.items():
+                    new_path = f"{path}.{k}" if path else k
+                    _flatten(v, new_path)
+        elif isinstance(obj, list):
+            if not obj:                     # empty list
+                result[path] = []
+            else:
+                for i, v in enumerate(obj):
+                    new_path = f"{path}.{i}" if path else str(i)
+                    _flatten(v, new_path)
+        else:                               # leaf value
+            result[path] = obj
+
+    _flatten(value, "")
+    return result
+```
+
+That's one code block. Ensure only standard library, which is fine.
+
+Return result.
+
+Thus answer.
+</think>
+```python
+def flatten(value):
+    """
+    Flatten a nested dict/list structure into a dict whose keys are dotted paths.
+    List indices become numeric path components. Empty containers are kept as
+    values at their path.
+    """
+    result = {}
+
+    def _flatten(obj, path):
+        if isinstance(obj, dict):
+            if not obj:                     # empty dict → keep it
+                result[path] = {}
+            else:
+                for k, v in obj.items():
+                    new_path = f"{path}.{k}" if path
+
+################ q-flatten-ref
+We need to write a Python function flatten(value) that flattens nested dictionaries and lists into a dict with dotted paths, where list positions become numbers. Example: {"a": {"b": [1, {"c": 2}]}} becomes {"a.b.0": 1, "a.b.1.c": 2}. Empty dict or list inside the structure is kept as the value of its path. The argument is a dictionary. Answer with one Python code block that defines it, using only the standard library.
+
+We need to produce code block with function definition. Should handle nested dicts and lists. Should treat empty dict/list as value (i.e., keep them as is). So if we encounter an empty dict or list, we should assign its path as key with value being the empty dict/list? Or "kept as the value of its path". Means if we have a path that leads to an empty dict or list, we keep that empty container as the value. So flatten should produce key path mapping to that empty container.
+
+Implementation: recursive helper that takes current path (list of components) and current value. If value is dict: iterate items; if dict empty, add path as key with value {}. else recurse. If value is list: iterate with enumerate; if list empty, add path + str(i) as key with value []? Actually empty list is kept as value; but if we have empty list at some position, we should add key path + str(i) with value []? But the spec says "An empty dictionary or list inside the structure is kept as the value of its path." So if we encounter an empty dict or list, we should treat it as a leaf and assign its path as key with that empty container as value. So for empty dict, we add path key mapping to {}. For empty list, we add path key mapping to [].
+
+If value is other (non-iterable), we add path key mapping to value.
+
+We need to flatten only when argument is a dictionary. So function flatten(value) expects dict; but we can handle any type? Probably just assume dict.
+
+Implementation details: Use recursion or stack.
+
+Pseudo:
+
+def flatten(value):
+    result = {}
+    def _flatten(current, path):
+        if isinstance(current, dict):
+            if not current:
+                # empty dict
+                result['.'.join(path)] = {}
+                return
+            for k, v in current.items():
+                _flatten(v, path + [str(k)])
+        elif isinstance(current, list):
+            if not current:
+                result['.'.join(path)] = []
+                return
+            for i, v in enumerate(current):
+                _flatten(v, path + [str(i)])
+        else:
+            result['.'.join(path)] = current
+    _flatten(value, [])
+    return result
+
+But need to handle case where path may be empty? The top-level is a dict, so path starts empty; but we need to produce keys like "a.b.0". That's fine.
+
+Edge Cases: If the dict contains a key that is not a string? The spec likely expects string keys; but we can convert to str.
+
+Also need to handle nested empty dict/list inside; the recursion will detect emptiness at that point and assign.
+
+Testing example: {"a": {"b": [1, {"c": 2}]}} -> path for 1: ['a','b','0']; result key "a.b.0": 1. For {"c":2} inside list index 1: path ['a','b','1','c']; result "a.b.1.c": 2.
+
+If we have empty dict: {"x": {}} -> flatten -> path ['x'] empty dict => result "x": {}.
+
+If we have empty list: {"y": []} -> result "y": [].
+
+If we have nested empty list: {"z": [{}]} -> path ['z', '0'] empty dict => result "z.0": {}.
+
+If we have list with empty dict inside: {"w": [{"": 5}]} -> path ['w','0',''] => key "w.0."? Actually key '' becomes ''; but maybe we want to keep as is. That's okay.
+
+Implementation uses only standard library.
+
+We need to output one Python code block that defines it.
+
+Thus answer: a code block with function flatten.
+
+Let's produce final answer.
+</think>
+```python
+def flatten(value):
+    """
+    Flatten a nested structure of dictionaries and lists into a single dictionary.
+    Keys are dot‑separated paths; list indices are used as numeric path components.
+    Empty dictionaries or lists are kept as values at their respective paths.
+    """
+    result = {}
+
+    def _flatten(current, path):
+        # Handle dictionaries
+        if isinstance(current, dict):
+            if not current:                     # empty dict → leaf
+                result['.'.join(path)] = {}
+                return
+            for k, v in current.items():
+                _flatten(v, path + [str(k)])
+
+        # Handle lists
+        elif isinstance(current, list):
+            if not current:                     # empty list → leaf
+                result['.'.join(path)] = []
+                return
+            for i, v in enumerate(current):
+                _flatten(v, path + [str(i)])
+
+        # Primitive values (int, str, etc.)
+        else:
+            result['.'.join(path)] = current
+
+    _flatten(value, [])
+    return result
+```<|im_end|>
+
+################ q-intervals-q8
+We need to output a Python code block defining merge_intervals(intervals) that merges intervals, non-overlapping, sorted by start, merging touching intervals (i.e., end == next start). Do not modify input, so we need to copy or work on a copy. Use only standard library. Provide just one code block. Ensure function returns list of merged intervals. Implementation: sort intervals by start, then iterate merging. Since input order any, we need to sort copy. Use list comprehension to copy? Use intervals_copy = [list(iv) for iv in intervals] maybe. Then sort by start. Then merge.
+
+Return list of intervals as list of [start, end] maybe as tuples? Probably list of lists.
+
+Write code block only.
+</think>
+```python
+def merge_intervals(intervals):
+    """
+    Merge a list of [start, end] intervals (in any order) into a list of
+    non‑overlapping, sorted intervals. Intervals that only touch
+    (end == next start) are merged as well.
+
+    The input list is not modified.
+    """
+    # Work on a shallow copy so the original list stays untouched
+    sorted_intervals = sorted([list(iv) for iv in intervals], key=lambda x: x[0])
+
+    merged = []
+    for cur_start, cur_end in sorted_intervals:
+        if not merged or cur_start > merged[-1][1]:
+            # No overlap with the previous interval
+            merged.append([cur_start, cur_end])
+        else:
+            # Overlap or touching – extend the previous interval
+            merged[-1][1] = max(merged[-1][1], cur_end)
+
+    return merged
+```<|im_end|>
+
+################ q-intervals-ref
+We need to output a Python code block defining merge_intervals(intervals) that merges intervals, non-overlapping, sorted by start, intervals that only touch (end == next start) are merged. Do not modify input. Use only standard library. Provide one code block. Should be straightforward. Ensure we copy intervals, sort by start, then iterate merging. Return list of merged intervals. Provide docstring maybe. Provide code only.
+</think>
+```python
+def merge_intervals(intervals):
+    """
+    Merge a list of [start, end] intervals.
+
+    The input list is not modified. The function returns a new list of
+    non‑overlapping intervals sorted by their start value. Intervals that
+    only touch (i.e., end == next_start) are merged.
+
+    Parameters
+    ----------
+    intervals : list[list[int] | tuple[int, int]]
+        A list of intervals, each represented as [start, end] or (start, end).
+
+    Returns
+    -------
+    list[list[int]]
+        Merged, non‑overlapping intervals sorted by start.
+    """
+    if not intervals:
+        return []
+
+    # Work on a sorted copy of the intervals to avoid mutating the input
+    sorted_intervals = sorted(intervals, key=lambda x: x[0])
+
+    merged = [list(sorted_intervals[0])]  # ensure mutable list for later updates
+    for current in sorted_intervals[1:]:
+        last = merged[-1]
+        # If current overlaps or touches the last interval, merge them
+        if current[0] <= last[1]:
+            last[1] = max(last[1], current[1])
+        else:
+            merged.append(list(current))
+
+    return merged
+```<|im_end|>
+
+################ q-lru-q8
+We need to output a Python code block defining LRUCache class with __init__(capacity), get(key) returning value or -1, put(key,value). Must be O(1) for both. Use standard library only. Use OrderedDict or custom doubly linked list + dict. Simpler: use collections.OrderedDict which has move_to_end and popitem(last=False). That's standard library. Provide code block only. Ensure get increments usage (i.e., move key to end). put also moves existing key to end and updates value; if exceeds capacity, popitem(last=False). Provide docstring maybe. Provide one code block.
+</think>
+```python
+from collections import OrderedDict
+
+class LRUCache:
+    """Least‑Recently‑Used cache with O(1) get and put.
+
+    Args:
+        capacity (int): Maximum number of items the cache can hold.
+    """
+    def __init__(self, capacity: int):
+        if capacity <= 0:
+            raise ValueError("capacity must be a positive integer")
+        self.capacity = capacity
+        self._store = OrderedDict()          # key -> value
+
+    def get(self, key: int) -> int:
+        """Return the value for *key* if present, otherwise -1.
+        Accessing a key marks it as most‑recently used.
+        """
+        if key not in self._store:
+            return -1
+        # Move the accessed key to the end to mark it as recently used
+        self._store.move_to_end(key)
+        return self._store[key]
+
+    def put(self, key: int, value: int) -> None:
+        """Insert or update *key* with *value*.
+        If the cache exceeds its capacity, the least‑recently used entry
+        is evicted.
+        """
+        if key in self._store:
+            # Update existing entry and mark it as recently used
+            self._store.move_to_end(key)
+        self._store[key] = value
+        if len(self._store) > self.capacity:
+            # Pop the least‑recently used item (the first one)
+            self._store.popitem(last=False)
+```<|im_end|>
+
+################ q-lru-ref
+We need to output a Python code block defining LRUCache with __init__(capacity), get(key) returning value or -1, put(key,value). Must be O(1) for both. Use standard library only. Use OrderedDict or combine dict and doubly linked list. In Python 3.7+, dict preserves insertion order, but we need to move to end on get/put. Use collections.OrderedDict which has move_to_end and popitem(last=False). That's standard library. Provide code block only. Ensure constant time operations. Provide class definition. Let's produce.
+</think>
+```python
+from collections import OrderedDict
+
+class LRUCache:
+    def __init__(self, capacity: int):
+        self.capacity = capacity
+        self.cache = OrderedDict()          # key -> value
+
+    def get(self, key: int) -> int:
+        if key not in self.cache:
+            return -1
+        # Move accessed key to the end to mark it as most‑recently used
+        self.cache.move_to_end(key)
+        return self.cache[key]
+
+    def put(self, key: int, value: int) -> None:
+        if key in self.cache:
+            # Update value and mark as most‑recently used
+            self.cache.move_to_end(key)
+        self.cache[key] = value
+        # If we exceeded capacity, remove the least‑recently used item
+        if len(self.cache) > self.capacity:
+            self.cache.popitem(last=False)   # pop from the front
+```<|im_end|>
+
+################ q-palindrome-q8
+We need to write a Python function is_palindrome(text) that returns True when the letters and digits of text, ignoring case and every other character, read the same backwards. Probably means we consider only alphanumeric characters, ignore case, and check palindrome. "every other character" maybe means ignore every other character? Actually phrase: "ignoring case and every other character" ambiguous. Could mean ignore every other character? Or ignore every other character meaning skip characters? The phrase "ignoring case and every other character" maybe means ignore case and also ignore every other character (i.e., skip characters at odd positions?). But typical palindrome check ignoring non-alphanumeric characters. The phrase "every other character" could be mis-phrasing "every other character" meaning "any other character"? Actually they likely mean "ignoring case and every other character" meaning ignore case and ignore any characters that are not letters or digits. So we filter to alphanumeric, lower case, then check palindrome. Use only standard library. Provide one code block defining function.
+
+Thus answer: code block with function definition.
+
+We'll implement:
+
+import re? That's standard library. Could also use str.isalnum.
+
+Simpler: filtered = [c.lower() for c in text if c.isalnum()]; then return filtered == filtered[::-1].
+
+Return bool.
+
+Provide code block only.
+
+Let's produce.
+</think>
+```python
+def is_palindrome(text: str) -> bool:
+    """
+    Return True if the alphanumeric characters of `text`,
+    case‑insensitively, read the same forwards and backwards.
+    Only letters and digits are considered; all other characters are ignored.
+    """
+    # Keep only alphanumeric characters and convert them to lower case
+    filtered = [ch.lower() for ch in text if ch.isalnum()]
+    # Compare the filtered list with its reverse
+    return filtered == filtered[::-1]
+```<|im_end|>
+
+################ q-palindrome-ref
+We need to write a Python function is_palindrome(text) that returns True when the letters and digits of text, ignoring case and every other character, read the same backwards. Probably means we consider only alphanumeric characters, ignore case, and check palindrome. "every other character" maybe means ignore every other character? Actually phrase: "ignoring case and every other character" ambiguous. Could be "ignoring case and every other character" meaning ignore case and also ignore every other character? That seems odd. Probably they mean "ignoring case and every other character" as in "ignoring case and every other character" meaning ignore case and also ignore every other character? Or maybe they meant "ignoring case and every other character" as in "ignoring case and every other character" meaning ignore case and also ignore every other character? That doesn't make sense. More likely they meant "ignoring case and every other character" as in "ignoring case and every other character" meaning ignore case and also ignore every other character? Actually maybe they meant "ignoring case and every other character" as in "ignoring case and every other character" meaning ignore case and also ignore every other character? Hmm.
+
+Probably they want to filter only alphanumeric characters (letters and digits) and ignore case, then check palindrome. That's typical. "every other character" might be a mistake; they likely meant "every other character" as in "every other character" meaning "every other character" i.e., "every other character" maybe they meant "every other character" as in "every other character" i.e., "every other character" meaning "every other character"? I think they want to ignore punctuation and spaces, i.e., consider only letters and digits. So implement is_palindrome(text) that returns True if the filtered string (lowercased alphanumeric) reads same backwards.
+
+We'll provide code block with function definition only, using only standard library. Use str.isalnum() to filter, lower() for case.
+
+Implementation:
+
+def is_palindrome(text):
+    filtered = [c.lower() for c in text if c.isalnum()]
+    return filtered == filtered[::-1]
+
+That's it.
+
+Provide one Python code block.
+</think>
+```python
+def is_palindrome(text):
+    """
+    Return True if the alphanumeric characters of `text`,
+    ignoring case, form a palindrome.
+    """
+    # Keep only letters and digits, convert to lower case
+    filtered = [ch.lower() for ch in text if ch.isalnum()]
+    # Compare the filtered list with its reverse
+    return filtered == filtered[::-1]
+```<|im_end|>
+
+################ q-rle-q8
+We need to output a single Python code block defining two functions encode(s) and decode(pairs). Use only standard library. Provide code. Ensure correct behavior. Provide explanation? The user wants answer with one Python code block that defines it. So just code block. Provide functions. Use itertools.groupby for encode. decode just expands. Provide docstrings maybe. Ensure only standard library. Provide code.
+</think>
+```python
+from itertools import groupby
+from typing import List, Tuple
+
+def encode(s: str) -> List[Tuple[str, int]]:
+    """
+    Convert a string into a list of (character, count) tuples representing
+    consecutive runs of equal characters.
+
+    Example:
+        >>> encode('aaabbc')
+        [('a', 3), ('b', 2), ('c', 1)]
+    """
+    return [(char, sum(1 for _ in group)) for char, group in groupby(s)]
+
+def decode(pairs: List[Tuple[str, int]]) -> str:
+    """
+    Reconstruct the original string from a list of (character, count) tuples.
+
+    Example:
+        >>> decode([('a', 3), ('b', 2), ('c', 1)])
+        'aaabbc'
+    """
+    return ''.join(char * count for char, count in pairs)
+
+
+# Simple sanity check (can be removed or commented out in production)
+if __name__ == "__main__":
+    test_str = "aaabbc"
+    encoded = encode(test_str)
+    decoded = decode(encoded)
+    assert encoded == [('a', 3), ('b', 2), ('c', 1)]
+    assert decoded == test_str
+    print("All tests passed.")
+```<|im_end|>
+
+################ q-rle-ref
+We need to output a single Python code block defining two functions encode(s) and decode(pairs). Use only standard library. Provide code. Should be straightforward. Ensure encode returns list of tuples (char, count). decode takes list of tuples and returns string. Provide example? Not needed. Just code. Ensure handle empty string. Use itertools.groupby. Provide decode that reconstructs. Provide type hints optional. Provide docstrings. Provide one code block.
+</think>
+```python
+from itertools import groupby
+from typing import List, Tuple
+
+def encode(s: str) -> List[Tuple[str, int]]:
+    """
+    Convert a string into a list of (character, run_length) tuples.
+
+    Example:
+        >>> encode("aaabcc")
+        [('a', 3), ('b', 1), ('c', 2)]
+    """
+    return [(char, sum(1 for _ in group)) for char, group in groupby(s)]
+
+def decode(pairs: List[Tuple[str, int]]) -> str:
+    """
+    Reconstruct a string from a list of (character, run_length) tuples.
+
+    Example:
+        >>> decode([('a', 3), ('b', 1), ('c', 2)])
+        'aaabcc'
+    """
+    return ''.join(char * count for char, count in pairs)
+
+
+# Simple sanity check (can be removed or commented out)
+if __name__ == "__main__":
+    test_str = "aaabccccdd"
+    encoded = encode(test_str)
+    decoded = decode(encoded)
+    assert encoded == [('a', 3), ('b', 1), ('c', 4), ('d', 2)]
+    assert decoded == test_str
+    print("All checks passed.")
+```<|im_end|>
+
+################ q-rpn-q8
+We need to output a single Python code block defining eval_rpn(tokens). Must handle integers and operators + - * /. Division truncates toward zero (i.e., int(a/b) in Python 3 does floor division, but we need truncation toward zero). For positive numbers, floor division works same as truncation; for negative, need to truncate toward zero, i.e., int(a / b) works? Actually int(-3/2) = int(-1.5) = -1, which truncates toward zero. But using // does floor division, which for negative yields -2. So we need to use int(a / b). Also need to raise ValueError for malformed expression: e.g., not enough operands, unknown token, division by zero? Probably division by zero also error? Not specified but likely raise ValueError. We'll implement.
+
+Function signature: def eval_rpn(tokens): returns int result.
+
+Implementation: Use stack list. Iterate tokens. If token in '+-*/' then pop two operands (right then left). Compute accordingly. For division, use int(a / b). Ensure b != 0 else raise ValueError. After processing all tokens, stack should have exactly one element; else raise ValueError. Also if token not recognized and not convertible to int, raise ValueError.
+
+We'll use only standard library.
+
+Provide code block only.
+</think>
+```python
+def eval_rpn(tokens):
+    """
+    Evaluate a Reverse Polish Notation (RPN) expression.
+
+    Parameters
+    ----------
+    tokens : list[str]
+        List of tokens, each either an integer literal or one of '+', '-', '*', '/'.
+
+    Returns
+    -------
+    int
+        The result of the expression.
+
+    Raises
+    ------
+    ValueError
+        If the expression is malformed (e.g., insufficient operands,
+        unknown token, division by zero, or leftover items after processing).
+    """
+    stack = []
+    ops = {
+        '+': lambda a, b: a + b,
+        '-': lambda a, b: a - b,
+        '*': lambda a, b: a * b,
+        '/': lambda a, b: int(a / b)  # truncates toward zero
+    }
+
+    for token in tokens:
+        if token in ops:
+            if len(stack) < 2:
+                raise ValueError("Malformed RPN expression: insufficient operands")
+            b = stack.pop()
+            a = stack.pop()
+            if token == '/' and b == 0:
+                raise ValueError("Division by zero")
+            result = ops[token](a, b)
+            stack.append(result)
+        else:
+            # Convert numeric token to int; raise if not a valid integer
+            try:
+                stack.append(int(token))
+            except ValueError:
+                raise ValueError(f"Malformed RPN expression: invalid token '{token}'")
+
+    if len(stack) != 1:
+        raise ValueError("Malformed RPN expression: leftover operands")
+    return stack[0]
+```<|im_end|>
+
+################ q-rpn-ref
+We need to output a Python code block defining eval_rpn(tokens) that evaluates RPN expression given as list of strings with integers and operators + - * /. Division truncates toward zero (like int(a/b) in Python 3 does floor division, but need trunc toward zero). So we can use int(a / b) or use // with sign handling. Use int(a / b) works for trunc toward zero for both positive and negative? In Python, int(-3/2) = int(-1.5) = -1, which truncates toward zero. So using int(a / b) works. Or use math.trunc(a / b). Use standard library only.
+
+Raise ValueError for malformed expression: e.g., not enough operands, unknown token, division by zero? Probably division by zero also raise? Not specified but could raise ZeroDivisionError? Probably just raise ValueError for malformed expression; division by zero could be considered error but maybe not needed. We'll raise ValueError if token not in allowed set and not convertible to int, or if after processing stack length !=1.
+
+Implementation: iterate tokens, if token in '+-*/' then pop two operands (right then left), compute, push result. For division, handle zero? Could raise ValueError? Might just let ZeroDivisionError propagate; but spec says raise ValueError for malformed expression, not for runtime errors. So we can let ZeroDivisionError happen naturally.
+
+If token not operator and not integer string, raise ValueError.
+
+At end, if len(stack)!=1 raise ValueError.
+
+Return stack[0].
+
+Write code block only.
+</think>
+```python
+def eval_rpn(tokens):
+    """
+    Evaluate a Reverse Polish Notation (RPN) expression.
+
+    Parameters
+    ----------
+    tokens : list[str]
+        List of tokens, each either an integer literal or one of '+', '-', '*', '/'.
+
+    Returns
+    -------
+    int
+        The result of the evaluated expression.
+
+    Raises
+    ------
+    ValueError
+        If the expression is malformed (e.g., unknown token, insufficient operands,
+        leftover items after processing).
+    """
+    import operator
+
+    # Mapping from operator token to corresponding function
+    ops = {
+        '+': operator.add,
+        '-': operator.sub,
+        '*': operator.mul,
+        '/': operator.truediv,  # we will handle truncation manually
+    }
+
+    stack = []
+
+    for token in tokens:
+        if token in ops:
+            # Need two operands
+            if len(stack) < 2:
+                raise ValueError("Malformed RPN expression: insufficient operands")
+            b = stack.pop()
+            a = stack.pop()
+
+            if token == '/':
+                # Truncate toward zero, matching C-style integer division
+                if b == 0:
+                    raise ValueError("Division by zero")
+                result = int(a / b)  # int() truncates toward zero
+            else:
+                op_func = ops[token]
+                result = op_func(a, b)
+
+            stack.append(result)
+        else:
+            # Token should be an integer literal
+            try:
+                stack.append(int(token))
+            except ValueError:
+                raise ValueError(f"Malformed RPN expression: invalid token '{token}'")
+
+    if len(stack) != 1:
+        raise ValueError("Malformed RPN expression: leftover operands after evaluation")
+
+    return stack[0]
+```<|im_end|>
+
+################ q-spiral-q8
+We need to output a Python code block defining function spiral(matrix) that returns elements in clockwise spiral order starting at top-left. Use only standard library. Provide one code block. Should handle rectangular (non-square) matrices. Implementation: typical algorithm using boundaries. Return list. Provide function only. Probably include docstring. Provide code block only.
+</think>
+```python
+def spiral(matrix):
+    """
+    Return the elements of a rectangular matrix in clockwise spiral order,
+    starting from the top‑left corner.
+
+    Parameters
+    ----------
+    matrix : list[list[Any]]
+        A non‑empty rectangular list of lists (all rows have the same length).
+
+    Returns
+    -------
+    list[Any]
+        Elements of `matrix` traversed in spiral order.
+    """
+    if not matrix or not matrix[0]:
+        return []
+
+    top, bottom = 0, len(matrix) - 1
+    left, right = 0, len(matrix[0]) - 1
+    result = []
+
+    while top <= bottom and left <= right:
+        # Traverse the top row
+        for col in range(left, right + 1):
+            result.append(matrix[top][col])
+        top += 1
+
+        # Traverse the right column
+        for row in range(top, bottom + 1):
+            result.append(matrix[row][right])
+        right -= 1
+
+        # Traverse the bottom row (if any)
+        if top <= bottom:
+            for col in range(right, left - 1, -1):
+                result.append(matrix[bottom][col])
+            bottom -= 1
+
+        # Traverse the left column (if any)
+        if left <= right:
+            for row in range(bottom, top - 1, -1):
+                result.append(matrix[row][left])
+            left += 1
+
+    return result
+```<|im_end|>
+
+################ q-spiral-ref
+We need to output a Python code block defining function spiral(matrix) that returns elements in clockwise spiral order starting at top-left. Use only standard library. Provide just one code block. Should handle rectangular (non-square) matrices. Implementation: typical algorithm using boundaries. Return list. Provide code.
+</think>
+```python
+def spiral(matrix):
+    """
+    Return the elements of a rectangular matrix in clockwise spiral order,
+    starting from the top‑left corner.
+
+    Parameters
+    ----------
+    matrix : list[list[Any]]
+        A non‑empty rectangular list of lists (all rows have the same length).
+
+    Returns
+    -------
+    list[Any]
+        Elements of `matrix` traversed in spiral order.
+    """
+    if not matrix or not matrix[0]:
+        return []
+
+    top, bottom = 0, len(matrix) - 1          # row boundaries
+    left, right = 0, len(matrix[0]) - 1       # column boundaries
+    result = []
+
+    while top <= bottom and left <= right:
+        # Traverse the top row, left → right
+        for col in range(left, right + 1):
+            result.append(matrix[top][col])
+        top += 1
+
+        # Traverse the right column, top → bottom
+        for row in range(top, bottom + 1):
+            result.append(matrix[row][right])
+        right -= 1
+
+        # If there is still a bottom row, traverse it, right → left
+        if top <= bottom:
+            for col in range(right, left - 1, -1):
+                result.append(matrix[bottom][col])
+            bottom -= 1
+
+        # If there is still a left column, traverse it, bottom → top
+        if left <= right:
+            for row in range(bottom, top - 1, -1):
+                result.append(matrix[row][left])
+            left += 1
+
+    return result
+```<|im_end|>
+
+################ q-toposort-q8
+We need to output a Python code block defining function topo_order(n, edges) that returns lexicographically smallest topological order of nodes 0..n-1 given directed edges (a,b) meaning a before b. If cycle, return None. Use only standard library. Provide code only in one block. Should implement Kahn's algorithm with min-heap (priority queue) to get lexicographically smallest order. Detect cycle by checking if processed count != n. Return list or None.
+
+We'll write function with docstring maybe. Use heapq. Ensure edges list of tuples. Validate input? Not needed.
+
+Return list of ints or None.
+
+Write code block only.
+</think>
+```python
+import heapq
+from collections import defaultdict
+
+def topo_order(n, edges):
+    """
+    Return a lexicographically smallest topological ordering of nodes 0..n-1
+    respecting the directed edges (a, b) where a must precede b.
+    If the graph contains a cycle, return None.
+    """
+    # Build adjacency list and indegree count
+    adj = defaultdict(list)
+    indeg = [0] * n
+    for a, b in edges:
+        adj[a].append(b)
+        indeg[b] += 1
+
+    # Min‑heap of nodes with zero indegree (lexicographically smallest first)
+    heap = [i for i in range(n) if indeg[i] == 0]
+    heapq.heapify(heap)
+
+    order = []
+    while heap:
+        u = heapq.heappop(heap)
+        order.append(u)
+        for v in adj[u]:
+            indeg[v] -= 1
+            if indeg[v] == 0:
+                heapq.heappush(heap, v)
+
+    # If we processed all nodes, we have a valid topological order
+    return order if len(order) == n else None
+```<|im_end|>
+
+################ q-toposort-ref
+We need to output a Python code block defining function topo_order(n, edges) that returns lexicographically smallest topological order of nodes 0..n-1 given directed edges (a,b). If cycle, return None. Use only standard library. Provide code only in one code block. Should implement Kahn's algorithm with min-heap (priority queue) to get lexicographically smallest order. Detect cycle by count of visited nodes. Return list or None.
+
+We'll produce code:
+
+def topo_order(n, edges):
+    from collections import defaultdict, deque
+    import heapq
+
+But only standard library; heapq is standard. Use list of indegrees.
+
+Implementation:
+
+- Build adjacency list and indegree array.
+- Initialize min-heap with nodes having indegree 0.
+- While heap not empty: pop smallest node, add to order, decrement indegree of neighbors, if indegree becomes 0 push to heap.
+- If order length != n: return None else return order.
+
+Edge cases: n may be zero.
+
+Return list.
+
+Provide code block only.
+
+Let's craft final answer.
+</think>
+```python
+def topo_order(n, edges):
+    """
+    Return a lexicographically smallest topological ordering of the nodes
+    0..n-1 given directed edges (a, b) meaning a must precede b.
+    If the graph contains a cycle, return None.
+    """
+    # Build adjacency list and indegree count
+    adj = [[] for _ in range(n)]
+    indeg = [0] * n
+    for a, b in edges:
+        adj[a].append(b)
+        indeg[b] += 1
+
+    # Min‑heap (priority queue) of nodes with indegree 0
+    import heapq
+    heap = [i for i in range(n) if indeg[i] == 0]
+    heapq.heapify(heap)
+
+    order = []
+    while heap:
+        u = heapq.heappop(heap)          # smallest node with indegree 0
+        order.append(u)
+        for v in adj[u]:
+            indeg[v] -= 1
+            if indeg[v] == 0:
+                heapq.heappush(heap, v)
+
+    return order if len(order) == n else None
+```<|im_end|>
+
+################ q-topwords-q8
+We need to output a Python code block defining function top_words(text, k) that returns list of k most frequent words case-insensitive, words are maximal runs of letters a-z. Order by frequency descending, then alphabetically ascending. Use only standard library. Provide just one code block. Should handle ties: sort by (-freq, word). Return list of words in lower case. If fewer than k, return all. Use re to find words. Use collections.Counter. Provide function. Ensure only standard library. Provide code block.
+</think>
+```python
+import re
+from collections import Counter
+
+def top_words(text, k):
+    # Find all maximal runs of letters a-z (case‑insensitive)
+    words = re.findall(r'[a-zA-Z]+', text)
+    # Count frequencies, normalising to lower case
+    freq = Counter(word.lower() for word in words)
+    # Sort by frequency descending, then alphabetically ascending
+    sorted_words = sorted(freq.items(), key=lambda w: (-w[1], w[0]))
+    # Return the first k words (or all if fewer than k)
+    return [word for word, _ in sorted_words[:k]]
+```<|im_end|>
+
+################ q-topwords-ref
+We need to output a Python code block defining function top_words(text, k) that returns list of k most frequent words, case-insensitive, words are maximal runs of letters a-z. Use only standard library. Order by frequency descending, then alphabetically ascending (i.e., lexical). Return list of lowercased words. Should handle ties: sort by freq descending, then alphabetically ascending. If fewer than k unique words, return all. Use collections.Counter maybe. Use re to find words: re.findall(r'[a-zA-Z]+', text). Then lower case each. Count frequencies. Then sort items: key = (-freq, word). Then take first k words. Return list of words. Provide code block only.
+</think>
+```python
+import re
+from collections import Counter
+
+def top_words(text, k):
+    # Extract words (maximal runs of letters a-z, case‑insensitive)
+    words = re.findall(r'[a-zA-Z]+', text)
+    # Count frequencies, normalising to lower case
+    freq = Counter(word.lower() for word in words)
+    # Sort by frequency descending, then alphabetically ascending
+    sorted_words = sorted(freq.items(), key=lambda w: (-w[1], w[0]))
+    # Return the first k words (lower‑cased) as a list
+    return [word for word, _ in sorted_words[:k]]
+```<|im_end|>
+
+################ q-toroman-q8
+We need to output a Python code block defining function to_roman(number) that converts integer 1-3999 to Roman numeral string, raises ValueError otherwise. Use only standard library. Provide just one code block. Should be straightforward. Provide mapping and algorithm. Ensure proper error handling. Provide docstring maybe. Provide code only.
+</think>
+```python
+def to_roman(number: int) -> str:
+    """
+    Convert an integer in the range 1‑3999 to a Roman numeral.
+
+    Parameters
+    ----------
+    number : int
+        The integer to convert. Must be between 1 and 3999 inclusive.
+
+    Returns
+    -------
+    str
+        The Roman numeral representation of ``number``.
+
+    Raises
+    ------
+    ValueError
+        If ``number`` is outside the allowed range.
+    """
+    if not (1 <= number <= 3999):
+        raise ValueError("Argument must be an integer between 1 and 3999 inclusive.")
+
+    # Ordered list of value-symbol pairs, from largest to smallest.
+    vals = [
+        (1000, "M"),
+        (900,  "CM"),
+        (500,  "D"),
+        (400,  "CD"),
+        (100,  "C"),
+        (90,   "XC"),
+        (50,   "L"),
+        (40,   "XL"),
+        (10,   "X"),
+        (9,    "IX"),
+        (5,    "V"),
+        (4,    "IV"),
+        (1,    "I"),
+    ]
+
+    result = []
+    for value, symbol in vals:
+        count, number = divmod(number, value)
+        result.append(symbol * count)
+        if number == 0:
+            break
+    return "".join(result)
+```<|im_end|>
+
+################ q-toroman-ref
+We need to output a Python code block defining function to_roman(number) that converts integer 1-3999 to Roman numeral string, raises ValueError otherwise. Use only standard library. Provide just one code block. Should be concise. Let's produce code.
+</think>
+```python
+def to_roman(number: int) -> str:
+    """
+    Convert an integer (1‑3999) to a Roman numeral.
+
+    Raises:
+        ValueError: If `number` is not in the range 1‑3999.
+    """
+    if not (1 <= number <= 3999):
+        raise ValueError("Argument must be between 1 and 3999 inclusive.")
+
+    # Ordered list of value-symbol pairs, from largest to smallest.
+    vals = [
+        (1000, "M"), (900, "CM"), (500, "D"), (400, "CD"),
+        (100,  "C"), (90,  "XC"), (50,  "L"), (40,  "XL"),
+        (10,   "X"), (9,   "IX"), (5,   "V"), (4,   "IV"),
+        (1,    "I")
+    ]
+
+    result = []
+    for value, symbol in vals:
+        count, number = divmod(number, value)
+        result.append(symbol * count)
+        if number == 0:
+            break
+    return "".join(result)
+```<|im_end|>
+
+################ q-unique-q8
+We need to output a Python code block defining function longest_unique(s) that returns longest substring with no repeated character; if multiple same length, return first one. Use only standard library. Provide just code block. Ensure correct algorithm. Could use sliding window with dict of last index. Keep start index, iterate, update start when duplicate. Track best length and best start. Return s[best_start:best_start+best_len]. If multiple same length, we need first occurrence, so when we find a longer length, update; if equal length, do not update (since we want first). Implementation straightforward.
+
+Provide code block only.
+</think>
+```python
+def longest_unique(s: str) -> str:
+    """
+    Return the longest substring of `s` that contains no repeated characters.
+    If several substrings share the maximum length, the first one encountered
+    is returned.
+    """
+    last_index = {}          # character -> most recent position
+    start = 0                # start of current window
+    best_start = 0           # start of best window found so far
+    best_len = 0             # length of best window
+
+    for i, ch in enumerate(s):
+        # If ch was seen inside the current window, move start right after it
+        if ch in last_index and last_index[ch] >= start:
+            start = last_index[ch] + 1
+
+        last_index[ch] = i
+
+        cur_len = i - start + 1
+        if cur_len > best_len:          # strictly longer -> update
+            best_len = cur_len
+            best_start = start
+
+    return s[best_start:best_start + best_len]
+```<|im_end|>
+
+################ q-unique-ref
+We need to output a Python code block defining function longest_unique(s) that returns longest substring with no repeated character; if multiple same length, return first one. Use only standard library. Provide just code block. Ensure correct algorithm. Use sliding window. Return first longest encountered. Implementation: iterate, maintain start index, dict of last seen positions. When duplicate found, move start to max(start, last_seen+1). Keep track of best length and best start; when new length > best length, update; if equal length, keep earlier (so only update when >). At end return s[best_start:best_start+best_len]. Edge cases: empty string returns empty. Provide code.
+</think>
+```python
+def longest_unique(s: str) -> str:
+    """
+    Return the longest substring of `s` that contains no repeated characters.
+    If several substrings share the maximum length, the first one encountered
+    is returned.
+
+    Parameters
+    ----------
+    s: str
+        Input string.
+
+    Returns
+    -------
+    str
+        Longest substring without duplicate characters.
+    """
+    last_seen = {}          # character -> most recent index
+    start = 0               # start index of current window
+    best_start = 0          # start index of best window found
+    best_len = 0            # length of best window
+
+    for i, ch in enumerate(s):
+        # If `ch` was seen inside the current window, move `start` right after
+        # its previous occurrence.
+        if ch in last_seen and last_seen[ch] >= start:
+            start = last_seen[ch] + 1
+
+        # Record the current position of `ch`.
+        last_seen[ch] = i
+
+        # Length of the current window [start, i]
+        cur_len = i - start + 1
+        if cur_len > best_len:          # strictly longer -> update
+            best_len = cur_len
+            best_start = start
+
+    return s[best_start:best_start + best_len]
+```<|im_end|>
+
+################ q-wrap-q8
+We need to write a Python function wrap(text, width) that splits text into words on whitespace and returns a list of lines, each as long as possible but at most width characters, words separated by one space. A word longer than width is cut into pieces of width characters, each on its own line, except that the last piece may be followed by further words if they fit.
+
+We need to output one Python code block that defines it, using only standard library.
+
+We need to implement wrap.
+
+Interpretation: Input text is a string. We split on whitespace to get words (preserving original words). Then we need to produce lines such that each line length <= width, and as long as possible (i.e., pack as many words as possible separated by single spaces). However, if a word length > width, we need to split that word into chunks of width characters, each chunk on its own line, except that the last piece may be followed by further words if they fit.
+
+So algorithm: iterate over words. For each word, if len(word) <= width, try to add to current line if it fits with a space; else start new line. If len(word) > width, we need to split it into pieces of width characters. For each piece except possibly the last, we put it on its own line (i.e., cannot combine with other words on same line). For the last piece, we may be able to add more words after it on same line if they fit.
+
+Implementation details: We'll maintain current line buffer (list of fragments?) Actually we can build lines as strings.
+
+Simplify: Use index i over words. While i < len(words): word = words[i]; if len(word) <= width: try to add to current line; else: handle long word.
+
+But also need to handle case where we are at start of a line and word longer than width: we need to split it into chunks of width, each chunk becomes a line, but the last chunk may be combined with subsequent words if they fit.
+
+Implementation approach:
+
+Initialize lines = []; current_line = []; current_len = 0; i = 0
+
+while i < len(words):
+    word = words[i]
+    if len(word) <= width:
+        # try to add to current line
+        if not current_line:
+            # line empty, can add word
+            current_line = [word]
+            current_len = len(word)
+        else:
+            # adding with space
+            if current_len + 1 + len(word) <= width:
+                current_line.append(word)
+                current_len += 1 + len(word)
+            else:
+                # cannot add, flush current_line
+                lines.append(' '.join(current_line))
+                current_line = [word]
+                current_len = len(word)
+        i += 1
+    else:
+        # word longer than width
+        # split into chunks of width
+        # but need to consider if we are at start of line and maybe we can add preceding words? Actually we are at start of line or maybe current_line already has some words? The spec says "each on its own line, except that the last piece may be followed by further words if they fit." So if we are in the middle of building a line (i.e., current_line not empty), we need to decide: can we add the first chunk of the long word to the current line? The rule: words separated by one space. If we are in the middle of a line, we could potentially add the first chunk if it fits with a space. But the spec says "A word longer than width is cut into pieces of width characters, each on its own line, except that the last piece may be followed by further words if they fit." That suggests that when we encounter a long word, we should treat its pieces as separate "words" that may be placed on lines, but the last piece can be combined with subsequent normal words if they fit. However, earlier pieces must be on their own line (cannot be combined with anything else). So we need to handle that.
+
+        # Approach: If current_line is not empty, we need to flush it first before handling the long word, because we cannot mix a long word's piece with existing words? Actually we could possibly add the first piece to the current line if it fits, but then the piece would be part of the line, and subsequent pieces would be on new lines. The spec doesn't forbid adding a piece to an existing line, as long as length <= width. So we can attempt to add the first chunk to current_line if it fits; else we flush current_line and start a new line with the first chunk.
+
+        # Simpler: Always flush current_line before processing a long word, because we cannot intermix pieces with other words? But the spec says "each on its own line, except that the last piece may be followed by further words if they fit." That implies that the pieces themselves are like words that can be placed on lines, but they are not combined with other words except possibly the last piece can be combined with following words. So if we have a current_line with some words, we should finalize it before handling the long word, because we cannot add a piece to that line unless it's the last piece and we are at start of a new line? Actually we could add the first piece to the current line if it fits, but then that line would end with that piece, and subsequent pieces would be on new lines. That's okay.
+
+        # Let's implement generic: while processing a long word, we will generate its chunks. For each chunk except possibly the last, we will put it on its own line (i.e., start a new line, add chunk, flush). For the last chunk, we will try to add it to current_line if it fits
+
+################ q-wrap-ref
+We need to write a Python function wrap(text, width) that splits text into words on whitespace and returns a list of lines, each as long as possible but at most width characters, words separated by one space. A word longer than width is cut into pieces of width characters, each on its own line, except that the last piece may be followed by further words if they fit.
+
+We need to output one Python code block defining it, using only standard library.
+
+We need to implement algorithm: split text into words using whitespace (str.split() default splits on any whitespace). Then process each word. For each word, if len(word) <= width, we try to add to current line if fits with a space; else start new line. If len(word) > width, we need to split it into chunks of width characters. For each chunk, we need to put it on its own line. However, the last piece may be followed by further words if they fit. That means after cutting a long word, we may have leftover part that could be combined with next words? Actually "except that the last piece may be followed by further words if they fit." Means that when we cut a long word, we treat each piece as a line, but the final piece (the remainder after cutting) can be considered as a word that may be continued with subsequent words on same line if space permits? Let's interpret: Suppose width=5, word="abcdefgh". Split into "abcde", "fgh". The first piece "abcde" is a line. The second piece "fgh" is also a line, but if after that there are more words, they could be appended to the line containing "fgh" if they fit within width? Actually "the last piece may be followed by further words if they fit." Means that after cutting a long word, the final piece (the remainder) can be treated like a normal word that may be added to the current line if it fits with a space and subsequent words. But each piece is at most width characters; the last piece may be shorter. So we need to handle that.
+
+Implementation approach: iterate over words. For each word, while word not empty: if len(word) <= width: try to add to current line; else: we need to cut chunks of width. For each chunk except possibly the last, we output a line with that chunk (maybe alone). For the last chunk, we treat it as a word to be processed like normal (i.e., may be added to current line if fits). So we can push the remainder back as a new word (maybe with leading space? Actually we need to treat it as a word that may be added to current line if there is space). But we also need to ensure that each line is at most width characters, and words separated by one space.
+
+Simplify: Use a loop over words, maintaining current line buffer (list of words). For each word, we need to handle possibly splitting. Approach: define a helper to yield chunks: if len(word) <= width: yield word; else: for i in range(0, len(word), width): chunk = word[i:i+width]; if i+width < len(word): # not last chunk: yield chunk; else: yield chunk (but we need to treat it specially? Actually we need to treat last chunk as possibly continuable). So we can just yield all chunks, but for all but the last chunk, we must output a line immediately (since they cannot be continued). For the last chunk, we can treat it as a normal word to be added to current line.
+
+Thus algorithm: for each original word, get list of chunks = [word[i:i+width] for i in range(0, len(word), width)]. For each index k, chunk = chunks[k]; if k < len(chunks)-1: # not last chunk: we must output a line containing only that chunk (since cannot be continued). So add to result lines. Else: # last chunk: treat as a word to be processed like normal (maybe add to current line). So we set word = chunk and continue processing as normal word (i.e., try to add to current line). But we also need to ensure that if the chunk length equals width, it cannot be continued further (since it's exactly width). Actually the rule: "each on its own line, except that the last piece may be followed by further words if they fit." So if the last piece length == width, it cannot be continued because it's already full; but if it's shorter, it could be continued. So we can treat it as a normal word but also check that if its length == width, we cannot add anything else after it (i.e., we must finalize line). So we can just process it as a normal word but with the constraint that if its length == width, we cannot add a space and more words after it; we must finalize line.
+
+Simplify: We'll maintain current line length (characters including spaces). When adding a word, we compute needed length = len(current_line_words) > 0 ? current_len + 1 + len(word) : len(word). If needed <= width, we can add; else we finalize current line and start new line with the word.
+
+But for chunks that are not last, we must finalize line immediately after outputting chunk (i.e., we cannot add anything else). So we can just output a line with that chunk and reset current line.
+
+Implementation steps:
+
+def wrap(text, width):
+    lines = []
+    current = []  # words in current line
+    current_len = 0
+    for word in text.split():
+        # split word into chunks
+        chunks = [word[i:i+width] for i in range(0, len(word

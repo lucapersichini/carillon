@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "workspace_tests": 271,
+  "real_model_tests": 98,
+  "suites_overlap": true,
+  "checks": [
+    {
+      "check": "default-example",
+      "exit_code": 0,
+      "seconds": 8.6142762
+    },
+    {
+      "check": "format",
+      "exit_code": 0,
+      "seconds": 1.3778572
+    },
+    {
+      "check": "build",
+      "exit_code": 0,
+      "seconds": 7.2930831
+    },
+    {
+      "check": "test",
+      "exit_code": 0,
+      "seconds": 69.4297251
+    },
+    {
+      "check": "clippy",
+      "exit_code": 0,
+      "seconds": 4.4385437
+    },
+    {
+      "check": "real-model-test",
+      "exit_code": 0,
+      "seconds": 5.5734132
+    },
+    {
+      "check": "real-model-clippy",
+      "exit_code": 0,
+      "seconds": 2.6255884
+    }
+  ],
+  "release_build_and_clippy": {
+    "check": "corrected-clippy-and-release",
+    "seconds": 6.3953158,
+    "exit_code": 0
+  },
+  "benchmark_command": {
+    "check": "cache-benchmark",
+    "seconds": 42.1356837,
+    "exit_code": 0
+  },
+  "unknown_option_rejection": {
+    "check": "unknown-option-rejection",
+    "expected_nonzero_exit": 1,
+    "seconds": 0.0959101
+  },
+  "checked_values": 196608,
+  "expert_invocations": 1536,
+  "vm_started": false,
+  "cloud_resources": false,
+  "network_runtime_changed": false,
+  "initial_clippy": "constant-sized chunks_exact rejected; corrected to as_chunks before release execution"
+}

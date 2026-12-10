@@ -1,0 +1,179 @@
+{
+ "schema": "mesh-qkv-owners-results-v1",
+ "date": "2026-11-02",
+ "kit_revision": "402d749",
+ "binaries_built_from": "402d749",
+ "topology": "sixteen non-interruptible 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD EPYC 9R14, four cores, DDR5), an owner and a possible session peer on each; four CPUs and four expert threads in each owner; the experts of the checkpoint cut by id modulo 16, every expert on two owners (128 a node)",
+ "method": {
+  "settings": "the query, key and value rows held by and asked from the first 16, 8 and 4 owners, then 16 again; the owners restart between settings (MESH_LAB_QKV_OWNERS)",
+  "speed": "one user, 8 generations of 32 tokens, three repetitions on nodes 0, 1 and 2 with prompts 0, 1 and 2; compared inside the campaign, repetition by repetition, with the mean of the two runs of the rows from 16 owners",
+  "rule": {
+   "min_gain": 1.02,
+   "no_repetition_below": 1.0,
+   "exact_logits": true
+  }
+ },
+ "minutes_launch_to_cleanup": 30.2,
+ "launches": 1,
+ "compute_disks_endpoints_upper_bound_usd": 2.64,
+ "perf123_ring_of_sixteen_tokens_per_second": [
+  35.94,
+  35.29,
+  36.45
+ ],
+ "control_tokens_per_second": [
+  37.02,
+  36.01,
+  36.9
+ ],
+ "settings": {
+  "qkv-16": {
+   "qkv_owners": 16,
+   "tokens_per_second_by_repetition": [
+    36.88,
+    35.86,
+    36.67
+   ],
+   "logits_equal_to_earlier_runs_by_repetition": [
+    true,
+    true,
+    true
+   ],
+   "over_the_control": {
+    "by_repetition": [
+     0.9962,
+     0.9959,
+     0.9937
+    ],
+    "mean": 0.9953
+   },
+   "first_repetition_where_the_time_goes": {
+    "ms_per_token": 27.11,
+    "dispatch_ms": 10.37,
+    "slowest_owner_ms": 9.69,
+    "busiest_owner_experts": 1.156,
+    "experts_from_a_second_owner": 0.168,
+    "qkv_ms": 5.88,
+    "head_ms": 1.17
+   }
+  },
+  "qkv-8": {
+   "qkv_owners": 8,
+   "tokens_per_second_by_repetition": [
+    37.9,
+    36.73,
+    38.11
+   ],
+   "logits_equal_to_earlier_runs_by_repetition": [
+    true,
+    true,
+    true
+   ],
+   "over_the_control": {
+    "by_repetition": [
+     1.0238,
+     1.02,
+     1.0328
+    ],
+    "mean": 1.0256
+   },
+   "first_repetition_where_the_time_goes": {
+    "ms_per_token": 26.38,
+    "dispatch_ms": 10.41,
+    "slowest_owner_ms": 9.71,
+    "busiest_owner_experts": 1.156,
+    "experts_from_a_second_owner": 0.168,
+    "qkv_ms": 4.82,
+    "head_ms": 1.23
+   }
+  },
+  "qkv-4": {
+   "qkv_owners": 4,
+   "tokens_per_second_by_repetition": [
+    35.28,
+    34.65,
+    35.93
+   ],
+   "logits_equal_to_earlier_runs_by_repetition": [
+    true,
+    true,
+    true
+   ],
+   "over_the_control": {
+    "by_repetition": [
+     0.9531,
+     0.9623,
+     0.9737
+    ],
+    "mean": 0.963
+   },
+   "first_repetition_where_the_time_goes": {
+    "ms_per_token": 28.34,
+    "dispatch_ms": 10.83,
+    "slowest_owner_ms": 10.05,
+    "busiest_owner_experts": 1.156,
+    "experts_from_a_second_owner": 0.168,
+    "qkv_ms": 6.11,
+    "head_ms": 1.25
+   }
+  },
+  "qkv-16-again": {
+   "qkv_owners": 16,
+   "tokens_per_second_by_repetition": [
+    37.16,
+    36.16,
+    37.13
+   ],
+   "logits_equal_to_earlier_runs_by_repetition": [
+    true,
+    true,
+    true
+   ],
+   "over_the_control": {
+    "by_repetition": [
+     1.0038,
+     1.0041,
+     1.0063
+    ],
+    "mean": 1.0047
+   },
+   "first_repetition_where_the_time_goes": {
+    "ms_per_token": 26.91,
+    "dispatch_ms": 10.22,
+    "slowest_owner_ms": 9.54,
+    "busiest_owner_experts": 1.156,
+    "experts_from_a_second_owner": 0.168,
+    "qkv_ms": 5.81,
+    "head_ms": 1.16
+   }
+  }
+ },
+ "logits_equal_to_earlier_runs_everywhere": true,
+ "verdict": {
+  "rows_from_8_owners": {
+   "over_control": [
+    1.0238,
+    1.02,
+    1.0328
+   ],
+   "mean": 1.0256,
+   "adopted": true
+  },
+  "rows_from_4_owners": {
+   "over_control": [
+    0.9531,
+    0.9623,
+    0.9737
+   ],
+   "mean": 0.963,
+   "over_8_owners_mean": 0.939,
+   "better_than_8_by_more_than_1_percent": false
+  },
+  "drift_between_the_two_controls": [
+   1.0075,
+   1.0082,
+   1.0126
+  ],
+  "text": "rows from 8 of the 16 owners are adopted as the better way for the sixteen-owner ring"
+ }
+}

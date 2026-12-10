@@ -1,0 +1,26 @@
+16 nodes; 22 drawn answers; the nodes disagree on 0
+task                   | greedy (PERF-362): ended at, loop, tok/s | drawn: ended at, loop, tok/s      
+t01-run-length         | 4092      -               63.2     | 5329      -               58.0    
+t11-weighted-lru       | not ended -               52.3     | not ended -               46.8    
+t21-expr-eval          | not ended -               52.2     | not ended -               48.9    
+t31-inventory-reserve  | not ended -               54.8     | not ended -               49.4    
+t02-add-months         | not ended -               55.1     | not ended -               51.6    
+t12-interval-set       | not ended -               58.8     | not ended -               52.8    
+t22-semver-range       | not ended LOOP (14)       54.9     | not ended -               52.3    
+t32-word-wrap          | 4712      -               64.6     | not ended -               51.3    
+t03-int-ranges         | not ended -               56.4     | not ended -               54.6    
+t13-stable-pq          | not ended -               54.8     | not ended -               48.5    
+t23-token-bucket       | not ended -               59.2     | not ended -               57.8    
+t33-free-slots         | not ended -               56.4     | not ended -               52.5    
+t04-flip-one-bit       | 6527      -               58.1     | not ended -               50.3    
+t14-build-order        | not ended -               54.2     | not ended -               50.6    
+t24-undo-buffer        | not ended -               51.9     | not ended -               52.8    
+t34-config-parse       | not ended -               61.9     | not ended -               51.1    
+t05-flatten-dict       | not ended -               59.4     | not ended -               52.5    
+t15-turn-cost-grid     | not ended -               56.7     | not ended -               49.9    
+t25-cron-match         | not ended -               53.2     | not ended -               51.2    
+t35-lru-cache          | not ended LOOP (28)       67.0     | 3977      -               58.0    
+t06-ttl-store          | not ended LOOP (19)       57.0     | not ended -               51.9    
+t16-mini-template      | not ended -               55.9     | not ended -               51.0    
+greedy: the thinking ended in 3 of 22, a loop at the end in 3; median 56.4 tokens a second
+drawn: the thinking ended in 2 of 22, a loop at the end in 0; median 51.5 tokens a second

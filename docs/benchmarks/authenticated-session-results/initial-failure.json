@@ -1,0 +1,19 @@
+{
+  "scope": "initial endpoint development tests before numerical model execution",
+  "passed": 2,
+  "failed": 3,
+  "test_execution_seconds": 0.05,
+  "observed_errors": [
+    "Windows nonblocking accepted socket 10035",
+    "client connection aborted 10053"
+  ],
+  "cause": "accepted sockets inherited nonblocking listener mode on Windows",
+  "correction": "set blocking mode on accepted control socket; send TLS close-notify on normal reply",
+  "host_network_settings_changed": false,
+  "initial_compile_findings": [
+    "fixed-slice error conversion type mismatch",
+    "shared fixture timing field unused",
+    "test fixture tuple type complexity"
+  ],
+  "timing_boundary": "test execution excludes compilation; individual initial compile walls not separately captured"
+}

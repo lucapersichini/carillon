@@ -1,0 +1,16 @@
+PERF-343, 2026-12-05: qwen36-node-read STAND_IN --long --wire-int4 --threads 2 --reps 5
+One node's real computing (node 0 of 16 of a stand-in at the real widths, 8 layers of the 40, random weights, with a draft head) beside a MODELLED network (1 Gbit/s card, 130 us, the partners answering zeros):
+NOT a measurement of a ring. One Windows laptop with two kinds of core; a training process of another project used about four cores all along. 2 compute threads.
+
+one conversation after 64 tokens, modelled card 1 Gbit/s and 130 us, 5 repetition(s), ms a round: best (middle)
+ 0 drafts, all taken, no head:   10.55 (  10.87); layers   4.24; 10.55 a token written; 123 KB sent
+ 1 drafts, all taken, no head:   13.25 (  13.60); layers   7.69;  6.63 a token written; 246 KB sent
+ 3 drafts, all taken, no head:   14.78 (  15.92); layers  12.85;  3.70 a token written; 492 KB sent
+ 5 drafts, all taken, no head:   18.87 (  22.00); layers  17.13;  3.15 a token written; 737 KB sent
+ 7 drafts, all taken, no head:   24.06 (  27.01); layers  22.16;  3.01 a token written; 983 KB sent
+11 drafts, all taken, no head:   32.57 (  41.31); layers  30.48;  2.71 a token written; 1475 KB sent
+15 drafts, all taken, no head:   46.04 (  49.21); layers  43.55;  2.88 a token written; 1967 KB sent
+a round of 3 head drafts, the head  0 copied rows behind:   23.89 (  25.98)
+a round of 3 head drafts, the head  8 copied rows behind:   24.92 (  27.15)
+a round of 3 head drafts, the head 16 copied rows behind:   23.86 (  27.62)
+a round of 3 head drafts, the head 48 copied rows behind:   26.79 (  31.25)

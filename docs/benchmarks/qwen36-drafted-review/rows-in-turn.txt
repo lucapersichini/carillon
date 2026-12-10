@@ -1,0 +1,28 @@
+Prototype p2 (rows of a drafted pass laid out in turn by conversation), node-read STAND_IN --drafted 2 --threads 2 --wire-int4 --net 130 (modelled 1 Gbit/s card, 130 us a step; no warm-up rounds yet).
+Copied from the console output of the two runs. "a round without the draft heads, ms: best, middle".
+
+Windows, affinity 15 (both performance cores), --reps 7, another project's Python running:
+2 conversations, a token each                : best   9.90, middle  10.37; draft heads  0.00;  240 KB sent a round
+2 conversations, drafting, no lanes          : best  20.19, middle  23.62; draft heads 10.16;  785 KB
+2 conversations, drafting, no lanes, in turn : best  17.48, middle  22.27; draft heads 10.02;  780 KB
+2 conversations, drafting, lanes             : best  16.59, middle  18.23; draft heads  9.83;  780 KB
+2 conversations, drafting, lanes, in turn    : best  16.38, middle  18.24; draft heads  9.64;  780 KB
+3 conversations, a token each                : best  10.76, middle  11.94; draft heads  0.00;  360 KB
+3 conversations, drafting, no lanes          : best  22.89, middle  29.73; draft heads 14.72; 1178 KB
+3 conversations, drafting, no lanes, in turn : best  23.81, middle  28.20; draft heads 13.70; 1170 KB
+3 conversations, drafting, lanes             : best  21.07, middle  23.92; draft heads 15.82; 1170 KB
+3 conversations, drafting, lanes, in turn    : best  22.06, middle  24.91; draft heads 14.20; 1170 KB
+
+Linux (WSL Ubuntu-22.04, 10 vCPUs, not pinned), --reps 9:
+2 conversations, a token each                : best  10.39, middle  11.08; draft heads  0.00
+2 conversations, drafting, no lanes          : best  11.47, middle  14.66; draft heads 10.51
+2 conversations, drafting, no lanes, in turn : best  11.52, middle  13.28; draft heads  9.36
+2 conversations, drafting, lanes             : best  11.81, middle  13.83; draft heads  8.98
+2 conversations, drafting, lanes, in turn    : best  12.41, middle  14.89; draft heads  9.30
+3 conversations, a token each                : best  10.24, middle  10.63; draft heads  0.00
+3 conversations, drafting, no lanes          : best  13.71, middle  14.71; draft heads 12.74
+3 conversations, drafting, no lanes, in turn : best  14.00, middle  14.65; draft heads 12.32
+3 conversations, drafting, lanes             : best  13.77, middle  14.72; draft heads 12.76
+3 conversations, drafting, lanes, in turn    : best  13.31, middle  13.78; draft heads 12.34
+
+Reading: no difference beyond the run's swings between rows laid out in turn and by conversation, though the model sim_lanes_order.py expected 5 to 16 percent less for the layers. Not worth building on this evidence.

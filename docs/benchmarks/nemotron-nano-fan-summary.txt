@@ -1,0 +1,41 @@
+nodes with a result: 16 of 16
+
+the round with `fan` partners at once, microseconds (median over the nodes; the two runs of each, in the order of the experiment)
+   bytes    fan | p50 of the runs | mean, p90
+    2688      1 |   31.2 and   31.5 | mean   32.2 p90   48.2
+    2688      2 |   41.7 and   41.8 | mean   43.2 p90   52.6
+    2688      3 |   43.6 and   39.5 | mean   42.9 p90   63.6
+    2688      4 |   47.9 and   50.3 | mean   50.6 p90   69.0
+    5376      1 |   38.1 and   39.2 | mean   39.2 p90   46.7
+    5376      2 |   62.8 and   64.2 | mean   65.4 p90   71.2
+    5376      3 |   50.3 and   51.8 | mean   54.9 p90   68.5
+    5376      4 |   67.6 and   70.3 | mean   72.4 p90   88.5
+   10752      1 |   40.3 and   40.7 | mean   40.8 p90   52.1
+   10752      2 |   58.0 and   59.3 | mean   59.5 p90   69.5
+   10752      3 |   53.5 and   54.4 | mean   58.2 p90   70.8
+   10752      4 |  131.8 and  132.4 | mean  136.5 p90  150.4
+
+the cost of each extra message in the round (a line through the p50 of fan 1 to 4, the mean of the runs), and what it implies
+    2688 bytes: a round of 1 = 31.3 us, each extra message +5.3 us; a round of 15 would be 107.0 us (derived) against 4 butterfly steps of 31.3 = 125.4 us
+    5376 bytes: a round of 1 = 38.7 us, each extra message +7.8 us; a round of 15 would be 153.6 us (derived) against 4 butterfly steps of 38.7 = 154.8 us
+   10752 bytes: a round of 1 = 40.5 us, each extra message +27.0 us; a round of 15 would be 409.0 us (derived) against 4 butterfly steps of 40.5 = 161.9 us
+
+the tokens of the passes (the nodes must agree and the drafts change no token): scenario, nodes agree, same tokens as the first plain pass of its prompt
+chatsky-plain-1        yes    ref
+code-plain-1           yes    ref
+code-plain-2           yes    yes
+chatsky-plain-2        yes    yes
+
+the passes
+  chatsky-plain-1      tokens a second  53.8  pass  18.6 ms  | Mamba-2 compute  2.74 ms  experts  3.90 ms  attention  0.74 ms  head 1.23  exchange   9.7
+      a Mamba-2 layer, us: conv 7.5, gate 1.5, in_proj 43.2, norm 5.3, out_proj 50.3, recurrence 6.8   (2921 layers timed a node)
+      a layer of experts, us: norm 3.7, quantise 2.3, routed 87.3, router 45.6, select 4.8, shared 25.0
+  code-plain-1         tokens a second  60.8  pass  16.5 ms  | Mamba-2 compute  2.65 ms  experts  3.78 ms  attention  1.14 ms  head 1.26  exchange   7.3
+      a Mamba-2 layer, us: conv 8.3, gate 1.5, in_proj 53.6, norm 5.3, out_proj 34.4, recurrence 6.8   (2921 layers timed a node)
+      a layer of experts, us: norm 3.7, quantise 2.2, routed 84.6, router 45.7, select 1.9, shared 24.7
+  code-plain-2         tokens a second  63.0  pass  15.9 ms  | Mamba-2 compute  2.36 ms  experts  3.77 ms  attention  0.95 ms  head 1.25  exchange   7.3
+      a Mamba-2 layer, us: conv 9.0, gate 1.5, in_proj 38.5, norm 5.3, out_proj 36.3, recurrence 6.8   (2921 layers timed a node)
+      a layer of experts, us: norm 3.7, quantise 2.2, routed 84.9, router 45.4, select 2.0, shared 24.6
+  chatsky-plain-2      tokens a second  56.9  pass  17.6 ms  | Mamba-2 compute  3.36 ms  experts  4.19 ms  attention  0.89 ms  head 1.26  exchange   7.6
+      a Mamba-2 layer, us: conv 8.1, gate 1.5, in_proj 64.0, norm 5.4, out_proj 55.4, recurrence 6.8   (2921 layers timed a node)
+      a layer of experts, us: norm 3.7, quantise 2.2, routed 98.7, router 46.0, select 5.5, shared 25.3

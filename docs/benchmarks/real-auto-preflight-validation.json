@@ -1,0 +1,56 @@
+{
+  "schema": "mesh-real-auto-preflight-v1",
+  "status": "local-preparation-verified-not-cloud-validated",
+  "platform": "Windows",
+  "checks": {
+    "fmt": {
+      "exit_code": 0,
+      "seconds": 1.4763025
+    },
+    "clippy": {
+      "exit_code": 0,
+      "seconds": 16.1279802
+    },
+    "tests": {
+      "exit_code": 0,
+      "seconds": 139.2087919
+    },
+    "build": {
+      "seconds": 1.5864302,
+      "exit_code": 0
+    }
+  },
+  "workspace_tests_passed": 358,
+  "driver_tests": {
+    "faer": 14,
+    "without_faer": 14
+  },
+  "offline_comparison_tests": 3,
+  "sandbox_attempt": {
+    "status": "failed-and-interrupted",
+    "test_process_seconds": 211.8680087,
+    "same_quic_test_unsandboxed_seconds": 0.14,
+    "source_unchanged": true,
+    "not_inference_benchmark": true
+  },
+  "lf_normalized_source_sha256": {
+    "apps/mesh-peer/examples/cloud-generate.rs": "f9ca1be710805d1707fb063077baaa7072033e41f733d644482d338e1c960dcc",
+    "apps/mesh-peer/examples/cloud_support/cpu.rs": "5d8150b29ee554597e396ca0ab4fbe234166c6c7fb014258617f93da12707791",
+    "crates/mesh-model/src/catalog_provider.rs": "6197da6ceb1c577401c4b6b586a80e23076206c3bcf2d1a49682a605edac0f3a",
+    "benchmarks/compare_auto_generation.py": "8ae5ce26540d76a56b24546a12a3dfa18c21f186f2be60eb993b1ccfa56a2fcd",
+    "benchmarks/test_compare_auto_generation.py": "7f61e1b5ebcd5adb1815ca1563ff0a3a5e5d1733e6769bcad3a5956623220114"
+  },
+  "new_cloud_resources": false,
+  "real_model_loaded_locally": false,
+  "cost_read": {
+    "date": "2026-10-29",
+    "account_verified": true,
+    "posted_usage_approx_usd": "3.73",
+    "posted_credits_offset_usage": true,
+    "estimated": true,
+    "final_invoice": false,
+    "cumulative_prospective_budget_reconciled": false,
+    "limit_eur": 15,
+    "credits_deducted_from_spending_gate": false
+  }
+}

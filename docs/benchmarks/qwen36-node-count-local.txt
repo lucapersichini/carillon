@@ -1,0 +1,360 @@
+== 16 nodes, 8 layers (affinity mask 5): exit 0, 17 s, peak memory 6.4 GB
+one node of 16, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 1.8 ms (three medians of 20 passes: 1.8, 1.9, 2.6)
+    attention over the context: threads 2, cache float32
+    per token: mixers 1.079 ms, experts 0.902 ms (the mean of every pass)
+    sent by node 0 in a pass of 1 row(s), 8 layers, 4-bit wire: steps 32 messages 96 datagrams 96 bytes 122880 first-datagram-bytes 40960
+one node of 16, a pass of 4 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 4.9 ms (three medians of 20 passes: 5.2, 5.0, 4.9)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.505 ms, experts 0.701 ms (the mean of every pass)
+    sent by node 0 in a pass of 4 row(s), 8 layers, 4-bit wire: steps 32 messages 96 datagrams 384 bytes 491520 first-datagram-bytes 40960
+one node of 16, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 8.9 ms (three medians of 20 passes: 8.9, 9.7, 10.1)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.456 ms, experts 0.636 ms (the mean of every pass)
+    sent by node 0 in a pass of 8 row(s), 8 layers, 4-bit wire: steps 32 messages 96 datagrams 768 bytes 983040 first-datagram-bytes 40960
+one node of 16, a pass of 64 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 61.8 ms (three medians of 6 passes: 61.8, 66.5, 65.2)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.446 ms, experts 0.456 ms (the mean of every pass)
+    sent by node 0 in a pass of 64 row(s), 8 layers, 4-bit wire: steps 112 messages 112 datagrams 2592 bytes 3604480 first-datagram-bytes 152447
+== 8 nodes, 8 layers (affinity mask 5): exit 0, 26 s, peak memory 7.4 GB
+one node of 8, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 3.8 ms (three medians of 20 passes: 3.8, 3.8, 3.9)
+    attention over the context: threads 2, cache float32
+    per token: mixers 2.154 ms, experts 1.690 ms (the mean of every pass)
+    sent by node 0 in a pass of 1 row(s), 8 layers, 4-bit wire: steps 32 messages 64 datagrams 64 bytes 81920 first-datagram-bytes 40960
+one node of 8, a pass of 4 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 7.5 ms (three medians of 20 passes: 8.4, 8.2, 7.5)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.821 ms, experts 1.162 ms (the mean of every pass)
+    sent by node 0 in a pass of 4 row(s), 8 layers, 4-bit wire: steps 32 messages 64 datagrams 256 bytes 327680 first-datagram-bytes 40960
+one node of 8, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 14.1 ms (three medians of 20 passes: 14.8, 14.1, 14.5)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.702 ms, experts 0.993 ms (the mean of every pass)
+    sent by node 0 in a pass of 8 row(s), 8 layers, 4-bit wire: steps 32 messages 64 datagrams 512 bytes 655360 first-datagram-bytes 40960
+one node of 8, a pass of 64 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 97.5 ms (three medians of 6 passes: 97.5, 99.0, 111.7)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.823 ms, experts 0.673 ms (the mean of every pass)
+    sent by node 0 in a pass of 64 row(s), 8 layers, 4-bit wire: steps 80 messages 80 datagrams 2336 bytes 3276800 first-datagram-bytes 111487
+== 4 nodes, 8 layers (affinity mask 5): exit 0, 39 s, peak memory 9.5 GB
+one node of 4, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 5.7 ms (three medians of 20 passes: 6.6, 5.7, 6.4)
+    attention over the context: threads 2, cache float32
+    per token: mixers 3.779 ms, experts 2.619 ms (the mean of every pass)
+    sent by node 0 in a pass of 1 row(s), 8 layers, 4-bit wire: steps 16 messages 48 datagrams 48 bytes 61440 first-datagram-bytes 20480
+one node of 4, a pass of 4 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 12.3 ms (three medians of 20 passes: 12.4, 12.3, 14.0)
+    attention over the context: threads 2, cache float32
+    per token: mixers 1.335 ms, experts 1.884 ms (the mean of every pass)
+    sent by node 0 in a pass of 4 row(s), 8 layers, 4-bit wire: steps 16 messages 48 datagrams 192 bytes 245760 first-datagram-bytes 20480
+one node of 4, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 24.0 ms (three medians of 20 passes: 24.1, 25.9, 24.0)
+    attention over the context: threads 2, cache float32
+    per token: mixers 1.296 ms, experts 1.775 ms (the mean of every pass)
+    sent by node 0 in a pass of 8 row(s), 8 layers, 4-bit wire: steps 16 messages 48 datagrams 384 bytes 491520 first-datagram-bytes 20480
+one node of 4, a pass of 64 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 163.0 ms (three medians of 6 passes: 163.0, 168.9, 175.7)
+    attention over the context: threads 2, cache float32
+    per token: mixers 1.472 ms, experts 1.105 ms (the mean of every pass)
+    sent by node 0 in a pass of 64 row(s), 8 layers, 4-bit wire: steps 32 messages 32 datagrams 1856 bytes 2621440 first-datagram-bytes 45197
+== 2 nodes, 8 layers (affinity mask 5): exit 0, 75 s, peak memory 13.5 GB
+one node of 2, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 9.5 ms (three medians of 20 passes: 12.2, 9.5, 9.6)
+    attention over the context: threads 2, cache float32
+    per token: mixers 6.551 ms, experts 4.115 ms (the mean of every pass)
+    sent by node 0 in a pass of 1 row(s), 8 layers, 4-bit wire: steps 16 messages 16 datagrams 16 bytes 20480 first-datagram-bytes 20480
+one node of 2, a pass of 4 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 22.1 ms (three medians of 20 passes: 22.1, 22.8, 22.4)
+    attention over the context: threads 2, cache float32
+    per token: mixers 2.456 ms, experts 3.200 ms (the mean of every pass)
+    sent by node 0 in a pass of 4 row(s), 8 layers, 4-bit wire: steps 16 messages 16 datagrams 64 bytes 81920 first-datagram-bytes 20480
+one node of 2, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 44.1 ms (three medians of 20 passes: 44.1, 44.4, 45.9)
+    attention over the context: threads 2, cache float32
+    per token: mixers 2.550 ms, experts 3.095 ms (the mean of every pass)
+    sent by node 0 in a pass of 8 row(s), 8 layers, 4-bit wire: steps 16 messages 16 datagrams 128 bytes 163840 first-datagram-bytes 20480
+one node of 2, a pass of 64 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 305.7 ms (three medians of 6 passes: 305.7, 320.6, 344.1)
+    attention over the context: threads 2, cache float32
+    per token: mixers 3.056 ms, experts 1.919 ms (the mean of every pass)
+    sent by node 0 in a pass of 64 row(s), 8 layers, 4-bit wire: steps 16 messages 16 datagrams 928 bytes 1310720 first-datagram-bytes 22599
+== 2 nodes, 8 layers (affinity mask 5): exit 0, 73 s, peak memory 13.5 GB
+one node of 2, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 9.0 ms (three medians of 20 passes: 9.0, 9.7, 12.4)
+    attention over the context: threads 2, cache float32
+    per token: mixers 6.401 ms, experts 4.091 ms (the mean of every pass)
+    sent by node 0 in a pass of 1 row(s), 8 layers, 4-bit wire: steps 16 messages 16 datagrams 16 bytes 20480 first-datagram-bytes 20480
+one node of 2, a pass of 4 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 22.1 ms (three medians of 20 passes: 22.1, 22.3, 22.9)
+    attention over the context: threads 2, cache float32
+    per token: mixers 2.460 ms, experts 3.165 ms (the mean of every pass)
+    sent by node 0 in a pass of 4 row(s), 8 layers, 4-bit wire: steps 16 messages 16 datagrams 64 bytes 81920 first-datagram-bytes 20480
+one node of 2, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 44.5 ms (three medians of 20 passes: 44.5, 44.6, 47.1)
+    attention over the context: threads 2, cache float32
+    per token: mixers 2.536 ms, experts 3.166 ms (the mean of every pass)
+    sent by node 0 in a pass of 8 row(s), 8 layers, 4-bit wire: steps 16 messages 16 datagrams 128 bytes 163840 first-datagram-bytes 20480
+one node of 2, a pass of 64 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 327.6 ms (three medians of 6 passes: 327.6, 331.3, 353.0)
+    attention over the context: threads 2, cache float32
+    per token: mixers 3.253 ms, experts 1.980 ms (the mean of every pass)
+    sent by node 0 in a pass of 64 row(s), 8 layers, 4-bit wire: steps 16 messages 16 datagrams 928 bytes 1310720 first-datagram-bytes 22599
+== 4 nodes, 8 layers (affinity mask 5): exit 0, 39 s, peak memory 9.5 GB
+one node of 4, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 5.6 ms (three medians of 20 passes: 5.6, 6.8, 7.4)
+    attention over the context: threads 2, cache float32
+    per token: mixers 3.854 ms, experts 2.647 ms (the mean of every pass)
+    sent by node 0 in a pass of 1 row(s), 8 layers, 4-bit wire: steps 16 messages 48 datagrams 48 bytes 61440 first-datagram-bytes 20480
+one node of 4, a pass of 4 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 12.0 ms (three medians of 20 passes: 13.2, 14.1, 12.0)
+    attention over the context: threads 2, cache float32
+    per token: mixers 1.399 ms, experts 1.907 ms (the mean of every pass)
+    sent by node 0 in a pass of 4 row(s), 8 layers, 4-bit wire: steps 16 messages 48 datagrams 192 bytes 245760 first-datagram-bytes 20480
+one node of 4, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 22.5 ms (three medians of 20 passes: 22.9, 22.5, 24.0)
+    attention over the context: threads 2, cache float32
+    per token: mixers 1.254 ms, experts 1.635 ms (the mean of every pass)
+    sent by node 0 in a pass of 8 row(s), 8 layers, 4-bit wire: steps 16 messages 48 datagrams 384 bytes 491520 first-datagram-bytes 20480
+one node of 4, a pass of 64 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 150.3 ms (three medians of 6 passes: 150.3, 165.4, 209.6)
+    attention over the context: threads 2, cache float32
+    per token: mixers 1.507 ms, experts 1.080 ms (the mean of every pass)
+    sent by node 0 in a pass of 64 row(s), 8 layers, 4-bit wire: steps 32 messages 32 datagrams 1856 bytes 2621440 first-datagram-bytes 45197
+== 8 nodes, 8 layers (affinity mask 5): exit 0, 26 s, peak memory 7.4 GB
+one node of 8, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 2.8 ms (three medians of 20 passes: 2.8, 3.2, 3.4)
+    attention over the context: threads 2, cache float32
+    per token: mixers 1.837 ms, experts 1.359 ms (the mean of every pass)
+    sent by node 0 in a pass of 1 row(s), 8 layers, 4-bit wire: steps 32 messages 64 datagrams 64 bytes 81920 first-datagram-bytes 40960
+one node of 8, a pass of 4 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 7.9 ms (three medians of 20 passes: 7.9, 8.3, 8.1)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.856 ms, experts 1.190 ms (the mean of every pass)
+    sent by node 0 in a pass of 4 row(s), 8 layers, 4-bit wire: steps 32 messages 64 datagrams 256 bytes 327680 first-datagram-bytes 40960
+one node of 8, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 14.8 ms (three medians of 20 passes: 16.1, 16.3, 14.8)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.743 ms, experts 1.108 ms (the mean of every pass)
+    sent by node 0 in a pass of 8 row(s), 8 layers, 4-bit wire: steps 32 messages 64 datagrams 512 bytes 655360 first-datagram-bytes 40960
+one node of 8, a pass of 64 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 100.0 ms (three medians of 6 passes: 100.0, 103.7, 108.1)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.832 ms, experts 0.653 ms (the mean of every pass)
+    sent by node 0 in a pass of 64 row(s), 8 layers, 4-bit wire: steps 80 messages 80 datagrams 2336 bytes 3276800 first-datagram-bytes 111487
+== 16 nodes, 8 layers (affinity mask 5): exit 0, 17 s, peak memory 6.4 GB
+one node of 16, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 1.9 ms (three medians of 20 passes: 2.3, 1.9, 2.3)
+    attention over the context: threads 2, cache float32
+    per token: mixers 1.091 ms, experts 1.005 ms (the mean of every pass)
+    sent by node 0 in a pass of 1 row(s), 8 layers, 4-bit wire: steps 32 messages 96 datagrams 96 bytes 122880 first-datagram-bytes 40960
+one node of 16, a pass of 4 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 5.1 ms (three medians of 20 passes: 5.2, 5.1, 5.2)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.517 ms, experts 0.708 ms (the mean of every pass)
+    sent by node 0 in a pass of 4 row(s), 8 layers, 4-bit wire: steps 32 messages 96 datagrams 384 bytes 491520 first-datagram-bytes 40960
+one node of 16, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 10.0 ms (three medians of 20 passes: 10.0, 10.4, 10.1)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.503 ms, experts 0.682 ms (the mean of every pass)
+    sent by node 0 in a pass of 8 row(s), 8 layers, 4-bit wire: steps 32 messages 96 datagrams 768 bytes 983040 first-datagram-bytes 40960
+one node of 16, a pass of 64 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 70.8 ms (three medians of 6 passes: 73.1, 71.6, 70.8)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.504 ms, experts 0.518 ms (the mean of every pass)
+    sent by node 0 in a pass of 64 row(s), 8 layers, 4-bit wire: steps 112 messages 112 datagrams 2592 bytes 3604480 first-datagram-bytes 152447
+== 16 nodes, 8 layers (affinity mask 5): exit 0, 17 s, peak memory 6.4 GB
+one node of 16, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 1.8 ms (three medians of 20 passes: 1.8, 1.9, 1.8)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.991 ms, experts 0.842 ms (the mean of every pass)
+    sent by node 0 in a pass of 1 row(s), 8 layers, 4-bit wire: steps 32 messages 96 datagrams 96 bytes 122880 first-datagram-bytes 40960
+one node of 16, a pass of 4 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 4.7 ms (three medians of 20 passes: 4.7, 5.1, 4.8)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.501 ms, experts 0.645 ms (the mean of every pass)
+    sent by node 0 in a pass of 4 row(s), 8 layers, 4-bit wire: steps 32 messages 96 datagrams 384 bytes 491520 first-datagram-bytes 40960
+one node of 16, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 9.2 ms (three medians of 20 passes: 9.2, 11.0, 10.4)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.494 ms, experts 0.683 ms (the mean of every pass)
+    sent by node 0 in a pass of 8 row(s), 8 layers, 4-bit wire: steps 32 messages 96 datagrams 768 bytes 983040 first-datagram-bytes 40960
+one node of 16, a pass of 64 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 66.9 ms (three medians of 6 passes: 66.9, 73.3, 73.7)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.511 ms, experts 0.508 ms (the mean of every pass)
+    sent by node 0 in a pass of 64 row(s), 8 layers, 4-bit wire: steps 112 messages 112 datagrams 2592 bytes 3604480 first-datagram-bytes 152447
+== 8 nodes, 8 layers (affinity mask 5): exit 0, 26 s, peak memory 7.4 GB
+one node of 8, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 3.1 ms (three medians of 20 passes: 3.1, 3.1, 3.2)
+    attention over the context: threads 2, cache float32
+    per token: mixers 1.719 ms, experts 1.429 ms (the mean of every pass)
+    sent by node 0 in a pass of 1 row(s), 8 layers, 4-bit wire: steps 32 messages 64 datagrams 64 bytes 81920 first-datagram-bytes 40960
+one node of 8, a pass of 4 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 7.4 ms (three medians of 20 passes: 7.9, 7.6, 7.4)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.772 ms, experts 1.066 ms (the mean of every pass)
+    sent by node 0 in a pass of 4 row(s), 8 layers, 4-bit wire: steps 32 messages 64 datagrams 256 bytes 327680 first-datagram-bytes 40960
+one node of 8, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 14.7 ms (three medians of 20 passes: 14.7, 15.5, 17.0)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.747 ms, experts 1.081 ms (the mean of every pass)
+    sent by node 0 in a pass of 8 row(s), 8 layers, 4-bit wire: steps 32 messages 64 datagrams 512 bytes 655360 first-datagram-bytes 40960
+one node of 8, a pass of 64 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 100.8 ms (three medians of 6 passes: 100.8, 102.9, 111.8)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.836 ms, experts 0.666 ms (the mean of every pass)
+    sent by node 0 in a pass of 64 row(s), 8 layers, 4-bit wire: steps 80 messages 80 datagrams 2336 bytes 3276800 first-datagram-bytes 111487
+== 4 nodes, 8 layers (affinity mask 5): exit 0, 40 s, peak memory 9.5 GB
+one node of 4, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 5.4 ms (three medians of 20 passes: 5.4, 5.7, 7.0)
+    attention over the context: threads 2, cache float32
+    per token: mixers 3.570 ms, experts 2.566 ms (the mean of every pass)
+    sent by node 0 in a pass of 1 row(s), 8 layers, 4-bit wire: steps 16 messages 48 datagrams 48 bytes 61440 first-datagram-bytes 20480
+one node of 4, a pass of 4 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 14.3 ms (three medians of 20 passes: 14.3, 15.0, 14.4)
+    attention over the context: threads 2, cache float32
+    per token: mixers 1.455 ms, experts 2.207 ms (the mean of every pass)
+    sent by node 0 in a pass of 4 row(s), 8 layers, 4-bit wire: steps 16 messages 48 datagrams 192 bytes 245760 first-datagram-bytes 20480
+one node of 4, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 24.4 ms (three medians of 20 passes: 27.5, 24.4, 25.8)
+    attention over the context: threads 2, cache float32
+    per token: mixers 1.276 ms, experts 1.911 ms (the mean of every pass)
+    sent by node 0 in a pass of 8 row(s), 8 layers, 4-bit wire: steps 16 messages 48 datagrams 384 bytes 491520 first-datagram-bytes 20480
+one node of 4, a pass of 64 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 158.9 ms (three medians of 6 passes: 158.9, 178.5, 186.8)
+    attention over the context: threads 2, cache float32
+    per token: mixers 1.502 ms, experts 1.124 ms (the mean of every pass)
+    sent by node 0 in a pass of 64 row(s), 8 layers, 4-bit wire: steps 32 messages 32 datagrams 1856 bytes 2621440 first-datagram-bytes 45197
+== 2 nodes, 8 layers (affinity mask 5): exit 0, 73 s, peak memory 13.5 GB
+one node of 2, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 10.3 ms (three medians of 20 passes: 10.3, 13.8, 12.4)
+    attention over the context: threads 2, cache float32
+    per token: mixers 7.408 ms, experts 4.643 ms (the mean of every pass)
+    sent by node 0 in a pass of 1 row(s), 8 layers, 4-bit wire: steps 16 messages 16 datagrams 16 bytes 20480 first-datagram-bytes 20480
+one node of 2, a pass of 4 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 23.8 ms (three medians of 20 passes: 24.5, 23.8, 24.3)
+    attention over the context: threads 2, cache float32
+    per token: mixers 2.651 ms, experts 3.597 ms (the mean of every pass)
+    sent by node 0 in a pass of 4 row(s), 8 layers, 4-bit wire: steps 16 messages 16 datagrams 64 bytes 81920 first-datagram-bytes 20480
+one node of 2, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 46.9 ms (three medians of 20 passes: 46.9, 54.4, 49.2)
+    attention over the context: threads 2, cache float32
+    per token: mixers 2.794 ms, experts 3.496 ms (the mean of every pass)
+    sent by node 0 in a pass of 8 row(s), 8 layers, 4-bit wire: steps 16 messages 16 datagrams 128 bytes 163840 first-datagram-bytes 20480
+one node of 2, a pass of 64 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 334.4 ms (three medians of 6 passes: 334.4, 349.8, 379.2)
+    attention over the context: threads 2, cache float32
+    per token: mixers 3.274 ms, experts 2.096 ms (the mean of every pass)
+    sent by node 0 in a pass of 64 row(s), 8 layers, 4-bit wire: steps 16 messages 16 datagrams 928 bytes 1310720 first-datagram-bytes 22599
+== 2 nodes, 8 layers (affinity mask 5): exit 0, 77 s, peak memory 13.5 GB
+one node of 2, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 14.5 ms (three medians of 20 passes: 14.5, 15.4, 15.7)
+    attention over the context: threads 2, cache float32
+    per token: mixers 8.776 ms, experts 5.921 ms (the mean of every pass)
+    sent by node 0 in a pass of 1 row(s), 8 layers, 4-bit wire: steps 16 messages 16 datagrams 16 bytes 20480 first-datagram-bytes 20480
+one node of 2, a pass of 4 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 23.6 ms (three medians of 20 passes: 29.6, 27.6, 23.6)
+    attention over the context: threads 2, cache float32
+    per token: mixers 2.862 ms, experts 3.887 ms (the mean of every pass)
+    sent by node 0 in a pass of 4 row(s), 8 layers, 4-bit wire: steps 16 messages 16 datagrams 64 bytes 81920 first-datagram-bytes 20480
+one node of 2, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 45.5 ms (three medians of 20 passes: 45.5, 49.5, 52.5)
+    attention over the context: threads 2, cache float32
+    per token: mixers 2.603 ms, experts 3.524 ms (the mean of every pass)
+    sent by node 0 in a pass of 8 row(s), 8 layers, 4-bit wire: steps 16 messages 16 datagrams 128 bytes 163840 first-datagram-bytes 20480
+one node of 2, a pass of 64 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 334.9 ms (three medians of 6 passes: 334.9, 343.7, 356.5)
+    attention over the context: threads 2, cache float32
+    per token: mixers 3.166 ms, experts 2.048 ms (the mean of every pass)
+    sent by node 0 in a pass of 64 row(s), 8 layers, 4-bit wire: steps 16 messages 16 datagrams 928 bytes 1310720 first-datagram-bytes 22599
+== 4 nodes, 8 layers (affinity mask 5): exit 0, 39 s, peak memory 9.5 GB
+one node of 4, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 5.5 ms (three medians of 20 passes: 5.5, 6.7, 7.0)
+    attention over the context: threads 2, cache float32
+    per token: mixers 3.831 ms, experts 2.683 ms (the mean of every pass)
+    sent by node 0 in a pass of 1 row(s), 8 layers, 4-bit wire: steps 16 messages 48 datagrams 48 bytes 61440 first-datagram-bytes 20480
+one node of 4, a pass of 4 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 14.6 ms (three medians of 20 passes: 14.6, 15.1, 15.5)
+    attention over the context: threads 2, cache float32
+    per token: mixers 1.545 ms, experts 2.292 ms (the mean of every pass)
+    sent by node 0 in a pass of 4 row(s), 8 layers, 4-bit wire: steps 16 messages 48 datagrams 192 bytes 245760 first-datagram-bytes 20480
+one node of 4, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 26.5 ms (three medians of 20 passes: 27.9, 27.2, 26.5)
+    attention over the context: threads 2, cache float32
+    per token: mixers 1.391 ms, experts 1.953 ms (the mean of every pass)
+    sent by node 0 in a pass of 8 row(s), 8 layers, 4-bit wire: steps 16 messages 48 datagrams 384 bytes 491520 first-datagram-bytes 20480
+one node of 4, a pass of 64 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 174.0 ms (three medians of 6 passes: 174.0, 180.2, 191.4)
+    attention over the context: threads 2, cache float32
+    per token: mixers 1.634 ms, experts 1.166 ms (the mean of every pass)
+    sent by node 0 in a pass of 64 row(s), 8 layers, 4-bit wire: steps 32 messages 32 datagrams 1856 bytes 2621440 first-datagram-bytes 45197
+== 8 nodes, 8 layers (affinity mask 5): exit 0, 26 s, peak memory 7.4 GB
+one node of 8, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 3.8 ms (three medians of 20 passes: 4.0, 3.8, 3.9)
+    attention over the context: threads 2, cache float32
+    per token: mixers 2.149 ms, experts 1.712 ms (the mean of every pass)
+    sent by node 0 in a pass of 1 row(s), 8 layers, 4-bit wire: steps 32 messages 64 datagrams 64 bytes 81920 first-datagram-bytes 40960
+one node of 8, a pass of 4 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 8.9 ms (three medians of 20 passes: 9.5, 9.6, 8.9)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.922 ms, experts 1.352 ms (the mean of every pass)
+    sent by node 0 in a pass of 4 row(s), 8 layers, 4-bit wire: steps 32 messages 64 datagrams 256 bytes 327680 first-datagram-bytes 40960
+one node of 8, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 17.8 ms (three medians of 20 passes: 18.2, 17.8, 18.4)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.821 ms, experts 1.336 ms (the mean of every pass)
+    sent by node 0 in a pass of 8 row(s), 8 layers, 4-bit wire: steps 32 messages 64 datagrams 512 bytes 655360 first-datagram-bytes 40960
+one node of 8, a pass of 64 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 106.1 ms (three medians of 6 passes: 106.1, 108.7, 117.0)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.874 ms, experts 0.705 ms (the mean of every pass)
+    sent by node 0 in a pass of 64 row(s), 8 layers, 4-bit wire: steps 80 messages 80 datagrams 2336 bytes 3276800 first-datagram-bytes 111487
+== 16 nodes, 8 layers (affinity mask 5): exit 0, 18 s, peak memory 6.4 GB
+one node of 16, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 2.0 ms (three medians of 20 passes: 2.0, 2.0, 2.1)
+    attention over the context: threads 2, cache float32
+    per token: mixers 1.066 ms, experts 0.963 ms (the mean of every pass)
+    sent by node 0 in a pass of 1 row(s), 8 layers, 4-bit wire: steps 32 messages 96 datagrams 96 bytes 122880 first-datagram-bytes 40960
+one node of 16, a pass of 4 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 5.4 ms (three medians of 20 passes: 5.4, 5.4, 5.4)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.530 ms, experts 0.720 ms (the mean of every pass)
+    sent by node 0 in a pass of 4 row(s), 8 layers, 4-bit wire: steps 32 messages 96 datagrams 384 bytes 491520 first-datagram-bytes 40960
+one node of 16, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 10.6 ms (three medians of 20 passes: 10.8, 10.6, 11.5)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.512 ms, experts 0.735 ms (the mean of every pass)
+    sent by node 0 in a pass of 8 row(s), 8 layers, 4-bit wire: steps 32 messages 96 datagrams 768 bytes 983040 first-datagram-bytes 40960
+one node of 16, a pass of 64 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 72.8 ms (three medians of 6 passes: 72.8, 76.6, 79.2)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.512 ms, experts 0.584 ms (the mean of every pass)
+    sent by node 0 in a pass of 64 row(s), 8 layers, 4-bit wire: steps 112 messages 112 datagrams 2592 bytes 3604480 first-datagram-bytes 152447
+== 16 nodes, 40 layers (affinity mask 5): exit 0, 66 s, peak memory 9.8 GB
+one node of 16, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 40 layers: 11.8 ms (three medians of 20 passes: 11.8, 11.8, 12.0)
+    attention over the context: threads 2, cache float32
+    per token: mixers 6.755 ms, experts 5.368 ms (the mean of every pass)
+    sent by node 0 in a pass of 1 row(s), 40 layers, 4-bit wire: steps 160 messages 480 datagrams 480 bytes 614400 first-datagram-bytes 204800
+one node of 16, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 40 layers: 95.8 ms (three medians of 20 passes: 95.8, 101.6, 98.9)
+    attention over the context: threads 2, cache float32
+    per token: mixers 3.676 ms, experts 4.574 ms (the mean of every pass)
+    sent by node 0 in a pass of 8 row(s), 40 layers, 4-bit wire: steps 160 messages 480 datagrams 3840 bytes 4915200 first-datagram-bytes 204800
+== 16 nodes, 8 layers (affinity mask 5): exit 0, 16 s, peak memory 6.4 GB
+one node of 16, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 2.2 ms (three medians of 20 passes: 2.2, 2.2, 2.2)
+    attention over the context: threads 2, cache float32
+    per token: mixers 1.102 ms, experts 1.015 ms (the mean of every pass)
+    sent by node 0 in a pass of 1 row(s), 8 layers, 4-bit wire: steps 32 messages 96 datagrams 96 bytes 122880 first-datagram-bytes 40960
+one node of 16, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 11.1 ms (three medians of 20 passes: 11.1, 11.1, 11.8)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.506 ms, experts 0.777 ms (the mean of every pass)
+    sent by node 0 in a pass of 8 row(s), 8 layers, 4-bit wire: steps 32 messages 96 datagrams 768 bytes 983040 first-datagram-bytes 40960
+== 16 nodes, 8 layers (affinity mask 5): exit 0, 16 s, peak memory 6.4 GB
+one node of 16, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 2.1 ms (three medians of 20 passes: 2.4, 2.1, 2.1)
+    attention over the context: threads 2, cache float32
+    per token: mixers 1.150 ms, experts 1.013 ms (the mean of every pass)
+    sent by node 0 in a pass of 1 row(s), 8 layers, 4-bit wire: steps 32 messages 96 datagrams 96 bytes 122880 first-datagram-bytes 40960
+one node of 16, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 8 layers: 10.8 ms (three medians of 20 passes: 11.1, 12.4, 10.8)
+    attention over the context: threads 2, cache float32
+    per token: mixers 0.517 ms, experts 0.784 ms (the mean of every pass)
+    sent by node 0 in a pass of 8 row(s), 8 layers, 4-bit wire: steps 32 messages 96 datagrams 768 bytes 983040 first-datagram-bytes 40960
+== 16 nodes, 40 layers (affinity mask 5): exit 0, 63 s, peak memory 9.8 GB
+one node of 16, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 40 layers: 10.3 ms (three medians of 20 passes: 10.3, 11.4, 10.4)
+    attention over the context: threads 2, cache float32
+    per token: mixers 5.906 ms, experts 5.049 ms (the mean of every pass)
+    sent by node 0 in a pass of 1 row(s), 40 layers, 4-bit wire: steps 160 messages 480 datagrams 480 bytes 614400 first-datagram-bytes 204800
+one node of 16, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 40 layers: 89.1 ms (three medians of 20 passes: 89.1, 97.7, 95.8)
+    attention over the context: threads 2, cache float32
+    per token: mixers 3.415 ms, experts 4.292 ms (the mean of every pass)
+    sent by node 0 in a pass of 8 row(s), 40 layers, 4-bit wire: steps 160 messages 480 datagrams 3840 bytes 4915200 first-datagram-bytes 204800
+== 16 nodes, 40 layers (affinity mask 5): exit 0, 70 s, peak memory 9.8 GB, page faults 4916735
+one node of 16, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 40 layers: 10.3 ms (three medians of 20 passes: 11.3, 10.3, 10.6)
+    attention over the context: threads 2, cache float32
+    per token: mixers 5.991 ms, experts 5.201 ms (the mean of every pass)
+    per pass, means: the whole 11.37 ms, of it the table 0.00 and the sums (answered at once) 0.14
+one node of 16, a pass of 4 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 40 layers: 44.8 ms (three medians of 20 passes: 48.8, 44.8, 58.3)
+    attention over the context: threads 2, cache float32
+    per token: mixers 4.441 ms, experts 4.817 ms (the mean of every pass)
+    per pass, means: the whole 53.04 ms, of it the table 0.04 and the sums (answered at once) 9.99
+one node of 16, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 40 layers: 96.7 ms (three medians of 20 passes: 96.7, 102.2, 103.6)
+    attention over the context: threads 2, cache float32
+    per token: mixers 3.970 ms, experts 4.850 ms (the mean of every pass)
+    per pass, means: the whole 104.17 ms, of it the table 0.07 and the sums (answered at once) 22.25
+== 8 nodes, 40 layers (affinity mask 5): exit 0, 133 s, peak memory 14.2 GB, page faults 8220926
+one node of 8, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 40 layers: 16.9 ms (three medians of 20 passes: 20.0, 22.0, 16.9)
+    attention over the context: threads 2, cache float32
+    per token: mixers 12.469 ms, experts 9.431 ms (the mean of every pass)
+    per pass, means: the whole 22.08 ms, of it the table 0.00 and the sums (answered at once) 0.13
+one node of 8, a pass of 4 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 40 layers: 52.1 ms (three medians of 20 passes: 53.0, 55.9, 52.1)
+    attention over the context: threads 2, cache float32
+    per token: mixers 5.019 ms, experts 5.941 ms (the mean of every pass)
+    per pass, means: the whole 55.15 ms, of it the table 0.03 and the sums (answered at once) 6.41
+one node of 8, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 40 layers: 128.9 ms (three medians of 20 passes: 128.9, 129.5, 163.5)
+    attention over the context: threads 2, cache float32
+    per token: mixers 7.030 ms, experts 7.177 ms (the mean of every pass)
+    per pass, means: the whole 151.42 ms, of it the table 0.09 and the sums (answered at once) 22.40
+== 8 nodes, 40 layers (affinity mask 5): exit 0, 148 s, peak memory 14.2 GB, page faults 8221262
+one node of 8, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 40 layers: 16.4 ms (three medians of 20 passes: 16.9, 16.4, 20.1)
+    attention over the context: threads 2, cache float32
+    per token: mixers 10.199 ms, experts 7.667 ms (the mean of every pass)
+    per pass, means: the whole 18.08 ms, of it the table 0.00 and the sums (answered at once) 0.17
+one node of 8, a pass of 4 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 40 layers: 53.5 ms (three medians of 20 passes: 56.8, 53.5, 59.1)
+    attention over the context: threads 2, cache float32
+    per token: mixers 5.731 ms, experts 6.603 ms (the mean of every pass)
+    per pass, means: the whole 60.84 ms, of it the table 0.05 and the sums (answered at once) 6.91
+one node of 8, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 40 layers: 137.8 ms (three medians of 20 passes: 141.9, 137.8, 148.0)
+    attention over the context: threads 2, cache float32
+    per token: mixers 6.366 ms, experts 6.836 ms (the mean of every pass)
+    per pass, means: the whole 146.32 ms, of it the table 0.09 and the sums (answered at once) 23.87
+== 16 nodes, 40 layers (affinity mask 5): exit 0, 64 s, peak memory 9.8 GB, page faults 4916832
+one node of 16, a pass of 1 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 40 layers: 8.0 ms (three medians of 20 passes: 8.8, 8.3, 8.0)
+    attention over the context: threads 2, cache float32
+    per token: mixers 4.695 ms, experts 4.022 ms (the mean of every pass)
+    per pass, means: the whole 8.86 ms, of it the table 0.00 and the sums (answered at once) 0.11
+one node of 16, a pass of 4 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 40 layers: 32.8 ms (three medians of 20 passes: 33.7, 35.1, 32.8)
+    attention over the context: threads 2, cache float32
+    per token: mixers 3.598 ms, experts 3.618 ms (the mean of every pass)
+    per pass, means: the whole 39.70 ms, of it the table 0.02 and the sums (answered at once) 6.58
+one node of 16, a pass of 8 token(s) after 0 of context, integer stack with head and router at 7 bits, 2 thread(s), 40 layers: 66.1 ms (three medians of 20 passes: 66.1, 73.4, 74.2)
+    attention over the context: threads 2, cache float32
+    per token: mixers 3.025 ms, experts 3.514 ms (the mean of every pass)
+    per pass, means: the whole 75.71 ms, of it the table 0.05 and the sums (answered at once) 15.24

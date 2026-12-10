@@ -1,0 +1,677 @@
+{
+  "schema": "mesh-concurrent-users-results-v1",
+  "date": "2026-11-01",
+  "topology": "four peers, 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD EPYC 9R14, 4 cores, DDR5), each the owner of one quarter of the experts and the host of at most one user; persistent TLS; row-sharded vocabulary head",
+  "kit_revision": "8e9f574",
+  "configuration": {
+    "owner_connections": 8,
+    "owner_cpus": 4,
+    "user_cpus": 4,
+    "expert_threads": 4,
+    "dense_threads": 2,
+    "layout": "split12 (default)",
+    "decoded_payload_budget_mib": 2400,
+    "generations_per_user": 8,
+    "tokens_per_generation": 32,
+    "users": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "repetitions": 3,
+    "user_nodes": "rotating subsets of the four nodes",
+    "prompts": "one of three, by node"
+  },
+  "rounds": 12,
+  "user_runs": 30,
+  "all_user_runs_equal_to_the_single_stream_logit_hashes": true,
+  "users": {
+    "1": {
+      "rounds": 3,
+      "per_user_tokens_per_second": {
+        "median": 21.96,
+        "min": 20.9,
+        "max": 22.0,
+        "n": 3
+      },
+      "total_tokens_per_second": {
+        "median": 21.96,
+        "min": 20.9,
+        "max": 22.0,
+        "n": 3
+      },
+      "step_median_ms": {
+        "median": 42.2,
+        "min": 41.5,
+        "max": 42.9,
+        "n": 3
+      },
+      "step_p95_ms": {
+        "median": 44.6,
+        "min": 44.3,
+        "max": 44.9,
+        "n": 3
+      },
+      "start_skew_ms": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 3
+      },
+      "overlap_ms": {
+        "median": 11658,
+        "min": 11637,
+        "max": 12248,
+        "n": 3
+      },
+      "all_match_single_stream": true,
+      "per_user_vs_one_user": 1.0,
+      "total_vs_one_user": 1.0
+    },
+    "2": {
+      "rounds": 3,
+      "per_user_tokens_per_second": {
+        "median": 17.43,
+        "min": 16.79,
+        "max": 17.73,
+        "n": 6
+      },
+      "total_tokens_per_second": {
+        "median": 34.87,
+        "min": 34.34,
+        "max": 34.92,
+        "n": 3
+      },
+      "step_median_ms": {
+        "median": 52.75,
+        "min": 51.3,
+        "max": 53.6,
+        "n": 6
+      },
+      "step_p95_ms": {
+        "median": 56.6,
+        "min": 55.1,
+        "max": 57.5,
+        "n": 6
+      },
+      "start_skew_ms": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 3
+      },
+      "overlap_ms": {
+        "median": 14540,
+        "min": 14441,
+        "max": 14588,
+        "n": 3
+      },
+      "all_match_single_stream": true,
+      "per_user_vs_one_user": 0.794,
+      "total_vs_one_user": 1.588
+    },
+    "3": {
+      "rounds": 3,
+      "per_user_tokens_per_second": {
+        "median": 14.6,
+        "min": 14.15,
+        "max": 14.94,
+        "n": 9
+      },
+      "total_tokens_per_second": {
+        "median": 43.99,
+        "min": 43.36,
+        "max": 44.29,
+        "n": 3
+      },
+      "step_median_ms": {
+        "median": 62.4,
+        "min": 60.9,
+        "max": 63.7,
+        "n": 9
+      },
+      "step_p95_ms": {
+        "median": 67.5,
+        "min": 65.7,
+        "max": 68.0,
+        "n": 9
+      },
+      "start_skew_ms": {
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "n": 3
+      },
+      "overlap_ms": {
+        "median": 17167,
+        "min": 17138,
+        "max": 17380,
+        "n": 3
+      },
+      "all_match_single_stream": true,
+      "per_user_vs_one_user": 0.665,
+      "total_vs_one_user": 2.003
+    },
+    "4": {
+      "rounds": 3,
+      "per_user_tokens_per_second": {
+        "median": 12.62,
+        "min": 12.35,
+        "max": 12.83,
+        "n": 12
+      },
+      "total_tokens_per_second": {
+        "median": 50.41,
+        "min": 50.4,
+        "max": 50.43,
+        "n": 3
+      },
+      "step_median_ms": {
+        "median": 72.6,
+        "min": 71.2,
+        "max": 73.0,
+        "n": 12
+      },
+      "step_p95_ms": {
+        "median": 78.45,
+        "min": 77.5,
+        "max": 79.6,
+        "n": 12
+      },
+      "start_skew_ms": {
+        "median": 0,
+        "min": 0,
+        "max": 1,
+        "n": 3
+      },
+      "overlap_ms": {
+        "median": 19949,
+        "min": 19948,
+        "max": 19980,
+        "n": 3
+      },
+      "all_match_single_stream": true,
+      "per_user_vs_one_user": 0.575,
+      "total_vs_one_user": 2.296
+    }
+  },
+  "per_token_ms": {
+    "1": {
+      "total": 45.5,
+      "expert_dispatch": 23.3,
+      "head": 2.6,
+      "the_rest_on_the_users_node": 19.6
+    },
+    "2": {
+      "total": 57.4,
+      "expert_dispatch": 32.2,
+      "head": 2.8,
+      "the_rest_on_the_users_node": 22.4
+    },
+    "3": {
+      "total": 68.5,
+      "expert_dispatch": 40.9,
+      "head": 3.0,
+      "the_rest_on_the_users_node": 24.7
+    },
+    "4": {
+      "total": 79.3,
+      "expert_dispatch": 49.6,
+      "head": 3.1,
+      "the_rest_on_the_users_node": 26.5
+    }
+  },
+  "owners": [
+    {
+      "shard": 0,
+      "session_errors": 0,
+      "peak_rss_mib": 2476,
+      "cache_loads_unchanged": true
+    },
+    {
+      "shard": 1,
+      "session_errors": 0,
+      "peak_rss_mib": 2475,
+      "cache_loads_unchanged": true
+    },
+    {
+      "shard": 2,
+      "session_errors": 0,
+      "peak_rss_mib": 2479,
+      "cache_loads_unchanged": true
+    },
+    {
+      "shard": 3,
+      "session_errors": 0,
+      "peak_rss_mib": 2475,
+      "cache_loads_unchanged": true
+    }
+  ],
+  "per_user_run": [
+    {
+      "round": 0,
+      "users": 1,
+      "node": 0,
+      "prompt": 0,
+      "tokens_per_second": 21.959,
+      "window_ms": 11658.0,
+      "step_median_ms": 41.45,
+      "step_p95_ms": 44.34,
+      "step_max_ms": 46.67,
+      "dispatch_ms_per_token": 23.31,
+      "head_ms_per_token": 1.81,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 1,
+      "users": 2,
+      "node": 0,
+      "prompt": 0,
+      "tokens_per_second": 17.728,
+      "window_ms": 14440.6,
+      "step_median_ms": 51.29,
+      "step_p95_ms": 55.06,
+      "step_max_ms": 58.38,
+      "dispatch_ms_per_token": 31.82,
+      "head_ms_per_token": 2.17,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 1,
+      "users": 2,
+      "node": 1,
+      "prompt": 1,
+      "tokens_per_second": 17.146,
+      "window_ms": 14931.0,
+      "step_median_ms": 52.11,
+      "step_p95_ms": 55.14,
+      "step_max_ms": 60.6,
+      "dispatch_ms_per_token": 32.35,
+      "head_ms_per_token": 2.84,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 10,
+      "users": 3,
+      "node": 0,
+      "prompt": 0,
+      "tokens_per_second": 14.602,
+      "window_ms": 17531.9,
+      "step_median_ms": 62.02,
+      "step_p95_ms": 67.5,
+      "step_max_ms": 71.18,
+      "dispatch_ms_per_token": 41.71,
+      "head_ms_per_token": 2.35,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 10,
+      "users": 3,
+      "node": 2,
+      "prompt": 2,
+      "tokens_per_second": 14.913,
+      "window_ms": 17166.5,
+      "step_median_ms": 62.22,
+      "step_p95_ms": 67.44,
+      "step_max_ms": 69.86,
+      "dispatch_ms_per_token": 40.1,
+      "head_ms_per_token": 2.96,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 10,
+      "users": 3,
+      "node": 3,
+      "prompt": 0,
+      "tokens_per_second": 14.471,
+      "window_ms": 17690.9,
+      "step_median_ms": 63.22,
+      "step_p95_ms": 67.87,
+      "step_max_ms": 73.9,
+      "dispatch_ms_per_token": 40.74,
+      "head_ms_per_token": 3.03,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 11,
+      "users": 4,
+      "node": 0,
+      "prompt": 0,
+      "tokens_per_second": 12.735,
+      "window_ms": 20101.5,
+      "step_median_ms": 71.19,
+      "step_p95_ms": 78.09,
+      "step_max_ms": 82.04,
+      "dispatch_ms_per_token": 50.05,
+      "head_ms_per_token": 2.55,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 11,
+      "users": 4,
+      "node": 1,
+      "prompt": 1,
+      "tokens_per_second": 12.37,
+      "window_ms": 20695.6,
+      "step_median_ms": 72.62,
+      "step_p95_ms": 78.11,
+      "step_max_ms": 80.69,
+      "dispatch_ms_per_token": 50.43,
+      "head_ms_per_token": 3.17,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 11,
+      "users": 4,
+      "node": 2,
+      "prompt": 2,
+      "tokens_per_second": 12.833,
+      "window_ms": 19949.0,
+      "step_median_ms": 71.98,
+      "step_p95_ms": 79.06,
+      "step_max_ms": 82.77,
+      "dispatch_ms_per_token": 49.06,
+      "head_ms_per_token": 3.08,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 11,
+      "users": 4,
+      "node": 3,
+      "prompt": 0,
+      "tokens_per_second": 12.474,
+      "window_ms": 20522.4,
+      "step_median_ms": 72.93,
+      "step_p95_ms": 79.59,
+      "step_max_ms": 84.32,
+      "dispatch_ms_per_token": 49.18,
+      "head_ms_per_token": 3.19,
+      "start_skew_vs_target_ms": 1
+    },
+    {
+      "round": 2,
+      "users": 3,
+      "node": 0,
+      "prompt": 0,
+      "tokens_per_second": 14.917,
+      "window_ms": 17161.6,
+      "step_median_ms": 60.95,
+      "step_p95_ms": 65.66,
+      "step_max_ms": 71.82,
+      "dispatch_ms_per_token": 40.5,
+      "head_ms_per_token": 2.39,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 2,
+      "users": 3,
+      "node": 1,
+      "prompt": 1,
+      "tokens_per_second": 14.435,
+      "window_ms": 17734.2,
+      "step_median_ms": 62.42,
+      "step_p95_ms": 66.75,
+      "step_max_ms": 67.9,
+      "dispatch_ms_per_token": 40.93,
+      "head_ms_per_token": 2.96,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 2,
+      "users": 3,
+      "node": 2,
+      "prompt": 2,
+      "tokens_per_second": 14.938,
+      "window_ms": 17137.8,
+      "step_median_ms": 62.12,
+      "step_p95_ms": 66.55,
+      "step_max_ms": 69.08,
+      "dispatch_ms_per_token": 39.78,
+      "head_ms_per_token": 2.92,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 3,
+      "users": 4,
+      "node": 0,
+      "prompt": 0,
+      "tokens_per_second": 12.728,
+      "window_ms": 20113.8,
+      "step_median_ms": 71.63,
+      "step_p95_ms": 77.81,
+      "step_max_ms": 81.78,
+      "dispatch_ms_per_token": 50.23,
+      "head_ms_per_token": 2.64,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 3,
+      "users": 4,
+      "node": 1,
+      "prompt": 1,
+      "tokens_per_second": 12.355,
+      "window_ms": 20720.0,
+      "step_median_ms": 72.94,
+      "step_p95_ms": 78.36,
+      "step_max_ms": 81.81,
+      "dispatch_ms_per_token": 50.6,
+      "head_ms_per_token": 3.14,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 3,
+      "users": 4,
+      "node": 2,
+      "prompt": 2,
+      "tokens_per_second": 12.833,
+      "window_ms": 19948.7,
+      "step_median_ms": 72.6,
+      "step_p95_ms": 77.47,
+      "step_max_ms": 81.39,
+      "dispatch_ms_per_token": 48.96,
+      "head_ms_per_token": 3.15,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 3,
+      "users": 4,
+      "node": 3,
+      "prompt": 0,
+      "tokens_per_second": 12.514,
+      "window_ms": 20456.5,
+      "step_median_ms": 72.99,
+      "step_p95_ms": 78.74,
+      "step_max_ms": 85.63,
+      "dispatch_ms_per_token": 49.17,
+      "head_ms_per_token": 3.19,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 4,
+      "users": 1,
+      "node": 1,
+      "prompt": 1,
+      "tokens_per_second": 20.901,
+      "window_ms": 12248.1,
+      "step_median_ms": 42.93,
+      "step_p95_ms": 44.57,
+      "step_max_ms": 45.75,
+      "dispatch_ms_per_token": 24.42,
+      "head_ms_per_token": 2.62,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 5,
+      "users": 2,
+      "node": 1,
+      "prompt": 1,
+      "tokens_per_second": 16.792,
+      "window_ms": 15245.0,
+      "step_median_ms": 53.64,
+      "step_p95_ms": 56.75,
+      "step_max_ms": 59.34,
+      "dispatch_ms_per_token": 33.52,
+      "head_ms_per_token": 2.79,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 5,
+      "users": 2,
+      "node": 2,
+      "prompt": 2,
+      "tokens_per_second": 17.549,
+      "window_ms": 14587.9,
+      "step_median_ms": 52.8,
+      "step_p95_ms": 56.7,
+      "step_max_ms": 60.68,
+      "dispatch_ms_per_token": 32.12,
+      "head_ms_per_token": 2.8,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 6,
+      "users": 3,
+      "node": 1,
+      "prompt": 1,
+      "tokens_per_second": 14.148,
+      "window_ms": 18094.5,
+      "step_median_ms": 63.72,
+      "step_p95_ms": 67.66,
+      "step_max_ms": 76.76,
+      "dispatch_ms_per_token": 42.45,
+      "head_ms_per_token": 2.97,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 6,
+      "users": 3,
+      "node": 2,
+      "prompt": 2,
+      "tokens_per_second": 14.73,
+      "window_ms": 17379.6,
+      "step_median_ms": 63.18,
+      "step_p95_ms": 67.57,
+      "step_max_ms": 75.72,
+      "dispatch_ms_per_token": 40.85,
+      "head_ms_per_token": 2.99,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 6,
+      "users": 3,
+      "node": 3,
+      "prompt": 0,
+      "tokens_per_second": 14.482,
+      "window_ms": 17676.8,
+      "step_median_ms": 63.05,
+      "step_p95_ms": 67.99,
+      "step_max_ms": 72.09,
+      "dispatch_ms_per_token": 41.07,
+      "head_ms_per_token": 3.01,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 7,
+      "users": 4,
+      "node": 0,
+      "prompt": 0,
+      "tokens_per_second": 12.721,
+      "window_ms": 20124.2,
+      "step_median_ms": 71.27,
+      "step_p95_ms": 77.96,
+      "step_max_ms": 81.72,
+      "dispatch_ms_per_token": 50.1,
+      "head_ms_per_token": 2.62,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 7,
+      "users": 4,
+      "node": 1,
+      "prompt": 1,
+      "tokens_per_second": 12.351,
+      "window_ms": 20727.8,
+      "step_median_ms": 72.64,
+      "step_p95_ms": 78.46,
+      "step_max_ms": 82.55,
+      "dispatch_ms_per_token": 50.59,
+      "head_ms_per_token": 3.16,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 7,
+      "users": 4,
+      "node": 2,
+      "prompt": 2,
+      "tokens_per_second": 12.813,
+      "window_ms": 19980.0,
+      "step_median_ms": 72.43,
+      "step_p95_ms": 78.91,
+      "step_max_ms": 83.99,
+      "dispatch_ms_per_token": 48.89,
+      "head_ms_per_token": 3.14,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 7,
+      "users": 4,
+      "node": 3,
+      "prompt": 0,
+      "tokens_per_second": 12.516,
+      "window_ms": 20453.1,
+      "step_median_ms": 72.78,
+      "step_p95_ms": 79.04,
+      "step_max_ms": 87.31,
+      "dispatch_ms_per_token": 49.18,
+      "head_ms_per_token": 3.19,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 8,
+      "users": 1,
+      "node": 2,
+      "prompt": 2,
+      "tokens_per_second": 21.999,
+      "window_ms": 11637.0,
+      "step_median_ms": 42.23,
+      "step_p95_ms": 44.9,
+      "step_max_ms": 46.27,
+      "dispatch_ms_per_token": 23.31,
+      "head_ms_per_token": 2.6,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 9,
+      "users": 2,
+      "node": 2,
+      "prompt": 2,
+      "tokens_per_second": 17.607,
+      "window_ms": 14539.9,
+      "step_median_ms": 52.82,
+      "step_p95_ms": 57.53,
+      "step_max_ms": 61.91,
+      "dispatch_ms_per_token": 32.26,
+      "head_ms_per_token": 2.79,
+      "start_skew_vs_target_ms": 0
+    },
+    {
+      "round": 9,
+      "users": 2,
+      "node": 3,
+      "prompt": 0,
+      "tokens_per_second": 17.314,
+      "window_ms": 14785.6,
+      "step_median_ms": 52.74,
+      "step_p95_ms": 56.53,
+      "step_max_ms": 58.81,
+      "dispatch_ms_per_token": 32.14,
+      "head_ms_per_token": 2.83,
+      "start_skew_vs_target_ms": 0
+    }
+  ],
+  "earlier_launches": {
+    "count": 2,
+    "outcome": "both stopped at the round of four users by errors of the laboratory owner (four connection threads for four users; a fixed number of 256 connections to serve, which the owner of shard 3 had used up); their first three rounds agree with this run within 2%; no result of theirs is used"
+  }
+}

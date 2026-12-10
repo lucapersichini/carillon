@@ -1,0 +1,492 @@
+{
+  "utc": "2026-10-22T12:35:17.0668294Z",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+  "ram_bytes": 34029125632,
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "rust": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "profile": "release",
+  "backend": "reference-rust-f32",
+  "quantization": "none",
+  "network": "loopback TCP/Noise DHT and one-shot mutual TLS inference; root A, unified providers B/C, fresh requester E",
+  "trust_order": "B then C",
+  "provider_ttl_seconds": 120,
+  "requester_ttl_seconds": 10,
+  "experts": 16,
+  "top_k": 2,
+  "input_size": 8,
+  "hidden_size": 16,
+  "seed": 42,
+  "iterations": 5,
+  "local_reference_us": 30.800000000000004,
+  "cache_budget_mib": 1,
+  "page_cache": "uncontrolled; node preflight reads offered weights and clears decoded payload",
+  "initial_lookup": {
+    "command": "dht-lookup",
+    "expert": 0,
+    "provider_count": 2,
+    "claims": [
+      {
+        "node_id": "12D3KooWCWLbM5injUFEKHza2R9yY46i6GEmG1Gup2UzhrzegNTb",
+        "tls_id": "0183ad6ec5e8d4444a66645c9907bd75ef49aa5926ec0c0aa7bc6344e0ab46d6",
+        "inference_address": "127.0.0.1:55076",
+        "expires_at": 1792672607
+      },
+      {
+        "node_id": "12D3KooWDiRYx9Nrk3NBhkRQAKUULso8Wa4SGDnPJtQLAP3RnSx4",
+        "tls_id": "15023eaa6894b152d3392ed1b7ffc34581c9d7d8f966631b9b84283405ece802",
+        "inference_address": "127.0.0.1:55078",
+        "expires_at": 1792672607
+      }
+    ],
+    "lookup_us": 49229.5,
+    "binding_failures": 0,
+    "binding_lookup_truncated": false,
+    "stats": {
+      "queries": 3,
+      "query_errors": 0,
+      "publications": 0,
+      "rejected_records": 0,
+      "connections": 3
+    }
+  },
+  "both_live": [
+    {
+      "command": "dht-infer",
+      "provider": "12D3KooWCWLbM5injUFEKHza2R9yY46i6GEmG1Gup2UzhrzegNTb",
+      "lookup_us": 42862.7,
+      "inference_us": 72772.4,
+      "binding_failures": 0,
+      "binding_lookup_truncated": false,
+      "selection": {
+        "candidates": 2,
+        "untrusted": 0,
+        "expired": 0,
+        "duplicate_endpoints": 0,
+        "invalid_endpoints": 0,
+        "probe_attempts": 1,
+        "probe_failures": 0,
+        "incompatible": 0,
+        "selection_us": 17637.1
+      },
+      "remote_experts": 2,
+      "cache": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "output": [
+        -0.06668447,
+        -0.058249854,
+        0.04880894,
+        0.04680996,
+        0.05035112,
+        0.025947172,
+        0.00012818631,
+        -0.02094329
+      ],
+      "max_abs_error": 0.0
+    },
+    {
+      "command": "dht-infer",
+      "provider": "12D3KooWCWLbM5injUFEKHza2R9yY46i6GEmG1Gup2UzhrzegNTb",
+      "lookup_us": 87105.1,
+      "inference_us": 71398.3,
+      "binding_failures": 0,
+      "binding_lookup_truncated": false,
+      "selection": {
+        "candidates": 2,
+        "untrusted": 0,
+        "expired": 0,
+        "duplicate_endpoints": 0,
+        "invalid_endpoints": 0,
+        "probe_attempts": 1,
+        "probe_failures": 0,
+        "incompatible": 0,
+        "selection_us": 8886.9
+      },
+      "remote_experts": 2,
+      "cache": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "output": [
+        -0.06668447,
+        -0.058249854,
+        0.04880894,
+        0.04680996,
+        0.05035112,
+        0.025947172,
+        0.00012818631,
+        -0.02094329
+      ],
+      "max_abs_error": 0.0
+    },
+    {
+      "command": "dht-infer",
+      "provider": "12D3KooWCWLbM5injUFEKHza2R9yY46i6GEmG1Gup2UzhrzegNTb",
+      "lookup_us": 33145.2,
+      "inference_us": 61344.700000000004,
+      "binding_failures": 0,
+      "binding_lookup_truncated": false,
+      "selection": {
+        "candidates": 2,
+        "untrusted": 0,
+        "expired": 0,
+        "duplicate_endpoints": 0,
+        "invalid_endpoints": 0,
+        "probe_attempts": 1,
+        "probe_failures": 0,
+        "incompatible": 0,
+        "selection_us": 7464.8
+      },
+      "remote_experts": 2,
+      "cache": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "output": [
+        -0.06668447,
+        -0.058249854,
+        0.04880894,
+        0.04680996,
+        0.05035112,
+        0.025947172,
+        0.00012818631,
+        -0.02094329
+      ],
+      "max_abs_error": 0.0
+    },
+    {
+      "command": "dht-infer",
+      "provider": "12D3KooWCWLbM5injUFEKHza2R9yY46i6GEmG1Gup2UzhrzegNTb",
+      "lookup_us": 58598,
+      "inference_us": 77066.3,
+      "binding_failures": 0,
+      "binding_lookup_truncated": false,
+      "selection": {
+        "candidates": 2,
+        "untrusted": 0,
+        "expired": 0,
+        "duplicate_endpoints": 0,
+        "invalid_endpoints": 0,
+        "probe_attempts": 1,
+        "probe_failures": 0,
+        "incompatible": 0,
+        "selection_us": 18415.600000000002
+      },
+      "remote_experts": 2,
+      "cache": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "output": [
+        -0.06668447,
+        -0.058249854,
+        0.04880894,
+        0.04680996,
+        0.05035112,
+        0.025947172,
+        0.00012818631,
+        -0.02094329
+      ],
+      "max_abs_error": 0.0
+    },
+    {
+      "command": "dht-infer",
+      "provider": "12D3KooWCWLbM5injUFEKHza2R9yY46i6GEmG1Gup2UzhrzegNTb",
+      "lookup_us": 46068.3,
+      "inference_us": 78690.8,
+      "binding_failures": 0,
+      "binding_lookup_truncated": false,
+      "selection": {
+        "candidates": 2,
+        "untrusted": 0,
+        "expired": 0,
+        "duplicate_endpoints": 0,
+        "invalid_endpoints": 0,
+        "probe_attempts": 1,
+        "probe_failures": 0,
+        "incompatible": 0,
+        "selection_us": 16506.5
+      },
+      "remote_experts": 2,
+      "cache": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "output": [
+        -0.06668447,
+        -0.058249854,
+        0.04880894,
+        0.04680996,
+        0.05035112,
+        0.025947172,
+        0.00012818631,
+        -0.02094329
+      ],
+      "max_abs_error": 0.0
+    }
+  ],
+  "preferred_unavailable": [
+    {
+      "command": "dht-infer",
+      "provider": "12D3KooWDiRYx9Nrk3NBhkRQAKUULso8Wa4SGDnPJtQLAP3RnSx4",
+      "lookup_us": 2080051.3,
+      "inference_us": 2367781.7,
+      "binding_failures": 0,
+      "binding_lookup_truncated": false,
+      "selection": {
+        "candidates": 2,
+        "untrusted": 0,
+        "expired": 0,
+        "duplicate_endpoints": 0,
+        "invalid_endpoints": 0,
+        "probe_attempts": 2,
+        "probe_failures": 1,
+        "incompatible": 0,
+        "selection_us": 2044801.8
+      },
+      "remote_experts": 2,
+      "cache": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "output": [
+        -0.06668447,
+        -0.058249854,
+        0.04880894,
+        0.04680996,
+        0.05035112,
+        0.025947172,
+        0.00012818631,
+        -0.02094329
+      ],
+      "max_abs_error": 0.0
+    },
+    {
+      "command": "dht-infer",
+      "provider": "12D3KooWDiRYx9Nrk3NBhkRQAKUULso8Wa4SGDnPJtQLAP3RnSx4",
+      "lookup_us": 2042594.2,
+      "inference_us": 2072922.7,
+      "binding_failures": 0,
+      "binding_lookup_truncated": false,
+      "selection": {
+        "candidates": 2,
+        "untrusted": 0,
+        "expired": 0,
+        "duplicate_endpoints": 0,
+        "invalid_endpoints": 0,
+        "probe_attempts": 2,
+        "probe_failures": 1,
+        "incompatible": 0,
+        "selection_us": 2024785.5000000002
+      },
+      "remote_experts": 2,
+      "cache": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "output": [
+        -0.06668447,
+        -0.058249854,
+        0.04880894,
+        0.04680996,
+        0.05035112,
+        0.025947172,
+        0.00012818631,
+        -0.02094329
+      ],
+      "max_abs_error": 0.0
+    },
+    {
+      "command": "dht-infer",
+      "provider": "12D3KooWDiRYx9Nrk3NBhkRQAKUULso8Wa4SGDnPJtQLAP3RnSx4",
+      "lookup_us": 2065471.0999999999,
+      "inference_us": 2077563.6999999997,
+      "binding_failures": 0,
+      "binding_lookup_truncated": false,
+      "selection": {
+        "candidates": 2,
+        "untrusted": 0,
+        "expired": 0,
+        "duplicate_endpoints": 0,
+        "invalid_endpoints": 0,
+        "probe_attempts": 2,
+        "probe_failures": 1,
+        "incompatible": 0,
+        "selection_us": 2026948.7000000002
+      },
+      "remote_experts": 2,
+      "cache": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "output": [
+        -0.06668447,
+        -0.058249854,
+        0.04880894,
+        0.04680996,
+        0.05035112,
+        0.025947172,
+        0.00012818631,
+        -0.02094329
+      ],
+      "max_abs_error": 0.0
+    },
+    {
+      "command": "dht-infer",
+      "provider": "12D3KooWDiRYx9Nrk3NBhkRQAKUULso8Wa4SGDnPJtQLAP3RnSx4",
+      "lookup_us": 2072693.9999999998,
+      "inference_us": 2084121.5000000002,
+      "binding_failures": 0,
+      "binding_lookup_truncated": false,
+      "selection": {
+        "candidates": 2,
+        "untrusted": 0,
+        "expired": 0,
+        "duplicate_endpoints": 0,
+        "invalid_endpoints": 0,
+        "probe_attempts": 2,
+        "probe_failures": 1,
+        "incompatible": 0,
+        "selection_us": 2025114.5
+      },
+      "remote_experts": 2,
+      "cache": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "output": [
+        -0.06668447,
+        -0.058249854,
+        0.04880894,
+        0.04680996,
+        0.05035112,
+        0.025947172,
+        0.00012818631,
+        -0.02094329
+      ],
+      "max_abs_error": 0.0
+    },
+    {
+      "command": "dht-infer",
+      "provider": "12D3KooWDiRYx9Nrk3NBhkRQAKUULso8Wa4SGDnPJtQLAP3RnSx4",
+      "lookup_us": 2092633.7,
+      "inference_us": 2082127.2,
+      "binding_failures": 0,
+      "binding_lookup_truncated": false,
+      "selection": {
+        "candidates": 2,
+        "untrusted": 0,
+        "expired": 0,
+        "duplicate_endpoints": 0,
+        "invalid_endpoints": 0,
+        "probe_attempts": 2,
+        "probe_failures": 1,
+        "incompatible": 0,
+        "selection_us": 2034737.3000000003
+      },
+      "remote_experts": 2,
+      "cache": {
+        "hits": 0,
+        "misses": 0,
+        "loads": 0,
+        "load_errors": 0,
+        "evictions": 0,
+        "busy": 0,
+        "bytes_read": 0,
+        "resident_bytes": 0,
+        "peak_payload_bytes": 0
+      },
+      "output": [
+        -0.06668447,
+        -0.058249854,
+        0.04880894,
+        0.04680996,
+        0.05035112,
+        0.025947172,
+        0.00012818631,
+        -0.02094329
+      ],
+      "max_abs_error": 0.0
+    }
+  ],
+  "all_unavailable_ms": 6240.6233,
+  "all_unavailable_exit": 2,
+  "control_traffic_bytes": null,
+  "rss_bytes": null,
+  "storage_inventory": [
+    {
+      "FriendlyName": "NVMe 2400A NVMe Micron 512GB",
+      "MediaType": "SSD",
+      "BusType": "NVMe"
+    },
+    {
+      "FriendlyName": "KIOXIA-E XCERIA SATA SSD",
+      "MediaType": "SSD",
+      "BusType": "USB"
+    }
+  ]
+}

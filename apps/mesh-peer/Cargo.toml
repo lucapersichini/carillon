@@ -1,0 +1,112 @@
+[package]
+name = "mesh-peer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+[features]
+windows-etw = ["dep:tracelogging"]
+# the ring bench's `HYBRID_LOWBIT_UP`: the routed slices' up projection from a low-bit copy (PERF-204)
+lowbit = ["mesh-engine/bf16-cpu"]
+real-model = ["dep:mesh-model", "dep:serde_json"]
+model-generation = ["real-model", "mesh-model/text-tokenizer"]
+faer-cpu = ["model-generation", "mesh-model/faer-cpu"]
+
+[target.'cfg(windows)'.dependencies]
+tracelogging = { version = "=1.2.4", optional = true }
+[dependencies]
+mesh-model = { path = "../../crates/mesh-model", optional = true }
+serde_json = { version = "=1.0.151", optional = true }
+mesh-engine = { path = "../../crates/mesh-engine" }
+mesh-storage = { path = "../../crates/mesh-storage" }
+mesh-discovery = { path = "../../crates/mesh-discovery" }
+mesh-protocol = { path = "../../crates/mesh-protocol" }
+mesh-scheduler = { path = "../../crates/mesh-scheduler" }
+tracing = "0.1"
+tracing-subscriber = "0.3"
+getrandom = "=0.3.4"
+sha2 = "=0.10.9"
+rustls = { version = "=0.23.46", default-features = false, features = ["std", "ring"] }
+ring = { version = "=0.17.14", default-features = false }
+rcgen = { version = "=0.14.10", default-features = false, features = ["crypto", "ring"] }
+time = "=0.3.55"
+quinn = { version = "=0.11.12", default-features = false, features = ["runtime-tokio", "rustls-ring"] }
+tokio = { version = "=1.54.1", features = ["rt-multi-thread", "time"] }
+# the receive buffer of a datagram link's socket (`udp_link`); already in the lock file through tokio and quinn
+socket2 = "0.6"
+
+[dev-dependencies]
+libp2p = { version = "=0.57.1", default-features = false, features = ["tokio", "tcp", "noise", "yamux", "kad", "identify", "macros", "ed25519"] }
+futures = "0.3"
+
+[[example]]
+name = "real-peer"
+required-features = ["real-model"]
+
+[[example]]
+name = "full-model-peer"
+required-features = ["model-generation"]
+
+[[example]]
+name = "session-service"
+required-features = ["model-generation"]
+
+[target.'cfg(windows)'.dev-dependencies]
+tracelogging = "=1.2.4"
+
+[[example]]
+name = "multi-model-peer"
+required-features = ["model-generation"]
+
+
+[[example]]
+name = "cloud-generate"
+required-features = ["model-generation"]
+
+[[example]]
+name = "compare-converted-model"
+required-features = ["faer-cpu"]
+
+[[example]]
+name = "resident-expert-peer"
+required-features = ["faer-cpu"]
+
+[[example]]
+name = "resident-four-probe"
+required-features = ["faer-cpu"]
+
+[[example]]
+name = "resident-generate"
+required-features = ["model-generation", "faer-cpu"]
+
+[[example]]
+name = "resident-batch-generate"
+required-features = ["model-generation", "faer-cpu"]
+
+[[example]]
+name = "resident-user"
+required-features = ["model-generation", "faer-cpu"]
+
+[[example]]
+name = "plan-placement"
+required-features = ["real-model"]
+
+[[example]]
+name = "wire-bench"
+required-features = ["real-model"]
+
+[[example]]
+name = "nemotron-ring-node"
+required-features = ["real-model"]
+
+[[example]]
+name = "qwen-ring-node"
+required-features = ["real-model"]
+
+[[example]]
+name = "qwen-ring-supervisor"
+required-features = ["real-model"]
+
+[[example]]
+name = "qwen-ring-setup"
+required-features = ["real-model"]

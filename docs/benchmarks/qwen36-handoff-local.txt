@@ -1,0 +1,14 @@
+PERF-315, Windows laptop (i7-1355U), two processes of qwen-ring-node (2 threads each) with the stand-in of 8 layers at the real widths, emulated 1 Gbit/s with a switch, 4-bit wire; users of 100-token prompts writing 64 tokens together;
+each way twice, order mirrored; one launch; script qwen36-handoff-local.py ('all' = the three changes on; hot_handoff was the default at the time of this run). The laptop was not quiet: runs of one way differ by up to 40 percent.
+
+same tokens every way, both nodes
+u4  old      29.3 tok/s together (28.2, 30.3) | pass  138.3 ms: waiting   7.8 mixer  71.5 experts  42.7 kept  11.7
+u4  hot      25.9 tok/s together (30.1, 21.8) | pass  160.2 ms: waiting  17.1 mixer  80.0 experts  47.0 kept  11.3
+u4  full     23.7 tok/s together (30.0, 17.3) | pass  184.8 ms: waiting  25.2 mixer  85.6 experts  49.7 kept  17.4
+u4  defer    30.1 tok/s together (33.1, 27.2) | pass  135.5 ms: waiting   8.9 mixer  76.7 experts  44.9 kept   0.1
+u4  all      29.5 tok/s together (30.7, 28.3) | pass  137.4 ms: waiting   4.5 mixer  79.7 experts  48.3 kept   0.1
+u8  old      35.6 tok/s together (32.0, 39.3) | pass  228.7 ms: waiting   6.8 mixer 126.0 experts  73.2 kept  16.4
+u8  hot      33.7 tok/s together (33.0, 34.5) | pass  239.2 ms: waiting   7.6 mixer 133.0 experts  78.1 kept  14.6
+u8  full     35.1 tok/s together (33.4, 36.8) | pass  230.3 ms: waiting   5.9 mixer 128.6 experts  74.1 kept  15.3
+u8  defer    39.9 tok/s together (38.7, 41.1) | pass  202.3 ms: waiting   8.0 mixer 119.0 experts  69.3 kept   0.1
+u8  all      33.5 tok/s together (31.5, 35.6) | pass  241.5 ms: waiting   8.3 mixer 142.5 experts  84.1 kept   0.2

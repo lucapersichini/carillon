@@ -1,0 +1,31 @@
+sums alone, us (measured on the ring: 1 row 157, 2 rows 266, 4 rows 440): [157, 252, 442]
+
+             measured pass/wait           model as built  no stall at full layers           and sixteenths
+2 users 2 p       34.9   13.5             27.4    6.0               26.3    4.9               26.7    5.3
+2 users 1 p       42.9   25.8             37.5   20.4               37.5   20.4               33.4   16.3
+4 users 4 p       50.9   12.1             40.7    1.9               39.0    0.2               39.0    0.2
+4 users 2 p       66.0   27.3             46.1    7.4               43.9    5.2               39.9    1.2
+4 users 1 p       72.6   38.5             70.0   35.9               70.0   35.9               56.9   22.8
+8 users 8 p       79.6   18.7             63.7    2.8               62.0    1.1               61.1    0.2
+8 users 2 p      101.9   36.2             82.9   17.2               78.9   13.2               66.0    0.3
+8 users 1 p      125.6   75.0            117.3   66.7              117.3   66.7               85.9   35.3
+
+16 users 16 parts radix4      pass  115.0 ms waiting   3.0 -> 139.1 tok/s together,  8.7 each
+16 users 16 parts sixteenths  pass  112.2 ms waiting   0.2 -> 142.6 tok/s together,  8.9 each
+16 users  4 parts radix4      pass  115.3 ms waiting  19.3 -> 138.8 tok/s together,  8.7 each
+16 users  4 parts sixteenths  pass   96.3 ms waiting   0.3 -> 166.2 tok/s together, 10.4 each
+16 users  2 parts radix4      pass  134.7 ms waiting  42.7 -> 118.7 tok/s together,  7.4 each
+16 users  2 parts sixteenths  pass   93.8 ms waiting   1.8 -> 170.6 tok/s together, 10.7 each
+
+ 8 users 1 part(s) flight False radix4      pass  118.3 ms waiting  66.7 ->  67.6 tok/s together,  8.4 each
+ 8 users 1 part(s) flight False sixteenths  pass   86.9 ms waiting  35.3 ->  92.0 tok/s together, 11.5 each
+ 8 users 2 part(s) flight False radix4      pass   86.0 ms waiting  30.5 ->  93.1 tok/s together, 11.6 each
+ 8 users 2 part(s) flight False sixteenths  pass   59.9 ms waiting   4.4 -> 133.6 tok/s together, 16.7 each
+ 8 users 2 part(s) flight True  radix4      pass   73.9 ms waiting  18.4 -> 108.2 tok/s together, 13.5 each
+ 8 users 2 part(s) flight True  sixteenths  pass   58.5 ms waiting   3.0 -> 136.8 tok/s together, 17.1 each
+16 users 1 part(s) flight False radix4      pass  211.1 ms waiting 127.1 ->  75.8 tok/s together,  4.7 each
+16 users 1 part(s) flight False sixteenths  pass  144.8 ms waiting  60.8 -> 110.5 tok/s together,  6.9 each
+16 users 2 part(s) flight False radix4      pass  153.9 ms waiting  61.9 -> 104.0 tok/s together,  6.5 each
+16 users 2 part(s) flight False sixteenths  pass   93.8 ms waiting   1.8 -> 170.6 tok/s together, 10.7 each
+16 users 2 part(s) flight True  radix4      pass  134.7 ms waiting  42.7 -> 118.7 tok/s together,  7.4 each
+16 users 2 part(s) flight True  sixteenths  pass   93.8 ms waiting   1.8 -> 170.6 tok/s together, 10.7 each

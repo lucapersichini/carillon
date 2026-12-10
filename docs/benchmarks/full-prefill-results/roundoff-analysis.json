@@ -1,0 +1,49 @@
+{
+  "scope": "one-token full-depth F32 reduction diagnostics, no performance comparison",
+  "native_hidden_vs_reference": {
+    "values": 2048,
+    "max_abs_error": 3.24249267578125e-05,
+    "original_tolerance_violations": 0,
+    "full_depth_absolute_1e_minus4_tolerance_violations": 0
+  },
+  "native_logits_vs_reference": {
+    "values": 50304,
+    "max_abs_error": 5.435943603515625e-05,
+    "original_tolerance_violations": 27,
+    "full_depth_absolute_1e_minus4_tolerance_violations": 0
+  },
+  "reference_recomputed_f32": {
+    "values": 50304,
+    "max_abs_error": 0.0,
+    "original_tolerance_violations": 0,
+    "full_depth_absolute_1e_minus4_tolerance_violations": 0
+  },
+  "torch_head_from_native_hidden_vs_reference": {
+    "values": 50304,
+    "max_abs_error": 5.340576171875e-05,
+    "original_tolerance_violations": 24,
+    "full_depth_absolute_1e_minus4_tolerance_violations": 0
+  },
+  "native_vs_torch_head_same_native_hidden": {
+    "values": 50304,
+    "max_abs_error": 2.288818359375e-05,
+    "original_tolerance_violations": 0,
+    "full_depth_absolute_1e_minus4_tolerance_violations": 0
+  },
+  "reference_f32_vs_f64": {
+    "values": 50304,
+    "max_abs_error": 6.044964575124823e-06,
+    "original_tolerance_violations": 0,
+    "full_depth_absolute_1e_minus4_tolerance_violations": 0
+  },
+  "native_logits_vs_f64_head_same_native_hidden": {
+    "values": 50304,
+    "max_abs_error": 2.4328847686660993e-05,
+    "original_tolerance_violations": 0,
+    "full_depth_absolute_1e_minus4_tolerance_violations": 0
+  },
+  "native_next_token": 806,
+  "reference_next_token": 806,
+  "max_intermediate_abs_error": 5.340576172585543e-05,
+  "seconds": 2.9632160999899497
+}

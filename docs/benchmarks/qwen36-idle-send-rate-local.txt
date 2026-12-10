@@ -1,0 +1,41 @@
+=== ring of 2
+a ring of 2 stands; the count of messages sent by each node, every 5 s, nothing asked
+  idle   0.1 s {'pc-1': None, 'pc-0': None}
+  idle   5.1 s {'pc-1': None, 'pc-0': None}
+  idle  10.2 s {'pc-1': None, 'pc-0': None}
+  idle  15.2 s {'pc-1': 7374, 'pc-0': 7374}
+  idle  20.2 s {'pc-1': 7379, 'pc-0': 7379}   since the last: {'pc-1': 5, 'pc-0': 5}
+  idle  25.2 s {'pc-1': 7384, 'pc-0': 7384}   since the last: {'pc-1': 5, 'pc-0': 5}
+  idle  30.2 s {'pc-1': 7389, 'pc-0': 7389}   since the last: {'pc-1': 5, 'pc-0': 5}
+  idle  35.2 s {'pc-1': 7394, 'pc-0': 7394}   since the last: {'pc-1': 5, 'pc-0': 5}
+  idle  40.3 s {'pc-1': 7399, 'pc-0': 7399}   since the last: {'pc-1': 5, 'pc-0': 5}
+  idle  45.3 s {'pc-1': 7404, 'pc-0': 7404}   since the last: {'pc-1': 5, 'pc-0': 5}
+  idle  50.3 s {'pc-1': 7409, 'pc-0': 7409}   since the last: {'pc-1': 5, 'pc-0': 5}
+  idle  55.3 s {'pc-1': 7414, 'pc-0': 7414}   since the last: {'pc-1': 5, 'pc-0': 5}
+  idle  60.4 s {'pc-1': 7419, 'pc-0': 7419}   since the last: {'pc-1': 5, 'pc-0': 5}
+  idle  65.4 s {'pc-1': 7424, 'pc-0': 7424}   since the last: {'pc-1': 5, 'pc-0': 5}
+one request of 16 tokens
+  asked: 16 tokens written in 1.7 s, the ring says {'done': True, 'first_ms': 996.2336, 'ms': 1664.5661, 'positions': 215, 'stopped': False, 'tokens': 16}
+  messages sent by each node while it was asked: {'pc-1': 0, 'pc-0': 0}
+  after   1.8 s {'pc-1': 7429, 'pc-0': 7429}
+  after   6.8 s {'pc-1': 11724, 'pc-0': 11724}
+  after  11.8 s {'pc-1': 11729, 'pc-0': 11729}
+  after  16.9 s {'pc-1': 11734, 'pc-0': 11734}
+  after  21.9 s {'pc-1': 11739, 'pc-0': 11739}
+  after  26.9 s {'pc-1': 11744, 'pc-0': 11744}
+=== ring of 4
+a ring of 4 stands; the count of messages sent by each node, every 5 s, nothing asked
+  idle   0.1 s {'pc-3': None, 'pc-2': None, 'pc-1': None, 'pc-0': None}
+  idle   5.1 s {'pc-3': None, 'pc-2': None, 'pc-1': None, 'pc-0': 21241}
+  idle  10.1 s {'pc-3': 21241, 'pc-2': 21241, 'pc-1': 21256, 'pc-0': 21256}   since the last: {'pc-0': 15}
+  idle  15.2 s {'pc-3': 21256, 'pc-2': 21256, 'pc-1': 21256, 'pc-0': 21271}   since the last: {'pc-3': 15, 'pc-2': 15, 'pc-1': 0, 'pc-0': 15}
+  idle  20.3 s {'pc-3': 21271, 'pc-2': 21271, 'pc-1': 21271, 'pc-0': 21286}   since the last: {'pc-3': 15, 'pc-2': 15, 'pc-1': 15, 'pc-0': 15}
+  idle  25.3 s {'pc-3': 21286, 'pc-2': 21286, 'pc-1': 21286, 'pc-0': 21301}   since the last: {'pc-3': 15, 'pc-2': 15, 'pc-1': 15, 'pc-0': 15}
+  idle  30.3 s {'pc-3': 21301, 'pc-2': 21301, 'pc-1': 21301, 'pc-0': 21316}   since the last: {'pc-3': 15, 'pc-2': 15, 'pc-1': 15, 'pc-0': 15}
+  idle  35.4 s {'pc-3': 21316, 'pc-2': 21316, 'pc-1': 21316, 'pc-0': 21331}   since the last: {'pc-3': 15, 'pc-2': 15, 'pc-1': 15, 'pc-0': 15}
+  idle  40.4 s {'pc-3': 21331, 'pc-2': 21331, 'pc-1': 21331, 'pc-0': 21346}   since the last: {'pc-3': 15, 'pc-2': 15, 'pc-1': 15, 'pc-0': 15}
+  idle  45.5 s {'pc-3': 21346, 'pc-2': 21346, 'pc-1': 21346, 'pc-0': 21361}   since the last: {'pc-3': 15, 'pc-2': 15, 'pc-1': 15, 'pc-0': 15}
+  idle  50.5 s {'pc-3': 21361, 'pc-2': 21361, 'pc-1': 21361, 'pc-0': 21376}   since the last: {'pc-3': 15, 'pc-2': 15, 'pc-1': 15, 'pc-0': 15}
+  idle  55.6 s {'pc-3': 21376, 'pc-2': 21376, 'pc-1': 21376, 'pc-0': 21391}   since the last: {'pc-3': 15, 'pc-2': 15, 'pc-1': 15, 'pc-0': 15}
+  idle  60.6 s {'pc-3': 21391, 'pc-2': 21391, 'pc-1': 21391, 'pc-0': 21406}   since the last: {'pc-3': 15, 'pc-2': 15, 'pc-1': 15, 'pc-0': 15}
+  idle  65.7 s {'pc-3': 21406, 'pc-2': 21406, 'pc-1': 21406, 'pc-0': 21421}   since the last: {'pc-3': 15, 'pc-2': 15, 'pc-1': 15, 'pc-0': 15}

@@ -1,0 +1,84 @@
+Hybrid owner emulator, neuron-sliced experts (2026-11-18, PERF-177): every owner holds 1/16 of the neurons (116 of 1,856) of EVERY expert and runs its slice of each distinct expert of the pass, in place of the 3 copies of whole experts.
+The idea was disputed in the four-agent review of 2026-11-08 (one agent: -2 to -4 ms a token, not bit for bit; another: killed because the returned vectors double). This is its owner-side measurement on the hybrid emulator; the hub's side (all 16 owners return a vector in a MoE layer instead of the 5 or so that hold a chosen expert: about +1.4 ms a token at one row, nothing at six rows) is derived, not run.
+Same method as hybrid-owner-emulator-idle-results.txt (one process pinned to logical CPU 0 at high priority, configurations in turns, 8 rounds, best of the rounds kept; 91 percent zero neurons, the real router's choices for consecutive tokens, decode groups only).
+Test: cargo test --release -p mesh-engine --lib -- hybrid_emulator::hybrid_owner_emulator_sliced --exact --ignored --nocapture   (run from the test binary, pinned). Machine state: before the run total CPU load below 15 percent, during the run the other 11 logical processors averaged 11 percent.
+New in the code: Config.sliced, 40 slices of 116 neurons held in memory per MoE layer (slices of a pass never share memory), the check `neuron_slices_sum_to_the_whole_expert` (slices of an expert run apart and summed equal the whole expert's output, with and without zero skipping: the variant computes the same function; not bit for bit, the sum over neurons is in another order).
+S3 = zero neurons skipped + positions split, one copy of each expert; S5 = S3 + 3 copies of the experts, balanced; S6 = S3 with the slices instead of the copies (prefetch on, as S5). The 'neurons' column of S6 is a little higher (8.7 and 13.4 percent against 8.5 and 12.0) because the made-up slice weights were not calibrated like the whole experts: it works against S6 by a few percent at most.
+READING: at ONE row the slices take the time of the 3 copies (87.2 and 84.7 ms against 87.8 and 88.7) and need no copies in memory; at SIX rows they are 20 percent slower than the copies (202 against 168 ms) and as slow as no copies at all (205 and 211 ms for S3), although they read about a third fewer bytes (23 distinct slices of 0.7 MB a layer against 2.2 experts of 11 MB): a pass of six rows makes 23 small calls a layer instead of 2, and the likely reason (a hypothesis, not separated here) is the per-call cost and the cold start of each 0.6 MB read, which run below the rate of a 10 MB stream on this laptop. So the neuron slices are not a speed lever for passes of several rows; their value is memory (nothing to copy).
+Not measured: a cloud Zen 4 owner (small reads may stream better or worse), threads, a slice kernel that batches the slices of a layer into one call (it would remove the per-call part and is not written), the hub's side.
+======== RAW OUTPUT ========
+
+running 1 test
+scenario: 91% of the experts' neurons at zero, the experts of the rows from the real router's choices for consecutive tokens (census 2026-11-18); the neuron-sliced experts are run as well (decode groups only)
+building the owner's share of a synthetic hybrid (about 3 GB) ...
+input mean for the fraction of zero neurons asked: [(0.5, 0.010075988), (0.909, 0.20582306), (0.95, 0.24305755)]
+layers: 23 Mamba-2, 23 MoE, 6 attention; the owner holds 8 experts of 19 MB a MoE layer (4 in memory, the others alias them)
+
+the busiest owner's distinct experts in a MoE layer (mean of 4000 draws, 6 experts a row, 16 owners):
+  rows     1 copy   2 copies   3 copies
+     1       1.66       1.11       1.01
+     6       4.29       3.10       2.93
+    16       6.68       5.34       5.03
+    64       8.00       8.44       8.18
+   128       8.00       8.97       8.88
+
+the same with the real router's choices for consecutive tokens (23 MoE layers, every 4th start position of 4,096 tokens):
+  rows     1 copy   2 copies   3 copies
+     1       1.68       1.12       1.01
+     6       3.54       2.50       2.19
+    16       5.15       3.85       3.51
+    64       7.32       6.31       6.01
+   128       7.89       7.36       7.10
+
+ context  rows |  configuration (each adds to the one before) | ms a pass     vs S0   neurons
+    2048     1 |      reference: dense, 64 positions, no wait |      76.7     1.67x    100.0%
+    2048     1 |  S0 dense, rows one at a time, with the wait |     128.0     1.00x    100.0%
+    2048     1 |          S3 + positions split among 8 owners |     101.0     1.27x      8.5%
+    2048     1 |       S5 + 3 copies of the experts, balanced |      87.8     1.46x      8.5%
+    2048     1 |     S6 sliced experts in place of the copies |      87.2     1.47x      8.7%
+
+    2048     6 |      reference: dense, 64 positions, no wait |     244.5     1.19x    100.0%
+    2048     6 |  S0 dense, rows one at a time, with the wait |     290.5     1.00x    100.0%
+    2048     6 |          S3 + positions split among 8 owners |     205.3     1.42x     12.0%
+    2048     6 |       S5 + 3 copies of the experts, balanced |     168.3     1.73x     12.1%
+    2048     6 |     S6 sliced experts in place of the copies |     202.3     1.44x     13.4%
+
+   32768     1 |      reference: dense, 64 positions, no wait |      77.9     1.84x    100.0%
+   32768     1 |  S0 dense, rows one at a time, with the wait |     143.1     1.00x    100.0%
+   32768     1 |          S3 + positions split among 8 owners |     102.4     1.40x      8.5%
+   32768     1 |       S5 + 3 copies of the experts, balanced |      88.7     1.61x      8.5%
+   32768     1 |     S6 sliced experts in place of the copies |      84.7     1.69x      8.7%
+
+test hybrid_emulator::hybrid_owner_emulator_sliced has been running for over 60 seconds
+   32768     6 |      reference: dense, 64 positions, no wait |     242.8     1.56x    100.0%
+   32768     6 |  S0 dense, rows one at a time, with the wait |     377.7     1.00x    100.0%
+   32768     6 |          S3 + positions split among 8 owners |     211.4     1.79x     12.0%
+   32768     6 |       S5 + 3 copies of the experts, balanced |     168.3     2.24x     12.1%
+   32768     6 |     S6 sliced experts in place of the copies |     202.7     1.86x     13.4%
+
+test hybrid_emulator::hybrid_owner_emulator_sliced ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 88 filtered out; finished in 63.37s
+
+
+======== MODELED ONTO THE RING (derived; the derivation of the research note: owner compute 24.4 ms for one row and 73.2 for six rows, scaled by (pass - the 52 ms wait) / the group's own dense reference; network 17.5 ms for one row, 37.5 for six, +1.1 ms with the position split; 1 accepted token a pass for one row, 3.5 for six rows on code that repeats; the hub's extra returns of S6 are NOT added) ========
+  2048 positions, 1 row(s): reference (dense, no wait) 76.7 ms
+   S0 dense, rows one at a time, with the wait          pass  128.0 ms -> owner on the ring  24.2 + network  17.5 =  41.7 ms ->  24.0 tokens/s
+   S3 + positions split among 8 owners                  pass  101.0 ms -> owner on the ring  15.6 + network  18.6 =  34.2 ms ->  29.3 tokens/s
+   S5 + 3 copies of the experts, balanced               pass   87.8 ms -> owner on the ring  11.4 + network  18.6 =  30.0 ms ->  33.3 tokens/s
+   S6 sliced experts in place of the copies             pass   87.2 ms -> owner on the ring  11.2 + network  18.6 =  29.8 ms ->  33.6 tokens/s
+  2048 positions, 6 row(s): reference (dense, no wait) 244.5 ms
+   S0 dense, rows one at a time, with the wait          pass  290.5 ms -> owner on the ring  71.4 + network  37.5 = 108.9 ms ->  32.1 tokens/s
+   S3 + positions split among 8 owners                  pass  205.3 ms -> owner on the ring  45.9 + network  38.6 =  84.5 ms ->  41.4 tokens/s
+   S5 + 3 copies of the experts, balanced               pass  168.3 ms -> owner on the ring  34.8 + network  38.6 =  73.4 ms ->  47.7 tokens/s
+   S6 sliced experts in place of the copies             pass  202.3 ms -> owner on the ring  45.0 + network  38.6 =  83.6 ms ->  41.9 tokens/s
+ 32768 positions, 1 row(s): reference (dense, no wait) 77.9 ms
+   S0 dense, rows one at a time, with the wait          pass  143.1 ms -> owner on the ring  28.5 + network  17.5 =  46.0 ms ->  21.7 tokens/s
+   S3 + positions split among 8 owners                  pass  102.4 ms -> owner on the ring  15.8 + network  18.6 =  34.4 ms ->  29.1 tokens/s
+   S5 + 3 copies of the experts, balanced               pass   88.7 ms -> owner on the ring  11.5 + network  18.6 =  30.1 ms ->  33.2 tokens/s
+   S6 sliced experts in place of the copies             pass   84.7 ms -> owner on the ring  10.2 + network  18.6 =  28.8 ms ->  34.7 tokens/s
+ 32768 positions, 6 row(s): reference (dense, no wait) 242.8 ms
+   S0 dense, rows one at a time, with the wait          pass  377.7 ms -> owner on the ring  98.2 + network  37.5 = 135.7 ms ->  25.8 tokens/s
+   S3 + positions split among 8 owners                  pass  211.4 ms -> owner on the ring  48.1 + network  38.6 =  86.7 ms ->  40.4 tokens/s
+   S5 + 3 copies of the experts, balanced               pass  168.3 ms -> owner on the ring  35.1 + network  38.6 =  73.7 ms ->  47.5 tokens/s
+   S6 sliced experts in place of the copies             pass  202.7 ms -> owner on the ring  45.4 + network  38.6 =  84.0 ms ->  41.7 tokens/s

@@ -1,0 +1,93 @@
+{
+  "trials": [
+    {
+      "trial": "tls-parallel-a",
+      "generation_ms": 27693.4125,
+      "resident_bytes": 2885087232,
+      "queue_ms": 8071.3415,
+      "idle_ms": 6052.5704,
+      "fault_ms": [
+        2099.922,
+        2088.6212
+      ],
+      "dispatch_ms": 24880.1826,
+      "local_lane_ms": 21085.001699999997,
+      "remote_lane_ms": 18239.2669
+    },
+    {
+      "trial": "tls-sequential-a",
+      "generation_ms": 35359.4448,
+      "resident_bytes": 2885025792,
+      "queue_ms": 9016.8617,
+      "idle_ms": 6121.6201,
+      "fault_ms": [
+        2163.9168999999997,
+        2084.1696
+      ],
+      "dispatch_ms": 0.0,
+      "local_lane_ms": 0.0,
+      "remote_lane_ms": 0.0
+    },
+    {
+      "trial": "tls-sequential-b",
+      "generation_ms": 40014.3169,
+      "resident_bytes": 2884997120,
+      "queue_ms": 11502.7741,
+      "idle_ms": 6020.404,
+      "fault_ms": [
+        2181.2704,
+        2116.9976
+      ],
+      "dispatch_ms": 0.0,
+      "local_lane_ms": 0.0,
+      "remote_lane_ms": 0.0
+    },
+    {
+      "trial": "tls-parallel-b",
+      "generation_ms": 25810.8629,
+      "resident_bytes": 2888007680,
+      "queue_ms": 6563.0131,
+      "idle_ms": 6050.5466,
+      "fault_ms": [
+        2105.1438,
+        2075.141
+      ],
+      "dispatch_ms": 22789.1955,
+      "local_lane_ms": 19309.618,
+      "remote_lane_ms": 16731.0406
+    },
+    {
+      "trial": "persistent-parallel",
+      "generation_ms": 23639.5176,
+      "resident_bytes": 2893643776,
+      "queue_ms": 6366.863,
+      "idle_ms": 6039.0157,
+      "fault_ms": [
+        335.37149999999997,
+        2077.1986
+      ],
+      "dispatch_ms": 20688.1923,
+      "local_lane_ms": 18066.6459,
+      "remote_lane_ms": 14619.4322
+    },
+    {
+      "trial": "quic-parallel",
+      "generation_ms": 22918.2595,
+      "resident_bytes": 2896375808,
+      "queue_ms": 5868.284100000001,
+      "idle_ms": 6100.1461,
+      "fault_ms": [
+        3047.0875,
+        3053.3134
+      ],
+      "dispatch_ms": 20166.129200000003,
+      "local_lane_ms": 17568.6145,
+      "remote_lane_ms": 14387.7168
+    }
+  ],
+  "tls_parallel_mean_ms": 26752.1377,
+  "tls_scalar_mean_ms": 37686.88085,
+  "observed_mean_reduction_percent": 29.01472051646323,
+  "causal_or_lan_speedup_established": false,
+  "own_cargo_overlapped_numerical_trials": false
+}

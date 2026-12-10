@@ -1,0 +1,13 @@
+split from 0
+context     64, passes of 1 row(s), split           : best row 4.608 ms (mixer 3.433, experts 1.033); mixer middle of 8 3.751
+context     64, passes of 1 row(s), whole           : best row 2.843 ms (mixer 1.691, experts 1.024); mixer middle of 8 1.716
+context     64, passes of 1 row(s): mixer split minus whole, by pair: middle 2.035 ms, split dearer in 8 of 8
+context     64, passes of 4 row(s), split           : best row 1.104 ms (mixer 0.661, experts 0.292); mixer middle of 8 0.668
+context     64, passes of 4 row(s), whole           : best row 0.796 ms (mixer 0.351, experts 0.294); mixer middle of 8 0.358
+context     64, passes of 4 row(s): mixer split minus whole, by pair: middle 0.309 ms, split dearer in 8 of 8
+context   4000, passes of 1 row(s), split           : best row 2.302 ms (mixer 1.601, experts 0.549); mixer middle of 8 1.657
+context   4000, passes of 1 row(s), whole           : best row 1.667 ms (mixer 0.982, experts 0.536); mixer middle of 8 1.023
+context   4000, passes of 1 row(s): mixer split minus whole, by pair: middle 0.638 ms, split dearer in 8 of 8
+context   4000, passes of 4 row(s), split           : best row 1.289 ms (mixer 0.790, experts 0.337); mixer middle of 8 0.960
+context   4000, passes of 4 row(s), whole           : best row 1.058 ms (mixer 0.574, experts 0.323); mixer middle of 8 0.714
+context   4000, passes of 4 row(s): mixer split minus whole, by pair: middle 0.265 ms, split dearer in 7 of 8

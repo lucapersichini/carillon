@@ -1,0 +1,117 @@
+{
+  "schema": "mesh-lossless-reuse-validation-v1",
+  "hardware": {
+    "cpu": "Intel Core i7-1355U",
+    "cores": 10,
+    "logical_processors": 12,
+    "l3_cache_bytes": 12582912,
+    "reported_ram_bytes": 34029125632,
+    "os": "Windows build 26300",
+    "rust": "1.98.1",
+    "faer": "0.24.4",
+    "network": "not used",
+    "storage": "authored in RAM; no expert files"
+  },
+  "build": {
+    "flags": "-C target-cpu=native",
+    "jobs": 2,
+    "initial_release_build": {
+      "release_build_seconds": 146.9962493,
+      "exit_code": 0
+    }
+  },
+  "runs": [
+    {
+      "variant": "scalar",
+      "source_commit": "6284ebb3fc0cb48231ea9d61d64ca3c24fc76bfa",
+      "source_sha256": "58acdf3a614ec8e4469db660c75ff3a1b6e1c6774e7467dcdad048fc677ba3f4",
+      "raw": "lossless-reuse-windows-scalar.json",
+      "raw_sha256": "86b8a750e1a6e348b03f3b5da9c9ed9d4ed791298ab4c28b5f8aa5d8909064dd",
+      "benchmark_seconds": 16.2453523,
+      "supervisor": {
+        "exit_code": 1,
+        "affinity_mask": 1,
+        "observed_peak_working_set_bytes": 352980992,
+        "supervisor_seconds": 16.4138602,
+        "polling_ms": 250
+      },
+      "failed_numerical_checks": 43,
+      "numerical_checks": 480,
+      "storage_bit_checks": 80,
+      "eligible_cases": 12,
+      "windows": 840,
+      "timed_calls": 3360
+    },
+    {
+      "variant": "simd-initial",
+      "source_commit": "16dfefcdeca1ca2f476612e3080c0d566bf09d23",
+      "source_sha256": "57be9e935f5352f6724062d9eb1b5803eff1d7ede17431092bd6b3ae56a8004f",
+      "raw": "lossless-reuse-windows-simd-initial.json",
+      "raw_sha256": "f2b2a402b81a81df4a625b74585cfaa1377c1083f9982f65d4273944ca503cca",
+      "benchmark_seconds": 8.5473797,
+      "supervisor": {
+        "affinity_mask": 1,
+        "polling_ms": 250,
+        "observed_peak_working_set_bytes": 352505856,
+        "supervisor_seconds": 8.7578435,
+        "exit_code": 1
+      },
+      "failed_numerical_checks": 46,
+      "numerical_checks": 480,
+      "storage_bit_checks": 80,
+      "eligible_cases": 12,
+      "windows": 840,
+      "timed_calls": 3360
+    },
+    {
+      "variant": "simd-repeat",
+      "source_commit": "33d4aca6120fcc6f8aa9fdb30c52db9ff0eb4813",
+      "source_sha256": "7a159cec402c1848d921cc925aa19358cea1f41ee8f4b1be36dac8810ec90724",
+      "raw": "lossless-reuse-windows-simd-repeat.json",
+      "raw_sha256": "300e119378548dcf2b861a67bc130457d792892ecca00f4f019c33d29253aba3",
+      "benchmark_seconds": 10.9708624,
+      "supervisor": {
+        "affinity_mask": 1,
+        "supervisor_seconds": 11.2807141,
+        "binary_sha256": "0f7bee68a0c955a36813699ebc04219601a4d1cb5a1b09f2140de2dd55cc0321",
+        "smoke": false,
+        "observed_peak_working_set_bytes": 352653312,
+        "exit_code": 1,
+        "polling_ms": 250
+      },
+      "failed_numerical_checks": 46,
+      "numerical_checks": 480,
+      "storage_bit_checks": 160,
+      "eligible_cases": 12,
+      "windows": 840,
+      "timed_calls": 3360
+    }
+  ],
+  "checks": {
+    "fmt": {
+      "exit_code": 0,
+      "seconds": 1.1460292
+    },
+    "clippy": {
+      "exit_code": 0,
+      "seconds": 1.2981134
+    },
+    "build": {
+      "exit_code": 0,
+      "seconds": 17.046171
+    },
+    "faer-clippy": {
+      "exit_code": 0,
+      "seconds": 4.310634
+    },
+    "tests": {
+      "exit_code": 0,
+      "seconds": 108.5672283
+    }
+  },
+  "workspace_tests_passed": 313,
+  "native_example_tests_passed": 11,
+  "evidence_checker_tests_passed": 3,
+  "smoke_harness_passed": true,
+  "admission": "No production promotion; preserve parity failures and authored-only scope"
+}

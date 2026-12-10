@@ -1,0 +1,53 @@
+# PERF-338: the lines kept from the runs of 2026-12-04 evening on the development laptop (Windows 11, WSL2 with networkingMode=mirrored, both node processes in the same WSL, over 127.0.0.1 unless said).
+# The tcpdump captures themselves (about 280 MB each) were not kept.
+
+== udp_probe.py, one way, bursts of 8
+127.0.0.1 -> 127.0.0.1: 1500000 datagrams of 1469 bytes in 120 s, 198 sent again, 0 never delivered
+
+== udp_probe.py --both --heartbeat --after 20, bursts of 64, 64, 8
+127.0.0.1 <-> 127.0.0.1, both ways at once, bursts of 64: 1500032 datagrams of 1469 bytes in 61 s, 24820 sent again, 0 never delivered
+heartbeat: 803 sent, 803 arrived
+127.0.0.1 <-> 127.0.0.1, both ways at once, bursts of 64: 1500032 datagrams of 1469 bytes in 69 s, 68022 sent again, 0 never delivered
+heartbeat: 884 sent, 884 arrived
+127.0.0.1 <-> 127.0.0.1, both ways at once, bursts of 8: 1500000 datagrams of 1469 bytes in 76 s, 251 sent again, 0 never delivered
+heartbeat: 956 sent, 956 arrived
+
+== udp_probe.py --port 47000 --second-port 47008 --both --burst 64 --datagrams 1600000 --ring-header --heartbeat (the ring's header, small acknowledgements, the ring's ports), twice
+127.0.0.1 <-> 127.0.0.1, both ways at once, bursts of 64: 1600000 datagrams of 1469 bytes in 58 s, 26871 sent again, 0 never delivered
+heartbeat: 628 sent, 628 arrived
+127.0.0.1 <-> 127.0.0.1, both ways at once, bursts of 64: 1600000 datagrams of 1469 bytes in 45 s, 8211 sent again, 0 never delivered
+heartbeat: 497 sent, 497 arrived
+
+== the ring of two's timed sums with a heartbeat flow on ports 47300 and 47301 beside it, then the ring's ports again right after it ended (one way, 20000 datagrams)
+ring ended 70.7 s after the heartbeat started
+ports 47000 -> 47001: 20000 datagrams of 1469 bytes in 2 s, 0 sent again, 0 never delivered
+ports 47007 -> 47008: 20000 datagrams of 1469 bytes in 4 s, 144 sent again, 0 never delivered
+heartbeat: 1294 sent, 1294 arrived
+node 0: sums: a sum of 256 row(s) alone takes 31476 us on the 8-bit wire and 22553 us on the 4-bit one
+qwen-ring-node: node 0: invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer")) links ["LinkStats { sent: 498224, delivered: 498196, retransmitted: 5414, duplicates: 1782, ahead: 959, rejected: 0, acks_alone: 24719 }"]
+
+== capture of every datagram of a stopped run (tcpdump -i any, headers; stall_capture.py and the counting of the arrivals), second reproduction
+2172768 datagrams read
+datagrams by sender port and way: 47008 left 544614, arrived 541990; 47000 left 544420, arrived 541744
+last 47000 arrived: 9.693 s before the end (an acknowledgement); last 47008 arrived: 9.692 s before the end (an acknowledgement)
+last 6.0 s: 47000 -> 47008 left, data: 1536 datagrams, 64 distinct numbers (514469 to 514532); 47008 -> 47000 left, data: 1536 datagrams, 64 distinct numbers (514480 to 514543); nothing arrived either way
+
+== the same ring with a second pair of ports on every link (spare-ports.patch: ports 256 above; a link silent for a second moves), three runs
+node 0: ... a link of the ring failed (Some("the peer of a datagram link did not answer")) ... LinkStats { sent: 772076, delivered: 772022, retransmitted: 18054, duplicates: 12577, ahead: 703, rejected: 0, acks_alone: 48086, moved: 10 }
+node 0: ... LinkStats { sent: 893039, delivered: 892990, retransmitted: 21363, duplicates: 20817, ahead: 1132, rejected: 0, acks_alone: 61859, moved: 10 }
+node 0: ... LinkStats { sent: 480030, delivered: 480012, retransmitted: 494905, duplicates: 126093, ahead: 3, rejected: 0, acks_alone: 147936, moved: 10 }
+
+== a captured run with spare ports, arrivals and departures by half second (ports 47256 and 47264 are the spare pair, the run was on it)
+ -9.5 s 47256 arrived 10265  47256 left 10315  47264 arrived 10304  47264 left 10249
+ -9.0 s 47256 arrived 7670  47256 left 7803  47264 arrived 7535  47264 left 7905
+ -8.5 s 47256 left 192  47264 left 192
+ -8.0 s 47000 left 64  47008 left 64  47256 left 64  47264 left 64
+ ... the same to the end: datagrams leave on both pairs, none arrives on either
+
+== a run with every move logged (node 0; node 1 alike): one move 1.2 s of silence after the ring formed, then 50 s of sums on the spare pair, then nine moves a second apart while nothing arrived on either pair
+moved to local port 47256, 1 times, heard 1.23 s ago
+node 0: sums: a sum of 256 row(s) alone takes 22184 us on the 8-bit wire and 14378 us on the 4-bit one
+moved to local port 47000, 2 times, heard 1.22 s ago
+moved to local port 47256, 3 times, heard 2.23 s ago
+ ... to ...
+moved to local port 47000, 10 times, heard 9.26 s ago

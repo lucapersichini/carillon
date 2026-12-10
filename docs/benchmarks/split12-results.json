@@ -1,0 +1,1714 @@
+{
+ "schema": "mesh-split12-results-v1",
+ "date": "2026-10-31",
+ "kit_commit": "67b48e3",
+ "hardware": {
+  "cpu": "Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz",
+  "vcpus": 4,
+  "memory_kib": 32314708,
+  "isa": {
+   "avx2": true,
+   "fma": true,
+   "avx512f": true,
+   "avx512bw": true,
+   "avx512vl": true,
+   "avx512_vnni": true,
+   "avx512_bf16": false,
+   "amx_bf16": false,
+   "amx_tile": false,
+   "avx_vnni": false,
+   "bmi2": true,
+   "f16c": true
+  },
+  "caches": [
+   "96 KiB (2 instances)",
+   "2.5 MiB (2 instances)",
+   "54 MiB (1 instance)"
+  ]
+ },
+ "census_split12_layouts": {
+  "attention_k": {
+   "escape_rate_high_byte": 0.007772386074066162,
+   "escape_rate_sign_mantissa": 0.0052529871463775635,
+   "escaped_tile_rate_high_byte": 0.11691141128540039,
+   "escaped_tile_rate_sign_mantissa": 0.07932710647583008,
+   "tensors": 16,
+   "weights": 67108864
+  },
+  "attention_o": {
+   "escape_rate_high_byte": 0.00032557547092437744,
+   "escape_rate_sign_mantissa": 0.0002683699131011963,
+   "escaped_tile_rate_high_byte": 0.009887218475341797,
+   "escaped_tile_rate_sign_mantissa": 0.008078575134277344,
+   "tensors": 16,
+   "weights": 67108864
+  },
+  "attention_q": {
+   "escape_rate_high_byte": 0.010964453220367432,
+   "escape_rate_sign_mantissa": 0.008078470826148987,
+   "escaped_tile_rate_high_byte": 0.1076364517211914,
+   "escaped_tile_rate_sign_mantissa": 0.07745504379272461,
+   "tensors": 16,
+   "weights": 67108864
+  },
+  "attention_v": {
+   "escape_rate_high_byte": 0.00027319788932800293,
+   "escape_rate_sign_mantissa": 0.00022214651107788086,
+   "escaped_tile_rate_high_byte": 0.008702754974365234,
+   "escaped_tile_rate_sign_mantissa": 0.0070819854736328125,
+   "tensors": 16,
+   "weights": 67108864
+  },
+  "embedding": {
+   "escape_rate_high_byte": 0.00394565883180264,
+   "escape_rate_sign_mantissa": 0.002865672414842756,
+   "escaped_tile_rate_high_byte": 0.06034994732029262,
+   "escaped_tile_rate_sign_mantissa": 0.04960869165473918,
+   "tensors": 1,
+   "weights": 103022592
+  },
+  "expert_down": {
+   "escape_rate_high_byte": 0.0002631288953125477,
+   "escape_rate_sign_mantissa": 0.0002039112150669098,
+   "escaped_tile_rate_high_byte": 0.008336514234542847,
+   "escaped_tile_rate_sign_mantissa": 0.006409019231796265,
+   "tensors": 1024,
+   "weights": 2147483648
+  },
+  "expert_gate": {
+   "escape_rate_high_byte": 0.0002566319890320301,
+   "escape_rate_sign_mantissa": 0.0002131294459104538,
+   "escaped_tile_rate_high_byte": 0.007632642984390259,
+   "escaped_tile_rate_sign_mantissa": 0.006345078349113464,
+   "tensors": 1024,
+   "weights": 2147483648
+  },
+  "expert_up": {
+   "escape_rate_high_byte": 0.000263736117631197,
+   "escape_rate_sign_mantissa": 0.00020161038264632225,
+   "escaped_tile_rate_high_byte": 0.0078858882188797,
+   "escaped_tile_rate_sign_mantissa": 0.006001994013786316,
+   "tensors": 1024,
+   "weights": 2147483648
+  },
+  "lm_head": {
+   "escape_rate_high_byte": 0.0003662497639352735,
+   "escape_rate_sign_mantissa": 0.00029904120447678115,
+   "escaped_tile_rate_high_byte": 0.011643271409828244,
+   "escaped_tile_rate_sign_mantissa": 0.009521794986482188,
+   "tensors": 1,
+   "weights": 103022592
+  },
+  "norm": {
+   "escape_rate_high_byte": 0.01913311298076923,
+   "escape_rate_sign_mantissa": 0.028072415865384615,
+   "escaped_tile_rate_high_byte": 0.190625,
+   "escaped_tile_rate_sign_mantissa": 0.2144230769230769,
+   "tensors": 65,
+   "weights": 133120
+  },
+  "router": {
+   "escape_rate_high_byte": 0.0008935928344726562,
+   "escape_rate_sign_mantissa": 0.0005908012390136719,
+   "escaped_tile_rate_high_byte": 0.0281524658203125,
+   "escaped_tile_rate_sign_mantissa": 0.0186614990234375,
+   "tensors": 16,
+   "weights": 2097152
+  },
+  "all": {
+   "escape_rate_high_byte": 0.00049554889325601,
+   "escape_rate_sign_mantissa": 0.00037390843773318433,
+   "escaped_tile_rate_high_byte": 0.010846164544470514,
+   "escaped_tile_rate_sign_mantissa": 0.008379155916077475,
+   "tensors": 3219,
+   "weights": 6919161856
+  }
+ },
+ "census_weights_by_kind": {
+  "attention_k": 67108864,
+  "attention_o": 67108864,
+  "attention_q": 67108864,
+  "attention_v": 67108864,
+  "embedding": 103022592,
+  "expert_down": 2147483648,
+  "expert_gate": 2147483648,
+  "expert_up": 2147483648,
+  "lm_head": 103022592,
+  "norm": 133120,
+  "router": 2097152
+ },
+ "synthetic": {
+  "full": {
+   "args": [
+    "--threads",
+    "1,2,4",
+    "--rounds",
+    "10"
+   ],
+   "wall_seconds": 37.981541575999984,
+   "exit_code": 0,
+   "bit_identical": true,
+   "available_parallelism": 4,
+   "rounds": 10,
+   "window_bytes": 629145600,
+   "source_sha256": "971bbd152fd6221a4924b49b03ac6fbf76da468881d846285bff4ccc980d207b",
+   "cases": [
+    {
+     "kind": "gaussian",
+     "bank": 1,
+     "input": 2048,
+     "hidden": 1024,
+     "weights": 6291456,
+     "iterations_per_window": 50,
+     "bytes": {
+      "bf16": 12582912,
+      "split12_high_byte": 9458328,
+      "split12_sign_mantissa": 9457568
+     },
+     "saved_percent": {
+      "split12_high_byte": 24.83196258544922,
+      "split12_sign_mantissa": 24.83800252278646
+     },
+     "escape_rate": {
+      "split12_high_byte": 0.00018485387166341147,
+      "split12_sign_mantissa": 0.00015465418497721353
+     },
+     "escaped_tile_rate": {
+      "split12_high_byte": 0.005900065104166667,
+      "split12_sign_mantissa": 0.004938761393229167
+     },
+     "bit_identical_to_bf16_inline": true,
+     "threads": [
+      {
+       "threads": 1,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 23.53181170484203,
+         "bf16_equivalent_gb_per_s": 23.53181170484203,
+         "max_ms": 0.55229692,
+         "median_ms_per_pass": 0.5347192199999999,
+         "method": "bf16-inline",
+         "min_ms": 0.5088225,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 21.518479525521567,
+         "bf16_equivalent_gb_per_s": 28.629467347571765,
+         "max_ms": 0.44712146,
+         "median_ms_per_pass": 0.43950912,
+         "method": "split12-sign-mantissa",
+         "min_ms": 0.43482342,
+         "time_against_bf16_inline": 0.8219437483470298
+        },
+        {
+         "actual_bytes_gb_per_s": 25.115354556603233,
+         "bf16_equivalent_gb_per_s": 33.41227923524512,
+         "max_ms": 0.38389390000000007,
+         "median_ms_per_pass": 0.37659544,
+         "method": "split12-high-byte",
+         "min_ms": 0.36528376,
+         "time_against_bf16_inline": 0.7042863355463453
+        }
+       ]
+      },
+      {
+       "threads": 2,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 45.91487738912381,
+         "bf16_equivalent_gb_per_s": 45.91487738912381,
+         "max_ms": 0.40825262,
+         "median_ms_per_pass": 0.27404869,
+         "method": "bf16-inline",
+         "min_ms": 0.2687114,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 42.76381148138249,
+         "bf16_equivalent_gb_per_s": 56.8955228928648,
+         "max_ms": 0.43670958000000004,
+         "median_ms_per_pass": 0.22115821000000002,
+         "method": "split12-sign-mantissa",
+         "min_ms": 0.21921175999999998,
+         "time_against_bf16_inline": 0.8070033467410482
+        },
+        {
+         "actual_bytes_gb_per_s": 50.269366002929964,
+         "bf16_equivalent_gb_per_s": 66.87598576732161,
+         "max_ms": 0.19530286,
+         "median_ms_per_pass": 0.18815291999999997,
+         "method": "split12-high-byte",
+         "min_ms": 0.18577782000000004,
+         "time_against_bf16_inline": 0.6865674855077759
+        }
+       ]
+      },
+      {
+       "threads": 4,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 57.55877893477592,
+         "bf16_equivalent_gb_per_s": 57.55877893477592,
+         "max_ms": 0.22216280000000002,
+         "median_ms_per_pass": 0.21860978,
+         "method": "bf16-inline",
+         "min_ms": 0.21682684000000002,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 43.40879930770405,
+         "bf16_equivalent_gb_per_s": 57.753653128848875,
+         "max_ms": 0.22412648000000002,
+         "median_ms_per_pass": 0.21787214,
+         "method": "split12-sign-mantissa",
+         "min_ms": 0.11541606,
+         "time_against_bf16_inline": 0.9966257685269158
+        },
+        {
+         "actual_bytes_gb_per_s": 50.26098618540368,
+         "bf16_equivalent_gb_per_s": 66.86483765462037,
+         "max_ms": 0.19395358000000001,
+         "median_ms_per_pass": 0.18818429,
+         "method": "split12-high-byte",
+         "min_ms": 0.09209358000000002,
+         "time_against_bf16_inline": 0.8608228323545268
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "gaussian",
+     "bank": 16,
+     "input": 2048,
+     "hidden": 1024,
+     "weights": 100663296,
+     "iterations_per_window": 3,
+     "bytes": {
+      "bf16": 201326592,
+      "split12_high_byte": 151334008,
+      "split12_sign_mantissa": 151319852
+     },
+     "saved_percent": {
+      "split12_high_byte": 24.83158508936564,
+      "split12_sign_mantissa": 24.838616450627647
+     },
+     "escape_rate": {
+      "split12_high_byte": 0.00018674135208129883,
+      "split12_sign_mantissa": 0.00015158454577128092
+     },
+     "escaped_tile_rate": {
+      "split12_high_byte": 0.005959828694661458,
+      "split12_sign_mantissa": 0.0048414866129557295
+     },
+     "bit_identical_to_bf16_inline": true,
+     "threads": [
+      {
+       "threads": 1,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 12.21736611508064,
+         "bf16_equivalent_gb_per_s": 12.21736611508064,
+         "max_ms": 17.446081333333332,
+         "median_ms_per_pass": 16.478723000000002,
+         "method": "bf16-inline",
+         "min_ms": 16.089473333333334,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 13.35250193985165,
+         "bf16_equivalent_gb_per_s": 17.76510930121529,
+         "max_ms": 11.527849999999999,
+         "median_ms_per_pass": 11.3326965,
+         "method": "split12-sign-mantissa",
+         "min_ms": 11.161379666666669,
+         "time_against_bf16_inline": 0.6877169122874387
+        },
+        {
+         "actual_bytes_gb_per_s": 13.906007448073392,
+         "bf16_equivalent_gb_per_s": 18.499801365514838,
+         "max_ms": 11.138847333333333,
+         "median_ms_per_pass": 10.882635333333333,
+         "method": "split12-high-byte",
+         "min_ms": 10.740592999999999,
+         "time_against_bf16_inline": 0.6604052591534751
+        }
+       ]
+      },
+      {
+       "threads": 2,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 22.927281603782124,
+         "bf16_equivalent_gb_per_s": 22.927281603782124,
+         "max_ms": 8.968491,
+         "median_ms_per_pass": 8.781093,
+         "method": "bf16-inline",
+         "min_ms": 8.709681333333334,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 25.40211413660706,
+         "bf16_equivalent_gb_per_s": 33.79676229605433,
+         "max_ms": 6.041859,
+         "median_ms_per_pass": 5.956978666666666,
+         "method": "split12-sign-mantissa",
+         "min_ms": 5.855783333333332,
+         "time_against_bf16_inline": 0.678386923662768
+        },
+        {
+         "actual_bytes_gb_per_s": 26.387559448755884,
+         "bf16_equivalent_gb_per_s": 35.1045841263612,
+         "max_ms": 5.821252666666666,
+         "median_ms_per_pass": 5.735051333333333,
+         "method": "split12-high-byte",
+         "min_ms": 5.647714333333333,
+         "time_against_bf16_inline": 0.6531136082186275
+        }
+       ]
+      },
+      {
+       "threads": 4,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 31.757121812462767,
+         "bf16_equivalent_gb_per_s": 31.757121812462767,
+         "max_ms": 6.435827666666667,
+         "median_ms_per_pass": 6.339573,
+         "method": "bf16-inline",
+         "min_ms": 3.0874236666666666,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 32.79848064480622,
+         "bf16_equivalent_gb_per_s": 43.63740939289842,
+         "max_ms": 4.644179333333333,
+         "median_ms_per_pass": 4.6136238333333335,
+         "method": "split12-sign-mantissa",
+         "min_ms": 0.9423880000000001,
+         "time_against_bf16_inline": 0.7277499341569745
+        },
+        {
+         "actual_bytes_gb_per_s": 34.69767636658558,
+         "bf16_equivalent_gb_per_s": 46.15991491617415,
+         "max_ms": 4.445998,
+         "median_ms_per_pass": 4.3615026666666665,
+         "method": "split12-high-byte",
+         "min_ms": 1.100872,
+         "time_against_bf16_inline": 0.6879805101489748
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "gaussian-tail-0.02pct",
+     "bank": 1,
+     "input": 2048,
+     "hidden": 1024,
+     "weights": 6291456,
+     "iterations_per_window": 50,
+     "bytes": {
+      "bf16": 12582912,
+      "split12_high_byte": 9463176,
+      "split12_sign_mantissa": 9462260
+     },
+     "saved_percent": {
+      "split12_high_byte": 24.793434143066406,
+      "split12_sign_mantissa": 24.800713857014976
+     },
+     "escape_rate": {
+      "split12_high_byte": 0.00037749608357747394,
+      "split12_sign_mantissa": 0.00034109751383463543
+     },
+     "escaped_tile_rate": {
+      "split12_high_byte": 0.011998494466145834,
+      "split12_sign_mantissa": 0.0108489990234375
+     },
+     "bit_identical_to_bf16_inline": true,
+     "threads": [
+      {
+       "threads": 1,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 23.040186189004604,
+         "bf16_equivalent_gb_per_s": 23.040186189004604,
+         "max_ms": 0.55823596,
+         "median_ms_per_pass": 0.54612892,
+         "method": "bf16-inline",
+         "min_ms": 0.51478378,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 20.575829492251323,
+         "bf16_equivalent_gb_per_s": 27.361735127549135,
+         "max_ms": 0.47806957999999994,
+         "median_ms_per_pass": 0.45987258999999997,
+         "method": "split12-sign-mantissa",
+         "min_ms": 0.44056152000000004,
+         "time_against_bf16_inline": 0.842058666294398
+        },
+        {
+         "actual_bytes_gb_per_s": 22.893216152309076,
+         "bf16_equivalent_gb_per_s": 30.440448771267032,
+         "max_ms": 0.41899749999999997,
+         "median_ms_per_pass": 0.41336158,
+         "method": "split12-high-byte",
+         "min_ms": 0.39984784000000007,
+         "time_against_bf16_inline": 0.7568937751913962
+        }
+       ]
+      },
+      {
+       "threads": 2,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 44.98863566887589,
+         "bf16_equivalent_gb_per_s": 44.98863566887589,
+         "max_ms": 0.41512392000000004,
+         "median_ms_per_pass": 0.2796909,
+         "method": "bf16-inline",
+         "min_ms": 0.27506268,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 41.60435564793288,
+         "bf16_equivalent_gb_per_s": 55.325466213636325,
+         "max_ms": 0.2338936,
+         "median_ms_per_pass": 0.22743436,
+         "method": "split12-sign-mantissa",
+         "min_ms": 0.22483638,
+         "time_against_bf16_inline": 0.8131632455685901
+        },
+        {
+         "actual_bytes_gb_per_s": 46.870514032140896,
+         "bf16_equivalent_gb_per_s": 62.32236972673805,
+         "max_ms": 0.2061297,
+         "median_ms_per_pass": 0.20190041,
+         "method": "split12-high-byte",
+         "min_ms": 0.1982486,
+         "time_against_bf16_inline": 0.7218697855382495
+        }
+       ]
+      },
+      {
+       "threads": 4,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 56.88475338706931,
+         "bf16_equivalent_gb_per_s": 56.88475338706931,
+         "max_ms": 0.22980830000000002,
+         "median_ms_per_pass": 0.22120007999999997,
+         "method": "bf16-inline",
+         "min_ms": 0.05170032,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 42.37727755373295,
+         "bf16_equivalent_gb_per_s": 56.35329765385828,
+         "max_ms": 0.22761304,
+         "median_ms_per_pass": 0.22328617,
+         "method": "split12-sign-mantissa",
+         "min_ms": 0.22174496,
+         "time_against_bf16_inline": 1.0094307832076734
+        },
+        {
+         "actual_bytes_gb_per_s": 49.032812979282554,
+         "bf16_equivalent_gb_per_s": 65.19751622824833,
+         "max_ms": 0.19840243999999999,
+         "median_ms_per_pass": 0.19299680000000002,
+         "method": "split12-high-byte",
+         "min_ms": 0.19127364,
+         "time_against_bf16_inline": 0.8724987802897722
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "gaussian-tail-0.02pct",
+     "bank": 16,
+     "input": 2048,
+     "hidden": 1024,
+     "weights": 100663296,
+     "iterations_per_window": 3,
+     "bytes": {
+      "bf16": 201326592,
+      "split12_high_byte": 151417056,
+      "split12_sign_mantissa": 151403712
+     },
+     "saved_percent": {
+      "split12_high_byte": 24.790334701538086,
+      "split12_sign_mantissa": 24.79696273803711
+     },
+     "escape_rate": {
+      "split12_high_byte": 0.0003929932912190755,
+      "split12_sign_mantissa": 0.0003598531087239583
+     },
+     "escaped_tile_rate": {
+      "split12_high_byte": 0.012500762939453125,
+      "split12_sign_mantissa": 0.011450767517089844
+     },
+     "bit_identical_to_bf16_inline": true,
+     "threads": [
+      {
+       "threads": 1,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 11.900796407667668,
+         "bf16_equivalent_gb_per_s": 11.900796407667668,
+         "max_ms": 19.181319666666667,
+         "median_ms_per_pass": 16.91706883333333,
+         "method": "bf16-inline",
+         "min_ms": 16.353853666666666,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 12.904998906639268,
+         "bf16_equivalent_gb_per_s": 17.16020971558088,
+         "max_ms": 12.885342000000001,
+         "median_ms_per_pass": 11.7321755,
+         "method": "split12-sign-mantissa",
+         "min_ms": 11.427181333333332,
+         "time_against_bf16_inline": 0.6935111286467643
+        },
+        {
+         "actual_bytes_gb_per_s": 13.427881575700578,
+         "bf16_equivalent_gb_per_s": 17.85393077128238,
+         "max_ms": 12.409823666666666,
+         "median_ms_per_pass": 11.276317500000001,
+         "method": "split12-high-byte",
+         "min_ms": 10.996336333333334,
+         "time_against_bf16_inline": 0.6665644983237986
+        }
+       ]
+      },
+      {
+       "threads": 2,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 23.13709816022307,
+         "bf16_equivalent_gb_per_s": 23.13709816022307,
+         "max_ms": 11.884067666666667,
+         "median_ms_per_pass": 8.7014625,
+         "method": "bf16-inline",
+         "min_ms": 8.638278666666666,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 24.826485920579277,
+         "bf16_equivalent_gb_per_s": 33.01261069296774,
+         "max_ms": 6.148710333333334,
+         "median_ms_per_pass": 6.098475333333333,
+         "method": "split12-sign-mantissa",
+         "min_ms": 5.9959196666666665,
+         "time_against_bf16_inline": 0.7008563598743698
+        },
+        {
+         "actual_bytes_gb_per_s": 25.942594283597604,
+         "bf16_equivalent_gb_per_s": 34.49369729362184,
+         "max_ms": 5.900954,
+         "median_ms_per_pass": 5.836619666666666,
+         "method": "split12-high-byte",
+         "min_ms": 5.778749,
+         "time_against_bf16_inline": 0.6707630661703898
+        }
+       ]
+      },
+      {
+       "threads": 4,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 31.568539370945473,
+         "bf16_equivalent_gb_per_s": 31.568539370945473,
+         "max_ms": 6.5218419999999995,
+         "median_ms_per_pass": 6.377444000000001,
+         "method": "bf16-inline",
+         "min_ms": 3.532550666666667,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 32.23431487207063,
+         "bf16_equivalent_gb_per_s": 42.8630492140701,
+         "max_ms": 4.756549666666667,
+         "median_ms_per_pass": 4.696973166666666,
+         "method": "split12-sign-mantissa",
+         "min_ms": 1.6380169999999998,
+         "time_against_bf16_inline": 0.7364977515548025
+        },
+        {
+         "actual_bytes_gb_per_s": 33.97512316838655,
+         "bf16_equivalent_gb_per_s": 45.173878960316785,
+         "max_ms": 4.511264333333334,
+         "median_ms_per_pass": 4.456703666666667,
+         "method": "split12-high-byte",
+         "min_ms": 2.667692,
+         "time_against_bf16_inline": 0.6988228617400116
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "gaussian-heavy-tail-0.9pct",
+     "bank": 1,
+     "input": 2048,
+     "hidden": 1024,
+     "weights": 6291456,
+     "iterations_per_window": 50,
+     "bytes": {
+      "bf16": 12582912,
+      "split12_high_byte": 9669368,
+      "split12_sign_mantissa": 9668768
+     },
+     "saved_percent": {
+      "split12_high_byte": 23.15476735432943,
+      "split12_sign_mantissa": 23.15953572591146
+     },
+     "escape_rate": {
+      "split12_high_byte": 0.00857083002726237,
+      "split12_sign_mantissa": 0.008546988169352213
+     },
+     "escaped_tile_rate": {
+      "split12_high_byte": 0.2403717041015625,
+      "split12_sign_mantissa": 0.23972574869791666
+     },
+     "bit_identical_to_bf16_inline": true,
+     "threads": [
+      {
+       "threads": 1,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 22.772154073892292,
+         "bf16_equivalent_gb_per_s": 22.772154073892292,
+         "max_ms": 0.55881216,
+         "median_ms_per_pass": 0.55255695,
+         "method": "bf16-inline",
+         "min_ms": 0.49753208,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 10.179728155254761,
+         "bf16_equivalent_gb_per_s": 13.247874347744512,
+         "max_ms": 0.9777736200000001,
+         "median_ms_per_pass": 0.9498061099999999,
+         "method": "split12-sign-mantissa",
+         "min_ms": 0.9341964399999999,
+         "time_against_bf16_inline": 1.7189288995460104
+        },
+        {
+         "actual_bytes_gb_per_s": 11.072215487870036,
+         "bf16_equivalent_gb_per_s": 14.408461145434298,
+         "max_ms": 0.91242906,
+         "median_ms_per_pass": 0.8733002,
+         "method": "split12-high-byte",
+         "min_ms": 0.85909348,
+         "time_against_bf16_inline": 1.5804709360727431
+        }
+       ]
+      },
+      {
+       "threads": 2,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 44.41414063225522,
+         "bf16_equivalent_gb_per_s": 44.41414063225522,
+         "max_ms": 0.28819924,
+         "median_ms_per_pass": 0.28330869000000003,
+         "method": "bf16-inline",
+         "min_ms": 0.27672252,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 21.15669251321324,
+         "bf16_equivalent_gb_per_s": 27.53327002000886,
+         "max_ms": 0.48956262,
+         "median_ms_per_pass": 0.45700754,
+         "method": "split12-sign-mantissa",
+         "min_ms": 0.44948601999999993,
+         "time_against_bf16_inline": 1.613108090683699
+        },
+        {
+         "actual_bytes_gb_per_s": 22.41646458073742,
+         "bf16_equivalent_gb_per_s": 29.170924218680668,
+         "max_ms": 0.45980518,
+         "median_ms_per_pass": 0.43135116,
+         "method": "split12-high-byte",
+         "min_ms": 0.4112909800000001,
+         "time_against_bf16_inline": 1.5225482846996325
+        }
+       ]
+      },
+      {
+       "threads": 4,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 56.169336086571114,
+         "bf16_equivalent_gb_per_s": 56.169336086571114,
+         "max_ms": 0.22926192,
+         "median_ms_per_pass": 0.22401746,
+         "method": "bf16-inline",
+         "min_ms": 0.04896026,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 25.32097707743188,
+         "bf16_equivalent_gb_per_s": 32.95266018580056,
+         "max_ms": 0.43816295999999993,
+         "median_ms_per_pass": 0.38184814,
+         "method": "split12-sign-mantissa",
+         "min_ms": 0.37749360000000004,
+         "time_against_bf16_inline": 1.7045463331295694
+        },
+        {
+         "actual_bytes_gb_per_s": 27.65628366092679,
+         "bf16_equivalent_gb_per_s": 35.989589345702804,
+         "max_ms": 0.45741696,
+         "median_ms_per_pass": 0.34962644,
+         "method": "split12-high-byte",
+         "min_ms": 0.34571086,
+         "time_against_bf16_inline": 1.5607106696058421
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "gaussian-heavy-tail-0.9pct",
+     "bank": 16,
+     "input": 2048,
+     "hidden": 1024,
+     "weights": 100663296,
+     "iterations_per_window": 3,
+     "bytes": {
+      "bf16": 201326592,
+      "split12_high_byte": 154733144,
+      "split12_sign_mantissa": 154720240
+     },
+     "saved_percent": {
+      "split12_high_byte": 23.14321597417196,
+      "split12_sign_mantissa": 23.1496254603068
+     },
+     "escape_rate": {
+      "split12_high_byte": 0.008628586928049723,
+      "split12_sign_mantissa": 0.008596539497375488
+     },
+     "escaped_tile_rate": {
+      "split12_high_byte": 0.2421115239461263,
+      "split12_sign_mantissa": 0.2413202921549479
+     },
+     "bit_identical_to_bf16_inline": true,
+     "threads": [
+      {
+       "threads": 1,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 11.907583451567866,
+         "bf16_equivalent_gb_per_s": 11.907583451567866,
+         "max_ms": 17.460662666666668,
+         "median_ms_per_pass": 16.9074265,
+         "method": "bf16-inline",
+         "min_ms": 16.191533333333336,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 8.04458358988951,
+         "bf16_equivalent_gb_per_s": 10.467852158266952,
+         "max_ms": 19.382550666666667,
+         "median_ms_per_pass": 19.232846333333335,
+         "method": "split12-sign-mantissa",
+         "min_ms": 19.064434666666667,
+         "time_against_bf16_inline": 1.13753836713904
+        },
+        {
+         "actual_bytes_gb_per_s": 8.527636487978814,
+         "bf16_equivalent_gb_per_s": 11.095489612358834,
+         "max_ms": 18.253574666666665,
+         "median_ms_per_pass": 18.144903833333334,
+         "method": "split12-high-byte",
+         "min_ms": 17.984506,
+         "time_against_bf16_inline": 1.0731913477981605
+        }
+       ]
+      },
+      {
+       "threads": 2,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 22.698912353088446,
+         "bf16_equivalent_gb_per_s": 22.698912353088446,
+         "max_ms": 9.058119333333332,
+         "median_ms_per_pass": 8.869437833333333,
+         "method": "bf16-inline",
+         "min_ms": 8.759794999999999,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 15.814611716382196,
+         "bf16_equivalent_gb_per_s": 20.57844455684982,
+         "max_ms": 9.859926333333334,
+         "median_ms_per_pass": 9.783372666666667,
+         "method": "split12-sign-mantissa",
+         "min_ms": 9.701006666666666,
+         "time_against_bf16_inline": 1.1030431522839659
+        },
+        {
+         "actual_bytes_gb_per_s": 16.846088384841924,
+         "bf16_equivalent_gb_per_s": 21.918804694170813,
+         "max_ms": 9.231833,
+         "median_ms_per_pass": 9.185108166666666,
+         "method": "split12-high-byte",
+         "min_ms": 9.114529666666668,
+         "time_against_bf16_inline": 1.0355907938321607
+        }
+       ]
+      },
+      {
+       "threads": 4,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 31.48983507715437,
+         "bf16_equivalent_gb_per_s": 31.48983507715437,
+         "max_ms": 6.572737,
+         "median_ms_per_pass": 6.3933835000000006,
+         "method": "bf16-inline",
+         "min_ms": 2.66527,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 21.495052292690875,
+         "bf16_equivalent_gb_per_s": 27.970003297236616,
+         "max_ms": 7.2949839999999995,
+         "median_ms_per_pass": 7.197946666666667,
+         "method": "split12-sign-mantissa",
+         "min_ms": 4.377369333333333,
+         "time_against_bf16_inline": 1.1258430949225346
+        },
+        {
+         "actual_bytes_gb_per_s": 23.113220237914593,
+         "bf16_equivalent_gb_per_s": 30.07310354040744,
+         "max_ms": 7.284127333333333,
+         "median_ms_per_pass": 6.694573166666667,
+         "method": "split12-high-byte",
+         "min_ms": 4.459352999999999,
+         "time_against_bf16_inline": 1.047109588634354
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "l2": {
+   "args": [
+    "--hidden",
+    "64",
+    "--banks",
+    "1",
+    "--kinds",
+    "gaussian,gaussian-tail-0.02pct",
+    "--threads",
+    "1,2,4",
+    "--rounds",
+    "10"
+   ],
+   "wall_seconds": 6.528905892000012,
+   "exit_code": 0,
+   "bit_identical": true,
+   "available_parallelism": 4,
+   "rounds": 10,
+   "window_bytes": 629145600,
+   "source_sha256": "971bbd152fd6221a4924b49b03ac6fbf76da468881d846285bff4ccc980d207b",
+   "cases": [
+    {
+     "kind": "gaussian",
+     "bank": 1,
+     "input": 2048,
+     "hidden": 64,
+     "weights": 393216,
+     "iterations_per_window": 800,
+     "bytes": {
+      "bf16": 786432,
+      "split12_high_byte": 598880,
+      "split12_sign_mantissa": 598872
+     },
+     "saved_percent": {
+      "split12_high_byte": 23.848470052083336,
+      "split12_sign_mantissa": 23.8494873046875
+     },
+     "escape_rate": {
+      "split12_high_byte": 0.00015513102213541666,
+      "split12_sign_mantissa": 0.00015004475911458334
+     },
+     "escaped_tile_rate": {
+      "split12_high_byte": 0.004964192708333333,
+      "split12_sign_mantissa": 0.004801432291666667
+     },
+     "bit_identical_to_bf16_inline": true,
+     "threads": [
+      {
+       "threads": 1,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 22.827492540874612,
+         "bf16_equivalent_gb_per_s": 22.827492540874612,
+         "max_ms": 0.0351243075,
+         "median_ms_per_pass": 0.034451090000000004,
+         "method": "bf16-inline",
+         "min_ms": 0.03377344375,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 16.6132512651023,
+         "bf16_equivalent_gb_per_s": 21.81633540876336,
+         "max_ms": 0.03715126,
+         "median_ms_per_pass": 0.036047850625,
+         "method": "split12-sign-mantissa",
+         "min_ms": 0.03586708625,
+         "time_against_bf16_inline": 1.046348624238014
+        },
+        {
+         "actual_bytes_gb_per_s": 19.514056000555726,
+         "bf16_equivalent_gb_per_s": 25.625297369471415,
+         "max_ms": 0.0309888325,
+         "median_ms_per_pass": 0.030689673124999997,
+         "method": "split12-high-byte",
+         "min_ms": 0.03061695125,
+         "time_against_bf16_inline": 0.8908186395553811
+        }
+       ]
+      },
+      {
+       "threads": 2,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 46.3065834489258,
+         "bf16_equivalent_gb_per_s": 46.3065834489258,
+         "max_ms": 0.01811287625,
+         "median_ms_per_pass": 0.0169831575,
+         "method": "bf16-inline",
+         "min_ms": 0.0169510175,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 33.27006133638402,
+         "bf16_equivalent_gb_per_s": 43.68987175372226,
+         "max_ms": 0.0185433125,
+         "median_ms_per_pass": 0.0180003275,
+         "method": "split12-sign-mantissa",
+         "min_ms": 0.01794854125,
+         "time_against_bf16_inline": 1.0598928673893533
+        },
+        {
+         "actual_bytes_gb_per_s": 38.949451578252585,
+         "bf16_equivalent_gb_per_s": 51.1473001328953,
+         "max_ms": 0.01690828125,
+         "median_ms_per_pass": 0.015375826249999999,
+         "method": "split12-high-byte",
+         "min_ms": 0.01535055375,
+         "time_against_bf16_inline": 0.9053573371147268
+        }
+       ]
+      },
+      {
+       "threads": 4,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 70.3829945709681,
+         "bf16_equivalent_gb_per_s": 70.3829945709681,
+         "max_ms": 0.01630377375,
+         "median_ms_per_pass": 0.011173608125000001,
+         "method": "bf16-inline",
+         "min_ms": 0.0042535,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 43.9789621436175,
+         "bf16_equivalent_gb_per_s": 57.75268029984605,
+         "max_ms": 0.018174720000000002,
+         "median_ms_per_pass": 0.013617238125,
+         "method": "split12-sign-mantissa",
+         "min_ms": 0.0064607275,
+         "time_against_bf16_inline": 1.2186965904534082
+        },
+        {
+         "actual_bytes_gb_per_s": 59.76925716390818,
+         "bf16_equivalent_gb_per_s": 78.48727032114387,
+         "max_ms": 0.01629497125,
+         "median_ms_per_pass": 0.010019866875,
+         "method": "split12-high-byte",
+         "min_ms": 0.00179723,
+         "time_against_bf16_inline": 0.8967440743318532
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "gaussian-tail-0.02pct",
+     "bank": 1,
+     "input": 2048,
+     "hidden": 64,
+     "weights": 393216,
+     "iterations_per_window": 800,
+     "bytes": {
+      "bf16": 786432,
+      "split12_high_byte": 599300,
+      "split12_sign_mantissa": 599248
+     },
+     "saved_percent": {
+      "split12_high_byte": 23.795064290364586,
+      "split12_sign_mantissa": 23.801676432291664
+     },
+     "escape_rate": {
+      "split12_high_byte": 0.0004221598307291667,
+      "split12_sign_mantissa": 0.00038909912109375
+     },
+     "escaped_tile_rate": {
+      "split12_high_byte": 0.013346354166666666,
+      "split12_sign_mantissa": 0.012369791666666666
+     },
+     "bit_identical_to_bf16_inline": true,
+     "threads": [
+      {
+       "threads": 1,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 23.981822707127407,
+         "bf16_equivalent_gb_per_s": 23.981822707127407,
+         "max_ms": 0.03439467625,
+         "median_ms_per_pass": 0.032792836875,
+         "method": "bf16-inline",
+         "min_ms": 0.0327638,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 16.515338999565014,
+         "bf16_equivalent_gb_per_s": 21.67415006826208,
+         "max_ms": 0.038817621249999996,
+         "median_ms_per_pass": 0.036284329375,
+         "method": "split12-sign-mantissa",
+         "min_ms": 0.036253698749999994,
+         "time_against_bf16_inline": 1.1064711940997631
+        },
+        {
+         "actual_bytes_gb_per_s": 19.63310130068477,
+         "bf16_equivalent_gb_per_s": 25.763556018855542,
+         "max_ms": 0.0318551975,
+         "median_ms_per_pass": 0.03052497875,
+         "method": "split12-high-byte",
+         "min_ms": 0.030447207499999997,
+         "time_against_bf16_inline": 0.9308428809119308
+        }
+       ]
+      },
+      {
+       "threads": 2,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 47.75150977303738,
+         "bf16_equivalent_gb_per_s": 47.75150977303738,
+         "max_ms": 0.01769908375,
+         "median_ms_per_pass": 0.016469259375000003,
+         "method": "bf16-inline",
+         "min_ms": 0.0164325825,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 32.83647507551507,
+         "bf16_equivalent_gb_per_s": 43.09343504957457,
+         "max_ms": 0.01935288625,
+         "median_ms_per_pass": 0.018249461875,
+         "method": "split12-sign-mantissa",
+         "min_ms": 0.0182116975,
+         "time_against_bf16_inline": 1.1080924441995437
+        },
+        {
+         "actual_bytes_gb_per_s": 38.947882389645606,
+         "bf16_equivalent_gb_per_s": 51.10939603446316,
+         "max_ms": 0.016204075,
+         "median_ms_per_pass": 0.015387229374999999,
+         "method": "split12-high-byte",
+         "min_ms": 0.015359738749999997,
+         "time_against_bf16_inline": 0.9343000207014467
+        }
+       ]
+      },
+      {
+       "threads": 4,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 70.81859108233323,
+         "bf16_equivalent_gb_per_s": 70.81859108233323,
+         "max_ms": 0.016100101250000002,
+         "median_ms_per_pass": 0.011104880625,
+         "method": "bf16-inline",
+         "min_ms": 0.00239147625,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 48.40956771747622,
+         "bf16_equivalent_gb_per_s": 63.53101413636801,
+         "max_ms": 0.01838080125,
+         "median_ms_per_pass": 0.01237871,
+         "method": "split12-sign-mantissa",
+         "min_ms": 0.0034456599999999997,
+         "time_against_bf16_inline": 1.1147089660858014
+        },
+        {
+         "actual_bytes_gb_per_s": 71.86975361029562,
+         "bf16_equivalent_gb_per_s": 94.3111531307392,
+         "max_ms": 0.01650252375,
+         "median_ms_per_pass": 0.008338695625,
+         "method": "split12-high-byte",
+         "min_ms": 0.00260139875,
+         "time_against_bf16_inline": 0.7509036707902477
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "real_experts": {
+  "layer-3": {
+   "args": [
+    "--checkpoint",
+    "CHECKPOINT",
+    "--layer",
+    "3",
+    "--threads",
+    "1,2,4",
+    "--rounds",
+    "10"
+   ],
+   "wall_seconds": 8.363431312999921,
+   "exit_code": 0,
+   "bit_identical": true,
+   "available_parallelism": 4,
+   "rounds": 10,
+   "window_bytes": 629145600,
+   "source_sha256": "971bbd152fd6221a4924b49b03ac6fbf76da468881d846285bff4ccc980d207b",
+   "cases": [
+    {
+     "kind": "checkpoint",
+     "bank": 1,
+     "input": 2048,
+     "hidden": 1024,
+     "weights": 6291456,
+     "iterations_per_window": 50,
+     "bytes": {
+      "bf16": 12582912,
+      "split12_high_byte": 9459752,
+      "split12_sign_mantissa": 9457732
+     },
+     "saved_percent": {
+      "split12_high_byte": 24.820645650227867,
+      "split12_sign_mantissa": 24.836699167887367
+     },
+     "escape_rate": {
+      "split12_high_byte": 0.00024143854777018228,
+      "split12_sign_mantissa": 0.00016117095947265625
+     },
+     "escaped_tile_rate": {
+      "split12_high_byte": 0.007700602213541667,
+      "split12_sign_mantissa": 0.0051422119140625
+     },
+     "bit_identical_to_bf16_inline": true,
+     "threads": [
+      {
+       "threads": 1,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 24.803356185841213,
+         "bf16_equivalent_gb_per_s": 24.803356185841213,
+         "max_ms": 0.52043894,
+         "median_ms_per_pass": 0.5073068300000001,
+         "method": "bf16-inline",
+         "min_ms": 0.49130967999999997,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 21.626373618332714,
+         "bf16_equivalent_gb_per_s": 28.772517144554545,
+         "max_ms": 0.44514464,
+         "median_ms_per_pass": 0.43732399,
+         "method": "split12-sign-mantissa",
+         "min_ms": 0.43031668,
+         "time_against_bf16_inline": 0.8620502704448113
+        },
+        {
+         "actual_bytes_gb_per_s": 24.65639976109251,
+         "bf16_equivalent_gb_per_s": 32.79676977056566,
+         "max_ms": 0.41271941999999995,
+         "median_ms_per_pass": 0.38366315,
+         "method": "split12-high-byte",
+         "min_ms": 0.37662729999999994,
+         "time_against_bf16_inline": 0.7562743635838688
+        }
+       ]
+      },
+      {
+       "threads": 2,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 45.11332961395834,
+         "bf16_equivalent_gb_per_s": 45.11332961395834,
+         "max_ms": 0.43548971999999997,
+         "median_ms_per_pass": 0.27891783000000003,
+         "method": "bf16-inline",
+         "min_ms": 0.27380284,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 42.44607438757416,
+         "bf16_equivalent_gb_per_s": 56.471807275179664,
+         "max_ms": 0.22564128,
+         "median_ms_per_pass": 0.22281759,
+         "method": "split12-sign-mantissa",
+         "min_ms": 0.22052476000000001,
+         "time_against_bf16_inline": 0.7988646333581471
+        },
+        {
+         "actual_bytes_gb_per_s": 47.391255883670965,
+         "bf16_equivalent_gb_per_s": 63.03759362335439,
+         "max_ms": 0.20670681999999999,
+         "median_ms_per_pass": 0.19960964999999997,
+         "method": "split12-high-byte",
+         "min_ms": 0.19828496,
+         "time_against_bf16_inline": 0.7156575468839692
+        }
+       ]
+      },
+      {
+       "threads": 4,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 56.44588930822237,
+         "bf16_equivalent_gb_per_s": 56.44588930822237,
+         "max_ms": 0.22803606,
+         "median_ms_per_pass": 0.2229199,
+         "method": "bf16-inline",
+         "min_ms": 0.22019984,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 43.3292325620209,
+         "bf16_equivalent_gb_per_s": 57.64679315880843,
+         "max_ms": 0.22024666,
+         "median_ms_per_pass": 0.21827601000000002,
+         "method": "split12-sign-mantissa",
+         "min_ms": 0.21768426000000002,
+         "time_against_bf16_inline": 0.9791678984245015
+        },
+        {
+         "actual_bytes_gb_per_s": 49.87202955116474,
+         "bf16_equivalent_gb_per_s": 66.33740071660499,
+         "max_ms": 0.19228112,
+         "median_ms_per_pass": 0.18968051000000002,
+         "method": "split12-high-byte",
+         "min_ms": 0.18874881999999998,
+         "time_against_bf16_inline": 0.8508908805360132
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "bank": 16,
+     "input": 2048,
+     "hidden": 1024,
+     "weights": 100663296,
+     "iterations_per_window": 3,
+     "bytes": {
+      "bf16": 201326592,
+      "split12_high_byte": 151358440,
+      "split12_sign_mantissa": 151329636
+     },
+     "saved_percent": {
+      "split12_high_byte": 24.81944958368937,
+      "split12_sign_mantissa": 24.833756685256958
+     },
+     "escape_rate": {
+      "split12_high_byte": 0.0002474188804626465,
+      "split12_sign_mantissa": 0.00017588337262471518
+     },
+     "escaped_tile_rate": {
+      "split12_high_byte": 0.007886886596679688,
+      "split12_sign_mantissa": 0.0055853525797526045
+     },
+     "bit_identical_to_bf16_inline": true,
+     "threads": [
+      {
+       "threads": 1,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 12.044904628831363,
+         "bf16_equivalent_gb_per_s": 12.044904628831363,
+         "max_ms": 17.075904333333334,
+         "median_ms_per_pass": 16.714668833333334,
+         "method": "bf16-inline",
+         "min_ms": 16.120277333333334,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 13.197220388180432,
+         "bf16_equivalent_gb_per_s": 17.557376564530184,
+         "max_ms": 11.591449666666668,
+         "median_ms_per_pass": 11.466781000000001,
+         "method": "split12-sign-mantissa",
+         "min_ms": 11.193520333333334,
+         "time_against_bf16_inline": 0.6860310015315589
+        },
+        {
+         "actual_bytes_gb_per_s": 13.725255979659762,
+         "bf16_equivalent_gb_per_s": 18.256391983906028,
+         "max_ms": 11.172748333333333,
+         "median_ms_per_pass": 11.027731666666668,
+         "method": "split12-high-byte",
+         "min_ms": 10.704604999999999,
+         "time_against_bf16_inline": 0.6597636947897253
+        }
+       ]
+      },
+      {
+       "threads": 2,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 22.986911864543792,
+         "bf16_equivalent_gb_per_s": 22.986911864543792,
+         "max_ms": 9.054926,
+         "median_ms_per_pass": 8.758314,
+         "method": "bf16-inline",
+         "min_ms": 8.632731333333334,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 25.264960672514032,
+         "bf16_equivalent_gb_per_s": 33.6121103814145,
+         "max_ms": 6.089921666666666,
+         "median_ms_per_pass": 5.989704000000001,
+         "method": "split12-sign-mantissa",
+         "min_ms": 5.896713666666667,
+         "time_against_bf16_inline": 0.6838877893621992
+        },
+        {
+         "actual_bytes_gb_per_s": 26.334249021633244,
+         "bf16_equivalent_gb_per_s": 35.02800774376874,
+         "max_ms": 5.886354666666666,
+         "median_ms_per_pass": 5.747589,
+         "method": "split12-high-byte",
+         "min_ms": 5.679453666666666,
+         "time_against_bf16_inline": 0.6562437702050874
+        }
+       ]
+      },
+      {
+       "threads": 4,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 31.702790038670827,
+         "bf16_equivalent_gb_per_s": 31.702790038670827,
+         "max_ms": 7.471291333333333,
+         "median_ms_per_pass": 6.350437666666666,
+         "method": "bf16-inline",
+         "min_ms": 3.4864623333333338,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 32.81056476853514,
+         "bf16_equivalent_gb_per_s": 43.650664609042266,
+         "max_ms": 4.712546666666666,
+         "median_ms_per_pass": 4.612222833333334,
+         "method": "split12-sign-mantissa",
+         "min_ms": 1.8456956666666668,
+         "time_against_bf16_inline": 0.7262842461304374
+        },
+        {
+         "actual_bytes_gb_per_s": 34.30187989957712,
+         "bf16_equivalent_gb_per_s": 45.62600261587769,
+         "max_ms": 4.447907333333334,
+         "median_ms_per_pass": 4.412540666666667,
+         "method": "split12-high-byte",
+         "min_ms": 0.9993163333333334,
+         "time_against_bf16_inline": 0.6948404028635717
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "layer-12": {
+   "args": [
+    "--checkpoint",
+    "CHECKPOINT",
+    "--layer",
+    "12",
+    "--threads",
+    "1,2,4",
+    "--rounds",
+    "10"
+   ],
+   "wall_seconds": 8.328392452999992,
+   "exit_code": 0,
+   "bit_identical": true,
+   "available_parallelism": 4,
+   "rounds": 10,
+   "window_bytes": 629145600,
+   "source_sha256": "971bbd152fd6221a4924b49b03ac6fbf76da468881d846285bff4ccc980d207b",
+   "cases": [
+    {
+     "kind": "checkpoint",
+     "bank": 1,
+     "input": 2048,
+     "hidden": 1024,
+     "weights": 6291456,
+     "iterations_per_window": 50,
+     "bytes": {
+      "bf16": 12582912,
+      "split12_high_byte": 9459252,
+      "split12_sign_mantissa": 9458348
+     },
+     "saved_percent": {
+      "split12_high_byte": 24.82461929321289,
+      "split12_sign_mantissa": 24.83180363972982
+     },
+     "escape_rate": {
+      "split12_high_byte": 0.0002215703328450521,
+      "split12_sign_mantissa": 0.00018564860026041666
+     },
+     "escaped_tile_rate": {
+      "split12_high_byte": 0.0070648193359375,
+      "split12_sign_mantissa": 0.0059356689453125
+     },
+     "bit_identical_to_bf16_inline": true,
+     "threads": [
+      {
+       "threads": 1,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 25.491814341471308,
+         "bf16_equivalent_gb_per_s": 25.491814341471308,
+         "max_ms": 0.5463770800000001,
+         "median_ms_per_pass": 0.49360598,
+         "method": "bf16-inline",
+         "min_ms": 0.48449428000000005,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 21.768595319026613,
+         "bf16_equivalent_gb_per_s": 28.959847878606684,
+         "max_ms": 0.45201937999999997,
+         "median_ms_per_pass": 0.4344951,
+         "method": "split12-sign-mantissa",
+         "min_ms": 0.42872220000000005,
+         "time_against_bf16_inline": 0.8802468316935707
+        },
+        {
+         "actual_bytes_gb_per_s": 26.21086088289095,
+         "bf16_equivalent_gb_per_s": 34.866282866093336,
+         "max_ms": 0.38043736,
+         "median_ms_per_pass": 0.36089055,
+         "method": "split12-high-byte",
+         "min_ms": 0.35472990000000004,
+         "time_against_bf16_inline": 0.7311308303031498
+        }
+       ]
+      },
+      {
+       "threads": 2,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 45.820845976061854,
+         "bf16_equivalent_gb_per_s": 45.820845976061854,
+         "max_ms": 0.42653452000000003,
+         "median_ms_per_pass": 0.27461108,
+         "method": "bf16-inline",
+         "min_ms": 0.27154364000000003,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 42.768469664985716,
+         "bf16_equivalent_gb_per_s": 56.89702791324497,
+         "max_ms": 0.22481952,
+         "median_ms_per_pass": 0.22115236,
+         "method": "split12-sign-mantissa",
+         "min_ms": 0.21889206000000003,
+         "time_against_bf16_inline": 0.8053293406806454
+        },
+        {
+         "actual_bytes_gb_per_s": 49.70407448003641,
+         "bf16_equivalent_gb_per_s": 66.1174895460808,
+         "max_ms": 0.19440358,
+         "median_ms_per_pass": 0.1903114,
+         "method": "split12-high-byte",
+         "min_ms": 0.18832330000000003,
+         "time_against_bf16_inline": 0.6930215634416499
+        }
+       ]
+      },
+      {
+       "threads": 4,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 57.60753233252804,
+         "bf16_equivalent_gb_per_s": 57.60753233252804,
+         "max_ms": 0.22163097999999998,
+         "median_ms_per_pass": 0.21842477,
+         "method": "bf16-inline",
+         "min_ms": 0.21549294,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 43.36176363014373,
+         "bf16_equivalent_gb_per_s": 57.68631646064398,
+         "max_ms": 0.22430248,
+         "median_ms_per_pass": 0.21812646,
+         "method": "split12-sign-mantissa",
+         "min_ms": 0.2173508,
+         "time_against_bf16_inline": 0.9986342666172889
+        },
+        {
+         "actual_bytes_gb_per_s": 50.127952973930235,
+         "bf16_equivalent_gb_per_s": 66.68134235255626,
+         "max_ms": 0.19045414000000002,
+         "median_ms_per_pass": 0.18870214000000002,
+         "method": "split12-high-byte",
+         "min_ms": 0.1873704,
+         "time_against_bf16_inline": 0.8639228050921149
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "checkpoint",
+     "bank": 16,
+     "input": 2048,
+     "hidden": 1024,
+     "weights": 100663296,
+     "iterations_per_window": 3,
+     "bytes": {
+      "bf16": 201326592,
+      "split12_high_byte": 151353040,
+      "split12_sign_mantissa": 151335524
+     },
+     "saved_percent": {
+      "split12_high_byte": 24.822131792704262,
+      "split12_sign_mantissa": 24.83083208401998
+     },
+     "escape_rate": {
+      "split12_high_byte": 0.0002340078353881836,
+      "split12_sign_mantissa": 0.000190506378809611
+     },
+     "escaped_tile_rate": {
+      "split12_high_byte": 0.007445971171061198,
+      "split12_sign_mantissa": 0.006060282389322917
+     },
+     "bit_identical_to_bf16_inline": true,
+     "threads": [
+      {
+       "threads": 1,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 11.959265457120706,
+         "bf16_equivalent_gb_per_s": 11.959265457120706,
+         "max_ms": 17.169675666666667,
+         "median_ms_per_pass": 16.834361,
+         "method": "bf16-inline",
+         "min_ms": 16.297378666666667,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 13.17454020976147,
+         "bf16_equivalent_gb_per_s": 17.52652127862749,
+         "max_ms": 11.630924333333335,
+         "median_ms_per_pass": 11.486968166666667,
+         "method": "split12-sign-mantissa",
+         "min_ms": 11.153168666666666,
+         "time_against_bf16_inline": 0.68235249123306
+        },
+        {
+         "actual_bytes_gb_per_s": 13.67454613495309,
+         "bf16_equivalent_gb_per_s": 18.189590182641044,
+         "max_ms": 11.266494999999999,
+         "median_ms_per_pass": 11.068231333333333,
+         "method": "split12-high-byte",
+         "min_ms": 10.822857999999998,
+         "time_against_bf16_inline": 0.6574785543290496
+        }
+       ]
+      },
+      {
+       "threads": 2,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 22.889252291095705,
+         "bf16_equivalent_gb_per_s": 22.889252291095705,
+         "max_ms": 8.998778,
+         "median_ms_per_pass": 8.795682333333334,
+         "method": "bf16-inline",
+         "min_ms": 8.711871,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 25.302891682954005,
+         "bf16_equivalent_gb_per_s": 33.66126349999802,
+         "max_ms": 6.053731,
+         "median_ms_per_pass": 5.980957666666667,
+         "method": "split12-sign-mantissa",
+         "min_ms": 5.820969000000001,
+         "time_against_bf16_inline": 0.6799879122510374
+        },
+        {
+         "actual_bytes_gb_per_s": 26.114229760864777,
+         "bf16_equivalent_gb_per_s": 34.736592541913126,
+         "max_ms": 5.862925999999999,
+         "median_ms_per_pass": 5.795807166666666,
+         "method": "split12-high-byte",
+         "min_ms": 5.703877666666667,
+         "time_against_bf16_inline": 0.658937754573295
+        }
+       ]
+      },
+      {
+       "threads": 4,
+       "methods": [
+        {
+         "actual_bytes_gb_per_s": 31.488673551516836,
+         "bf16_equivalent_gb_per_s": 31.488673551516836,
+         "max_ms": 6.478003,
+         "median_ms_per_pass": 6.393619333333333,
+         "method": "bf16-inline",
+         "min_ms": 4.061272,
+         "time_against_bf16_inline": 1.0
+        },
+        {
+         "actual_bytes_gb_per_s": 32.904103248972255,
+         "bf16_equivalent_gb_per_s": 43.77340359248177,
+         "max_ms": 4.636335333333333,
+         "median_ms_per_pass": 4.599290333333333,
+         "method": "split12-sign-mantissa",
+         "min_ms": 1.3698766666666666,
+         "time_against_bf16_inline": 0.719356297825676
+        },
+        {
+         "actual_bytes_gb_per_s": 34.34086731089259,
+         "bf16_equivalent_gb_per_s": 45.67949069292701,
+         "max_ms": 4.472222333333334,
+         "median_ms_per_pass": 4.407373833333333,
+         "method": "split12-high-byte",
+         "min_ms": 0.757876,
+         "time_against_bf16_inline": 0.6893394184973373
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

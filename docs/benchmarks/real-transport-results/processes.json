@@ -1,0 +1,393 @@
+{
+  "status": "passed",
+  "scope": "same-host process correctness and diagnostic timings",
+  "physical_lan": false,
+  "trials": 3,
+  "binary_sha256": "5d4f4431b3271852f68ce04d2f97eea3552272fa21c0396d757264133575aa1f",
+  "reports": [
+    {
+      "trial": 0,
+      "transport": "tls",
+      "server": "even",
+      "client": "odd",
+      "process_seconds": 0.49308010000095237,
+      "result": {
+        "connections": 1,
+        "describe_ms": 3.4651,
+        "endpoint_setup_ms": 0.00019999999999999998,
+        "requests": 10,
+        "reused_requests": 9,
+        "samples": [
+          {
+            "max_abs_error": 3.91155481338501e-08,
+            "output_elements": 2048,
+            "remote_experts": 3,
+            "sample": "pattern",
+            "wall_ms": 253.2221
+          },
+          {
+            "max_abs_error": 9.458744898438454e-11,
+            "output_elements": 2048,
+            "remote_experts": 6,
+            "sample": "small",
+            "wall_ms": 210.3991
+          }
+        ],
+        "status": "passed",
+        "transport": "tls"
+      }
+    },
+    {
+      "trial": 0,
+      "transport": "quic",
+      "server": "even",
+      "client": "odd",
+      "process_seconds": 0.37685890000284417,
+      "result": {
+        "connections": 1,
+        "describe_ms": 2.2659999999999996,
+        "endpoint_setup_ms": 3.0327,
+        "requests": 10,
+        "reused_requests": 9,
+        "samples": [
+          {
+            "max_abs_error": 3.91155481338501e-08,
+            "output_elements": 2048,
+            "remote_experts": 3,
+            "sample": "pattern",
+            "wall_ms": 185.71679999999998
+          },
+          {
+            "max_abs_error": 9.458744898438454e-11,
+            "output_elements": 2048,
+            "remote_experts": 6,
+            "sample": "small",
+            "wall_ms": 146.7166
+          }
+        ],
+        "status": "passed",
+        "transport": "quic"
+      }
+    },
+    {
+      "trial": 0,
+      "transport": "quic",
+      "server": "odd",
+      "client": "even",
+      "process_seconds": 0.3752736000024015,
+      "result": {
+        "connections": 1,
+        "describe_ms": 2.3714999999999997,
+        "endpoint_setup_ms": 1.9962,
+        "requests": 8,
+        "reused_requests": 7,
+        "samples": [
+          {
+            "max_abs_error": 3.91155481338501e-08,
+            "output_elements": 2048,
+            "remote_experts": 5,
+            "sample": "pattern",
+            "wall_ms": 180.0452
+          },
+          {
+            "max_abs_error": 9.458744898438454e-11,
+            "output_elements": 2048,
+            "remote_experts": 2,
+            "sample": "small",
+            "wall_ms": 151.30460000000002
+          }
+        ],
+        "status": "passed",
+        "transport": "quic"
+      }
+    },
+    {
+      "trial": 0,
+      "transport": "tls",
+      "server": "odd",
+      "client": "even",
+      "process_seconds": 0.3693297000027087,
+      "result": {
+        "connections": 1,
+        "describe_ms": 3.1153,
+        "endpoint_setup_ms": 9.999999999999999e-05,
+        "requests": 8,
+        "reused_requests": 7,
+        "samples": [
+          {
+            "max_abs_error": 3.91155481338501e-08,
+            "output_elements": 2048,
+            "remote_experts": 5,
+            "sample": "pattern",
+            "wall_ms": 193.2146
+          },
+          {
+            "max_abs_error": 9.458744898438454e-11,
+            "output_elements": 2048,
+            "remote_experts": 2,
+            "sample": "small",
+            "wall_ms": 149.2014
+          }
+        ],
+        "status": "passed",
+        "transport": "tls"
+      }
+    },
+    {
+      "trial": 1,
+      "transport": "tls",
+      "server": "odd",
+      "client": "even",
+      "process_seconds": 0.3955056999984663,
+      "result": {
+        "connections": 1,
+        "describe_ms": 3.4099,
+        "endpoint_setup_ms": 0.00019999999999999998,
+        "requests": 8,
+        "reused_requests": 7,
+        "samples": [
+          {
+            "max_abs_error": 3.91155481338501e-08,
+            "output_elements": 2048,
+            "remote_experts": 5,
+            "sample": "pattern",
+            "wall_ms": 197.6471
+          },
+          {
+            "max_abs_error": 9.458744898438454e-11,
+            "output_elements": 2048,
+            "remote_experts": 2,
+            "sample": "small",
+            "wall_ms": 161.1404
+          }
+        ],
+        "status": "passed",
+        "transport": "tls"
+      }
+    },
+    {
+      "trial": 1,
+      "transport": "quic",
+      "server": "odd",
+      "client": "even",
+      "process_seconds": 0.37499929999830783,
+      "result": {
+        "connections": 1,
+        "describe_ms": 2.5964,
+        "endpoint_setup_ms": 2.5558,
+        "requests": 8,
+        "reused_requests": 7,
+        "samples": [
+          {
+            "max_abs_error": 3.91155481338501e-08,
+            "output_elements": 2048,
+            "remote_experts": 5,
+            "sample": "pattern",
+            "wall_ms": 189.286
+          },
+          {
+            "max_abs_error": 9.458744898438454e-11,
+            "output_elements": 2048,
+            "remote_experts": 2,
+            "sample": "small",
+            "wall_ms": 148.35490000000001
+          }
+        ],
+        "status": "passed",
+        "transport": "quic"
+      }
+    },
+    {
+      "trial": 1,
+      "transport": "quic",
+      "server": "even",
+      "client": "odd",
+      "process_seconds": 0.3700367000019469,
+      "result": {
+        "connections": 1,
+        "describe_ms": 2.548,
+        "endpoint_setup_ms": 2.0349999999999997,
+        "requests": 10,
+        "reused_requests": 9,
+        "samples": [
+          {
+            "max_abs_error": 3.91155481338501e-08,
+            "output_elements": 2048,
+            "remote_experts": 3,
+            "sample": "pattern",
+            "wall_ms": 182.1926
+          },
+          {
+            "max_abs_error": 9.458744898438454e-11,
+            "output_elements": 2048,
+            "remote_experts": 6,
+            "sample": "small",
+            "wall_ms": 147.6958
+          }
+        ],
+        "status": "passed",
+        "transport": "quic"
+      }
+    },
+    {
+      "trial": 1,
+      "transport": "tls",
+      "server": "even",
+      "client": "odd",
+      "process_seconds": 0.3836908000012045,
+      "result": {
+        "connections": 1,
+        "describe_ms": 4.398,
+        "endpoint_setup_ms": 0.0003,
+        "requests": 10,
+        "reused_requests": 9,
+        "samples": [
+          {
+            "max_abs_error": 3.91155481338501e-08,
+            "output_elements": 2048,
+            "remote_experts": 3,
+            "sample": "pattern",
+            "wall_ms": 185.4378
+          },
+          {
+            "max_abs_error": 9.458744898438454e-11,
+            "output_elements": 2048,
+            "remote_experts": 6,
+            "sample": "small",
+            "wall_ms": 149.50050000000002
+          }
+        ],
+        "status": "passed",
+        "transport": "tls"
+      }
+    },
+    {
+      "trial": 2,
+      "transport": "tls",
+      "server": "even",
+      "client": "odd",
+      "process_seconds": 0.37629419999939273,
+      "result": {
+        "connections": 1,
+        "describe_ms": 2.9703,
+        "endpoint_setup_ms": 9.999999999999999e-05,
+        "requests": 10,
+        "reused_requests": 9,
+        "samples": [
+          {
+            "max_abs_error": 3.91155481338501e-08,
+            "output_elements": 2048,
+            "remote_experts": 3,
+            "sample": "pattern",
+            "wall_ms": 188.44050000000001
+          },
+          {
+            "max_abs_error": 9.458744898438454e-11,
+            "output_elements": 2048,
+            "remote_experts": 6,
+            "sample": "small",
+            "wall_ms": 157.5274
+          }
+        ],
+        "status": "passed",
+        "transport": "tls"
+      }
+    },
+    {
+      "trial": 2,
+      "transport": "quic",
+      "server": "even",
+      "client": "odd",
+      "process_seconds": 0.4049766999996791,
+      "result": {
+        "connections": 1,
+        "describe_ms": 3.7829,
+        "endpoint_setup_ms": 2.4599,
+        "requests": 10,
+        "reused_requests": 9,
+        "samples": [
+          {
+            "max_abs_error": 3.91155481338501e-08,
+            "output_elements": 2048,
+            "remote_experts": 3,
+            "sample": "pattern",
+            "wall_ms": 201.0082
+          },
+          {
+            "max_abs_error": 9.458744898438454e-11,
+            "output_elements": 2048,
+            "remote_experts": 6,
+            "sample": "small",
+            "wall_ms": 152.7994
+          }
+        ],
+        "status": "passed",
+        "transport": "quic"
+      }
+    },
+    {
+      "trial": 2,
+      "transport": "quic",
+      "server": "odd",
+      "client": "even",
+      "process_seconds": 0.4057007999981579,
+      "result": {
+        "connections": 1,
+        "describe_ms": 4.7004,
+        "endpoint_setup_ms": 2.8556,
+        "requests": 8,
+        "reused_requests": 7,
+        "samples": [
+          {
+            "max_abs_error": 3.91155481338501e-08,
+            "output_elements": 2048,
+            "remote_experts": 5,
+            "sample": "pattern",
+            "wall_ms": 191.01319999999998
+          },
+          {
+            "max_abs_error": 9.458744898438454e-11,
+            "output_elements": 2048,
+            "remote_experts": 2,
+            "sample": "small",
+            "wall_ms": 166.5718
+          }
+        ],
+        "status": "passed",
+        "transport": "quic"
+      }
+    },
+    {
+      "trial": 2,
+      "transport": "tls",
+      "server": "odd",
+      "client": "even",
+      "process_seconds": 0.41106239999862737,
+      "result": {
+        "connections": 1,
+        "describe_ms": 2.9061999999999997,
+        "endpoint_setup_ms": 9.999999999999999e-05,
+        "requests": 8,
+        "reused_requests": 7,
+        "samples": [
+          {
+            "max_abs_error": 3.91155481338501e-08,
+            "output_elements": 2048,
+            "remote_experts": 5,
+            "sample": "pattern",
+            "wall_ms": 205.28199999999998
+          },
+          {
+            "max_abs_error": 9.458744898438454e-11,
+            "output_elements": 2048,
+            "remote_experts": 2,
+            "sample": "small",
+            "wall_ms": 170.9384
+          }
+        ],
+        "status": "passed",
+        "transport": "tls"
+      }
+    }
+  ]
+}

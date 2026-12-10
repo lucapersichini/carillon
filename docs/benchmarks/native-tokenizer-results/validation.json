@@ -1,0 +1,80 @@
+{
+  "status": "passed",
+  "workspace_tests": 275,
+  "real_model_tests": 98,
+  "text_feature_library_tests": 33,
+  "new_text_tests": 4,
+  "suites_overlap": true,
+  "checks": [
+    {
+      "check": "format",
+      "exit_code": 0,
+      "seconds": 1.0217492
+    },
+    {
+      "check": "build",
+      "exit_code": 0,
+      "seconds": 7.670726
+    },
+    {
+      "check": "test",
+      "exit_code": 0,
+      "seconds": 62.3099828
+    },
+    {
+      "check": "clippy",
+      "exit_code": 0,
+      "seconds": 11.0332687
+    },
+    {
+      "check": "real-model-test",
+      "exit_code": 0,
+      "seconds": 30.8919358
+    },
+    {
+      "check": "real-model-clippy",
+      "exit_code": 0,
+      "seconds": 18.3655343
+    },
+    {
+      "check": "text-test",
+      "exit_code": 0,
+      "seconds": 0.9982348
+    },
+    {
+      "check": "text-clippy",
+      "exit_code": 0,
+      "seconds": 0.9382508
+    }
+  ],
+  "dependency_fetch": {
+    "check": "dependency-fetch",
+    "exit_code": 0,
+    "seconds": 10.0677969
+  },
+  "first_feature_build_test": {
+    "check": "first-text-feature-test",
+    "exit_code": 0,
+    "seconds": 49.162262
+  },
+  "feature_clippy_release": {
+    "check": "feature-clippy-release",
+    "seconds": 98.2736076,
+    "exit_code": 0
+  },
+  "parity_command": {
+    "check": "tokenizer-parity",
+    "exit_code": 0,
+    "seconds": 0.5006756
+  },
+  "plan_overflow_rejection": {
+    "check": "plan-overflow-rejected",
+    "expected_nonzero_exit": 1,
+    "seconds": 0.3156278
+  },
+  "default_dependency_graph_contains_tokenizers": false,
+  "no_model_weights_loaded": true,
+  "vm_started": false,
+  "cloud_resources": false,
+  "network_runtime_changed": false
+}

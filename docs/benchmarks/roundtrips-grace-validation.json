@@ -1,0 +1,589 @@
+{
+  "groups": [
+    {
+      "ping": {
+        "p50_ms": 49.246300000000005,
+        "count": 2,
+        "p95_ms": 51.394,
+        "mean_ms": 50.32015
+      },
+      "batched": {
+        "p50_ms": 52.6216,
+        "count": 2,
+        "p95_ms": 52.7023,
+        "mean_ms": 52.66195
+      },
+      "first_rows": [
+        {
+          "command": "bench-roundtrips",
+          "protocol_version": 2,
+          "transport": "tls13-mtls",
+          "iteration": 0,
+          "input_size": 32,
+          "hidden_size": 128,
+          "top_k": 2,
+          "model_id": "40610772b208bef614b1c81934eb473191e4a0804eb916966025c42b7781ac2e",
+          "matched": true,
+          "max_abs_error": 0,
+          "remote_experts": 2,
+          "order_rotation": 0,
+          "ping_us": 161676.6,
+          "metadata_prepare_us": 51974.899999999994,
+          "local_us": 828.1999999999999,
+          "baseline_us": 157198.69999999998,
+          "cached_us": 105510.59999999999,
+          "batched_us": 51985,
+          "baseline_discovery_us": 51691.3,
+          "baseline_execution_us": 105491.5,
+          "cache": {
+            "hits": 0,
+            "misses": 2,
+            "loads": 2,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 66852,
+            "resident_bytes": 66816,
+            "peak_payload_bytes": 66816
+          },
+          "session": {
+            "connections": 1,
+            "requests": 8,
+            "reused_requests": 7,
+            "failures": 0,
+            "setup_us": 110449.7,
+            "tcp_connect_us": 54201.399999999994
+          }
+        }
+      ],
+      "execution": {
+        "p50_ms": 105.074,
+        "count": 2,
+        "p95_ms": 105.1168,
+        "mean_ms": 105.0954
+      },
+      "baseline": {
+        "p50_ms": 157.545,
+        "count": 2,
+        "p95_ms": 157.708,
+        "mean_ms": 157.6265
+      },
+      "provider_summaries_missing": 0,
+      "input_size": 32,
+      "mode": "persistent",
+      "metadata_prepare": {
+        "p50_ms": 51.97489999999999,
+        "count": 1,
+        "p95_ms": 51.97489999999999,
+        "mean_ms": 51.97489999999999
+      },
+      "cached": {
+        "p50_ms": 105.14179999999999,
+        "count": 2,
+        "p95_ms": 105.1957,
+        "mean_ms": 105.16875
+      },
+      "local": {
+        "p50_ms": 0.0136,
+        "count": 2,
+        "p95_ms": 0.0231,
+        "mean_ms": 0.018349999999999998
+      },
+      "amortized_metadata_ms": 17.324966666666665,
+      "describe": {
+        "p50_ms": 52.4243,
+        "count": 2,
+        "p95_ms": 52.62970000000001,
+        "mean_ms": 52.527
+      }
+    },
+    {
+      "ping": {
+        "p50_ms": 65.64789999999999,
+        "count": 2,
+        "p95_ms": 95.6683,
+        "mean_ms": 80.6581
+      },
+      "batched": {
+        "p50_ms": 72.812,
+        "count": 2,
+        "p95_ms": 88.79960000000001,
+        "mean_ms": 80.8058
+      },
+      "first_rows": [
+        {
+          "command": "bench-roundtrips",
+          "protocol_version": 2,
+          "transport": "quic-mtls",
+          "iteration": 0,
+          "input_size": 32,
+          "hidden_size": 128,
+          "top_k": 2,
+          "model_id": "40610772b208bef614b1c81934eb473191e4a0804eb916966025c42b7781ac2e",
+          "matched": true,
+          "max_abs_error": 0,
+          "remote_experts": 2,
+          "order_rotation": 0,
+          "ping_us": 295542.7,
+          "metadata_prepare_us": 143920.5,
+          "local_us": 686.9000000000001,
+          "baseline_us": 384201.5,
+          "cached_us": 208758,
+          "batched_us": 121586.9,
+          "baseline_discovery_us": 142490.3,
+          "baseline_execution_us": 241704.69999999998,
+          "cache": {
+            "hits": 0,
+            "misses": 2,
+            "loads": 2,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 66852,
+            "resident_bytes": 66816,
+            "peak_payload_bytes": 66816
+          },
+          "session": {
+            "connections": 1,
+            "requests": 8,
+            "reused_requests": 7,
+            "failures": 0,
+            "setup_us": 137353.9,
+            "tcp_connect_us": null
+          }
+        }
+      ],
+      "execution": {
+        "p50_ms": 148.0282,
+        "count": 2,
+        "p95_ms": 214.1661,
+        "mean_ms": 181.09715000000003
+      },
+      "baseline": {
+        "p50_ms": 253.7299,
+        "count": 2,
+        "p95_ms": 328.8763,
+        "mean_ms": 291.3031
+      },
+      "provider_summaries_missing": 0,
+      "input_size": 32,
+      "mode": "quic",
+      "metadata_prepare": {
+        "p50_ms": 143.9205,
+        "count": 1,
+        "p95_ms": 143.9205,
+        "mean_ms": 143.9205
+      },
+      "cached": {
+        "p50_ms": 143.77480000000003,
+        "count": 2,
+        "p95_ms": 192.13410000000002,
+        "mean_ms": 167.95445
+      },
+      "local": {
+        "p50_ms": 0.013,
+        "count": 2,
+        "p95_ms": 0.019899999999999998,
+        "mean_ms": 0.01645
+      },
+      "amortized_metadata_ms": 47.9735,
+      "describe": {
+        "p50_ms": 105.69779999999999,
+        "count": 2,
+        "p95_ms": 114.7067,
+        "mean_ms": 110.20225
+      }
+    },
+    {
+      "ping": {
+        "p50_ms": 48.202400000000004,
+        "count": 2,
+        "p95_ms": 55.0152,
+        "mean_ms": 51.6088
+      },
+      "batched": {
+        "p50_ms": 54.0503,
+        "count": 2,
+        "p95_ms": 56.1082,
+        "mean_ms": 55.07925
+      },
+      "first_rows": [
+        {
+          "command": "bench-roundtrips",
+          "protocol_version": 2,
+          "transport": "tls13-mtls",
+          "iteration": 0,
+          "input_size": 256,
+          "hidden_size": 1024,
+          "top_k": 2,
+          "model_id": "f8c76680441315a5b2e722c368b56d297adc03011f20a20eb4360f7738da1b8a",
+          "matched": true,
+          "max_abs_error": 0,
+          "remote_experts": 2,
+          "order_rotation": 0,
+          "ping_us": 158269.9,
+          "metadata_prepare_us": 52215.9,
+          "local_us": 10354.6,
+          "baseline_us": 177540.8,
+          "cached_us": 108577.59999999999,
+          "batched_us": 54746,
+          "baseline_discovery_us": 53056.2,
+          "baseline_execution_us": 124464.7,
+          "cache": {
+            "hits": 0,
+            "misses": 2,
+            "loads": 2,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 4204580,
+            "resident_bytes": 4204544,
+            "peak_payload_bytes": 4204544
+          },
+          "session": {
+            "connections": 1,
+            "requests": 8,
+            "reused_requests": 7,
+            "failures": 0,
+            "setup_us": 107351.7,
+            "tcp_connect_us": 50795.3
+          }
+        }
+      ],
+      "execution": {
+        "p50_ms": 107.57419999999999,
+        "count": 2,
+        "p95_ms": 108.04,
+        "mean_ms": 107.8071
+      },
+      "baseline": {
+        "p50_ms": 156.2607,
+        "count": 2,
+        "p95_ms": 157.1714,
+        "mean_ms": 156.71605
+      },
+      "provider_summaries_missing": 0,
+      "input_size": 256,
+      "mode": "persistent",
+      "metadata_prepare": {
+        "p50_ms": 52.215900000000005,
+        "count": 1,
+        "p95_ms": 52.215900000000005,
+        "mean_ms": 52.215900000000005
+      },
+      "cached": {
+        "p50_ms": 105.15159999999999,
+        "count": 2,
+        "p95_ms": 106.644,
+        "mean_ms": 105.89779999999999
+      },
+      "local": {
+        "p50_ms": 0.5744,
+        "count": 2,
+        "p95_ms": 0.9696,
+        "mean_ms": 0.772
+      },
+      "amortized_metadata_ms": 17.4053,
+      "describe": {
+        "p50_ms": 48.6803,
+        "count": 2,
+        "p95_ms": 49.121,
+        "mean_ms": 48.90065
+      }
+    },
+    {
+      "ping": {
+        "p50_ms": 50.168299999999995,
+        "count": 2,
+        "p95_ms": 55.559200000000004,
+        "mean_ms": 52.86375
+      },
+      "batched": {
+        "p50_ms": 53.24,
+        "count": 2,
+        "p95_ms": 54.1145,
+        "mean_ms": 53.67725
+      },
+      "first_rows": [
+        {
+          "command": "bench-roundtrips",
+          "protocol_version": 2,
+          "transport": "quic-mtls",
+          "iteration": 0,
+          "input_size": 256,
+          "hidden_size": 1024,
+          "top_k": 2,
+          "model_id": "f8c76680441315a5b2e722c368b56d297adc03011f20a20eb4360f7738da1b8a",
+          "matched": true,
+          "max_abs_error": 0,
+          "remote_experts": 2,
+          "order_rotation": 0,
+          "ping_us": 160984.7,
+          "metadata_prepare_us": 53046.9,
+          "local_us": 8334,
+          "baseline_us": 222546.6,
+          "cached_us": 185358,
+          "batched_us": 106906.9,
+          "baseline_discovery_us": 55536.6,
+          "baseline_execution_us": 166995.30000000002,
+          "cache": {
+            "hits": 0,
+            "misses": 2,
+            "loads": 2,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 4204580,
+            "resident_bytes": 4204544,
+            "peak_payload_bytes": 4204544
+          },
+          "session": {
+            "connections": 1,
+            "requests": 8,
+            "reused_requests": 7,
+            "failures": 0,
+            "setup_us": 99164.4,
+            "tcp_connect_us": null
+          }
+        }
+      ],
+      "execution": {
+        "p50_ms": 106.24260000000001,
+        "count": 2,
+        "p95_ms": 107.5835,
+        "mean_ms": 106.91305
+      },
+      "baseline": {
+        "p50_ms": 156.6681,
+        "count": 2,
+        "p95_ms": 156.86430000000001,
+        "mean_ms": 156.7662
+      },
+      "provider_summaries_missing": 0,
+      "input_size": 256,
+      "mode": "quic",
+      "metadata_prepare": {
+        "p50_ms": 53.0469,
+        "count": 1,
+        "p95_ms": 53.0469,
+        "mean_ms": 53.0469
+      },
+      "cached": {
+        "p50_ms": 104.5655,
+        "count": 2,
+        "p95_ms": 137.32440000000003,
+        "mean_ms": 120.94495
+      },
+      "local": {
+        "p50_ms": 0.4473,
+        "count": 2,
+        "p95_ms": 0.8679,
+        "mean_ms": 0.6576
+      },
+      "amortized_metadata_ms": 17.6823,
+      "describe": {
+        "p50_ms": 49.2737,
+        "count": 2,
+        "p95_ms": 50.41989999999999,
+        "mean_ms": 49.846799999999995
+      }
+    },
+    {
+      "ping": {
+        "p50_ms": 51.310300000000005,
+        "count": 2,
+        "p95_ms": 57.94089999999999,
+        "mean_ms": 54.6256
+      },
+      "batched": {
+        "p50_ms": 85.04879999999999,
+        "count": 2,
+        "p95_ms": 88.962,
+        "mean_ms": 87.0054
+      },
+      "first_rows": [
+        {
+          "command": "bench-roundtrips",
+          "protocol_version": 2,
+          "transport": "tls13-mtls",
+          "iteration": 0,
+          "input_size": 1024,
+          "hidden_size": 4096,
+          "top_k": 2,
+          "model_id": "ece8da93c1201a6de42fba6ed295369c041baca8678c737bc721dc0ee68e634f",
+          "matched": true,
+          "max_abs_error": 0,
+          "remote_experts": 2,
+          "order_rotation": 0,
+          "ping_us": 166738.69999999998,
+          "metadata_prepare_us": 50940.399999999994,
+          "local_us": 162199.5,
+          "baseline_us": 416857.8,
+          "cached_us": 141993.5,
+          "batched_us": 87189.4,
+          "baseline_discovery_us": 55304.5,
+          "baseline_execution_us": 361530.39999999997,
+          "cache": {
+            "hits": 0,
+            "misses": 2,
+            "loads": 2,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 67149860,
+            "resident_bytes": 67149824,
+            "peak_payload_bytes": 67149824
+          },
+          "session": {
+            "connections": 1,
+            "requests": 8,
+            "reused_requests": 7,
+            "failures": 0,
+            "setup_us": 115083.2,
+            "tcp_connect_us": 57096.3
+          }
+        }
+      ],
+      "execution": {
+        "p50_ms": 139.54420000000002,
+        "count": 2,
+        "p95_ms": 142.71980000000002,
+        "mean_ms": 141.132
+      },
+      "baseline": {
+        "p50_ms": 193.6419,
+        "count": 2,
+        "p95_ms": 197.2071,
+        "mean_ms": 195.4245
+      },
+      "provider_summaries_missing": 0,
+      "input_size": 1024,
+      "mode": "persistent",
+      "metadata_prepare": {
+        "p50_ms": 50.9404,
+        "count": 1,
+        "p95_ms": 50.9404,
+        "mean_ms": 50.9404
+      },
+      "cached": {
+        "p50_ms": 144.0001,
+        "count": 2,
+        "p95_ms": 149.6919,
+        "mean_ms": 146.846
+      },
+      "local": {
+        "p50_ms": 7.5207,
+        "count": 2,
+        "p95_ms": 9.1812,
+        "mean_ms": 8.350950000000001
+      },
+      "amortized_metadata_ms": 16.98013333333333,
+      "describe": {
+        "p50_ms": 54.059799999999996,
+        "count": 2,
+        "p95_ms": 54.4754,
+        "mean_ms": 54.2676
+      }
+    },
+    {
+      "ping": {
+        "p50_ms": 47.8428,
+        "count": 2,
+        "p95_ms": 53.610099999999996,
+        "mean_ms": 50.72645
+      },
+      "batched": {
+        "p50_ms": 81.572,
+        "count": 2,
+        "p95_ms": 85.30740000000002,
+        "mean_ms": 83.43970000000002
+      },
+      "first_rows": [
+        {
+          "command": "bench-roundtrips",
+          "protocol_version": 2,
+          "transport": "quic-mtls",
+          "iteration": 0,
+          "input_size": 1024,
+          "hidden_size": 4096,
+          "top_k": 2,
+          "model_id": "ece8da93c1201a6de42fba6ed295369c041baca8678c737bc721dc0ee68e634f",
+          "matched": true,
+          "max_abs_error": 0,
+          "remote_experts": 2,
+          "order_rotation": 0,
+          "ping_us": 147472.2,
+          "metadata_prepare_us": 75443.8,
+          "local_us": 137154.30000000002,
+          "baseline_us": 476480.4,
+          "cached_us": 133137,
+          "batched_us": 83830.8,
+          "baseline_discovery_us": 79680.7,
+          "baseline_execution_us": 396775.5,
+          "cache": {
+            "hits": 0,
+            "misses": 2,
+            "loads": 2,
+            "load_errors": 0,
+            "evictions": 0,
+            "busy": 0,
+            "bytes_read": 67149860,
+            "resident_bytes": 67149824,
+            "peak_payload_bytes": 67149824
+          },
+          "session": {
+            "connections": 1,
+            "requests": 8,
+            "reused_requests": 7,
+            "failures": 0,
+            "setup_us": 67496.9,
+            "tcp_connect_us": null
+          }
+        }
+      ],
+      "execution": {
+        "p50_ms": 126.5857,
+        "count": 2,
+        "p95_ms": 131.80970000000002,
+        "mean_ms": 129.1977
+      },
+      "baseline": {
+        "p50_ms": 175.68580000000003,
+        "count": 2,
+        "p95_ms": 186.69420000000002,
+        "mean_ms": 181.19
+      },
+      "provider_summaries_missing": 0,
+      "input_size": 1024,
+      "mode": "quic",
+      "metadata_prepare": {
+        "p50_ms": 75.4438,
+        "count": 1,
+        "p95_ms": 75.4438,
+        "mean_ms": 75.4438
+      },
+      "cached": {
+        "p50_ms": 134.4456,
+        "count": 2,
+        "p95_ms": 137.33010000000002,
+        "mean_ms": 135.88785000000001
+      },
+      "local": {
+        "p50_ms": 8.4034,
+        "count": 2,
+        "p95_ms": 8.8837,
+        "mean_ms": 8.64355
+      },
+      "amortized_metadata_ms": 25.14793333333333,
+      "describe": {
+        "p50_ms": 49.0829,
+        "count": 2,
+        "p95_ms": 54.8729,
+        "mean_ms": 51.9779
+      }
+    }
+  ],
+  "harness_wall_ms": 66222.0244,
+  "application_cleanup": true,
+  "verified_outputs": 54
+}

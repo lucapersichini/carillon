@@ -1,0 +1,98 @@
+   Compiling mesh-protocol v0.1.0 (C:\Users\developer\mesh-moe\crates\mesh-protocol)
+   Compiling mesh-engine v0.1.0 (C:\Users\developer\mesh-moe\crates\mesh-engine)
+   Compiling mesh-peer v0.1.0 (C:\Users\developer\mesh-moe\apps\mesh-peer)
+   Compiling mesh-cli v0.1.0 (C:\Users\developer\mesh-moe\apps\mesh-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.20s
+     Running unittests src\main.rs (target\debug\deps\mesh_cli-959b5a4eecb599c9.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\cli.rs (target\debug\deps\cli-8094aa9026e3c429.exe)
+
+running 3 tests
+test deterministic_local_output ... ok
+test backend_benchmarks_emit_metrics ... ok
+test invalid_arguments_fail ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.93s
+
+     Running unittests src\lib.rs (target\debug\deps\mesh_engine-6172d05860783028.exe)
+
+running 15 tests
+test matrix::tests::analytic_ffn ... ok
+test tests::analytic_ffn ... ok
+test tests::backend_output_validated ... ok
+test fingerprint_tests::fingerprint_includes_router_and_all_expert_tensors ... ok
+test fingerprint_tests::fingerprint_is_stable_and_excludes_memory_budget ... ok
+test matrix::tests::invalid_input_and_arithmetic ... ok
+test tests::router_top_k_ties_and_softmax ... ok
+test tests::invalid_config_inputs_tensors ... ok
+test tests::splitmix_reference_vectors ... ok
+test tests::weighted_aggregation ... ok
+test tests::seed_reproduces_weights_routes_outputs ... ok
+test tests::zero_input_and_k_boundaries ... ok
+test tests::budget_checked_before_allocation ... ok
+test tests::backends_match_multiple_shapes ... ok
+test matrix::tests::matches_every_expert_and_model ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.06s
+
+     Running unittests src\lib.rs (target\debug\deps\mesh_peer-a7c29bdb3e40a86f.exe)
+
+running 7 tests
+test tests::non_loopback_rejected ... ok
+test tests::subsets_and_model_identity_enforced ... ok
+test tests::request_ids_are_unique_under_concurrency_and_reject_wrap ... ok
+test tests::model_mismatch_rejected_before_execute ... ok
+test tests::mismatched_response_id_rejected ... ok
+test tests::advertised_subset_routes_and_empty_subset_runs_locally ... ok
+test tests::stalled_describe_times_out ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+     Running unittests src\main.rs (target\debug\deps\mesh_peer-c5cb396e98b7cce2.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\processes.rs (target\debug\deps\processes-45a5e770848b2b97.exe)
+
+running 3 tests
+test inspect_reports_actual_serving_subset ... ok
+test incompatible_model_between_processes_is_rejected ... ok
+test independent_processes_match_and_disconnection_fails ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.20s
+
+     Running unittests src\lib.rs (target\debug\deps\mesh_protocol-aa42e15f7af542c9.exe)
+
+running 6 tests
+test tests::rejects_invalid_advertisements ... ok
+test tests::rejects_previous_version ... ok
+test tests::rejects_oversized_prefix_before_reading_body ... ok
+test tests::rejects_malformed_frames ... ok
+test tests::round_trips ... ok
+test tests::rejects_invalid_vectors ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mesh_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mesh_peer
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mesh_protocol
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "workspace_tests": 275,
+  "real_model_tests": 98,
+  "suites_overlap": true,
+  "new_head_unit_tests": 3,
+  "new_downstream_transaction_tests": 1,
+  "checks": [
+    {
+      "check": "format",
+      "exit_code": 0,
+      "seconds": 3.0767741
+    },
+    {
+      "check": "build",
+      "exit_code": 0,
+      "seconds": 25.1694837
+    },
+    {
+      "check": "test",
+      "exit_code": 0,
+      "seconds": 98.9784477
+    },
+    {
+      "check": "clippy",
+      "exit_code": 0,
+      "seconds": 24.4286176
+    },
+    {
+      "check": "real-model-test",
+      "exit_code": 0,
+      "seconds": 27.5624682
+    },
+    {
+      "check": "real-model-clippy",
+      "exit_code": 0,
+      "seconds": 9.2297215
+    },
+    {
+      "check": "default-example",
+      "exit_code": 0,
+      "seconds": 17.7505364
+    }
+  ],
+  "corrected_clippy_and_release": {
+    "check": "corrected-clippy-release",
+    "seconds": 22.2192851,
+    "exit_code": 0
+  },
+  "comparison_command": {
+    "check": "head-comparison",
+    "seconds": 9.7093902,
+    "exit_code": 0
+  },
+  "incompatible_option_rejection": {
+    "check": "incompatible-options-rejected",
+    "expected_nonzero_exit": 1,
+    "seconds": 0.3600936
+  },
+  "checked_logits": 603648,
+  "expert_invocations": 240,
+  "source_head_oracle_sha256": "db5dfc9d96596d64e54fb18199b8cf707b42e0430c384f5a3d196292b397388a",
+  "vm_started": false,
+  "cloud_resources": false,
+  "network_runtime_changed": false,
+  "initial_example_compile": "Rust rejected overlapping closure/call-log borrows; scoped separate failure/retry closures before real execution"
+}

@@ -1,0 +1,15 @@
+PERF-278, 2026-11-30. qwen36-draft-agent-sim.py with the model's tokenizer, this repository's history up to commit edb854f. A SIMULATION: nothing ran on a ring; what is written is taken from the history, not from the model.
+Round costs assumed: a token alone 27.0 ms and each guessed position 9.5 ms more (about what the ring of 16 read at an emulated 1 Gbit/s, PERF-263: 27.0-27.6 ms a token, 35.6-37.1 ms a round of two with the sums in turn), or 14 ms (a cautious second case). Beyond one guess the cost is NOT measured and the engine cannot do it.
+
+
+edit: 266 texts, 126919 tokens written
+  tok/s, extra position 9.5 ms: none 37 | 1 guess (built) 48 | 1 guess if 2 tokens match 48 | 1 guess if 3 match 48 | up to 3 54 | up to 7 57 | up to 15 57
+  tok/s, extra position 14 ms: none 37 | 1 guess (built) 43 | 1 guess if 2 tokens match 44 | 1 guess if 3 match 44 | up to 3 46 | up to 7 47 | up to 15 45
+
+whole file: 25 texts, 59536 tokens written
+  tok/s, extra position 9.5 ms: none 37 | 1 guess (built) 52 | 1 guess if 2 tokens match 52 | 1 guess if 3 match 52 | up to 3 65 | up to 7 73 | up to 15 77
+  tok/s, extra position 14 ms: none 37 | 1 guess (built) 47 | 1 guess if 2 tokens match 47 | 1 guess if 3 match 47 | up to 3 53 | up to 7 56 | up to 15 57
+
+prose: 54 texts, 5591 tokens written
+  tok/s, extra position 9.5 ms: none 37 | 1 guess (built) 33 | 1 guess if 2 tokens match 37 | 1 guess if 3 match 37 | up to 3 36 | up to 7 36 | up to 15 36
+  tok/s, extra position 14 ms: none 37 | 1 guess (built) 31 | 1 guess if 2 tokens match 36 | 1 guess if 3 match 37 | up to 3 35 | up to 7 35 | up to 15 34

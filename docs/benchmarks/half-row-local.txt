@@ -1,0 +1,18 @@
+The exchange of one layer (one butterfly of one row on the 8-bit wire, 2,772 bytes), whole against 2 parts, 2026-11-26.
+Test: cargo test --release -p mesh-peer --lib exchange_time_by_parts -- --ignored --nocapture
+Machine: laptop (i7-1355U, 12 logical processors), Windows 11, processor load about 10 percent before the run; nodes are THREADS of one process over encrypted UDP on 127.0.0.1; datagrams of 1,436 bytes of payload;
+retransmission timeout floor 20 ms; the cards are emulated (LinkLimit). Each arm: 30 warm-up and 400 timed butterflies per node, all nodes' times pooled; the arms ran in the order whole, parts, parts, whole,
+so each column shows the two runs of an arm. p50 and p10 in microseconds. Not a measurement of a ring of PCs: no model compute, no real wire, no real latency.
+
+2 nodes, no card            : whole p50    76.9 /    68.9 us (p10    56.3 /    66.9) | 2 parts p50    67.0 /    69.1 us (p10    64.9 /    67.0)
+2 nodes, 1 Gbit/s + switch  : whole p50    96.6 /   101.4 us (p10    94.2 /    96.3) | 2 parts p50    94.7 /    95.9 us (p10    92.6 /    92.3)
+2 nodes, 100 Mbit/s         : whole p50   282.5 /   303.4 us (p10   278.3 /   282.8) | 2 parts p50   281.3 /   280.7 us (p10   277.0 /   277.2)
+2 nodes, 100 Mbit/s + switch: whole p50   398.2 /   391.0 us (p10   393.3 /   389.4) | 2 parts p50   407.2 /   424.6 us (p10   398.4 /   393.5)
+4 nodes, no card            : whole p50   329.6 /   319.0 us (p10   295.6 /   293.0) | 2 parts p50   345.8 /   327.2 us (p10   302.6 /   302.2)
+4 nodes, 1 Gbit/s + switch  : whole p50   396.7 /   385.7 us (p10   350.8 /   356.2) | 2 parts p50   377.9 /   407.4 us (p10   222.9 /   254.4)
+4 nodes, 100 Mbit/s         : whole p50   703.6 /   670.7 us (p10   662.1 /   636.1) | 2 parts p50   574.4 /   561.0 us (p10   554.6 /   548.6)
+4 nodes, 100 Mbit/s + switch: whole p50   875.9 /   891.6 us (p10   859.2 /   867.8) | 2 parts p50   796.7 /   800.4 us (p10   686.8 /   706.9)
+8 nodes, no card            : whole p50   812.6 /   807.0 us (p10   713.0 /   714.4) | 2 parts p50   759.3 /   807.9 us (p10   664.2 /   735.7)
+8 nodes, 1 Gbit/s + switch  : whole p50   863.5 /   908.0 us (p10   798.1 /   811.0) | 2 parts p50   813.9 /   757.8 us (p10   706.1 /   667.3)
+8 nodes, 100 Mbit/s         : whole p50  1150.6 /  1168.3 us (p10  1079.1 /  1067.4) | 2 parts p50   951.6 /   960.4 us (p10   832.1 /   846.2)
+8 nodes, 100 Mbit/s + switch: whole p50  1494.1 /  1643.4 us (p10  1408.5 /  1527.7) | 2 parts p50  1253.3 /  1277.9 us (p10  1128.5 /  1152.1)

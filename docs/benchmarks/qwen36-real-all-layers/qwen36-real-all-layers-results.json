@@ -1,0 +1,870 @@
+{
+ "name": "real",
+ "spec": {
+  "command": "qwen-real-start",
+  "name": "real",
+  "threads": 32,
+  "memory_gib": 235,
+  "minutes": 50,
+  "binary_sha256": "2d3a173457e5c98ea3162dcd5f696553adb7f7733361d31463df252c06c467ff",
+  "reference_sha256": "0d5bf91018f9e8e661b423e49af87a949ecf359b840e86b7af4b0d3814d624bc",
+  "bucket": "<the launch's temporary bucket>",
+  "region": "a US-East cloud region"
+ },
+ "errors": {},
+ "seconds": {
+  "reference": 201.2,
+  "check": 187.9
+ },
+ "schema": "qwen-real-check-v1",
+ "reference_meta": {
+  "layers": 40,
+  "layer_types": [
+   "linear_attention",
+   "linear_attention",
+   "linear_attention",
+   "full_attention",
+   "linear_attention",
+   "linear_attention",
+   "linear_attention",
+   "full_attention",
+   "linear_attention",
+   "linear_attention",
+   "linear_attention",
+   "full_attention",
+   "linear_attention",
+   "linear_attention",
+   "linear_attention",
+   "full_attention",
+   "linear_attention",
+   "linear_attention",
+   "linear_attention",
+   "full_attention",
+   "linear_attention",
+   "linear_attention",
+   "linear_attention",
+   "full_attention",
+   "linear_attention",
+   "linear_attention",
+   "linear_attention",
+   "full_attention",
+   "linear_attention",
+   "linear_attention",
+   "linear_attention",
+   "full_attention",
+   "linear_attention",
+   "linear_attention",
+   "linear_attention",
+   "full_attention",
+   "linear_attention",
+   "linear_attention",
+   "linear_attention",
+   "full_attention"
+  ],
+  "ids": [
+   727,
+   73111,
+   1393,
+   1590,
+   198,
+   262,
+   413,
+   307,
+   361,
+   220,
+   17,
+   25,
+   198,
+   285,
+   460,
+   307
+  ],
+  "prefill": 12,
+  "seconds": [
+   5.0,
+   5.1,
+   5.1,
+   5.0,
+   5.0,
+   5.0,
+   4.9,
+   4.9,
+   4.9,
+   5.0,
+   5.0,
+   4.9,
+   4.9,
+   4.9,
+   4.9,
+   4.9,
+   4.9,
+   5.0,
+   5.0,
+   4.9,
+   4.9,
+   5.0,
+   5.0,
+   4.9,
+   5.1,
+   4.9,
+   5.0,
+   4.9,
+   5.0,
+   5.0,
+   4.9,
+   4.9,
+   5.0,
+   4.9,
+   5.0,
+   4.9,
+   5.0,
+   4.9,
+   5.0,
+   4.9
+  ],
+  "experts_asked": [
+   96,
+   79,
+   80,
+   74,
+   72,
+   61,
+   58,
+   37,
+   34,
+   51,
+   53,
+   55,
+   56,
+   48,
+   46,
+   52,
+   44,
+   47,
+   56,
+   56,
+   39,
+   49,
+   63,
+   60,
+   48,
+   50,
+   57,
+   52,
+   49,
+   48,
+   45,
+   43,
+   53,
+   53,
+   55,
+   54,
+   59,
+   51,
+   51,
+   66
+  ],
+  "cached_gap": 1.049041748046875e-05,
+  "largest_logit": 25.94406509399414,
+  "transformers": "5.24.1",
+  "torch": "2.15.0+cpu",
+  "threads": 32,
+  "total_seconds": 198.3
+ },
+ "results": [
+  {
+   "bound": 9.999999747378752e-05,
+   "layers": [
+    {
+     "after": 6.854534149169922e-07,
+     "kind": "Linear",
+     "layer": 0,
+     "mixer": 5.364418029785156e-07,
+     "rows_with_other_experts": 0,
+     "weights": 5.513429641723633e-07
+    },
+    {
+     "after": 8.344650268554688e-07,
+     "kind": "Linear",
+     "layer": 1,
+     "mixer": 1.4901161193847656e-07,
+     "rows_with_other_experts": 0,
+     "weights": 2.980232238769531e-07
+    },
+    {
+     "after": 1.3389835373800452e-07,
+     "kind": "Linear",
+     "layer": 2,
+     "mixer": 2.384185791015625e-07,
+     "rows_with_other_experts": 0,
+     "weights": 3.5762786865234375e-07
+    },
+    {
+     "after": 3.4229384482387104e-07,
+     "kind": "Full",
+     "layer": 3,
+     "mixer": 2.086162567138672e-07,
+     "rows_with_other_experts": 0,
+     "weights": 2.980232238769531e-07
+    },
+    {
+     "after": 2.5406691861462605e-07,
+     "kind": "Linear",
+     "layer": 4,
+     "mixer": 2.384185791015625e-07,
+     "rows_with_other_experts": 0,
+     "weights": 2.682209014892578e-07
+    },
+    {
+     "after": 2.521710769087804e-07,
+     "kind": "Linear",
+     "layer": 5,
+     "mixer": 4.470348358154297e-07,
+     "rows_with_other_experts": 0,
+     "weights": 2.086162567138672e-07
+    },
+    {
+     "after": 1.5428306596732e-06,
+     "kind": "Linear",
+     "layer": 6,
+     "mixer": 2.183272727052099e-06,
+     "rows_with_other_experts": 0,
+     "weights": 4.172325134277344e-07
+    },
+    {
+     "after": 3.474091272437363e-07,
+     "kind": "Full",
+     "layer": 7,
+     "mixer": 2.9768608555968967e-07,
+     "rows_with_other_experts": 0,
+     "weights": 2.384185791015625e-07
+    },
+    {
+     "after": 1.3304105550560053e-07,
+     "kind": "Linear",
+     "layer": 8,
+     "mixer": 2.682209014892578e-07,
+     "rows_with_other_experts": 0,
+     "weights": 2.2351741790771484e-07
+    },
+    {
+     "after": 1.3374481966366147e-07,
+     "kind": "Linear",
+     "layer": 9,
+     "mixer": 1.7136335372924805e-07,
+     "rows_with_other_experts": 0,
+     "weights": 2.682209014892578e-07
+    },
+    {
+     "after": 3.1160573144006776e-07,
+     "kind": "Linear",
+     "layer": 10,
+     "mixer": 4.325540032823483e-07,
+     "rows_with_other_experts": 0,
+     "weights": 2.980232238769531e-07
+    },
+    {
+     "after": 2.713899327488889e-08,
+     "kind": "Full",
+     "layer": 11,
+     "mixer": 4.469300733944692e-07,
+     "rows_with_other_experts": 0,
+     "weights": 4.76837158203125e-07
+    },
+    {
+     "after": 1.160534246480438e-08,
+     "kind": "Linear",
+     "layer": 12,
+     "mixer": 3.501772880554199e-07,
+     "rows_with_other_experts": 0,
+     "weights": 5.662441253662109e-07
+    },
+    {
+     "after": 5.419395066041943e-08,
+     "kind": "Linear",
+     "layer": 13,
+     "mixer": 2.682209014892578e-07,
+     "rows_with_other_experts": 0,
+     "weights": 2.086162567138672e-07
+    },
+    {
+     "after": 5.793007318288801e-08,
+     "kind": "Linear",
+     "layer": 14,
+     "mixer": 3.725290298461914e-07,
+     "rows_with_other_experts": 0,
+     "weights": 2.384185791015625e-07
+    },
+    {
+     "after": 3.0835192177391946e-08,
+     "kind": "Full",
+     "layer": 15,
+     "mixer": 6.886751293677662e-07,
+     "rows_with_other_experts": 0,
+     "weights": 1.4901161193847656e-07
+    },
+    {
+     "after": 6.950590147880575e-08,
+     "kind": "Linear",
+     "layer": 16,
+     "mixer": 2.980232238769531e-07,
+     "rows_with_other_experts": 0,
+     "weights": 2.086162567138672e-07
+    },
+    {
+     "after": 6.18474018665438e-08,
+     "kind": "Linear",
+     "layer": 17,
+     "mixer": 3.762454241496016e-07,
+     "rows_with_other_experts": 0,
+     "weights": 3.5762786865234375e-07
+    },
+    {
+     "after": 4.6422307775628724e-08,
+     "kind": "Linear",
+     "layer": 18,
+     "mixer": 2.682209014892578e-07,
+     "rows_with_other_experts": 0,
+     "weights": 2.682209014892578e-07
+    },
+    {
+     "after": 7.740038654446835e-08,
+     "kind": "Full",
+     "layer": 19,
+     "mixer": 6.109476089477539e-07,
+     "rows_with_other_experts": 0,
+     "weights": 5.364418029785156e-07
+    },
+    {
+     "after": 2.3210999344769334e-08,
+     "kind": "Linear",
+     "layer": 20,
+     "mixer": 1.2516975402832031e-06,
+     "rows_with_other_experts": 0,
+     "weights": 4.76837158203125e-07
+    },
+    {
+     "after": 5.425340177112048e-08,
+     "kind": "Linear",
+     "layer": 21,
+     "mixer": 2.5704503059387207e-07,
+     "rows_with_other_experts": 0,
+     "weights": 2.980232238769531e-07
+    },
+    {
+     "after": 4.663246500058449e-08,
+     "kind": "Linear",
+     "layer": 22,
+     "mixer": 5.960464477539062e-07,
+     "rows_with_other_experts": 0,
+     "weights": 2.682209014892578e-07
+    },
+    {
+     "after": 3.111094670771308e-08,
+     "kind": "Full",
+     "layer": 23,
+     "mixer": 8.046627044677734e-07,
+     "rows_with_other_experts": 0,
+     "weights": 2.980232238769531e-07
+    },
+    {
+     "after": 1.5602939384962156e-08,
+     "kind": "Linear",
+     "layer": 24,
+     "mixer": 2.384185791015625e-07,
+     "rows_with_other_experts": 0,
+     "weights": 2.384185791015625e-07
+    },
+    {
+     "after": 3.905995527020423e-08,
+     "kind": "Linear",
+     "layer": 25,
+     "mixer": 4.917383193969727e-07,
+     "rows_with_other_experts": 0,
+     "weights": 2.384185791015625e-07
+    },
+    {
+     "after": 6.252987816424138e-08,
+     "kind": "Linear",
+     "layer": 26,
+     "mixer": 4.76837158203125e-07,
+     "rows_with_other_experts": 0,
+     "weights": 2.5331974029541016e-07
+    },
+    {
+     "after": 9.421469115977743e-08,
+     "kind": "Full",
+     "layer": 27,
+     "mixer": 1.0764711078081746e-06,
+     "rows_with_other_experts": 0,
+     "weights": 2.980232238769531e-07
+    },
+    {
+     "after": 4.730324931756513e-08,
+     "kind": "Linear",
+     "layer": 28,
+     "mixer": 5.393651463236893e-07,
+     "rows_with_other_experts": 0,
+     "weights": 2.980232238769531e-07
+    },
+    {
+     "after": 7.916185040812707e-08,
+     "kind": "Linear",
+     "layer": 29,
+     "mixer": 3.682316389586049e-07,
+     "rows_with_other_experts": 0,
+     "weights": 4.172325134277344e-07
+    },
+    {
+     "after": 3.023710632987786e-07,
+     "kind": "Linear",
+     "layer": 30,
+     "mixer": 9.25580138755322e-07,
+     "rows_with_other_experts": 0,
+     "weights": 2.5331974029541016e-07
+    },
+    {
+     "after": 1.997106437556795e-06,
+     "kind": "Full",
+     "layer": 31,
+     "mixer": 2.7540019686966843e-07,
+     "rows_with_other_experts": 0,
+     "weights": 3.2782554626464844e-07
+    },
+    {
+     "after": 3.920419828773447e-07,
+     "kind": "Linear",
+     "layer": 32,
+     "mixer": 4.6783273432993155e-07,
+     "rows_with_other_experts": 0,
+     "weights": 2.384185791015625e-07
+    },
+    {
+     "after": 1.6314767208314152e-06,
+     "kind": "Linear",
+     "layer": 33,
+     "mixer": 4.4057483705728373e-07,
+     "rows_with_other_experts": 0,
+     "weights": 3.5762786865234375e-07
+    },
+    {
+     "after": 2.4015304234126233e-07,
+     "kind": "Linear",
+     "layer": 34,
+     "mixer": 6.939697527741373e-07,
+     "rows_with_other_experts": 0,
+     "weights": 1.6391277313232422e-07
+    },
+    {
+     "after": 1.6486020513184485e-06,
+     "kind": "Full",
+     "layer": 35,
+     "mixer": 3.7027768939879024e-07,
+     "rows_with_other_experts": 0,
+     "weights": 1.564621925354004e-07
+    },
+    {
+     "after": 9.307977961725555e-07,
+     "kind": "Linear",
+     "layer": 36,
+     "mixer": 5.272108296594524e-07,
+     "rows_with_other_experts": 0,
+     "weights": 2.2351741790771484e-07
+    },
+    {
+     "after": 9.034118875206332e-07,
+     "kind": "Linear",
+     "layer": 37,
+     "mixer": 1.3627076214106637e-06,
+     "rows_with_other_experts": 0,
+     "weights": 2.384185791015625e-07
+    },
+    {
+     "after": 5.416879957920173e-07,
+     "kind": "Linear",
+     "layer": 38,
+     "mixer": 1.170846644527046e-06,
+     "rows_with_other_experts": 0,
+     "weights": 2.086162567138672e-07
+    },
+    {
+     "after": 1.1765365570681752e-06,
+     "kind": "Full",
+     "layer": 39,
+     "mixer": 1.6970135163774103e-07,
+     "rows_with_other_experts": 0,
+     "weights": 2.086162567138672e-07
+    }
+   ],
+   "layers_with_other_experts": [],
+   "logits_bound": 0.0020000000949949026,
+   "logits_relative": 5.881418019271223e-07,
+   "ok": true,
+   "real_check": "given",
+   "seconds": 0.832002552,
+   "worst_at": "layer 6 mixer",
+   "worst_relative": 2.183272727052099e-06
+  },
+  {
+   "bound": 0.0010000000474974513,
+   "layers": [
+    {
+     "after": 6.854534149169922e-07,
+     "kind": "Linear",
+     "layer": 0,
+     "mixer": 5.364418029785156e-07,
+     "rows_with_other_experts": 0,
+     "weights": 5.513429641723633e-07
+    },
+    {
+     "after": 7.748603820800781e-07,
+     "kind": "Linear",
+     "layer": 1,
+     "mixer": 8.940696716308594e-07,
+     "rows_with_other_experts": 0,
+     "weights": 3.2782554626464844e-07
+    },
+    {
+     "after": 4.284747205929307e-07,
+     "kind": "Linear",
+     "layer": 2,
+     "mixer": 6.556510925292969e-07,
+     "rows_with_other_experts": 0,
+     "weights": 4.76837158203125e-07
+    },
+    {
+     "after": 6.845876896477421e-07,
+     "kind": "Full",
+     "layer": 3,
+     "mixer": 5.066394805908203e-07,
+     "rows_with_other_experts": 0,
+     "weights": 7.748603820800781e-07
+    },
+    {
+     "after": 8.468896908198076e-07,
+     "kind": "Linear",
+     "layer": 4,
+     "mixer": 6.556510925292969e-07,
+     "rows_with_other_experts": 0,
+     "weights": 6.854534149169922e-07
+    },
+    {
+     "after": 7.565132023046317e-07,
+     "kind": "Linear",
+     "layer": 5,
+     "mixer": 7.748603820800781e-07,
+     "rows_with_other_experts": 0,
+     "weights": 4.76837158203125e-07
+    },
+    {
+     "after": 8.022719271139067e-07,
+     "kind": "Linear",
+     "layer": 6,
+     "mixer": 1.2595803582371445e-06,
+     "rows_with_other_experts": 0,
+     "weights": 5.960464477539062e-07
+    },
+    {
+     "after": 1.158030386250175e-06,
+     "kind": "Full",
+     "layer": 7,
+     "mixer": 2.2326456416976725e-07,
+     "rows_with_other_experts": 0,
+     "weights": 3.8743019104003906e-07
+    },
+    {
+     "after": 1.1973695563938236e-06,
+     "kind": "Linear",
+     "layer": 8,
+     "mixer": 6.92903995513916e-07,
+     "rows_with_other_experts": 0,
+     "weights": 4.3213367462158203e-07
+    },
+    {
+     "after": 1.1368308605597122e-06,
+     "kind": "Linear",
+     "layer": 9,
+     "mixer": 4.842877388000488e-07,
+     "rows_with_other_experts": 0,
+     "weights": 4.917383193969727e-07
+    },
+    {
+     "after": 2.8044516398040287e-07,
+     "kind": "Linear",
+     "layer": 10,
+     "mixer": 5.046463229518849e-07,
+     "rows_with_other_experts": 0,
+     "weights": 5.066394805908203e-07
+    },
+    {
+     "after": 2.791439328575507e-07,
+     "kind": "Full",
+     "layer": 11,
+     "mixer": 5.635205297949142e-07,
+     "rows_with_other_experts": 0,
+     "weights": 4.76837158203125e-07
+    },
+    {
+     "after": 2.7852823336615984e-07,
+     "kind": "Linear",
+     "layer": 12,
+     "mixer": 5.438923835754395e-07,
+     "rows_with_other_experts": 0,
+     "weights": 6.258487701416016e-07
+    },
+    {
+     "after": 2.7871172392224253e-07,
+     "kind": "Linear",
+     "layer": 13,
+     "mixer": 6.258487701416016e-07,
+     "rows_with_other_experts": 0,
+     "weights": 5.066394805908203e-07
+    },
+    {
+     "after": 2.780643626465462e-07,
+     "kind": "Linear",
+     "layer": 14,
+     "mixer": 1.0728836059570312e-06,
+     "rows_with_other_experts": 0,
+     "weights": 3.2782554626464844e-07
+    },
+    {
+     "after": 2.775167331492412e-07,
+     "kind": "Full",
+     "layer": 15,
+     "mixer": 9.64145215220924e-07,
+     "rows_with_other_experts": 0,
+     "weights": 4.76837158203125e-07
+    },
+    {
+     "after": 2.78023605915223e-07,
+     "kind": "Linear",
+     "layer": 16,
+     "mixer": 1.0579824447631836e-06,
+     "rows_with_other_experts": 0,
+     "weights": 6.258487701416016e-07
+    },
+    {
+     "after": 2.783133083994471e-07,
+     "kind": "Linear",
+     "layer": 17,
+     "mixer": 1.5049816965984064e-06,
+     "rows_with_other_experts": 0,
+     "weights": 5.364418029785156e-07
+    },
+    {
+     "after": 2.7853383244291763e-07,
+     "kind": "Linear",
+     "layer": 18,
+     "mixer": 9.5367431640625e-07,
+     "rows_with_other_experts": 0,
+     "weights": 3.2782554626464844e-07
+    },
+    {
+     "after": 2.786413801914023e-07,
+     "kind": "Full",
+     "layer": 19,
+     "mixer": 1.3113021850585938e-06,
+     "rows_with_other_experts": 0,
+     "weights": 6.258487701416016e-07
+    },
+    {
+     "after": 2.7853198503180465e-07,
+     "kind": "Linear",
+     "layer": 20,
+     "mixer": 1.2069940567016602e-06,
+     "rows_with_other_experts": 0,
+     "weights": 1.0132789611816406e-06
+    },
+    {
+     "after": 2.790174846722948e-07,
+     "kind": "Linear",
+     "layer": 21,
+     "mixer": 1.6689300537109375e-06,
+     "rows_with_other_experts": 0,
+     "weights": 4.76837158203125e-07
+    },
+    {
+     "after": 2.7979479000350693e-07,
+     "kind": "Linear",
+     "layer": 22,
+     "mixer": 1.2218952178955078e-06,
+     "rows_with_other_experts": 0,
+     "weights": 4.6938657760620117e-07
+    },
+    {
+     "after": 2.7999851681670407e-07,
+     "kind": "Full",
+     "layer": 23,
+     "mixer": 1.1026859283447266e-06,
+     "rows_with_other_experts": 0,
+     "weights": 6.258487701416016e-07
+    },
+    {
+     "after": 2.8085290182389144e-07,
+     "kind": "Linear",
+     "layer": 24,
+     "mixer": 1.7881393432617188e-06,
+     "rows_with_other_experts": 0,
+     "weights": 8.046627044677734e-07
+    },
+    {
+     "after": 2.4998371372930706e-07,
+     "kind": "Linear",
+     "layer": 25,
+     "mixer": 4.76837158203125e-07,
+     "rows_with_other_experts": 0,
+     "weights": 5.364418029785156e-07
+    },
+    {
+     "after": 2.813844730553683e-07,
+     "kind": "Linear",
+     "layer": 26,
+     "mixer": 6.770715117454529e-07,
+     "rows_with_other_experts": 0,
+     "weights": 8.195638656616211e-07
+    },
+    {
+     "after": 2.8264406637390493e-07,
+     "kind": "Full",
+     "layer": 27,
+     "mixer": 1.2232626431796234e-06,
+     "rows_with_other_experts": 0,
+     "weights": 5.066394805908203e-07
+    },
+    {
+     "after": 2.838194745891087e-07,
+     "kind": "Linear",
+     "layer": 28,
+     "mixer": 9.888361773846555e-07,
+     "rows_with_other_experts": 0,
+     "weights": 3.5762786865234375e-07
+    },
+    {
+     "after": 2.8498266146925744e-07,
+     "kind": "Linear",
+     "layer": 29,
+     "mixer": 6.137194077382446e-07,
+     "rows_with_other_experts": 0,
+     "weights": 3.5762786865234375e-07
+    },
+    {
+     "after": 2.864568102722842e-07,
+     "kind": "Linear",
+     "layer": 30,
+     "mixer": 1.156975145022443e-06,
+     "rows_with_other_experts": 0,
+     "weights": 7.450580596923828e-07
+    },
+    {
+     "after": 1.1291060673102038e-06,
+     "kind": "Full",
+     "layer": 31,
+     "mixer": 3.3660026588222536e-07,
+     "rows_with_other_experts": 0,
+     "weights": 8.046627044677734e-07
+    },
+    {
+     "after": 8.745552122491063e-07,
+     "kind": "Linear",
+     "layer": 32,
+     "mixer": 6.683324613732111e-07,
+     "rows_with_other_experts": 0,
+     "weights": 4.470348358154297e-07
+    },
+    {
+     "after": 2.3236184460984077e-06,
+     "kind": "Linear",
+     "layer": 33,
+     "mixer": 1.1692178532030084e-06,
+     "rows_with_other_experts": 0,
+     "weights": 4.76837158203125e-07
+    },
+    {
+     "after": 6.003825774314464e-07,
+     "kind": "Linear",
+     "layer": 34,
+     "mixer": 8.674621767568169e-07,
+     "rows_with_other_experts": 0,
+     "weights": 4.470348358154297e-07
+    },
+    {
+     "after": 1.6093496242319816e-06,
+     "kind": "Full",
+     "layer": 35,
+     "mixer": 4.7126252411544556e-07,
+     "rows_with_other_experts": 0,
+     "weights": 3.650784492492676e-07
+    },
+    {
+     "after": 1.7135141661128728e-06,
+     "kind": "Linear",
+     "layer": 36,
+     "mixer": 1.965058572750422e-06,
+     "rows_with_other_experts": 0,
+     "weights": 2.905726432800293e-07
+    },
+    {
+     "after": 1.3927599411545089e-06,
+     "kind": "Linear",
+     "layer": 37,
+     "mixer": 2.4463754471071297e-06,
+     "rows_with_other_experts": 0,
+     "weights": 3.2782554626464844e-07
+    },
+    {
+     "after": 1.300051167163474e-06,
+     "kind": "Linear",
+     "layer": 38,
+     "mixer": 1.1123042895633262e-06,
+     "rows_with_other_experts": 0,
+     "weights": 3.427267074584961e-07
+    },
+    {
+     "after": 2.1324724457372213e-06,
+     "kind": "Full",
+     "layer": 39,
+     "mixer": 6.788054065509641e-07,
+     "rows_with_other_experts": 0,
+     "weights": 3.129243850708008e-07
+    }
+   ],
+   "layers_with_other_experts": [],
+   "logits_bound": 0.0020000000949949026,
+   "logits_relative": 7.167978424149624e-07,
+   "ok": true,
+   "real_check": "chain",
+   "seconds": 0.759720676,
+   "worst_at": "layer 37 mixer",
+   "worst_relative": 2.4463754471071297e-06
+  },
+  {
+   "ok": true,
+   "real_check": "pieces",
+   "runs": [
+    {
+     "same_bits": true,
+     "threads": 1
+    },
+    {
+     "same_bits": true,
+     "threads": 4
+    }
+   ],
+   "seconds": 6.594243764
+  },
+  {
+   "bound": 0.0020000000949949026,
+   "largest_logit": 25.228551864624023,
+   "logits_relative": 6.048222189747321e-07,
+   "ok": true,
+   "prefill": 12,
+   "real_check": "cached"
+  }
+ ],
+ "binary_sha256": "2d3a173457e5c98ea3162dcd5f696553adb7f7733361d31463df252c06c467ff",
+ "reference_sha256": "0d5bf91018f9e8e661b423e49af87a949ecf359b840e86b7af4b0d3814d624bc",
+ "total_seconds": 389.1,
+ "complete": true,
+ "all_ok": true
+}

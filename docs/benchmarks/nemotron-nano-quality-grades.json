@@ -1,0 +1,282 @@
+{
+ "palindrome": {
+  "ref": {
+   "passed": true,
+   "why": "",
+   "tokens": 558,
+   "ended": true
+  },
+  "q8": {
+   "passed": true,
+   "why": "",
+   "tokens": 406,
+   "ended": true
+  }
+ },
+ "intervals": {
+  "ref": {
+   "passed": true,
+   "why": "",
+   "tokens": 371,
+   "ended": true
+  },
+  "q8": {
+   "passed": true,
+   "why": "",
+   "tokens": 357,
+   "ended": true
+  }
+ },
+ "toroman": {
+  "ref": {
+   "passed": true,
+   "why": "",
+   "tokens": 328,
+   "ended": true
+  },
+  "q8": {
+   "passed": true,
+   "why": "",
+   "tokens": 403,
+   "ended": true
+  }
+ },
+ "lru": {
+  "ref": {
+   "passed": true,
+   "why": "",
+   "tokens": 324,
+   "ended": true
+  },
+  "q8": {
+   "passed": true,
+   "why": "",
+   "tokens": 457,
+   "ended": true
+  }
+ },
+ "topwords": {
+  "ref": {
+   "passed": true,
+   "why": "",
+   "tokens": 295,
+   "ended": true
+  },
+  "q8": {
+   "passed": true,
+   "why": "",
+   "tokens": 249,
+   "ended": true
+  }
+ },
+ "duration": {
+  "ref": {
+   "passed": false,
+   "why": "the reasoning never ended",
+   "tokens": 1200,
+   "ended": false
+  },
+  "q8": {
+   "passed": false,
+   "why": "the reasoning never ended",
+   "tokens": 1200,
+   "ended": false
+  }
+ },
+ "spiral": {
+  "ref": {
+   "passed": true,
+   "why": "",
+   "tokens": 403,
+   "ended": true
+  },
+  "q8": {
+   "passed": true,
+   "why": "",
+   "tokens": 385,
+   "ended": true
+  }
+ },
+ "unique": {
+  "ref": {
+   "passed": true,
+   "why": "",
+   "tokens": 431,
+   "ended": true
+  },
+  "q8": {
+   "passed": true,
+   "why": "",
+   "tokens": 351,
+   "ended": true
+  }
+ },
+ "rpn": {
+  "ref": {
+   "passed": false,
+   "why": "AssertionError",
+   "tokens": 723,
+   "ended": true
+  },
+  "q8": {
+   "passed": false,
+   "why": "AssertionError",
+   "tokens": 639,
+   "ended": true
+  }
+ },
+ "rle": {
+  "ref": {
+   "passed": true,
+   "why": "",
+   "tokens": 369,
+   "ended": true
+  },
+  "q8": {
+   "passed": true,
+   "why": "",
+   "tokens": 359,
+   "ended": true
+  }
+ },
+ "toposort": {
+  "ref": {
+   "passed": true,
+   "why": "",
+   "tokens": 480,
+   "ended": true
+  },
+  "q8": {
+   "passed": true,
+   "why": "",
+   "tokens": 399,
+   "ended": true
+  }
+ },
+ "dijkstra": {
+  "ref": {
+   "passed": true,
+   "why": "",
+   "tokens": 442,
+   "ended": true
+  },
+  "q8": {
+   "passed": true,
+   "why": "",
+   "tokens": 426,
+   "ended": true
+  }
+ },
+ "wrap": {
+  "ref": {
+   "passed": false,
+   "why": "the reasoning never ended",
+   "tokens": 1200,
+   "ended": false
+  },
+  "q8": {
+   "passed": false,
+   "why": "the reasoning never ended",
+   "tokens": 1200,
+   "ended": false
+  }
+ },
+ "flatten": {
+  "ref": {
+   "passed": false,
+   "why": "AssertionError",
+   "tokens": 1140,
+   "ended": true
+  },
+  "q8": {
+   "passed": false,
+   "why": "no code block",
+   "tokens": 1200,
+   "ended": false
+  }
+ },
+ "calculator": {
+  "ref": {
+   "passed": false,
+   "why": "the reasoning never ended",
+   "tokens": 1200,
+   "ended": false
+  },
+  "q8": {
+   "passed": false,
+   "why": "the reasoning never ended",
+   "tokens": 1200,
+   "ended": false
+  }
+ },
+ "bugfix": {
+  "ref": {
+   "passed": true,
+   "why": "",
+   "tokens": 386,
+   "ended": true
+  },
+  "q8": {
+   "passed": true,
+   "why": "",
+   "tokens": 382,
+   "ended": true
+  }
+ },
+ "agent-read": {
+  "ref": {
+   "passed": false,
+   "why": "the wrong first move: list_dir",
+   "tokens": 156,
+   "ended": true
+  },
+  "q8": {
+   "passed": false,
+   "why": "the wrong first move: run_command",
+   "tokens": 127,
+   "ended": true
+  }
+ },
+ "agent-tests": {
+  "ref": {
+   "passed": false,
+   "why": "run_command with other values: {'command': 'ls -la'}",
+   "tokens": 90,
+   "ended": true
+  },
+  "q8": {
+   "passed": true,
+   "why": "run_command {'command': 'pytest'}",
+   "tokens": 178,
+   "ended": true
+  }
+ },
+ "agent-rename": {
+  "ref": {
+   "passed": true,
+   "why": "search {'pattern': 'fetch_all', 'path': '.'}",
+   "tokens": 227,
+   "ended": true
+  },
+  "q8": {
+   "passed": false,
+   "why": "the wrong first move: list_dir",
+   "tokens": 85,
+   "ended": true
+  }
+ },
+ "agent-find": {
+  "ref": {
+   "passed": true,
+   "why": "search {'path': '.', 'pattern': 'MAX_RETRIES'}",
+   "tokens": 227,
+   "ended": true
+  },
+  "q8": {
+   "passed": true,
+   "why": "search {'path': '.', 'pattern': 'MAX_RETRIES'}",
+   "tokens": 178,
+   "ended": true
+  }
+ }
+}

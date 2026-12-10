@@ -1,0 +1,467 @@
+{
+ "schema": "mesh-neuron-select-results-v1",
+ "date": "2026-11-02",
+ "kit_revision": "2198887",
+ "topology": "four non-interruptible 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD EPYC 9R14, four cores, DDR5), every expert held by two owners, four CPUs and four expert threads in each owner, one session peer per run",
+ "method": {
+  "settings": "exact; a copy of gate and up at 3 bits keeping 55% of the neurons; 4 bits keeping 55%; 3 bits keeping 40%; exact again. The owners restart at each setting.",
+  "quality": "the same 4,096 tokens of the project documents (3,584 scored positions) scored with teacher forcing by one session peer: cost of each position and top choice, paired differences to the first exact run",
+  "speed": "one user, 8 generations of 32 tokens, three repetitions on different nodes (repetition r on node r % 4, prompt r % 3), the same in every setting; each repetition against the mean of the two exact runs of the same repetition",
+  "owners": "each expert has a copy of gate and up at the stated bits (groups of 32, 16-bit scale) and its down matrix neuron by neuron; per token the copy ranks the 1,024 neurons, the best share are computed from the original BF16 weights and the down projection reads only their rows; several tokens at once run dense",
+  "rule": {
+   "speed_ratio_min": 1.05,
+   "cost_max_nats": 0.01
+  }
+ },
+ "scored_positions": 3584,
+ "exact_runs_identical": true,
+ "settings": {
+  "exact": {
+   "neuron_select": null,
+   "mean_cost_per_position": 5.50192,
+   "perplexity": 245.162,
+   "paired_cost_difference_to_exact": {
+    "mean": 0.0,
+    "standard_error": 0.0,
+    "interval95": [
+     0.0,
+     0.0
+    ]
+   },
+   "perplexity_ratio_to_exact": 1.0,
+   "top_choice_is_the_next_token": 0.1995,
+   "top_choice_equals_exact_top_choice": 1.0,
+   "tokens_per_second_by_repetition": [
+    29.41,
+    28.44,
+    29.31
+   ],
+   "ms_per_token_by_repetition": [
+    34.0,
+    35.2,
+    34.1
+   ],
+   "speed_over_the_mean_of_the_exact_runs": {
+    "by_repetition": [
+     0.9991,
+     0.9985,
+     0.9976
+    ],
+    "mean": 0.9984,
+    "min": 0.9976
+   },
+   "speed_met": false,
+   "cost_met": true,
+   "verdict": "control",
+   "scoring_seconds": 119.1,
+   "owners": [
+    {
+     "node": 0,
+     "preload_seconds": 11.2,
+     "resident_bytes": 4845540516
+    },
+    {
+     "node": 1,
+     "preload_seconds": 10.9,
+     "resident_bytes": 4845535836
+    },
+    {
+     "node": 2,
+     "preload_seconds": 10.7,
+     "resident_bytes": 4848666548
+    },
+    {
+     "node": 3,
+     "preload_seconds": 10.7,
+     "resident_bytes": 4848671228
+    }
+   ]
+  },
+  "3-55": {
+   "neuron_select": [
+    3,
+    55
+   ],
+   "mean_cost_per_position": 5.50769,
+   "perplexity": 246.5816,
+   "paired_cost_difference_to_exact": {
+    "mean": 0.00577,
+    "standard_error": 0.00401,
+    "interval95": [
+     -0.00209,
+     0.01363
+    ]
+   },
+   "perplexity_ratio_to_exact": 1.00579,
+   "top_choice_is_the_next_token": 0.2003,
+   "top_choice_equals_exact_top_choice": 0.9023,
+   "tokens_per_second_by_repetition": [
+    24.6,
+    24.03,
+    24.56
+   ],
+   "ms_per_token_by_repetition": [
+    40.7,
+    41.6,
+    40.7
+   ],
+   "speed_over_the_mean_of_the_exact_runs": {
+    "by_repetition": [
+     0.8356,
+     0.8437,
+     0.836
+    ],
+    "mean": 0.8384,
+    "min": 0.8356
+   },
+   "speed_met": false,
+   "cost_met": true,
+   "verdict": "closed: the speed was not met",
+   "scoring_seconds": 142.8,
+   "owners": [
+    {
+     "node": 0,
+     "preload_seconds": 41.2,
+     "resident_bytes": 4845540516,
+     "experts": 512,
+     "extra_bytes": 2637223796,
+     "calls_for_the_sessions": 155632,
+     "microseconds_per_call": {
+      "setup": 58.8,
+      "scores": 72.1,
+      "choose": 39.0,
+      "rows": 134.3,
+      "down": 143.9,
+      "sum": 2.1
+     }
+    },
+    {
+     "node": 1,
+     "preload_seconds": 41.0,
+     "resident_bytes": 4845535836,
+     "experts": 512,
+     "extra_bytes": 2637222860,
+     "calls_for_the_sessions": 154397,
+     "microseconds_per_call": {
+      "setup": 45.3,
+      "scores": 58.2,
+      "choose": 33.2,
+      "rows": 129.0,
+      "down": 137.3,
+      "sum": 1.9
+     }
+    },
+    {
+     "node": 2,
+     "preload_seconds": 40.9,
+     "resident_bytes": 4848666548,
+     "experts": 512,
+     "extra_bytes": 2638274836,
+     "calls_for_the_sessions": 156797,
+     "microseconds_per_call": {
+      "setup": 44.5,
+      "scores": 58.7,
+      "choose": 34.0,
+      "rows": 132.5,
+      "down": 142.1,
+      "sum": 1.9
+     }
+    },
+    {
+     "node": 3,
+     "preload_seconds": 41.1,
+     "resident_bytes": 4848671228,
+     "experts": 512,
+     "extra_bytes": 2638275772,
+     "calls_for_the_sessions": 159862,
+     "microseconds_per_call": {
+      "setup": 43.7,
+      "scores": 57.7,
+      "choose": 32.6,
+      "rows": 131.6,
+      "down": 138.2,
+      "sum": 1.9
+     }
+    }
+   ]
+  },
+  "4-55": {
+   "neuron_select": [
+    4,
+    55
+   ],
+   "mean_cost_per_position": 5.50719,
+   "perplexity": 246.4571,
+   "paired_cost_difference_to_exact": {
+    "mean": 0.00527,
+    "standard_error": 0.00355,
+    "interval95": [
+     -0.0017,
+     0.01224
+    ]
+   },
+   "perplexity_ratio_to_exact": 1.00528,
+   "top_choice_is_the_next_token": 0.1995,
+   "top_choice_equals_exact_top_choice": 0.916,
+   "tokens_per_second_by_repetition": [
+    24.6,
+    24.05,
+    24.68
+   ],
+   "ms_per_token_by_repetition": [
+    40.7,
+    41.6,
+    40.5
+   ],
+   "speed_over_the_mean_of_the_exact_runs": {
+    "by_repetition": [
+     0.8356,
+     0.8444,
+     0.84
+    ],
+    "mean": 0.84,
+    "min": 0.8356
+   },
+   "speed_met": false,
+   "cost_met": true,
+   "verdict": "closed: the speed was not met",
+   "scoring_seconds": 142.2,
+   "owners": [
+    {
+     "node": 0,
+     "preload_seconds": 40.6,
+     "resident_bytes": 4845540516,
+     "experts": 512,
+     "extra_bytes": 2821773172,
+     "calls_for_the_sessions": 155672,
+     "microseconds_per_call": {
+      "setup": 58.3,
+      "scores": 69.5,
+      "choose": 42.0,
+      "rows": 135.6,
+      "down": 144.6,
+      "sum": 2.1
+     }
+    },
+    {
+     "node": 1,
+     "preload_seconds": 40.5,
+     "resident_bytes": 4845535836,
+     "experts": 512,
+     "extra_bytes": 2821772236,
+     "calls_for_the_sessions": 154505,
+     "microseconds_per_call": {
+      "setup": 44.5,
+      "scores": 59.5,
+      "choose": 33.8,
+      "rows": 129.4,
+      "down": 137.1,
+      "sum": 1.9
+     }
+    },
+    {
+     "node": 2,
+     "preload_seconds": 40.4,
+     "resident_bytes": 4848666548,
+     "experts": 512,
+     "extra_bytes": 2822824212,
+     "calls_for_the_sessions": 156655,
+     "microseconds_per_call": {
+      "setup": 43.9,
+      "scores": 60.4,
+      "choose": 36.2,
+      "rows": 133.3,
+      "down": 142.2,
+      "sum": 1.9
+     }
+    },
+    {
+     "node": 3,
+     "preload_seconds": 40.4,
+     "resident_bytes": 4848671228,
+     "experts": 512,
+     "extra_bytes": 2822825148,
+     "calls_for_the_sessions": 159856,
+     "microseconds_per_call": {
+      "setup": 43.5,
+      "scores": 60.9,
+      "choose": 34.1,
+      "rows": 132.0,
+      "down": 137.9,
+      "sum": 1.9
+     }
+    }
+   ]
+  },
+  "3-40": {
+   "neuron_select": [
+    3,
+    40
+   ],
+   "mean_cost_per_position": 5.53713,
+   "perplexity": 253.9486,
+   "paired_cost_difference_to_exact": {
+    "mean": 0.03521,
+    "standard_error": 0.00613,
+    "interval95": [
+     0.02319,
+     0.04723
+    ]
+   },
+   "perplexity_ratio_to_exact": 1.03584,
+   "top_choice_is_the_next_token": 0.1967,
+   "top_choice_equals_exact_top_choice": 0.8499,
+   "tokens_per_second_by_repetition": [
+    26.56,
+    25.68,
+    26.47
+   ],
+   "ms_per_token_by_repetition": [
+    37.7,
+    38.9,
+    37.8
+   ],
+   "speed_over_the_mean_of_the_exact_runs": {
+    "by_repetition": [
+     0.9021,
+     0.9015,
+     0.9011
+    ],
+    "mean": 0.9016,
+    "min": 0.9011
+   },
+   "speed_met": false,
+   "cost_met": false,
+   "verdict": "closed: the speed was not met",
+   "scoring_seconds": 131.9,
+   "owners": [
+    {
+     "node": 0,
+     "preload_seconds": 41.1,
+     "resident_bytes": 4845540516,
+     "experts": 512,
+     "extra_bytes": 2637223796,
+     "calls_for_the_sessions": 155659,
+     "microseconds_per_call": {
+      "setup": 39.7,
+      "scores": 74.0,
+      "choose": 39.2,
+      "rows": 105.7,
+      "down": 121.3,
+      "sum": 1.7
+     }
+    },
+    {
+     "node": 1,
+     "preload_seconds": 41.0,
+     "resident_bytes": 4845535836,
+     "experts": 512,
+     "extra_bytes": 2637222860,
+     "calls_for_the_sessions": 154582,
+     "microseconds_per_call": {
+      "setup": 28.5,
+      "scores": 60.6,
+      "choose": 34.7,
+      "rows": 102.6,
+      "down": 114.7,
+      "sum": 1.5
+     }
+    },
+    {
+     "node": 2,
+     "preload_seconds": 41.1,
+     "resident_bytes": 4848666548,
+     "experts": 512,
+     "extra_bytes": 2638274836,
+     "calls_for_the_sessions": 156679,
+     "microseconds_per_call": {
+      "setup": 27.9,
+      "scores": 58.3,
+      "choose": 32.5,
+      "rows": 105.1,
+      "down": 117.6,
+      "sum": 1.5
+     }
+    },
+    {
+     "node": 3,
+     "preload_seconds": 41.0,
+     "resident_bytes": 4848671228,
+     "experts": 512,
+     "extra_bytes": 2638275772,
+     "calls_for_the_sessions": 159768,
+     "microseconds_per_call": {
+      "setup": 26.3,
+      "scores": 57.2,
+      "choose": 32.2,
+      "rows": 104.4,
+      "down": 115.3,
+      "sum": 1.5
+     }
+    }
+   ]
+  },
+  "exact-again": {
+   "neuron_select": null,
+   "mean_cost_per_position": 5.50192,
+   "perplexity": 245.162,
+   "paired_cost_difference_to_exact": {
+    "mean": 0.0,
+    "standard_error": 0.0,
+    "interval95": [
+     0.0,
+     0.0
+    ]
+   },
+   "perplexity_ratio_to_exact": 1.0,
+   "top_choice_is_the_next_token": 0.1995,
+   "top_choice_equals_exact_top_choice": 1.0,
+   "tokens_per_second_by_repetition": [
+    29.47,
+    28.53,
+    29.45
+   ],
+   "ms_per_token_by_repetition": [
+    33.9,
+    35.1,
+    34.0
+   ],
+   "speed_over_the_mean_of_the_exact_runs": {
+    "by_repetition": [
+     1.0009,
+     1.0015,
+     1.0024
+    ],
+    "mean": 1.0016,
+    "min": 1.0009
+   },
+   "speed_met": false,
+   "cost_met": true,
+   "verdict": "control",
+   "scoring_seconds": 118.9,
+   "owners": [
+    {
+     "node": 0,
+     "preload_seconds": 10.9,
+     "resident_bytes": 4845540516
+    },
+    {
+     "node": 1,
+     "preload_seconds": 10.8,
+     "resident_bytes": 4845535836
+    },
+    {
+     "node": 2,
+     "preload_seconds": 10.8,
+     "resident_bytes": 4848666548
+    },
+    {
+     "node": 3,
+     "preload_seconds": 10.8,
+     "resident_bytes": 4848671228
+    }
+   ]
+  }
+ },
+ "minutes_launch_to_cleanup": 46.7
+}

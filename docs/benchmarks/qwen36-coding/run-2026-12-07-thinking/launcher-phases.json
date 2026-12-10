@@ -1,0 +1,66 @@
+{
+ "note": "the launcher phases of the run (status polls counted, not listed; the persistent bucket name left out)",
+ "status_polls": 159,
+ "phases": [
+  {
+   "phase": "temporary-role",
+   "at_utc": "2026-12-07T09:46:22.369464+00:00"
+  },
+  {
+   "phase": "preflight",
+   "at_utc": "2026-12-07T09:46:22.894676+00:00"
+  },
+  {
+   "phase": "access-propagation",
+   "at_utc": "2026-12-07T09:46:26.477653+00:00"
+  },
+  {
+   "phase": "launching",
+   "at_utc": "2026-12-07T09:47:11.483431+00:00",
+   "envelope_usd": "9.17",
+   "nodes": 16,
+   "market": "on-demand"
+  },
+  {
+   "phase": "copy-bundles",
+   "at_utc": "2026-12-07T09:50:31.503003+00:00"
+  },
+  {
+   "phase": "remote-command-readiness",
+   "at_utc": "2026-12-07T09:50:31.506484+00:00"
+  },
+  {
+   "phase": "stage-runtime",
+   "at_utc": "2026-12-07T09:52:16.225878+00:00",
+   "archive_bytes": 2909494
+  },
+  {
+   "phase": "ring-fetch",
+   "at_utc": "2026-12-07T09:53:19.858347+00:00"
+  },
+  {
+   "phase": "ring-start",
+   "at_utc": "2026-12-07T09:53:50.762606+00:00",
+   "unit_minutes": 60,
+   "nodes": 16
+  },
+  {
+   "phase": "results-collected",
+   "at_utc": "2026-12-07T10:55:05.735201+00:00",
+   "passed": true,
+   "collected_files": 32,
+   "result_files": 16
+  },
+  {
+   "phase": "deleting-owned-stack",
+   "at_utc": "2026-12-07T10:55:06.187486+00:00"
+  },
+  {
+   "phase": "finished",
+   "at_utc": "2026-12-07T10:57:57.833680+00:00",
+   "ring_complete": true,
+   "cleanup_verified": true,
+   "temporary_role_deleted": true
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "schema": "mesh-step-profile-results-v1",
+ "date": "2026-11-02",
+ "kit_revision": "fa1bccd",
+ "binaries_built_from": "fa1bccd",
+ "topology": "sixteen non-interruptible 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD EPYC 9R14, four cores, DDR5), an owner and a possible session peer on each; every expert on two owners (128 a node), the query, key and value rows from the first 8 owners, the output projection on the session peer",
+ "method": {
+  "settings": "the session peer profile of the phases of a step off, on, off again (MESH_LAB_STEP_PROFILE); the owners restart between settings",
+  "speed": "one user, 8 generations of 32 tokens, three repetitions on nodes 0, 1 and 2 with prompts 0, 1 and 2",
+  "conditions": {
+   "min_on_over_off": 0.99,
+   "min_coverage": 0.9,
+   "candidate_ms": 0.7,
+   "prompt_candidate_ms": 100.0
+  }
+ },
+ "minutes_launch_to_cleanup": 27.1,
+ "launches": 1,
+ "compute_disks_endpoints_upper_bound_usd": 2.37,
+ "tokens_per_second": {
+  "profile-off": [
+   38.21,
+   36.67,
+   38.22
+  ],
+  "profile-on": [
+   38.2,
+   36.78,
+   38.37
+  ],
+  "profile-off-again": [
+   38.3,
+   36.84,
+   37.51
+  ]
+ },
+ "profile_on_over_off": {
+  "by_repetition": [
+   0.9985,
+   1.0006,
+   1.0133
+  ],
+  "mean": 1.0041
+ },
+ "drift_between_the_two_off_runs": [
+  1.0023,
+  1.0046,
+  0.9814
+ ],
+ "logits_equal_to_earlier_runs_everywhere": true,
+ "decode_step": {
+  "wall_ms": 23.493,
+  "phases_ms": {
+   "experts": 9.379,
+   "qkv": 4.98,
+   "out_projection": 2.817,
+   "route": 1.761,
+   "head": 1.321,
+   "attend": 1.162,
+   "qk_norm_rope": 0.754,
+   "combine": 0.491,
+   "observe": 0.342,
+   "residual_post_norm": 0.139,
+   "input_norm": 0.1,
+   "argmax": 0.027,
+   "embed": 0.003
+  },
+  "phases_sum_ms": 23.277,
+  "coverage": 0.9908,
+  "between_phases_ms": 0.216
+ },
+ "prompt_step_per_generation": {
+  "wall_ms": 117.866,
+  "phases_ms": {
+   "experts": 48.768,
+   "route": 8.804,
+   "out_projection": 8.595,
+   "qk_norm_rope": 3.228,
+   "combine": 2.549,
+   "head": 1.405,
+   "observe": 1.371,
+   "attend": 0.932,
+   "residual_post_norm": 0.861,
+   "input_norm": 0.497,
+   "embed": 0.035,
+   "argmax": 0.027,
+   "qkv": 0.0
+  },
+  "phases_sum_ms": 77.072,
+  "coverage": 0.6539,
+  "between_phases_ms": 40.793
+ },
+ "verdict": {
+  "exact": true,
+  "overhead_ok": true,
+  "coverage_ok": true,
+  "conditions_met": true,
+  "decode_candidates_ms_per_step": {
+   "attend": 1.162,
+   "qk_norm_rope": 0.754,
+   "route": 1.761
+  },
+  "prompt_candidate": true,
+  "text": "the conditions fixed beforehand are met"
+ }
+}

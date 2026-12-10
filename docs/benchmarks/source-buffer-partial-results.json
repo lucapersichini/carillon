@@ -1,0 +1,151 @@
+{
+  "schema": "mesh-source-buffer-partial-v1",
+  "source_commit": "fd633e42996839a2404c02ed1a722f70eb732918",
+  "campaign_passed": false,
+  "model_numerics_passed": true,
+  "samples": [
+    {
+      "name": "b420-r0-fresh.json",
+      "prompt": "The capital of France is",
+      "backend": "auto",
+      "source_buffer_reuse": false,
+      "cache_mib": 420,
+      "profile": false,
+      "process_seconds": 24.43852784799998,
+      "wall_ms": 21236.200248,
+      "initialization_ms": 2514.773882,
+      "selected_expert_backend": "OriginalBf16(Auto)",
+      "cache": {
+        "evictions": 778,
+        "hits": 211,
+        "misses": 813,
+        "peak_resident_bytes": 440401920,
+        "resident_bytes": 440401920
+      },
+      "peak_rss_kib": 2336084,
+      "steps": 4,
+      "source_buffer_capacity": 0,
+      "cache_entry_limit": 1024,
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "raw_sha256": "94ab8c33a35e8482a4922afdd11877d238cdd3e450a074ab1dea8aee4555cb32",
+      "logit_digests": [
+        "07460edd19b86aa8faacc2e9f4200db0af07a8caf0268f064d6c62d7a509539b",
+        "537d8642510e5fc4aa7af79e912e03db109009509b927f270a9da7870ecb1299",
+        "537159677149c94df1a651ba17a6b610cdc146765acabf565da708897c5e1de3",
+        "d5fe2bb41995598287acbbeb81f3a20969d957f45adffa65f18ca896787a17a9"
+      ]
+    },
+    {
+      "name": "b420-r0-reuse.json",
+      "prompt": "The capital of France is",
+      "backend": "auto",
+      "source_buffer_reuse": true,
+      "cache_mib": 420,
+      "profile": false,
+      "process_seconds": 21.36431246699999,
+      "wall_ms": 18015.770035999998,
+      "initialization_ms": 2522.767666,
+      "selected_expert_backend": "OriginalBf16(Auto)",
+      "cache": {
+        "evictions": 778,
+        "hits": 211,
+        "misses": 813,
+        "peak_resident_bytes": 440401920,
+        "resident_bytes": 440401920
+      },
+      "peak_rss_kib": 2337880,
+      "steps": 4,
+      "source_buffer_capacity": 12583280,
+      "cache_entry_limit": 1024,
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "raw_sha256": "4278076d4ed29ddbcf0c2c2415859ffc5f5ab2c3557dafcbc450f04069496aae",
+      "logit_digests": [
+        "07460edd19b86aa8faacc2e9f4200db0af07a8caf0268f064d6c62d7a509539b",
+        "537d8642510e5fc4aa7af79e912e03db109009509b927f270a9da7870ecb1299",
+        "537159677149c94df1a651ba17a6b610cdc146765acabf565da708897c5e1de3",
+        "d5fe2bb41995598287acbbeb81f3a20969d957f45adffa65f18ca896787a17a9"
+      ]
+    }
+  ],
+  "native_vector_pairs_bit_exact": 4,
+  "independent": {
+    "generations": 2,
+    "predictions": 8,
+    "logits": 402432,
+    "unique_gold_runs": 1,
+    "max_abs": 9.298324584960938e-06,
+    "absolute_tolerance": 0.0001,
+    "relative_tolerance": 0.0002
+  },
+  "failures": [
+    {
+      "stage": "native",
+      "kind": "TypeError",
+      "message": "zip() takes no keyword arguments"
+    }
+  ],
+  "environment": {
+    "os": "Linux",
+    "cpu": "Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz",
+    "native_affinity_logical_cpus": 1,
+    "torch_threads": 4,
+    "source_dtype": "original BF16",
+    "cache_budgets_mib": [
+      420,
+      4096
+    ],
+    "cold_cache_per_process": true,
+    "os_page_cache_controlled": false
+  },
+  "timings": {
+    "receive_and_reference_install_seconds": 88.28597821199997,
+    "job_seconds": 251.633291763
+  },
+  "conversion": {
+    "schema": "mesh-cloud-conversion-v1",
+    "experts": 1024,
+    "wall_seconds": 98.290507806,
+    "output_bytes": 13845285185
+  },
+  "cleanup_verified": true,
+  "limitations": [
+    "one pair at420MiB only; no4096MiB, repetitions or profiles",
+    "post-collection bit check does not turn the failed cloud checker green",
+    "independent handwritten PyTorch, not official Transformers; one four-step gold reused"
+  ],
+  "instances": 0,
+  "volumes": 0,
+  "temporary_role_deleted": true,
+  "cleanup_verified_at_utc": "2026-10-30T10:49:41.759112+00:00",
+  "resource_lifetimes_seconds": [
+    {
+      "resource": "Node0",
+      "seconds": 537.843
+    },
+    {
+      "resource": "Endpointssm",
+      "seconds": 810.715
+    },
+    {
+      "resource": "Endpointssmmessages",
+      "seconds": 811.92
+    }
+  ],
+  "compatibility_fix": {
+    "reproduced_before_fix": true,
+    "regression": "Python3.9-compatible zip without keyword strict; lengths checked explicitly",
+    "offline_tests": 91,
+    "offline_seconds": 0.891,
+    "passed": true
+  }
+}

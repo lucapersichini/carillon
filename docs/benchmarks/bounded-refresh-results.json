@@ -1,0 +1,553 @@
+{
+  "format_version": 1,
+  "attempts": [
+    {
+      "utc": "2026-10-23T16:01:36.4653059Z",
+      "source_head": "c31fae5451e0810bc50947ec50211c66d3c27aaa",
+      "source_dirty": true,
+      "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+      "ram_bytes": 34029125632,
+      "os": "Microsoft Windows NT 10.0.26300.0",
+      "rust": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "storage_inventory": [
+        {
+          "FriendlyName": "NVMe 2400A NVMe Micron 512GB",
+          "MediaType": "SSD",
+          "BusType": "NVMe"
+        },
+        {
+          "FriendlyName": "KIOXIA-E XCERIA SATA SSD",
+          "MediaType": "SSD",
+          "BusType": "USB"
+        }
+      ],
+      "profile": "release",
+      "backend": "reference-rust-f32",
+      "quantization": "none",
+      "network": "Two processes on same Windows host; persistent mutual TLS over TCP loopback",
+      "iterations": 1,
+      "trials": 3,
+      "failed": false,
+      "error": null,
+      "limitations": "One explicit remote refresh followed by one adaptive inference per fresh process pair. Only local costs seeded. Fixed input, no artificial load change, OS pages uncontrolled. Local cache warmed during preparation; remote may be cold. Refresh is extra computation, not a speedup comparison. TTL recovery and rate limiting tested separately. Same-host persistent mTLS; no physical LAN or global admission.",
+      "command": "bench-refresh",
+      "build_ms": 30769.6364,
+      "peer_sha256": "BD3FF95BF09007FE287C8D2833B3C8000477FE14AA68C5CFB4A9AE8F75A88021",
+      "cli_sha256": "8D885484519F1AA35E51A15405A64C8CE1D5DDFBBB517FDCF28521A49F54E234",
+      "lock_sha256": "C79A3E74C80ECD1BD384E5D3D5267595D494EFAC082B17405480101ED5A4391B",
+      "removed_fixture_bytes": 571373323,
+      "calls": [
+        {
+          "label": "init-a",
+          "exit": 0,
+          "timed_out": false,
+          "wall_ms": 688.4771,
+          "stdout": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\init-a.out",
+          "stderr": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\init-a.err"
+        },
+        {
+          "label": "init-b",
+          "exit": 0,
+          "timed_out": false,
+          "wall_ms": 314.5528,
+          "stdout": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\init-b.out",
+          "stderr": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\init-b.err"
+        },
+        {
+          "label": "prepare-32",
+          "exit": 0,
+          "timed_out": false,
+          "wall_ms": 130.284,
+          "stdout": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\prepare-32.out",
+          "stderr": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\prepare-32.err"
+        },
+        {
+          "label": "d32-t0",
+          "exit": 0,
+          "timed_out": false,
+          "wall_ms": 102.7936,
+          "stdout": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\d32-t0.out",
+          "stderr": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\d32-t0.err"
+        },
+        {
+          "label": "d32-t1",
+          "exit": 0,
+          "timed_out": false,
+          "wall_ms": 97.5191,
+          "stdout": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\d32-t1.out",
+          "stderr": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\d32-t1.err"
+        },
+        {
+          "label": "d32-t2",
+          "exit": 0,
+          "timed_out": false,
+          "wall_ms": 97.8141,
+          "stdout": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\d32-t2.out",
+          "stderr": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\d32-t2.err"
+        },
+        {
+          "label": "prepare-256",
+          "exit": 0,
+          "timed_out": false,
+          "wall_ms": 325.888,
+          "stdout": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\prepare-256.out",
+          "stderr": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\prepare-256.err"
+        },
+        {
+          "label": "d256-t0",
+          "exit": 0,
+          "timed_out": false,
+          "wall_ms": 122.9585,
+          "stdout": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\d256-t0.out",
+          "stderr": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\d256-t0.err"
+        },
+        {
+          "label": "d256-t1",
+          "exit": 0,
+          "timed_out": false,
+          "wall_ms": 134.4608,
+          "stdout": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\d256-t1.out",
+          "stderr": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\d256-t1.err"
+        },
+        {
+          "label": "d256-t2",
+          "exit": 0,
+          "timed_out": false,
+          "wall_ms": 120.4982,
+          "stdout": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\d256-t2.out",
+          "stderr": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\d256-t2.err"
+        },
+        {
+          "label": "prepare-1024",
+          "exit": 0,
+          "timed_out": false,
+          "wall_ms": 2765.6404,
+          "stdout": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\prepare-1024.out",
+          "stderr": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\prepare-1024.err"
+        },
+        {
+          "label": "d1024-t0",
+          "exit": 0,
+          "timed_out": false,
+          "wall_ms": 448.1538,
+          "stdout": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\d1024-t0.out",
+          "stderr": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\d1024-t0.err"
+        },
+        {
+          "label": "d1024-t1",
+          "exit": 0,
+          "timed_out": false,
+          "wall_ms": 387.361,
+          "stdout": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\d1024-t1.out",
+          "stderr": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\d1024-t1.err"
+        },
+        {
+          "label": "d1024-t2",
+          "exit": 0,
+          "timed_out": false,
+          "wall_ms": 383.8279,
+          "stdout": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\d1024-t2.out",
+          "stderr": "C:\\Users\\developer\\mesh-moe\\target\\scheduler-84a0991c74464c8cba040b3ff11a3003\\d1024-t2.err"
+        }
+      ],
+      "runs": [
+        {
+          "input_size": 32,
+          "hidden_size": 128,
+          "trial": 0,
+          "expert_payload_bytes": 33408,
+          "cache_budget_mib": 1,
+          "sample": {
+            "command": "bench-refresh",
+            "matched": true,
+            "max_abs_error": 0,
+            "model_id": "40610772b208bef614b1c81934eb473191e4a0804eb916966025c42b7781ac2e",
+            "input_size": 32,
+            "hidden_size": 128,
+            "experts": 16,
+            "top_k": 2,
+            "seed": 42,
+            "expert": 8,
+            "initial_remote_samples": 0,
+            "refreshed_remote_samples": 1,
+            "preparation_us": 5735.8,
+            "refresh_wall_us": 4741.5,
+            "refresh_execution_us": 4732.799999999999,
+            "inference_us": 39.400000000000006,
+            "inference_execution_us": 17.099999999999998,
+            "inference_remote_experts": 0,
+            "observations_accepted": 2,
+            "observations_rejected": 0,
+            "command_wall_us": 10521.4
+          },
+          "server": {
+            "command": "serve-summary",
+            "cache": {
+              "hits": 0,
+              "misses": 1,
+              "loads": 1,
+              "load_errors": 0,
+              "evictions": 0,
+              "busy": 0,
+              "bytes_read": 33426,
+              "resident_bytes": 33408,
+              "peak_payload_bytes": 33408
+            }
+          }
+        },
+        {
+          "input_size": 32,
+          "hidden_size": 128,
+          "trial": 1,
+          "expert_payload_bytes": 33408,
+          "cache_budget_mib": 1,
+          "sample": {
+            "command": "bench-refresh",
+            "matched": true,
+            "max_abs_error": 0,
+            "model_id": "40610772b208bef614b1c81934eb473191e4a0804eb916966025c42b7781ac2e",
+            "input_size": 32,
+            "hidden_size": 128,
+            "experts": 16,
+            "top_k": 2,
+            "seed": 42,
+            "expert": 8,
+            "initial_remote_samples": 0,
+            "refreshed_remote_samples": 1,
+            "preparation_us": 6815.599999999999,
+            "refresh_wall_us": 4722.7,
+            "refresh_execution_us": 4714.8,
+            "inference_us": 35.6,
+            "inference_execution_us": 14.7,
+            "inference_remote_experts": 0,
+            "observations_accepted": 2,
+            "observations_rejected": 0,
+            "command_wall_us": 11579.5
+          },
+          "server": {
+            "command": "serve-summary",
+            "cache": {
+              "hits": 0,
+              "misses": 1,
+              "loads": 1,
+              "load_errors": 0,
+              "evictions": 0,
+              "busy": 0,
+              "bytes_read": 33426,
+              "resident_bytes": 33408,
+              "peak_payload_bytes": 33408
+            }
+          }
+        },
+        {
+          "input_size": 32,
+          "hidden_size": 128,
+          "trial": 2,
+          "expert_payload_bytes": 33408,
+          "cache_budget_mib": 1,
+          "sample": {
+            "command": "bench-refresh",
+            "matched": true,
+            "max_abs_error": 0,
+            "model_id": "40610772b208bef614b1c81934eb473191e4a0804eb916966025c42b7781ac2e",
+            "input_size": 32,
+            "hidden_size": 128,
+            "experts": 16,
+            "top_k": 2,
+            "seed": 42,
+            "expert": 8,
+            "initial_remote_samples": 0,
+            "refreshed_remote_samples": 1,
+            "preparation_us": 6035.3,
+            "refresh_wall_us": 8084.900000000001,
+            "refresh_execution_us": 8043.9,
+            "inference_us": 43.800000000000004,
+            "inference_execution_us": 16.3,
+            "inference_remote_experts": 0,
+            "observations_accepted": 2,
+            "observations_rejected": 0,
+            "command_wall_us": 14170.2
+          },
+          "server": {
+            "command": "serve-summary",
+            "cache": {
+              "hits": 0,
+              "misses": 1,
+              "loads": 1,
+              "load_errors": 0,
+              "evictions": 0,
+              "busy": 0,
+              "bytes_read": 33426,
+              "resident_bytes": 33408,
+              "peak_payload_bytes": 33408
+            }
+          }
+        },
+        {
+          "input_size": 256,
+          "hidden_size": 1024,
+          "trial": 0,
+          "expert_payload_bytes": 2102272,
+          "cache_budget_mib": 5,
+          "sample": {
+            "command": "bench-refresh",
+            "matched": true,
+            "max_abs_error": 0,
+            "model_id": "f8c76680441315a5b2e722c368b56d297adc03011f20a20eb4360f7738da1b8a",
+            "input_size": 256,
+            "hidden_size": 1024,
+            "experts": 16,
+            "top_k": 2,
+            "seed": 42,
+            "expert": 6,
+            "initial_remote_samples": 0,
+            "refreshed_remote_samples": 1,
+            "preparation_us": 16060.1,
+            "refresh_wall_us": 8998,
+            "refresh_execution_us": 8986.6,
+            "inference_us": 2424,
+            "inference_execution_us": 2398.4,
+            "inference_remote_experts": 1,
+            "observations_accepted": 2,
+            "observations_rejected": 0,
+            "command_wall_us": 27488.8
+          },
+          "server": {
+            "command": "serve-summary",
+            "cache": {
+              "hits": 1,
+              "misses": 1,
+              "loads": 1,
+              "load_errors": 0,
+              "evictions": 0,
+              "busy": 0,
+              "bytes_read": 2102290,
+              "resident_bytes": 2102272,
+              "peak_payload_bytes": 2102272
+            }
+          }
+        },
+        {
+          "input_size": 256,
+          "hidden_size": 1024,
+          "trial": 1,
+          "expert_payload_bytes": 2102272,
+          "cache_budget_mib": 5,
+          "sample": {
+            "command": "bench-refresh",
+            "matched": true,
+            "max_abs_error": 0,
+            "model_id": "f8c76680441315a5b2e722c368b56d297adc03011f20a20eb4360f7738da1b8a",
+            "input_size": 256,
+            "hidden_size": 1024,
+            "experts": 16,
+            "top_k": 2,
+            "seed": 42,
+            "expert": 6,
+            "initial_remote_samples": 0,
+            "refreshed_remote_samples": 1,
+            "preparation_us": 21974.4,
+            "refresh_wall_us": 13397.199999999999,
+            "refresh_execution_us": 13372.4,
+            "inference_us": 3065.3,
+            "inference_execution_us": 3015.4,
+            "inference_remote_experts": 1,
+            "observations_accepted": 2,
+            "observations_rejected": 0,
+            "command_wall_us": 38447.5
+          },
+          "server": {
+            "command": "serve-summary",
+            "cache": {
+              "hits": 1,
+              "misses": 1,
+              "loads": 1,
+              "load_errors": 0,
+              "evictions": 0,
+              "busy": 0,
+              "bytes_read": 2102290,
+              "resident_bytes": 2102272,
+              "peak_payload_bytes": 2102272
+            }
+          }
+        },
+        {
+          "input_size": 256,
+          "hidden_size": 1024,
+          "trial": 2,
+          "expert_payload_bytes": 2102272,
+          "cache_budget_mib": 5,
+          "sample": {
+            "command": "bench-refresh",
+            "matched": true,
+            "max_abs_error": 0,
+            "model_id": "f8c76680441315a5b2e722c368b56d297adc03011f20a20eb4360f7738da1b8a",
+            "input_size": 256,
+            "hidden_size": 1024,
+            "experts": 16,
+            "top_k": 2,
+            "seed": 42,
+            "expert": 6,
+            "initial_remote_samples": 0,
+            "refreshed_remote_samples": 1,
+            "preparation_us": 18284.8,
+            "refresh_wall_us": 9588.8,
+            "refresh_execution_us": 9577.300000000001,
+            "inference_us": 2104.8,
+            "inference_execution_us": 2078.1,
+            "inference_remote_experts": 1,
+            "observations_accepted": 2,
+            "observations_rejected": 0,
+            "command_wall_us": 29984.5
+          },
+          "server": {
+            "command": "serve-summary",
+            "cache": {
+              "hits": 1,
+              "misses": 1,
+              "loads": 1,
+              "load_errors": 0,
+              "evictions": 0,
+              "busy": 0,
+              "bytes_read": 2102290,
+              "resident_bytes": 2102272,
+              "peak_payload_bytes": 2102272
+            }
+          }
+        },
+        {
+          "input_size": 1024,
+          "hidden_size": 4096,
+          "trial": 0,
+          "expert_payload_bytes": 33574912,
+          "cache_budget_mib": 65,
+          "sample": {
+            "command": "bench-refresh",
+            "matched": true,
+            "max_abs_error": 0,
+            "model_id": "ece8da93c1201a6de42fba6ed295369c041baca8678c737bc721dc0ee68e634f",
+            "input_size": 1024,
+            "hidden_size": 4096,
+            "experts": 16,
+            "top_k": 2,
+            "seed": 42,
+            "expert": 7,
+            "initial_remote_samples": 0,
+            "refreshed_remote_samples": 1,
+            "preparation_us": 201505.4,
+            "refresh_wall_us": 98632.2,
+            "refresh_execution_us": 98598.90000000001,
+            "inference_us": 24880.9,
+            "inference_execution_us": 24784.2,
+            "inference_remote_experts": 1,
+            "observations_accepted": 2,
+            "observations_rejected": 0,
+            "command_wall_us": 325026.3
+          },
+          "server": {
+            "command": "serve-summary",
+            "cache": {
+              "hits": 1,
+              "misses": 1,
+              "loads": 1,
+              "load_errors": 0,
+              "evictions": 0,
+              "busy": 0,
+              "bytes_read": 33574930,
+              "resident_bytes": 33574912,
+              "peak_payload_bytes": 33574912
+            }
+          }
+        },
+        {
+          "input_size": 1024,
+          "hidden_size": 4096,
+          "trial": 1,
+          "expert_payload_bytes": 33574912,
+          "cache_budget_mib": 65,
+          "sample": {
+            "command": "bench-refresh",
+            "matched": true,
+            "max_abs_error": 0,
+            "model_id": "ece8da93c1201a6de42fba6ed295369c041baca8678c737bc721dc0ee68e634f",
+            "input_size": 1024,
+            "hidden_size": 4096,
+            "experts": 16,
+            "top_k": 2,
+            "seed": 42,
+            "expert": 7,
+            "initial_remote_samples": 0,
+            "refreshed_remote_samples": 1,
+            "preparation_us": 176905.1,
+            "refresh_wall_us": 95271.40000000001,
+            "refresh_execution_us": 95239.8,
+            "inference_us": 17786.199999999997,
+            "inference_execution_us": 17730.6,
+            "inference_remote_experts": 1,
+            "observations_accepted": 2,
+            "observations_rejected": 0,
+            "command_wall_us": 289970
+          },
+          "server": {
+            "command": "serve-summary",
+            "cache": {
+              "hits": 1,
+              "misses": 1,
+              "loads": 1,
+              "load_errors": 0,
+              "evictions": 0,
+              "busy": 0,
+              "bytes_read": 33574930,
+              "resident_bytes": 33574912,
+              "peak_payload_bytes": 33574912
+            }
+          }
+        },
+        {
+          "input_size": 1024,
+          "hidden_size": 4096,
+          "trial": 2,
+          "expert_payload_bytes": 33574912,
+          "cache_budget_mib": 65,
+          "sample": {
+            "command": "bench-refresh",
+            "matched": true,
+            "max_abs_error": 0,
+            "model_id": "ece8da93c1201a6de42fba6ed295369c041baca8678c737bc721dc0ee68e634f",
+            "input_size": 1024,
+            "hidden_size": 4096,
+            "experts": 16,
+            "top_k": 2,
+            "seed": 42,
+            "expert": 7,
+            "initial_remote_samples": 0,
+            "refreshed_remote_samples": 1,
+            "preparation_us": 179524.6,
+            "refresh_wall_us": 86375.90000000001,
+            "refresh_execution_us": 86346.40000000001,
+            "inference_us": 24038.7,
+            "inference_execution_us": 23988.4,
+            "inference_remote_experts": 1,
+            "observations_accepted": 2,
+            "observations_rejected": 0,
+            "command_wall_us": 289945.69999999995
+          },
+          "server": {
+            "command": "serve-summary",
+            "cache": {
+              "hits": 1,
+              "misses": 1,
+              "loads": 1,
+              "load_errors": 0,
+              "evictions": 0,
+              "busy": 0,
+              "bytes_read": 33574930,
+              "resident_bytes": 33574912,
+              "peak_payload_bytes": 33574912
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,392 @@
+{
+ "scenarios_sha256": "da08e486dc673da09e2a0aad591541a0945632d8520cf673f7f053ff759ebd7c",
+ "tokens": 8192,
+ "think": true,
+ "mixed": true,
+ "paired": false,
+ "gigabit": false,
+ "variants": [
+  "drawn"
+ ],
+ "stop": [
+  248046,
+  248044
+ ],
+ "entries": [
+  {
+   "scenario": "drawn.t01-run-length",
+   "task": "t01-run-length",
+   "tier": 1,
+   "variant": "drawn",
+   "prompt_tokens": 192,
+   "think": true,
+   "task_sha256": "4f0b273c27de2cfeb2d7566332f7485e0dcce0c06c623ef5e9e90b853c210714",
+   "sample": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 1
+   }
+  },
+  {
+   "scenario": "drawn.t11-weighted-lru",
+   "task": "t11-weighted-lru",
+   "tier": 2,
+   "variant": "drawn",
+   "prompt_tokens": 446,
+   "think": true,
+   "task_sha256": "55dc909965d1caa426c77a93ad5c758b447888d1775ba8c13520d01985e65407",
+   "sample": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 2
+   }
+  },
+  {
+   "scenario": "drawn.t21-expr-eval",
+   "task": "t21-expr-eval",
+   "tier": 3,
+   "variant": "drawn",
+   "prompt_tokens": 526,
+   "think": true,
+   "task_sha256": "59796d081ab135562be47934dcae4824e2817ad807299e0cd5418611a74c89c5",
+   "sample": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 3
+   }
+  },
+  {
+   "scenario": "drawn.t31-inventory-reserve",
+   "task": "t31-inventory-reserve",
+   "tier": 4,
+   "variant": "drawn",
+   "prompt_tokens": 675,
+   "think": true,
+   "task_sha256": "10c13ea9e8c8bc96a5ca9605a4e55fccabbf59ef59cfca0302928c1579d89d95",
+   "sample": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 4
+   }
+  },
+  {
+   "scenario": "drawn.t02-add-months",
+   "task": "t02-add-months",
+   "tier": 1,
+   "variant": "drawn",
+   "prompt_tokens": 526,
+   "think": true,
+   "task_sha256": "9a5bc95222be47da5c3e86e2326b71a7822aa0dc970614d59968861b35204080",
+   "sample": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 5
+   }
+  },
+  {
+   "scenario": "drawn.t12-interval-set",
+   "task": "t12-interval-set",
+   "tier": 2,
+   "variant": "drawn",
+   "prompt_tokens": 464,
+   "think": true,
+   "task_sha256": "b0263cc272a3423edb7ac2f49f222a13c4172dbb2ec969380d66d5990baf73ca",
+   "sample": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 6
+   }
+  },
+  {
+   "scenario": "drawn.t22-semver-range",
+   "task": "t22-semver-range",
+   "tier": 3,
+   "variant": "drawn",
+   "prompt_tokens": 843,
+   "think": true,
+   "task_sha256": "382c57a2bb48e94b331985474fcde6e6732a3844b4f0f25f913bb8892ad51c64",
+   "sample": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 7
+   }
+  },
+  {
+   "scenario": "drawn.t32-word-wrap",
+   "task": "t32-word-wrap",
+   "tier": 4,
+   "variant": "drawn",
+   "prompt_tokens": 578,
+   "think": true,
+   "task_sha256": "79a2bb6a8672838d89dd929a2540c0dd897fe3a68e8038db7969e7086dfef150",
+   "sample": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 8
+   }
+  },
+  {
+   "scenario": "drawn.t03-int-ranges",
+   "task": "t03-int-ranges",
+   "tier": 1,
+   "variant": "drawn",
+   "prompt_tokens": 425,
+   "think": true,
+   "task_sha256": "7205a61a5f01088887fa8e1d0712568b4ff8d7d7eb3f2a55d3aa55b849f784b5",
+   "sample": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 9
+   }
+  },
+  {
+   "scenario": "drawn.t13-stable-pq",
+   "task": "t13-stable-pq",
+   "tier": 2,
+   "variant": "drawn",
+   "prompt_tokens": 481,
+   "think": true,
+   "task_sha256": "6e39377fbddcec746f6a238fe1ef7b492e65200c4e36f707e20be762e4f8f8fe",
+   "sample": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 10
+   }
+  },
+  {
+   "scenario": "drawn.t23-token-bucket",
+   "task": "t23-token-bucket",
+   "tier": 3,
+   "variant": "drawn",
+   "prompt_tokens": 500,
+   "think": true,
+   "task_sha256": "64c1911ae5add64f1661269144254eecb8346cd9fe87725213122c732ff24501",
+   "sample": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 11
+   }
+  },
+  {
+   "scenario": "drawn.t33-free-slots",
+   "task": "t33-free-slots",
+   "tier": 4,
+   "variant": "drawn",
+   "prompt_tokens": 660,
+   "think": true,
+   "task_sha256": "9d1024d6b738a9fa031bb84ebf1e0b64a44ab6391f9cd1929797eddc6d8e356b",
+   "sample": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 12
+   }
+  },
+  {
+   "scenario": "drawn.t04-flip-one-bit",
+   "task": "t04-flip-one-bit",
+   "tier": 1,
+   "variant": "drawn",
+   "prompt_tokens": 321,
+   "think": true,
+   "task_sha256": "a9b6153d96647352f853da909abcb7750892f0e6c4a2e343faf14aaa7ab26c59",
+   "sample": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 13
+   }
+  },
+  {
+   "scenario": "drawn.t14-build-order",
+   "task": "t14-build-order",
+   "tier": 2,
+   "variant": "drawn",
+   "prompt_tokens": 331,
+   "think": true,
+   "task_sha256": "b03bc589a6d067fef02d1a89b956d70bdf80c40ee2366da84535797fd8a3f52b",
+   "sample": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 14
+   }
+  },
+  {
+   "scenario": "drawn.t24-undo-buffer",
+   "task": "t24-undo-buffer",
+   "tier": 3,
+   "variant": "drawn",
+   "prompt_tokens": 554,
+   "think": true,
+   "task_sha256": "903b116693c9036e9fc1088e15453b3db7bd036619a33d43f1eab0f7db3d7c97",
+   "sample": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 15
+   }
+  },
+  {
+   "scenario": "drawn.t34-config-parse",
+   "task": "t34-config-parse",
+   "tier": 4,
+   "variant": "drawn",
+   "prompt_tokens": 612,
+   "think": true,
+   "task_sha256": "788e0519a931c312c92871a2c3045ce204e8a9dbf48362e0e7911bdd738b835a",
+   "sample": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 16
+   }
+  },
+  {
+   "scenario": "drawn.t05-flatten-dict",
+   "task": "t05-flatten-dict",
+   "tier": 1,
+   "variant": "drawn",
+   "prompt_tokens": 434,
+   "think": true,
+   "task_sha256": "1c9ced6cd0c41f6d0a5010af3081f45c75a581ab36ba1779d9f9b76bf0e62b54",
+   "sample": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 17
+   }
+  },
+  {
+   "scenario": "drawn.t15-turn-cost-grid",
+   "task": "t15-turn-cost-grid",
+   "tier": 2,
+   "variant": "drawn",
+   "prompt_tokens": 390,
+   "think": true,
+   "task_sha256": "cc246834b6701c5c4f80fcb90d960a98262d32257a7314b633efc5621db7ca03",
+   "sample": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 18
+   }
+  },
+  {
+   "scenario": "drawn.t25-cron-match",
+   "task": "t25-cron-match",
+   "tier": 3,
+   "variant": "drawn",
+   "prompt_tokens": 555,
+   "think": true,
+   "task_sha256": "9201cd2a955226e47076babd91d79d9df54996428abe5eddfbdb9cab4f78bf8d",
+   "sample": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 19
+   }
+  },
+  {
+   "scenario": "drawn.t35-lru-cache",
+   "task": "t35-lru-cache",
+   "tier": 4,
+   "variant": "drawn",
+   "prompt_tokens": 584,
+   "think": true,
+   "task_sha256": "9b7e01830cbbcbd976f1986ba61e134aaa9d67229eec2cca9f879ae056ca467c",
+   "sample": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 20
+   }
+  },
+  {
+   "scenario": "drawn.t06-ttl-store",
+   "task": "t06-ttl-store",
+   "tier": 1,
+   "variant": "drawn",
+   "prompt_tokens": 365,
+   "think": true,
+   "task_sha256": "a382a19397eddb826f9583fa8445f91ca14523f211460e8df3623805bec0c52d",
+   "sample": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 21
+   }
+  },
+  {
+   "scenario": "drawn.t16-mini-template",
+   "task": "t16-mini-template",
+   "tier": 2,
+   "variant": "drawn",
+   "prompt_tokens": 460,
+   "think": true,
+   "task_sha256": "f3d4a6e247be99637011742ff95889a674fdbd62a0d0268aeeee0d8f1dd8a8ef",
+   "sample": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 22
+   }
+  },
+  {
+   "scenario": "drawn.t26-ledger",
+   "task": "t26-ledger",
+   "tier": 3,
+   "variant": "drawn",
+   "prompt_tokens": 565,
+   "think": true,
+   "task_sha256": "33724c106ff20e0b5d58956bddaed50855ae6a8825f3cebad0d7cd87ef27cc56",
+   "sample": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 23
+   }
+  },
+  {
+   "scenario": "drawn.t36-split-cents",
+   "task": "t36-split-cents",
+   "tier": 4,
+   "variant": "drawn",
+   "prompt_tokens": 726,
+   "think": true,
+   "task_sha256": "98768aceac40dbb556bdb2dd510989057a3851ff8079613903393a158ecdeae1",
+   "sample": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 24
+   }
+  },
+  {
+   "scenario": "drawn.t07-windows",
+   "task": "t07-windows",
+   "tier": 1,
+   "variant": "drawn",
+   "prompt_tokens": 373,
+   "think": true,
+   "task_sha256": "e5845078dfcfefc698f8ce699bb98308a8bdb75ae399a209862c5b8d54a67bc9",
+   "sample": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": 25
+   }
+  }
+ ]
+}

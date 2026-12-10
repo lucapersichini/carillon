@@ -1,0 +1,49 @@
+The leanest butterfly on the loopback of an ordinary PC (2026-11-19, PERF-183): how far a plain-socket message path can go before any kernel bypass.
+Why: the stack of all levers for 70 tokens a second (hybrid-70-budget-results.txt) needed a number for one butterfly step on a lean path: 70 us were HOPED, 125 us was the bench's own path. This measures a lean one.
+What: apps/mesh-peer/examples/sync-bench.rs, ignored test `tests::direct_butterfly_lines` (and the check `the_direct_butterfly_runs_to_the_end`): n nodes on their own threads, one TCP link per step to the partner (index xor 2^step); in every step a node writes ONE frame of tokens x 8,192 bytes and reads the partner's with ONE blocking read on its own thread (no reader thread, no counters, no 16-byte header, no zero fill, no allocation in the loop); `spin` = non-blocking reads and writes that spin. 2,000 rounds per case after a warm-up; p50 of a round at node 0 and the mean over the nodes (microseconds). The same session ran the bench's own butterfly (a reader thread per link, counters, header: `threads_n4`, `threads_n8`, spinning) between the two lean runs, in the same machine state.
+Machine: i7-1355U, Windows 11, 12 logical CPUs; total CPU 7 to 34 percent before the runs (the owner working), the WSL virtual machine idle (0 to 3 percent of a core). Two runs of the lean test (direct1 first, direct2 last, 70 s apart).
+MEASURED (4 nodes, one token, a round = 2 steps): lean blocking 186 and 221 us (93 to 110 a step), lean spinning 175 and 202; the bench's own threaded butterfly in the same session 311 us (the third quiet run of PERF-181 had 185). 8 nodes (3 steps): lean blocking 322 and 552 (107 to 184 a step), threaded 758 for the group of 8. Further rows at 4 nodes, blocking: 3 tokens 410 and 666, 5 tokens 450 and 746 (33 to 66 us a further row a step); at 8 nodes the 5-token case jumps to 1,700 to 1,800 (a cliff, 8 busy threads and 3 x 41 KB messages on 12 logical CPUs: not reliable). Spinning never beats blocking by more than 15 percent and is often worse.
+READING: in the same session the lean path is 1.4 to 2.4 times faster than the bench's own butterfly, but the absolute time of the same test swings 1.7 times between sessions (the machine's state), so the lean path is NOT the 70 us of the stack's hope: its floor with plain blocking sockets is about 93 to 110 us a step at 4 nodes and 107 to 184 at 8; a further row about 33 to 66 us a step. A raw echo is 63 us a round trip and 14.5 a further 8 KB a message (PERF-181): a butterfly step is two sends and two receives in turn, about 1.5 echoes. Kernel bypass or registered I/O would attack what is left of the system calls; not tried.
+Not measured: 16 nodes (12 CPUs cannot host them), a real LAN, separate processes, RIO, UDP, Linux and macOS.
+======== LEAN BUTTERFLY, RAW (name node0_p50 mean_p50) ========
+--- direct1
+direct_butterfly_n4_t1_block 186.3 186.1
+direct_butterfly_n4_t1_spin 175.0 175.5
+direct_butterfly_n4_t3_block 409.6 410.8
+direct_butterfly_n4_t3_spin 323.4 323.4
+direct_butterfly_n4_t5_block 450.2 451.8
+direct_butterfly_n4_t5_spin 478.9 478.3
+direct_butterfly_n8_t1_block 322.1 323.0
+direct_butterfly_n8_t1_spin 340.2 341.4
+direct_butterfly_n8_t3_block 663.0 661.1
+direct_butterfly_n8_t3_spin 720.0 717.5
+direct_butterfly_n8_t5_block 1817.9 1815.8
+direct_butterfly_n8_t5_spin 1829.9 1830.7
+--- direct2
+direct_butterfly_n4_t1_block 220.5 220.6
+direct_butterfly_n4_t1_spin 201.9 201.1
+direct_butterfly_n4_t3_block 666.3 665.1
+direct_butterfly_n4_t3_spin 714.2 714.5
+direct_butterfly_n4_t5_block 745.8 748.3
+direct_butterfly_n4_t5_spin 810.2 801.4
+direct_butterfly_n8_t1_block 551.7 549.1
+direct_butterfly_n8_t1_spin 552.2 551.7
+direct_butterfly_n8_t3_block 1119.9 1117.0
+direct_butterfly_n8_t3_spin 1901.1 1906.1
+direct_butterfly_n8_t5_block 1716.9 1715.9
+direct_butterfly_n8_t5_spin 1934.5 1938.2
+
+======== THE BENCH'S OWN (THREADED) BUTTERFLY IN THE SAME SESSION, PARSED ========
+== threads_n4: 4 node lines, cpus 12, errors: []
+  group tokens |  star p50 | alltoall p50 | butterfly p50 (mean over nodes that measure it; us) | butterfly / star | butterfly / alltoall
+      4      1 |     260.9 |        326.4 |         310.9 (worst node 312.7) |  1.19 |  0.95
+      4      3 |     700.7 |        948.0 |         645.5 (worst node 646.8) |  0.92 |  0.68
+      4      5 |    1069.1 |       1454.8 |         995.0 (worst node 996.6) |  0.93 |  0.68
+== threads_n8: 8 node lines, cpus 12, errors: []
+  group tokens |  star p50 | alltoall p50 | butterfly p50 (mean over nodes that measure it; us) | butterfly / star | butterfly / alltoall
+      4      1 |     386.0 |        513.6 |         345.1 (worst node 345.9) |  0.89 |  0.67
+      4      3 |     700.1 |        948.8 |         632.5 (worst node 633.5) |  0.90 |  0.67
+      4      5 |    1096.1 |       1477.8 |        1013.6 (worst node 1017.3) |  0.92 |  0.69
+      8      1 |     597.7 |       1562.8 |         758.1 (worst node 760.4) |  1.27 |  0.49
+      8      3 |    1606.5 |       3622.6 |        1690.6 (worst node 1698.6) |  1.05 |  0.47
+      8      5 |    2280.7 |       3926.2 |        2557.4 (worst node 2563.5) |  1.12 |  0.65

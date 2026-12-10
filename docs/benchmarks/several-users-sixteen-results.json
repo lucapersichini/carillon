@@ -1,0 +1,382 @@
+{
+ "schema": "mesh-users-results-v1",
+ "date": "2026-11-03",
+ "adr": "0096",
+ "kit_revision": "fc5d954",
+ "topology": "sixteen non-interruptible 4 vCPU / 32 GiB (AMD EPYC 9R14), every expert on two owners, the defaults of ADR 0095; six owner blocks (count, serial, group, group, serial, count); 1, 2, 4 and 8 users at once on nodes 0 to U-1; 8 generations of 32 tokens; prompt k mod 3",
+ "interruption": {
+  "what": "the login token expired at 19:11 UTC, three minutes after the stack was requested and before staging; the run stopped with the stack up and its cleanup unable to run",
+  "resumed_at_utc": "2026-11-03T19:24:32",
+  "how": "resume.py on the same stack, role and plan; nothing recreated",
+  "idle_stack_minutes": 16,
+  "idle_cost_usd_upper_bound": 1.4
+ },
+ "launch": {
+  "minutes_launch_to_cleanup": 53.2,
+  "minutes_role_to_cleanup": 54.2,
+  "compute_disks_endpoints_upper_bound_usd": 4.65
+ },
+ "credit_gate": {
+  "remaining_usd": 99.96,
+  "unposted_usd": 44.73,
+  "envelope_usd": 16.17
+ },
+ "cleanup": {
+  "supervisor_record": "verified-deleted",
+  "separate_read": "no instance, volume, endpoint or stack; temporary role absent"
+ },
+ "result": {
+  "rule": {
+   "adopt_if": "every run exact, mean of (mode over count) at 4 and 8 users >= 1.03, none of 2, 4, 8 users below 0.99",
+   "model_good_if": "count shares for 2 and 4 users within 0.1 of 0.80 and 0.52"
+  },
+  "prediction": {
+   "share_of_one_user_count": {
+    "2": 0.8,
+    "4": 0.52,
+    "8": 0.26
+   },
+   "serial_over_count": 1.0,
+   "group_over_serial_at_4_and_8": 1.0,
+   "share_of_passes_with_two_calls_or_more_group": 0.06
+  },
+  "tokens_per_second_by_block": {
+   "count": {
+    "1": [
+     49.38
+    ],
+    "2": [
+     40.67,
+     39.4
+    ],
+    "4": [
+     31.0,
+     30.33,
+     30.94,
+     30.76
+    ],
+    "8": [
+     21.07,
+     20.63,
+     21.11,
+     21.08,
+     20.62,
+     21.5,
+     20.69,
+     20.42
+    ]
+   },
+   "serial": {
+    "1": [
+     49.09
+    ],
+    "2": [
+     39.75,
+     40.18
+    ],
+    "4": [
+     31.12,
+     30.39,
+     32.01,
+     31.83
+    ],
+    "8": [
+     21.24,
+     20.8,
+     21.17,
+     21.07,
+     20.76,
+     21.63,
+     20.75,
+     20.62
+    ]
+   },
+   "group": {
+    "1": [
+     47.27
+    ],
+    "2": [
+     41.25,
+     40.02
+    ],
+    "4": [
+     31.83,
+     31.08,
+     31.66,
+     31.34
+    ],
+    "8": [
+     21.51,
+     21.08,
+     20.95,
+     21.39,
+     21.04,
+     22.03,
+     21.12,
+     20.45
+    ]
+   },
+   "group-again": {
+    "1": [
+     47.0
+    ],
+    "2": [
+     41.5,
+     40.28
+    ],
+    "4": [
+     31.19,
+     31.46,
+     30.55,
+     31.89
+    ],
+    "8": [
+     21.28,
+     20.79,
+     20.88,
+     21.41,
+     21.03,
+     21.96,
+     21.14,
+     20.79
+    ]
+   },
+   "serial-again": {
+    "1": [
+     49.51
+    ],
+    "2": [
+     41.19,
+     40.07
+    ],
+    "4": [
+     32.16,
+     31.22,
+     31.23,
+     31.89
+    ],
+    "8": [
+     21.23,
+     20.79,
+     21.21,
+     21.07,
+     20.75,
+     21.54,
+     20.8,
+     20.67
+    ]
+   },
+   "count-again": {
+    "1": [
+     49.5
+    ],
+    "2": [
+     40.7,
+     39.48
+    ],
+    "4": [
+     31.06,
+     30.1,
+     30.27,
+     30.68
+    ],
+    "8": [
+     20.66,
+     20.32,
+     21.01,
+     21.01,
+     20.5,
+     21.42,
+     20.55,
+     20.29
+    ]
+   }
+  },
+  "by_mode": {
+   "count": {
+    "tokens_per_second": {
+     "1": 49.44,
+     "2": 40.06,
+     "4": 30.64,
+     "8": 20.8
+    },
+    "share_of_one_user": {
+     "1": 1.0,
+     "2": 0.81,
+     "4": 0.62,
+     "8": 0.421
+    },
+    "drift_between_the_two_blocks": {
+     "1": 1.002,
+     "2": 1.001,
+     "4": 0.993,
+     "8": 0.992
+    }
+   },
+   "serial": {
+    "tokens_per_second": {
+     "1": 49.3,
+     "2": 40.3,
+     "4": 31.48,
+     "8": 21.01
+    },
+    "share_of_one_user": {
+     "1": 1.0,
+     "2": 0.817,
+     "4": 0.639,
+     "8": 0.426
+    },
+    "drift_between_the_two_blocks": {
+     "1": 1.009,
+     "2": 1.017,
+     "4": 1.009,
+     "8": 1.0
+    }
+   },
+   "group": {
+    "tokens_per_second": {
+     "1": 47.14,
+     "2": 40.76,
+     "4": 31.37,
+     "8": 21.18
+    },
+    "share_of_one_user": {
+     "1": 1.0,
+     "2": 0.865,
+     "4": 0.666,
+     "8": 0.449
+    },
+    "drift_between_the_two_blocks": {
+     "1": 0.994,
+     "2": 1.006,
+     "4": 0.993,
+     "8": 0.998
+    }
+   }
+  },
+  "serial_over_count": {
+   "1": 0.997,
+   "2": 1.006,
+   "4": 1.027,
+   "8": 1.01
+  },
+  "group_over_serial": {
+   "1": 0.956,
+   "2": 1.011,
+   "4": 0.997,
+   "8": 1.008
+  },
+  "group_over_count": {
+   "1": 0.953,
+   "2": 1.017,
+   "4": 1.024,
+   "8": 1.018
+  },
+  "gate": {
+   "count": {
+    "mode": "count",
+    "calls": 555008,
+    "passes": 555008,
+    "calls_per_pass": [
+     555008,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "share_of_passes_with_two_calls_or_more": 0.0,
+    "mean_calls_per_pass": 1.0
+   },
+   "serial": {
+    "mode": "serial",
+    "calls": 555008,
+    "passes": 555008,
+    "calls_per_pass": [
+     555008,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "share_of_passes_with_two_calls_or_more": 0.0,
+    "mean_calls_per_pass": 1.0
+   },
+   "group": {
+    "mode": "group",
+    "calls": 555008,
+    "passes": 552697,
+    "calls_per_pass": [
+     550560,
+     1975,
+     152,
+     8,
+     2,
+     0
+    ],
+    "share_of_passes_with_two_calls_or_more": 0.0039,
+    "mean_calls_per_pass": 1.004
+   },
+   "group-again": {
+    "mode": "group",
+    "calls": 555008,
+    "passes": 553045,
+    "calls_per_pass": [
+     551184,
+     1762,
+     96,
+     3,
+     0,
+     0
+    ],
+    "share_of_passes_with_two_calls_or_more": 0.0034,
+    "mean_calls_per_pass": 1.004
+   },
+   "serial-again": {
+    "mode": "serial",
+    "calls": 555008,
+    "passes": 555008,
+    "calls_per_pass": [
+     555008,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "share_of_passes_with_two_calls_or_more": 0.0,
+    "mean_calls_per_pass": 1.0
+   },
+   "count-again": {
+    "mode": "count",
+    "calls": 555008,
+    "passes": 555008,
+    "calls_per_pass": [
+     555008,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "share_of_passes_with_two_calls_or_more": 0.0,
+    "mean_calls_per_pass": 1.0
+   }
+  },
+  "share_of_calls_to_the_busiest_tenth_of_the_experts": 0.2587,
+  "experts_called": 971,
+  "logits_equal_to_earlier_runs_everywhere": true,
+  "runs_that_differ": [],
+  "binaries_that_ran_were_the_ones_asked": true,
+  "verdict": {
+   "adopt": {
+    "serial": false,
+    "group": false
+   },
+   "queue_model_is_a_good_guide": true,
+   "serial_costs_by_itself": false,
+   "text": "every run exact; no mode meets the rule to become the default"
+  }
+ }
+}

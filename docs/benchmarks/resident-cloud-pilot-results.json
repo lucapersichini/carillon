@@ -1,0 +1,955 @@
+{
+  "accuracy_passed": true,
+  "attempt": 2,
+  "campaign_clock_seconds": {
+    "bounded-local-controls": 524.6,
+    "cloud-source-download": 104.8,
+    "convert-and-distribute-owned-shards": 258.2,
+    "deleting-owned-stack": 220.2,
+    "independent-reference": 84.1,
+    "launching": 194.7,
+    "preflight": 8.1,
+    "remove-unowned-native-payloads": 2.5,
+    "resident-generation": 142.1,
+    "results-collected": 0.8,
+    "remote-command-readiness": 159.7,
+    "stage-and-cgroup-preflight": 33.1,
+    "temporary-role": 0.6
+  },
+  "cleanup": {
+    "active_instances": 0,
+    "owned_volumes": 0,
+    "status": "verified-deleted",
+    "temporary_role_deleted": true
+  },
+  "controls": [
+    {
+      "cache_budget_bytes": 4294967296,
+      "case": "A",
+      "cgroup": {
+        "cpu_max": "100000 100000",
+        "memory_max_gib": 8.0,
+        "memory_peak_gib": 8.0,
+        "swap_max": "0"
+      },
+      "dense_initialization_ms": 6854.0,
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "hits": 410,
+      "load_failures": 0,
+      "max_abs_logit_diff_vs_offload": 0.0,
+      "mode": "offload",
+      "new_cache_misses": 614,
+      "new_decodes": 614,
+      "new_evictions": 273,
+      "new_load_attempts": 614,
+      "new_sha256": 614,
+      "new_source_reads": 614,
+      "peak_rss_gib": 5.823,
+      "preload_ms": 2.2,
+      "process_read_bytes": 8693170176,
+      "prompt": 0,
+      "step_wall_ms": [
+        40748.5,
+        5293.8,
+        7768.1,
+        4708.3
+      ],
+      "wall_ms": 58519.1
+    },
+    {
+      "cache_budget_bytes": 12884901888,
+      "case": "C",
+      "cgroup": {
+        "cpu_max": "100000 100000",
+        "memory_max_gib": 32.0,
+        "memory_peak_gib": 19.805,
+        "swap_max": "0"
+      },
+      "dense_initialization_ms": 6816.7,
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "hits": 1024,
+      "load_failures": 0,
+      "max_abs_logit_diff_vs_offload": 0.0,
+      "mode": "resident",
+      "new_cache_misses": 0,
+      "new_decodes": 0,
+      "new_evictions": 0,
+      "new_load_attempts": 0,
+      "new_sha256": 0,
+      "new_source_reads": 0,
+      "peak_rss_gib": 13.834,
+      "preload_ms": 97934.9,
+      "process_read_bytes": 13847744512,
+      "prompt": 0,
+      "step_wall_ms": [
+        920.7,
+        253.5,
+        254.2,
+        252.5
+      ],
+      "wall_ms": 1681.2
+    },
+    {
+      "cache_budget_bytes": 4294967296,
+      "case": "A",
+      "cgroup": {
+        "cpu_max": "100000 100000",
+        "memory_max_gib": 8.0,
+        "memory_peak_gib": 8.0,
+        "swap_max": "0"
+      },
+      "dense_initialization_ms": 6944.8,
+      "generated_tokens": [
+        326,
+        310,
+        4158,
+        281
+      ],
+      "hits": 499,
+      "load_failures": 0,
+      "max_abs_logit_diff_vs_offload": 0.0,
+      "mode": "offload",
+      "new_cache_misses": 653,
+      "new_decodes": 653,
+      "new_evictions": 312,
+      "new_load_attempts": 653,
+      "new_sha256": 653,
+      "new_source_reads": 653,
+      "peak_rss_gib": 5.823,
+      "preload_ms": 1.8,
+      "process_read_bytes": 9177862144,
+      "prompt": 1,
+      "step_wall_ms": [
+        44886.9,
+        7777.2,
+        4250.2,
+        5253.0
+      ],
+      "wall_ms": 62167.6
+    },
+    {
+      "cache_budget_bytes": 12884901888,
+      "case": "C",
+      "cgroup": {
+        "cpu_max": "100000 100000",
+        "memory_max_gib": 32.0,
+        "memory_peak_gib": 20.744,
+        "swap_max": "0"
+      },
+      "dense_initialization_ms": 6820.7,
+      "generated_tokens": [
+        326,
+        310,
+        4158,
+        281
+      ],
+      "hits": 1152,
+      "load_failures": 0,
+      "max_abs_logit_diff_vs_offload": 0.0,
+      "mode": "resident",
+      "new_cache_misses": 0,
+      "new_decodes": 0,
+      "new_evictions": 0,
+      "new_load_attempts": 0,
+      "new_sha256": 0,
+      "new_source_reads": 0,
+      "peak_rss_gib": 13.835,
+      "preload_ms": 97906.1,
+      "process_read_bytes": 13848920064,
+      "prompt": 1,
+      "step_wall_ms": [
+        1052.3,
+        254.2,
+        253.6,
+        252.7
+      ],
+      "wall_ms": 1812.9
+    },
+    {
+      "cache_budget_bytes": 4294967296,
+      "case": "A",
+      "cgroup": {
+        "cpu_max": "100000 100000",
+        "memory_max_gib": 8.0,
+        "memory_peak_gib": 8.0,
+        "swap_max": "0"
+      },
+      "dense_initialization_ms": 6809.2,
+      "generated_tokens": [
+        767,
+        15,
+        187,
+        187
+      ],
+      "hits": 357,
+      "load_failures": 0,
+      "max_abs_logit_diff_vs_offload": 0.0,
+      "mode": "offload",
+      "new_cache_misses": 539,
+      "new_decodes": 539,
+      "new_evictions": 198,
+      "new_load_attempts": 539,
+      "new_sha256": 539,
+      "new_source_reads": 539,
+      "peak_rss_gib": 5.823,
+      "preload_ms": 1.8,
+      "process_read_bytes": 7742222336,
+      "prompt": 2,
+      "step_wall_ms": [
+        34357.8,
+        3954.9,
+        6814.9,
+        6243.5
+      ],
+      "wall_ms": 51371.4
+    },
+    {
+      "cache_budget_bytes": 12884901888,
+      "case": "C",
+      "cgroup": {
+        "cpu_max": "100000 100000",
+        "memory_max_gib": 32.0,
+        "memory_peak_gib": 21.402,
+        "swap_max": "0"
+      },
+      "dense_initialization_ms": 6809.4,
+      "generated_tokens": [
+        767,
+        15,
+        187,
+        187
+      ],
+      "hits": 896,
+      "load_failures": 0,
+      "max_abs_logit_diff_vs_offload": 0.0,
+      "mode": "resident",
+      "new_cache_misses": 0,
+      "new_decodes": 0,
+      "new_evictions": 0,
+      "new_load_attempts": 0,
+      "new_sha256": 0,
+      "new_source_reads": 0,
+      "peak_rss_gib": 13.835,
+      "preload_ms": 97888.8,
+      "process_read_bytes": 13846921216,
+      "prompt": 2,
+      "step_wall_ms": [
+        756.3,
+        252.2,
+        251.9,
+        251.3
+      ],
+      "wall_ms": 1512.1
+    }
+  ],
+  "date": "2026-10-30",
+  "distributed": [
+    {
+      "case": "B",
+      "coordinator": {
+        "cgroup": {
+          "cpu_max": "100000 100000",
+          "memory_max_gib": 8.0,
+          "memory_peak_gib": 6.85,
+          "swap_max": "0"
+        },
+        "hits": 249,
+        "load_failures": 0,
+        "new_cache_misses": 0,
+        "new_decodes": 0,
+        "new_evictions": 0,
+        "new_load_attempts": 0,
+        "new_sha256": 0,
+        "new_source_reads": 0,
+        "peak_rss_gib": 4.826
+      },
+      "dense_initialization_ms": 6810.6,
+      "dispatch_wall_ms": 704.6,
+      "four_lane_groups": 89,
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "groups": 128,
+      "max_abs_logit_diff_vs_offload": 0.0,
+      "parallel_groups": 128,
+      "preload_ms": 11839.0,
+      "prompt": 0,
+      "remote_calls": [
+        239,
+        256,
+        280
+      ],
+      "step_wall_ms": [
+        675.5,
+        192.3,
+        194.4,
+        196.5
+      ],
+      "transport": "persistent",
+      "transport_failures": 0,
+      "wall_ms": 1259.0,
+      "workers": [
+        {
+          "cgroup": {
+            "cpu_max": "100000 100000",
+            "memory_max_gib": 8.0,
+            "memory_peak_gib": 3.03,
+            "swap_max": "0"
+          },
+          "hits": 239,
+          "load_failures": 0,
+          "new_cache_misses": 0,
+          "new_decodes": 0,
+          "new_evictions": 0,
+          "new_load_attempts": 0,
+          "new_sha256": 0,
+          "new_source_reads": 0,
+          "peak_rss_gib": 3.026,
+          "peer": 1
+        },
+        {
+          "cgroup": {
+            "cpu_max": "100000 100000",
+            "memory_max_gib": 8.0,
+            "memory_peak_gib": 3.03,
+            "swap_max": "0"
+          },
+          "hits": 256,
+          "load_failures": 0,
+          "new_cache_misses": 0,
+          "new_decodes": 0,
+          "new_evictions": 0,
+          "new_load_attempts": 0,
+          "new_sha256": 0,
+          "new_source_reads": 0,
+          "peak_rss_gib": 3.026,
+          "peer": 2
+        },
+        {
+          "cgroup": {
+            "cpu_max": "100000 100000",
+            "memory_max_gib": 8.0,
+            "memory_peak_gib": 3.03,
+            "swap_max": "0"
+          },
+          "hits": 280,
+          "load_failures": 0,
+          "new_cache_misses": 0,
+          "new_decodes": 0,
+          "new_evictions": 0,
+          "new_load_attempts": 0,
+          "new_sha256": 0,
+          "new_source_reads": 0,
+          "peak_rss_gib": 3.026,
+          "peer": 3
+        }
+      ]
+    },
+    {
+      "case": "B",
+      "coordinator": {
+        "cgroup": {
+          "cpu_max": "100000 100000",
+          "memory_max_gib": 8.0,
+          "memory_peak_gib": 4.831,
+          "swap_max": "0"
+        },
+        "hits": 268,
+        "load_failures": 0,
+        "new_cache_misses": 0,
+        "new_decodes": 0,
+        "new_evictions": 0,
+        "new_load_attempts": 0,
+        "new_sha256": 0,
+        "new_source_reads": 0,
+        "peak_rss_gib": 4.827
+      },
+      "dense_initialization_ms": 2403.3,
+      "dispatch_wall_ms": 787.3,
+      "four_lane_groups": 100,
+      "generated_tokens": [
+        326,
+        310,
+        4158,
+        281
+      ],
+      "groups": 144,
+      "max_abs_logit_diff_vs_offload": 0.0,
+      "parallel_groups": 144,
+      "preload_ms": 4870.4,
+      "prompt": 1,
+      "remote_calls": [
+        277,
+        297,
+        310
+      ],
+      "step_wall_ms": [
+        780.2,
+        188.5,
+        196.5,
+        193.5
+      ],
+      "transport": "persistent",
+      "transport_failures": 0,
+      "wall_ms": 1359.0,
+      "workers": [
+        {
+          "cgroup": {
+            "cpu_max": "100000 100000",
+            "memory_max_gib": 8.0,
+            "memory_peak_gib": 3.03,
+            "swap_max": "0"
+          },
+          "hits": 277,
+          "load_failures": 0,
+          "new_cache_misses": 0,
+          "new_decodes": 0,
+          "new_evictions": 0,
+          "new_load_attempts": 0,
+          "new_sha256": 0,
+          "new_source_reads": 0,
+          "peak_rss_gib": 3.026,
+          "peer": 1
+        },
+        {
+          "cgroup": {
+            "cpu_max": "100000 100000",
+            "memory_max_gib": 8.0,
+            "memory_peak_gib": 3.03,
+            "swap_max": "0"
+          },
+          "hits": 297,
+          "load_failures": 0,
+          "new_cache_misses": 0,
+          "new_decodes": 0,
+          "new_evictions": 0,
+          "new_load_attempts": 0,
+          "new_sha256": 0,
+          "new_source_reads": 0,
+          "peak_rss_gib": 3.026,
+          "peer": 2
+        },
+        {
+          "cgroup": {
+            "cpu_max": "100000 100000",
+            "memory_max_gib": 8.0,
+            "memory_peak_gib": 3.03,
+            "swap_max": "0"
+          },
+          "hits": 310,
+          "load_failures": 0,
+          "new_cache_misses": 0,
+          "new_decodes": 0,
+          "new_evictions": 0,
+          "new_load_attempts": 0,
+          "new_sha256": 0,
+          "new_source_reads": 0,
+          "peak_rss_gib": 3.026,
+          "peer": 3
+        }
+      ]
+    },
+    {
+      "case": "B",
+      "coordinator": {
+        "cgroup": {
+          "cpu_max": "100000 100000",
+          "memory_max_gib": 8.0,
+          "memory_peak_gib": 4.831,
+          "swap_max": "0"
+        },
+        "hits": 213,
+        "load_failures": 0,
+        "new_cache_misses": 0,
+        "new_decodes": 0,
+        "new_evictions": 0,
+        "new_load_attempts": 0,
+        "new_sha256": 0,
+        "new_source_reads": 0,
+        "peak_rss_gib": 4.826
+      },
+      "dense_initialization_ms": 2414.0,
+      "dispatch_wall_ms": 604.8,
+      "four_lane_groups": 69,
+      "generated_tokens": [
+        767,
+        15,
+        187,
+        187
+      ],
+      "groups": 112,
+      "max_abs_logit_diff_vs_offload": 0.0,
+      "parallel_groups": 112,
+      "preload_ms": 4872.3,
+      "prompt": 2,
+      "remote_calls": [
+        237,
+        232,
+        214
+      ],
+      "step_wall_ms": [
+        577.8,
+        189.7,
+        191.0,
+        185.6
+      ],
+      "transport": "persistent",
+      "transport_failures": 0,
+      "wall_ms": 1144.3,
+      "workers": [
+        {
+          "cgroup": {
+            "cpu_max": "100000 100000",
+            "memory_max_gib": 8.0,
+            "memory_peak_gib": 3.03,
+            "swap_max": "0"
+          },
+          "hits": 237,
+          "load_failures": 0,
+          "new_cache_misses": 0,
+          "new_decodes": 0,
+          "new_evictions": 0,
+          "new_load_attempts": 0,
+          "new_sha256": 0,
+          "new_source_reads": 0,
+          "peak_rss_gib": 3.026,
+          "peer": 1
+        },
+        {
+          "cgroup": {
+            "cpu_max": "100000 100000",
+            "memory_max_gib": 8.0,
+            "memory_peak_gib": 3.03,
+            "swap_max": "0"
+          },
+          "hits": 232,
+          "load_failures": 0,
+          "new_cache_misses": 0,
+          "new_decodes": 0,
+          "new_evictions": 0,
+          "new_load_attempts": 0,
+          "new_sha256": 0,
+          "new_source_reads": 0,
+          "peak_rss_gib": 3.026,
+          "peer": 2
+        },
+        {
+          "cgroup": {
+            "cpu_max": "100000 100000",
+            "memory_max_gib": 8.0,
+            "memory_peak_gib": 3.03,
+            "swap_max": "0"
+          },
+          "hits": 214,
+          "load_failures": 0,
+          "new_cache_misses": 0,
+          "new_decodes": 0,
+          "new_evictions": 0,
+          "new_load_attempts": 0,
+          "new_sha256": 0,
+          "new_source_reads": 0,
+          "peak_rss_gib": 3.026,
+          "peer": 3
+        }
+      ]
+    },
+    {
+      "case": "B",
+      "coordinator": {
+        "cgroup": {
+          "cpu_max": "100000 100000",
+          "memory_max_gib": 8.0,
+          "memory_peak_gib": 4.832,
+          "swap_max": "0"
+        },
+        "hits": 249,
+        "load_failures": 0,
+        "new_cache_misses": 0,
+        "new_decodes": 0,
+        "new_evictions": 0,
+        "new_load_attempts": 0,
+        "new_sha256": 0,
+        "new_source_reads": 0,
+        "peak_rss_gib": 4.828
+      },
+      "dense_initialization_ms": 2402.5,
+      "dispatch_wall_ms": 971.2,
+      "four_lane_groups": 89,
+      "generated_tokens": [
+        7785,
+        15,
+        187,
+        187
+      ],
+      "groups": 128,
+      "max_abs_logit_diff_vs_offload": 0.0,
+      "parallel_groups": 128,
+      "preload_ms": 4863.9,
+      "prompt": 0,
+      "remote_calls": [
+        239,
+        256,
+        280
+      ],
+      "step_wall_ms": [
+        726.3,
+        199.9,
+        202.1,
+        404.2
+      ],
+      "transport": "quic",
+      "transport_failures": 0,
+      "wall_ms": 1532.8,
+      "workers": [
+        {
+          "cgroup": {
+            "cpu_max": "100000 100000",
+            "memory_max_gib": 8.0,
+            "memory_peak_gib": 3.03,
+            "swap_max": "0"
+          },
+          "hits": 239,
+          "load_failures": 0,
+          "new_cache_misses": 0,
+          "new_decodes": 0,
+          "new_evictions": 0,
+          "new_load_attempts": 0,
+          "new_sha256": 0,
+          "new_source_reads": 0,
+          "peak_rss_gib": 3.027,
+          "peer": 1
+        },
+        {
+          "cgroup": {
+            "cpu_max": "100000 100000",
+            "memory_max_gib": 8.0,
+            "memory_peak_gib": 3.03,
+            "swap_max": "0"
+          },
+          "hits": 256,
+          "load_failures": 0,
+          "new_cache_misses": 0,
+          "new_decodes": 0,
+          "new_evictions": 0,
+          "new_load_attempts": 0,
+          "new_sha256": 0,
+          "new_source_reads": 0,
+          "peak_rss_gib": 3.027,
+          "peer": 2
+        },
+        {
+          "cgroup": {
+            "cpu_max": "100000 100000",
+            "memory_max_gib": 8.0,
+            "memory_peak_gib": 3.03,
+            "swap_max": "0"
+          },
+          "hits": 280,
+          "load_failures": 0,
+          "new_cache_misses": 0,
+          "new_decodes": 0,
+          "new_evictions": 0,
+          "new_load_attempts": 0,
+          "new_sha256": 0,
+          "new_source_reads": 0,
+          "peak_rss_gib": 3.027,
+          "peer": 3
+        }
+      ]
+    },
+    {
+      "case": "B",
+      "coordinator": {
+        "cgroup": {
+          "cpu_max": "100000 100000",
+          "memory_max_gib": 8.0,
+          "memory_peak_gib": 4.831,
+          "swap_max": "0"
+        },
+        "hits": 268,
+        "load_failures": 0,
+        "new_cache_misses": 0,
+        "new_decodes": 0,
+        "new_evictions": 0,
+        "new_load_attempts": 0,
+        "new_sha256": 0,
+        "new_source_reads": 0,
+        "peak_rss_gib": 4.828
+      },
+      "dense_initialization_ms": 2402.9,
+      "dispatch_wall_ms": 1223.3,
+      "four_lane_groups": 100,
+      "generated_tokens": [
+        326,
+        310,
+        4158,
+        281
+      ],
+      "groups": 144,
+      "max_abs_logit_diff_vs_offload": 0.0,
+      "parallel_groups": 144,
+      "preload_ms": 4877.0,
+      "prompt": 1,
+      "remote_calls": [
+        277,
+        297,
+        310
+      ],
+      "step_wall_ms": [
+        842.7,
+        208.7,
+        430.1,
+        310.3
+      ],
+      "transport": "quic",
+      "transport_failures": 0,
+      "wall_ms": 1792.1,
+      "workers": [
+        {
+          "cgroup": {
+            "cpu_max": "100000 100000",
+            "memory_max_gib": 8.0,
+            "memory_peak_gib": 3.03,
+            "swap_max": "0"
+          },
+          "hits": 277,
+          "load_failures": 0,
+          "new_cache_misses": 0,
+          "new_decodes": 0,
+          "new_evictions": 0,
+          "new_load_attempts": 0,
+          "new_sha256": 0,
+          "new_source_reads": 0,
+          "peak_rss_gib": 3.027,
+          "peer": 1
+        },
+        {
+          "cgroup": {
+            "cpu_max": "100000 100000",
+            "memory_max_gib": 8.0,
+            "memory_peak_gib": 3.03,
+            "swap_max": "0"
+          },
+          "hits": 297,
+          "load_failures": 0,
+          "new_cache_misses": 0,
+          "new_decodes": 0,
+          "new_evictions": 0,
+          "new_load_attempts": 0,
+          "new_sha256": 0,
+          "new_source_reads": 0,
+          "peak_rss_gib": 3.027,
+          "peer": 2
+        },
+        {
+          "cgroup": {
+            "cpu_max": "100000 100000",
+            "memory_max_gib": 8.0,
+            "memory_peak_gib": 3.03,
+            "swap_max": "0"
+          },
+          "hits": 310,
+          "load_failures": 0,
+          "new_cache_misses": 0,
+          "new_decodes": 0,
+          "new_evictions": 0,
+          "new_load_attempts": 0,
+          "new_sha256": 0,
+          "new_source_reads": 0,
+          "peak_rss_gib": 3.027,
+          "peer": 3
+        }
+      ]
+    },
+    {
+      "case": "B",
+      "coordinator": {
+        "cgroup": {
+          "cpu_max": "100000 100000",
+          "memory_max_gib": 8.0,
+          "memory_peak_gib": 4.831,
+          "swap_max": "0"
+        },
+        "hits": 213,
+        "load_failures": 0,
+        "new_cache_misses": 0,
+        "new_decodes": 0,
+        "new_evictions": 0,
+        "new_load_attempts": 0,
+        "new_sha256": 0,
+        "new_source_reads": 0,
+        "peak_rss_gib": 4.828
+      },
+      "dense_initialization_ms": 2416.1,
+      "dispatch_wall_ms": 700.3,
+      "four_lane_groups": 69,
+      "generated_tokens": [
+        767,
+        15,
+        187,
+        187
+      ],
+      "groups": 112,
+      "max_abs_logit_diff_vs_offload": 0.0,
+      "parallel_groups": 112,
+      "preload_ms": 4863.6,
+      "prompt": 2,
+      "remote_calls": [
+        237,
+        232,
+        214
+      ],
+      "step_wall_ms": [
+        631.4,
+        205.6,
+        204.2,
+        200.5
+      ],
+      "transport": "quic",
+      "transport_failures": 0,
+      "wall_ms": 1242.1,
+      "workers": [
+        {
+          "cgroup": {
+            "cpu_max": "100000 100000",
+            "memory_max_gib": 8.0,
+            "memory_peak_gib": 3.03,
+            "swap_max": "0"
+          },
+          "hits": 237,
+          "load_failures": 0,
+          "new_cache_misses": 0,
+          "new_decodes": 0,
+          "new_evictions": 0,
+          "new_load_attempts": 0,
+          "new_sha256": 0,
+          "new_source_reads": 0,
+          "peak_rss_gib": 3.027,
+          "peer": 1
+        },
+        {
+          "cgroup": {
+            "cpu_max": "100000 100000",
+            "memory_max_gib": 8.0,
+            "memory_peak_gib": 3.03,
+            "swap_max": "0"
+          },
+          "hits": 232,
+          "load_failures": 0,
+          "new_cache_misses": 0,
+          "new_decodes": 0,
+          "new_evictions": 0,
+          "new_load_attempts": 0,
+          "new_sha256": 0,
+          "new_source_reads": 0,
+          "peak_rss_gib": 3.027,
+          "peer": 2
+        },
+        {
+          "cgroup": {
+            "cpu_max": "100000 100000",
+            "memory_max_gib": 8.0,
+            "memory_peak_gib": 3.03,
+            "swap_max": "0"
+          },
+          "hits": 214,
+          "load_failures": 0,
+          "new_cache_misses": 0,
+          "new_decodes": 0,
+          "new_evictions": 0,
+          "new_load_attempts": 0,
+          "new_sha256": 0,
+          "new_source_reads": 0,
+          "peak_rss_gib": 3.027,
+          "peer": 3
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "cpu": "Intel Xeon Platinum 8375C",
+    "inference_unit_limits": "A,B: MemoryMax 8 GiB, swap 0, CPUQuota 100% (1 CPU), affinity CPU0; C: MemoryMax 32 GiB, same CPU limit",
+    "instance_type": "4 vCPU / 32 GiB (Intel Xeon Platinum 8375C)",
+    "kernel": "6.18.56 amzn2023",
+    "nodes": 4,
+    "placement": "single AZ, cluster placement group",
+    "purchase": "on-demand",
+    "python": "3.9.25",
+    "ram_kib_per_node": 32314700,
+    "storage": "gp3 64 GiB root per node (not local NVMe)"
+  },
+  "independent_reference": {
+    "absolute_tolerance": 0.0001,
+    "all_matched": true,
+    "independent_gold_runs": 3,
+    "max_abs_error": 1.3828277587890625e-05,
+    "method": "independent F32 PyTorch full-prefix recomputation from pinned original shards",
+    "relative_tolerance": 0.0002,
+    "samples": 12,
+    "summary_sha256": "447fa1fafddf32488f81f45350658d6ce2cbfd6b9067f4d121bfce9c55dd2605",
+    "threads": 4,
+    "torch_version": "2.5.1+cpu"
+  },
+  "kit_revision": "860f970",
+  "medians_ms": {
+    "A_offload_8gib": {
+      "max": 62167.6,
+      "median": 58519.1,
+      "min": 51371.4,
+      "n": 3
+    },
+    "B_four_peers_persistent": {
+      "max": 1359.0,
+      "median": 1259.0,
+      "min": 1144.3,
+      "n": 3
+    },
+    "B_four_peers_quic": {
+      "max": 1792.1,
+      "median": 1532.8,
+      "min": 1242.1,
+      "n": 3
+    },
+    "C_resident_32gib": {
+      "max": 1812.9,
+      "median": 1681.2,
+      "min": 1512.1,
+      "n": 3
+    }
+  },
+  "native_binaries": {
+    "resident-expert-peer": {
+      "bytes": 8096912,
+      "sha256": "83754db9efe703d6f47ee4664b1f506e7c8c8e836c7e54c4acf13a6fe21ff384"
+    },
+    "resident-generate": {
+      "bytes": 13143568,
+      "sha256": "50c3694120cc6bd4325af1e33b5cec99df7018b6c6e73c42008f04d270cb1647"
+    }
+  },
+  "native_binaries_built_from": "resident example sources identical at c89daf5 and 860f970",
+  "passed": true,
+  "rounds": 6,
+  "schema": "mesh-resident-cloud-pilot-v1",
+  "workload": {
+    "expert_payload": "original BF16, 12 MiB each",
+    "experts": 1024,
+    "greedy": true,
+    "predictions_per_sample": 4,
+    "prompts": 3,
+    "samples_per_cell": "1 (n=1; B has 3 prompts x 2 transports, A and C 3 prompts)"
+  }
+}

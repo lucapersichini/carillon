@@ -1,0 +1,27 @@
+PERF-264, the 4-bit integer wire built, 2026-11-29. One laptop (13th Gen Intel Core i7-1355U, 32 GB, Windows 11), 4 node processes of qwen-ring-node over loopback UDP, 1 compute thread each, the stand-in checkpoint
+(qwen36-standin.py: 4 layers, one of full attention; random weights), emulated network card with a switch, MTU 1,500. Scenarios in mirrored order q8, int4, int4, q8 (qwen-ring-node --scenarios, "wire"). Every node wrote the
+same tokens in every scenario. NOT a ring of PCs, and the stand-in sends 8 sums a token where the model sends 80.
+
+card         prompt tokens  tokens written  wire   ms a token (two readings)   prompt ms (two readings)   datagrams sent by node 0
+40 Mbit/s    32             48              q8     34.19  32.71                831  853                   4,332
+40 Mbit/s    32             48              int4   30.22  30.71                770  872                   2,900
+1000 Mbit/s  600            64              q8     27.41  28.59                6,816  7,335               25,276
+1000 Mbit/s  600            64              int4   23.41  22.25                6,489  6,446               18,196
+
+The difference at 1000 Mbit/s (5 ms a token) is more than the bytes alone explain at 8 sums a token (about 0.2 ms by arithmetic); not explained.
+
+Why (the same day): the same 4 processes and stand-in, 64 tokens, 32-token prompt, each wire twice in mirrored order. "datagrams" and "sent again" are a token, a node. Means of the two readings and of the nodes.
+
+system   case                          wire   ms a token (readings)   exchange ms  computing ms  datagrams  sent again
+Windows  no emulated card              q8     27.93 (26.9 28.9)       15.31        11.42         62.2       1.3
+Windows  no emulated card              int4   22.08 (23.0 21.2)       10.10        11.15         33.4       2.2
+Windows  1 Gbit/s, datagrams 1,436     q8     27.21 (28.7 25.8)       15.11        11.01         62.2       1.7
+Windows  1 Gbit/s, datagrams 1,436     int4   20.92 (19.9 21.9)        9.65        10.55         33.4       1.2
+Windows  1 Gbit/s, datagrams 2,400     q8     21.71 (22.3 21.1)        9.85        10.90         33.4       1.4
+Windows  1 Gbit/s, datagrams 2,400     int4   21.26 (20.7 21.9)        9.51        10.82         30.6       0.8
+Linux    no emulated card              q8     27.12 (24.2 30.0)       11.15        14.77         62.2       2.3
+Linux    no emulated card              int4   23.87 (22.5 25.2)       11.21        13.63         33.4       0.9
+Linux    1 Gbit/s, datagrams 1,436     q8     26.34 (27.7 25.0)       10.96        14.00         62.2       0.9
+Linux    1 Gbit/s, datagrams 1,436     int4   27.00 (26.4 27.6)       11.36        15.06         33.4       1.2
+
+(Linux: WSL on the same laptop, the static x86_64-musl program; its readings spread by up to 6 ms.)

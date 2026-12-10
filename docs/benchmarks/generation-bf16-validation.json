@@ -1,0 +1,241 @@
+{
+  "schema": "mesh-generation-bf16-validation-v1",
+  "source_commit": "55b01befac80473bdb8b3898320f1b1354c5b54e",
+  "hardware": {
+    "cpu": "Intel Core i7-1355U",
+    "cores": 10,
+    "logical_processors": 12,
+    "l3_cache_bytes": 12582912,
+    "reported_ram_bytes": 34029125632,
+    "os": "Windows build 26300",
+    "rust": "1.98.1",
+    "faer": "0.24.4",
+    "network": "not used",
+    "storage": "authored BF16 expert files on host filesystem; warm cache timings; no storage bandwidth or media-type claim"
+  },
+  "source_paths": [
+    "crates/mesh-model/examples/generation-bf16-bench.rs",
+    "crates/mesh-model/examples/support/cpu_decoder.rs",
+    "crates/mesh-model/src/catalog_provider.rs"
+  ],
+  "runs": [
+    {
+      "raw": "generation-bf16-windows-preliminary-1.json",
+      "sha256": "eb17edfe8ce46c521f7ae50e8b88cb9e8db85fb79f95fdf33f6096989b2293cf",
+      "source_sha256": "3318935a70d7a0d801f671126003222b571c65143dbfb9e3486012387ba8f0b6",
+      "source_commit": "55b01befac80473bdb8b3898320f1b1354c5b54e",
+      "source_reconstruction": "same commit, benchmark text before #[cfg(test)], rstrip plus newline; non-test code unchanged; before default promotion",
+      "supervisor": {
+        "seconds": 2.1027271,
+        "exit_code": 0,
+        "affinity_mask": 1
+      },
+      "analysis": {
+        "pass": true,
+        "cases": [
+          {
+            "input": 128,
+            "pass": true,
+            "medians_ms": {
+              "f32-faer": 1.6281249999999998,
+              "bf16": 1.4491,
+              "auto": 1.59845
+            },
+            "faer_over_auto": 1.0185648597078418,
+            "logits_compared": 6144
+          },
+          {
+            "input": 512,
+            "pass": true,
+            "medians_ms": {
+              "f32-faer": 17.785449999999997,
+              "bf16": 15.11545,
+              "auto": 15.049425
+            },
+            "faer_over_auto": 1.1818026270106663,
+            "logits_compared": 98304
+          }
+        ],
+        "timed_generations": 120
+      }
+    },
+    {
+      "raw": "generation-bf16-windows-preliminary-2.json",
+      "sha256": "0cbf02985c956e7e7c49ac5f62d916ead90bd9008ae7cea605f4268baee2ee3d",
+      "source_sha256": "3318935a70d7a0d801f671126003222b571c65143dbfb9e3486012387ba8f0b6",
+      "source_commit": "55b01befac80473bdb8b3898320f1b1354c5b54e",
+      "source_reconstruction": "same commit, benchmark text before #[cfg(test)], rstrip plus newline; non-test code unchanged; before default promotion",
+      "supervisor": {
+        "seconds": 1.9019809,
+        "exit_code": 0,
+        "affinity_mask": 1
+      },
+      "analysis": {
+        "pass": true,
+        "cases": [
+          {
+            "input": 128,
+            "pass": true,
+            "medians_ms": {
+              "f32-faer": 1.4076749999999998,
+              "bf16": 1.28935,
+              "auto": 1.39765
+            },
+            "faer_over_auto": 1.0071727542660893,
+            "logits_compared": 6144
+          },
+          {
+            "input": 512,
+            "pass": true,
+            "medians_ms": {
+              "f32-faer": 18.24645,
+              "bf16": 15.067775000000001,
+              "auto": 15.232074999999998
+            },
+            "faer_over_auto": 1.197896543970536,
+            "logits_compared": 98304
+          }
+        ],
+        "timed_generations": 120
+      }
+    },
+    {
+      "raw": "generation-bf16-windows-final-1.json",
+      "sha256": "9ed9590cf99d753a39c8f69acec724ea64376a23b4f60e979d95b49076a228b0",
+      "source_sha256": "6141c57374d19fe8a4602bdc82a36ba6d2227e5e2b582eccd04c548a8ff7ab2c",
+      "source_commit": "55b01befac80473bdb8b3898320f1b1354c5b54e",
+      "source_reconstruction": "full LF-normalized sources",
+      "supervisor": {
+        "seconds": 12.0265856,
+        "polling_ms": 250,
+        "exit_code": 0,
+        "affinity_mask": 1
+      },
+      "analysis": {
+        "pass": true,
+        "cases": [
+          {
+            "input": 128,
+            "pass": true,
+            "medians_ms": {
+              "f32-faer": 5.7979,
+              "bf16": 9.569099999999999,
+              "auto": 11.061325
+            },
+            "faer_over_auto": 0.5241596282543005,
+            "logits_compared": 6144
+          },
+          {
+            "input": 512,
+            "pass": true,
+            "medians_ms": {
+              "f32-faer": 96.768125,
+              "bf16": 86.37095,
+              "auto": 89.11395
+            },
+            "faer_over_auto": 1.0858919955854274,
+            "logits_compared": 98304
+          }
+        ],
+        "timed_generations": 120
+      }
+    },
+    {
+      "raw": "generation-bf16-windows-final-2.json",
+      "sha256": "04a26997eb40c009c0ced5dc98564f6157f9f602fddd6ceb8ac576ff2d3f0560",
+      "source_sha256": "6141c57374d19fe8a4602bdc82a36ba6d2227e5e2b582eccd04c548a8ff7ab2c",
+      "source_commit": "55b01befac80473bdb8b3898320f1b1354c5b54e",
+      "source_reconstruction": "full LF-normalized sources",
+      "supervisor": {
+        "seconds": 7.8949514,
+        "polling_ms": 250,
+        "exit_code": 0,
+        "affinity_mask": 1
+      },
+      "analysis": {
+        "pass": true,
+        "cases": [
+          {
+            "input": 128,
+            "pass": true,
+            "medians_ms": {
+              "f32-faer": 3.919075,
+              "bf16": 4.275075,
+              "auto": 5.124549999999999
+            },
+            "faer_over_auto": 0.7647647110477994,
+            "logits_compared": 6144
+          },
+          {
+            "input": 512,
+            "pass": true,
+            "medians_ms": {
+              "f32-faer": 70.66,
+              "bf16": 33.37025,
+              "auto": 50.38155
+            },
+            "faer_over_auto": 1.4024975412626248,
+            "logits_compared": 98304
+          }
+        ],
+        "timed_generations": 120
+      }
+    }
+  ],
+  "checks": {
+    "generation-example-tests": {
+      "exit_code": 0,
+      "seconds": 0.6438193
+    },
+    "fmt": {
+      "exit_code": 0,
+      "seconds": 7.5864118
+    },
+    "combined-clippy": {
+      "exit_code": 0,
+      "seconds": 6.8406921
+    },
+    "no-default-tests": {
+      "exit_code": 0,
+      "seconds": 5.4752769
+    },
+    "existing-faer-fixture-tests": {
+      "exit_code": 0,
+      "seconds": 2.4601117
+    },
+    "clippy": {
+      "exit_code": 0,
+      "seconds": 7.3458601
+    },
+    "build": {
+      "exit_code": 0,
+      "seconds": 184.8994657
+    },
+    "tests": {
+      "exit_code": 0,
+      "seconds": 221.7561645
+    }
+  },
+  "passed_test_counts": {
+    "check-build": 0,
+    "check-clippy": 0,
+    "check-combined-clippy": 0,
+    "check-existing-faer-fixture-tests": 1,
+    "check-fmt": 0,
+    "check-generation-example-tests": 1,
+    "check-no-default-tests": 56,
+    "check-tests": 346
+  },
+  "offline_pilot_tests": {
+    "first_attempt": "43 environment errors from sandbox TEMP access; preserved privately",
+    "retry": "83 tests passed with workspace TEMP/TMP"
+  },
+  "limits": [
+    "single process affinity mask 1; no native compiler CPU flags",
+    "authored model, no pretrained model or network",
+    "four steps per shape; reused reference gold, not independent PyTorch",
+    "small same-backend timing regressions and large host variance retained",
+    "all previous adversarial numerical limits preserved",
+    "default scope: new managed local catalog API; existing reference/CLI/cloud paths unchanged"
+  ]
+}

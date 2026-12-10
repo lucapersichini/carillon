@@ -1,0 +1,95 @@
+PERF-350, 2026-12-05. One laptop (13th Gen Intel Core i7-1355U, 32 GB, Windows 11; the system disk 95 percent full, 25 GB free), node processes over loopback, the random stand-in of PERF-349 (4 layers, 16 heads,
+experts of width 512, vocabulary 4,096, a draft head), --wire int4 --busy-poll 0 --no-placement, one request of 200 random tokens, 48 written. "before": the program of 266c78e. "after": with the lines written by
+their own thread. "files anew": the node files written again before each start (0.93 GB for 2 nodes, 1.46 GB for 8).
+
+== A. before, files anew (qwen36-ring-starts-local.py's loop, run from a scratch copy)
+
+ring of 2: 25 starts, 0 failed.
+ring of 8: 16 starts, 1 failed (the first), 74 s from its start to its end where the others took 9 to 12:
+  node 0 (exit 1): invalid configuration: a link of the ring failed (Some("the peer of a datagram link did not answer"))
+    LinkStats { sent: 4101, delivered: 4100, retransmitted: 246, duplicates: 155, ahead: 0, rejected: 0, acks_alone: 155 }
+    LinkStats { sent: 4043, delivered: 4042, retransmitted: 137, duplicates: 180, ahead: 1, rejected: 0, acks_alone: 180 }
+    LinkStats { sent: 3582, delivered: 3581, retransmitted: 193, duplicates: 277, ahead: 0, rejected: 0, acks_alone: 277 }
+    LinkStats { sent: 4098, delivered: 4098, retransmitted: 147, duplicates: 213, ahead: 0, rejected: 0, acks_alone: 218 }
+  Each of node 0's four partners lacks node 0's last one or two messages (node 1's link to node 0: sent 4100, delivered 4099) and node 0 has everything of theirs. The counts of sent and delivered are those of
+  the ring of 8 that ended in PERF-349 (run D of its file).
+
+== B. before, with temporary lines of the clock added (not committed): ring of 8, files anew
+
+9 starts, 0 failed; one of them took 91.7 s instead of 10 to 13. In it, from node 0's log and node 1's (milliseconds of one clock):
+  node 1: 1610128  conversation begins
+  node 1: 1688897  a link was not serviced for 78.8 s (sent 4100, delivered 4099)       [the same on all its links]
+  node 0: 1688836  conversation begins                                                   [the line before it: "rounds timed in 7.9 s: ..."]
+  node 0: 1689016  a link was not serviced for 78.9 s (sent 4100, delivered 4099)
+  Nodes 2 to 7: as node 1, within 3 ms. Node 0 stood between two of its own lines; nodes 1 to 7 between a line of their log and the first look at a link after it, which can be microseconds apart.
+
+== C. the same, with a thread of the harness writing 100 bytes to a file every 0.1 s, and one only sleeping
+
+10 starts, 0 failed. In 3 of them a write of 100 bytes to the harness's own file took 88.6 s, 58.8 s and 7.0 s (those starts took 96.3, 64.5 and 17.2 s in all). The thread that only sleeps was never held 2 s:
+the PC ran on, writes to files waited. WHY this PC holds writes back after gigabytes have been written is NOT established.
+
+== D. the failure made on purpose: node 0's log takes nothing for 25 s once the ring is complete (qwen36-blocked-log-local.py)
+
+before, run 1: a node had ended after 17.4 s; the ring was lost (node 1: sent 4183, delivered 4182, as run G of PERF-349)
+before, run 2: a node had ended after 19.4 s; the ring was lost (node 1: sent 4183, delivered 4182)
+before, run 3: a node had ended after 18.4 s; the ring was lost (node 1: sent 4183, delivered 4182)
+after,  run 1: both nodes still running at the end; the ring answered with 48 tokens
+after,  run 2: both nodes still running at the end; the ring answered with 48 tokens
+after,  run 3: both nodes still running at the end; the ring answered with 48 tokens
+
+== E. after, ring of 8, files anew, with the two threads of C
+
+first series: 14 starts, 0 failed; writes of 100 bytes held 13.8 and 19.0 s inside two of the starts (25.0 and 28.4 s in all) and 3.9 s between two. Whether a node was writing a line at those moments is not known.
+second series, 14 starts, 0 failed. Its whole output (the first number: milliseconds of one clock; a held write is printed when it ends; 'rounds timed' and 'token' are node 0's own figures):
+  2873662 harness: turn 0 starts
+  turn 0: ok | all 14.0 s | rounds timed 8.5 s, token 18.9 ms
+  2891111 harness: turn 1 starts
+  2908517 harness: A WRITE OF 100 BYTES TO A FILE took 9.4 s
+  turn 1: ok | all 19.6 s | rounds timed 10.1 s, token 21.8 ms
+  2942033 harness: A WRITE OF 100 BYTES TO A FILE took 29.1 s
+  2945303 harness: turn 2 starts
+  3005168 harness: A WRITE OF 100 BYTES TO A FILE took 55.1 s
+  turn 2: ok | all 61.9 s | rounds timed 6.7 s, token 16.0 ms
+  3010462 harness: turn 3 starts
+  3030240 harness: A WRITE OF 100 BYTES TO A FILE took 14.1 s
+  turn 3: ok | all 21.9 s | rounds timed 6.5 s, token 16.4 ms
+  3036871 harness: turn 4 starts
+  3097042 harness: A WRITE OF 100 BYTES TO A FILE took 58.2 s
+  turn 4: ok | all 62.1 s | rounds timed 6.8 s, token 16.0 ms
+  3116048 harness: A WRITE OF 100 BYTES TO A FILE took 13.6 s
+  3118936 harness: turn 5 starts
+  3171771 harness: A WRITE OF 100 BYTES TO A FILE took 51.1 s
+  turn 5: ok | all 72.5 s | rounds timed 6.1 s, token 14.6 ms
+  3319655 harness: A WRITE OF 100 BYTES TO A FILE took 108.2 s
+  3323297 harness: turn 6 starts
+  turn 6: ok | all 11.2 s | rounds timed 6.9 s, token 16.8 ms
+  3338874 harness: turn 7 starts
+  3363982 harness: A WRITE OF 100 BYTES TO A FILE took 21.2 s
+  3380271 harness: A WRITE OF 100 BYTES TO A FILE took 14.0 s
+  turn 7: ok | all 43.5 s | rounds timed 6.3 s, token 15.8 ms
+  3391895 harness: turn 8 starts
+  3411460 harness: A WRITE OF 100 BYTES TO A FILE took 15.5 s
+  turn 8: ok | all 21.9 s | rounds timed 6.9 s, token 16.6 ms
+  3417495 harness: turn 9 starts
+  3439779 harness: A WRITE OF 100 BYTES TO A FILE took 20.1 s
+  turn 9: ok | all 24.8 s | rounds timed 6.9 s, token 16.8 ms
+  3454970 harness: turn 10 starts
+  3467584 harness: A WRITE OF 100 BYTES TO A FILE took 8.0 s
+  turn 10: ok | all 15.0 s | rounds timed 7.3 s, token 18.3 ms
+  3474241 harness: turn 11 starts
+  3499265 harness: A WRITE OF 100 BYTES TO A FILE took 21.1 s
+  turn 11: ok | all 27.1 s | rounds timed 8.0 s, token 18.4 ms
+  3505761 harness: turn 12 starts
+  3524267 harness: A WRITE OF 100 BYTES TO A FILE took 12.9 s
+  turn 12: ok | all 21.1 s | rounds timed 8.2 s, token 18.4 ms
+  3533321 harness: turn 13 starts
+  3552549 harness: A WRITE OF 100 BYTES TO A FILE took 14.6 s
+  turn 13: ok | all 21.6 s | rounds timed 8.9 s, token 20.5 ms
+  0 of 14 starts failed (ring of 8, files written anew each time)
+In 12 of the 14 starts a write was held inside the start, 8.0 to 58.2 s; the longest of all, 108.2 s, fell between two starts. Free space on the system disk went between about 15 and 32 GB during the day (the
+harness's copies of node files, removed afterwards); whether that changes how long writes are held is not established. The harness as committed was tried with 2 starts of a ring of 2: both answered.
+
+== tests
+
+cargo test --release -p mesh-peer --lib: 163 passed, 4 ignored; with --features real-model: 193 passed, 4 ignored (the two tests of mesh_peer::lines among them).
+cargo test --release -p mesh-engine --lib --tests --features bf16-cpu: 250 passed. cargo test --release -p mesh-model --test qwen36_ring: 46 passed. clippy: nothing said of the new code.

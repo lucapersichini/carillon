@@ -1,0 +1,169 @@
+name: Rust
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rust-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows-lab-evidence:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Parse PowerShell benchmark scripts without executing them
+        shell: pwsh
+        run: |
+          foreach ($file in Get-ChildItem benchmarks -Filter '*.ps1') {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$tokens, [ref]$errors) | Out-Null
+            if ($errors.Count) { throw ($errors | Out-String) }
+          }
+      - name: Validate saved two-guest evidence without provisioning VMs
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path target -Force | Out-Null
+          & ./benchmarks/summarize-hyperv-lab.ps1 -ResultsDirectory ./docs/benchmarks/hyperv-lab-results -OutputPath ./target/hyperv-lab-ci-summary.json
+          & ./benchmarks/summarize-real-hyperv-peers.ps1 -EvidenceDirectory ./docs/benchmarks/real-hyperv-results -OutputPath ./target/real-hyperv-ci-summary.json
+          & ./benchmarks/summarize-real-hyperv-peers.ps1 -EvidenceDirectory ./docs/benchmarks/real-quic-guest-results -OutputPath ./target/real-quic-ci-summary.json
+          foreach ($transport in 'tls','quic') {
+            & ./benchmarks/summarize-real-hyperv-peers.ps1 -EvidenceDirectory ("./docs/benchmarks/natural-first-layer-results/guests-" + $transport) -WorkloadPath ./docs/benchmarks/natural-first-layer-results/workload.json -OutputPath ("./target/natural-" + $transport + "-ci-summary.json")
+          }
+      - name: Parse optional shared multi-provider supervisors
+        shell: pwsh
+        run: |
+          foreach ($file in 'session-service.ps1','multi-session-guest.ps1','test-multi-session-hyperv.ps1') {
+            $tokens = $null; $parseErrors = $null
+            [void][Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD ("benchmarks/" + $file)), [ref]$tokens, [ref]$parseErrors)
+            if ($parseErrors) { throw ($parseErrors | Out-String) }
+          }
+      - name: Validate anonymized Windows benchmark evidence
+        shell: pwsh
+        run: |
+          foreach ($script in 'summarize-routed-sizes.ps1','summarize-routed-transports.ps1','summarize-roundtrips.ps1','summarize-partial-capacity.ps1') {
+            & (Join-Path ./benchmarks $script) | Set-Content (Join-Path ./target ($script + '.json'))
+          }
+      - name: Validate range journals without network access
+        run: python -m unittest discover -s benchmarks -p test_range_common.py
+      - run: python benchmarks/summarize-guest-sessions.py docs/benchmarks/private-guest-results/tls.json docs/benchmarks/private-guest-results/persistent.json docs/benchmarks/private-guest-results/quic.json
+      - run: python -m unittest discover -s benchmarks -p test_session_load_analysis.py
+      - run: python -m unittest discover -s benchmarks -p test_multi_sessions_analysis.py
+      - run: python -m unittest discover -s benchmarks -p test_cpu_gated_analysis.py
+      - run: python -m unittest discover -s benchmarks -p test_cpu_decoder_baseline.py
+      - run: python -m unittest discover -s benchmarks -p test_cpu_parallel_baseline.py
+      - run: python -m unittest discover -s benchmarks -p test_cpu_faer_baseline.py
+      - run: python -m unittest discover -s benchmarks -p test_generation_bf16_analysis.py
+      - run: python -m unittest discover -s benchmarks -p test_compare_auto_generation.py
+      - run: cargo test -p mesh-model --features faer-cpu --example generation-bf16-bench --locked -- --test-threads=1
+      - run: python -m unittest discover -s benchmarks -p test_reuse_audit_analysis.py
+      - run: python -m unittest discover -s benchmarks -p test_distributive_analysis.py
+      - run: python -m unittest discover -s benchmarks -p test_lossless_reuse_analysis.py
+      - run: python -m unittest discover -s benchmarks -p test_bf16_adapter_analysis.py
+      - run: python -m unittest discover -s benchmarks -p test_catalog_bf16_analysis.py
+      - name: Validate repeated-session evidence without loading models
+        run: python benchmarks/summarize-session-load.py docs/benchmarks/session-load-results/tls.json docs/benchmarks/session-load-results/persistent.json docs/benchmarks/session-load-results/quic.json
+      - name: Check development generation adapters without loading models
+        run: python -m py_compile benchmarks/olmoe-generation-oracle.py benchmarks/prepare-generation-catalog.py benchmarks/summarize-session-load.py benchmarks/summarize-guest-sessions.py benchmarks/multi-provider.py benchmarks/summarize-multi-sessions.py benchmarks/summarize-cpu-gated.py
+  windows-etw:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
+        with:
+          toolchain: 1.98.1
+          components: clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - run: cargo check -p mesh-peer --example etw-bench --locked
+      - run: cargo clippy -p mesh-peer --example etw-bench --locked -- -D warnings
+      - run: cargo check -p mesh-peer --all-targets --features windows-etw --locked
+      - run: cargo clippy -p mesh-peer --all-targets --features windows-etw --locked -- -D warnings
+      - run: cargo test -p mesh-peer --lib --features windows-etw --locked
+      - run: cargo test -p mesh-peer --lib --features real-model --locked
+      - run: cargo clippy -p mesh-peer --all-targets --features real-model --locked -- -D warnings
+      - run: cargo test -p mesh-model --lib --features text-tokenizer,faer-cpu,bf16-cpu --locked
+      - run: cargo test -p mesh-model --example cpu-decoder-bench --locked
+      - run: cargo test -p mesh-model --example catalog-cache-bench --locked
+      - run: cargo test -p mesh-model --example catalog-reuse-audit --locked
+      - run: cargo test -p mesh-engine --lib --features parallel-cpu,faer-cpu,bf16-cpu --locked
+      - run: cargo test -p mesh-model --example cpu-parallel-bench --features parallel-cpu,faer-cpu --locked
+      - run: cargo test -p mesh-model --example cpu-faer-bench --features parallel-cpu,faer-cpu --locked
+      - run: cargo test -p mesh-model --example exact-reuse-bench --features faer-cpu --locked
+      - run: cargo test -p mesh-model --example block-operation-bench --features faer-cpu --locked
+      - run: cargo test -p mesh-model --example adaptive-operation-bench --features faer-cpu --locked
+      - run: cargo test -p mesh-model --example catalog-adaptive-bench --features faer-cpu --locked
+      - run: cargo test -p mesh-model --example catalog-distributive-bench --features faer-cpu --locked
+      - run: cargo clippy -p mesh-model --all-targets --features parallel-cpu,faer-cpu,bf16-cpu,text-tokenizer --locked -- -D warnings
+      - run: cargo clippy -p mesh-engine --all-targets --features parallel-cpu,faer-cpu,bf16-cpu --locked -- -D warnings
+      - run: cargo clippy -p mesh-model --all-targets --features text-tokenizer --locked -- -D warnings
+      - run: cargo clippy -p mesh-peer --example full-model-peer --features model-generation --locked -- -D warnings
+      - run: cargo clippy -p mesh-peer --example session-service --features model-generation --locked -- -D warnings
+      - run: cargo test -p mesh-peer --example session-service --features model-generation --locked
+      - run: cargo clippy -p mesh-peer --example multi-model-peer --features model-generation --locked -- -D warnings
+      - run: cargo test -p mesh-peer --example multi-model-peer --features model-generation --locked
+      - run: cargo test -p mesh-peer --example cloud-generate --features model-generation --locked
+      - run: cargo test -p mesh-peer --example cloud-generate --features faer-cpu --locked
+      - run: cargo clippy -p mesh-peer --example cloud-generate --features faer-cpu --locked -- -D warnings
+      - run: cargo test -p mesh-model --lib --features faer-cpu --locked
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
+        with:
+          toolchain: 1.98.1
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - run: cargo fmt --all -- --check
+      - run: python -m unittest discover -s benchmarks -p test_range_common.py
+      - run: python benchmarks/summarize-guest-sessions.py docs/benchmarks/private-guest-results/tls.json docs/benchmarks/private-guest-results/persistent.json docs/benchmarks/private-guest-results/quic.json
+      - run: python -m unittest discover -s benchmarks -p test_session_load_analysis.py
+      - run: python -m unittest discover -s benchmarks -p test_multi_sessions_analysis.py
+      - run: python -m unittest discover -s benchmarks -p test_cpu_gated_analysis.py
+      - run: python -m unittest discover -s benchmarks -p test_cpu_decoder_baseline.py
+      - run: python -m unittest discover -s benchmarks -p test_cpu_parallel_baseline.py
+      - run: python -m unittest discover -s benchmarks -p test_cpu_faer_baseline.py
+      - run: python -m unittest discover -s benchmarks -p test_reuse_audit_analysis.py
+      - run: python -m unittest discover -s benchmarks -p test_distributive_analysis.py
+      - run: python -m py_compile benchmarks/olmoe-generation-oracle.py benchmarks/prepare-generation-catalog.py benchmarks/summarize-session-load.py benchmarks/summarize-guest-sessions.py benchmarks/multi-provider.py benchmarks/summarize-multi-sessions.py benchmarks/summarize-cpu-gated.py
+      - run: cargo build --workspace
+      - run: cargo test --workspace
+      - run: cargo run -p mesh-engine --example gated-oracle --locked
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test -p mesh-peer --lib --features real-model --locked
+      - run: cargo clippy -p mesh-peer --all-targets --features real-model --locked -- -D warnings
+      - run: cargo build -p mesh-peer --example real-peer --features real-model --locked
+      - run: cargo test -p mesh-model --lib --features text-tokenizer --locked
+      - run: cargo test -p mesh-model --example cpu-decoder-bench --locked
+      - run: cargo test -p mesh-model --example catalog-cache-bench --locked
+      - run: cargo test -p mesh-model --example catalog-reuse-audit --locked
+      - run: cargo test -p mesh-engine --lib --features parallel-cpu,faer-cpu --locked
+      - run: cargo test -p mesh-model --example cpu-parallel-bench --features parallel-cpu,faer-cpu --locked
+      - run: cargo test -p mesh-model --example cpu-faer-bench --features parallel-cpu,faer-cpu --locked
+      - run: cargo test -p mesh-model --example exact-reuse-bench --features faer-cpu --locked
+      - run: cargo test -p mesh-model --example block-operation-bench --features faer-cpu --locked
+      - run: cargo test -p mesh-model --example adaptive-operation-bench --features faer-cpu --locked
+      - run: cargo test -p mesh-model --example catalog-adaptive-bench --features faer-cpu --locked
+      - run: cargo test -p mesh-model --example catalog-distributive-bench --features faer-cpu --locked
+      - run: cargo clippy -p mesh-model --all-targets --features parallel-cpu,faer-cpu,text-tokenizer --locked -- -D warnings
+      - run: cargo clippy -p mesh-engine --all-targets --features parallel-cpu,faer-cpu --locked -- -D warnings
+      - run: cargo clippy -p mesh-model --all-targets --features text-tokenizer --locked -- -D warnings
+      - run: cargo clippy -p mesh-peer --example full-model-peer --features model-generation --locked -- -D warnings
+      - run: cargo clippy -p mesh-peer --example session-service --features model-generation --locked -- -D warnings
+      - run: cargo test -p mesh-peer --example session-service --features model-generation --locked
+      - run: cargo clippy -p mesh-peer --example multi-model-peer --features model-generation --locked -- -D warnings
+      - run: cargo test -p mesh-peer --example multi-model-peer --features model-generation --locked
+      - run: cargo test -p mesh-peer --example cloud-generate --features model-generation --locked
+      - run: cargo test -p mesh-peer --example cloud-generate --features faer-cpu --locked
+      - run: cargo clippy -p mesh-peer --example cloud-generate --features faer-cpu --locked -- -D warnings
+      - run: cargo test -p mesh-model --lib --features faer-cpu --locked
+      - run: cargo test -p mesh-engine --example workspace-bench --features bench-allocation-metrics -- --test-threads=1
+      - run: cargo clippy -p mesh-engine --example workspace-bench --features bench-allocation-metrics -- -D warnings
+      - run: cargo test -p mesh-protocol --example codec-bench --features bench-allocation-metrics -- --test-threads=1
+      - run: cargo clippy -p mesh-protocol --example codec-bench --features bench-allocation-metrics -- -D warnings

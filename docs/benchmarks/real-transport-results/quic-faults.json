@@ -1,0 +1,40 @@
+{
+  "transport": "quic",
+  "reports": [
+    {
+      "case": "catalog-mismatch",
+      "seconds": 0.03991649999807123,
+      "exit_code": 2,
+      "stdout_empty": true,
+      "error": "remote model mismatch"
+    },
+    {
+      "case": "untrusted-certificate",
+      "seconds": 0.03093550000266987,
+      "exit_code": 2,
+      "stdout_empty": true,
+      "error": "connection lost"
+    },
+    {
+      "case": "missing-remote-weights",
+      "seconds": 0.1057461999989755,
+      "exit_code": 2,
+      "stdout_empty": true,
+      "error": "remote expert error 1"
+    },
+    {
+      "case": "disconnected-peer",
+      "seconds": 2.0476962000029744,
+      "exit_code": 2,
+      "stdout_empty": true,
+      "error": "QUIC request deadline"
+    },
+    {
+      "case": "silent-peer-timeout",
+      "seconds": 2.0540810999991663,
+      "exit_code": 2,
+      "stdout_empty": true,
+      "error": "QUIC request deadline"
+    }
+  ]
+}

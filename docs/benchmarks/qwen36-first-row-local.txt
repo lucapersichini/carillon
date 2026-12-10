@@ -1,0 +1,8 @@
+rep 0 {'pool': {'rows1': [399], 'rows2': [198]}, 'shared': {'rows1': [76], 'rows2': [92]}}
+rep 1 {'pool': {'rows1': [399, 138], 'rows2': [198, 6]}, 'shared': {'rows1': [76, -298], 'rows2': [92, -128]}}
+rep 2 {'pool': {'rows1': [399, 138, 457], 'rows2': [198, 6, 302]}, 'shared': {'rows1': [76, -298, -318], 'rows2': [92, -128, -43]}}
+rep 3 {'pool': {'rows1': [399, 138, 457, 262], 'rows2': [198, 6, 302, 257]}, 'shared': {'rows1': [76, -298, -318, -195], 'rows2': [92, -128, -43, 26]}}
+rep 4 {'pool': {'rows1': [399, 138, 457, 262, 378], 'rows2': [198, 6, 302, 257, 361]}, 'shared': {'rows1': [76, -298, -318, -195, 109], 'rows2': [92, -128, -43, 26, -83]}}
+pool first row minus the others, us per layer call, median: {'rows1': 378, 'rows2': 257}
+shared first row minus the others, us per layer call, median: {'rows1': -195, 'rows2': -43}
+same tokens in every run

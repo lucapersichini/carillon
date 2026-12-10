@@ -1,0 +1,91 @@
+nodes with a result: 16 of 16
+(this run had no measurement of the step alone: its empty table is left out)
+
+the tokens of the passes: the nodes must agree; every configuration must give the tokens of the first one of its prompt and wire; "as FP16" is how many tokens of the continuation are those of the FP16 wire before the first that differs
+pass               wire agree  as first  as FP16
+chatsky-vpcw-1     q8   yes    ref       -
+code-vpcw-1        q8   yes    ref       -
+chatsky-vpcp-1     q8   yes    yes       -
+code-vpcp-1        q8   yes    yes       -
+chatsky-g1w-1      q8   yes    yes       -
+code-g1w-1         q8   yes    yes       -
+chatsky-g1p-1      q8   yes    yes       -
+code-g1p-1         q8   yes    yes       -
+chatsky-sww-1      q8   yes    yes       -
+code-sww-1         q8   yes    yes       -
+chatsky-swp-1      q8   yes    yes       -
+code-swp-1         q8   yes    yes       -
+chatsky-swwt-1     q8   yes    yes       -
+code-swwt-1        q8   yes    yes       -
+chatsky-swpt-1     q8   yes    yes       -
+code-swpt-1        q8   yes    yes       -
+chatsky-swpt-2     q8   yes    yes       -
+chatsky-swwt-2     q8   yes    yes       -
+chatsky-swp-2      q8   yes    yes       -
+chatsky-sww-2      q8   yes    yes       -
+chatsky-g1p-2      q8   yes    yes       -
+chatsky-g1w-2      q8   yes    yes       -
+chatsky-vpcp-2     q8   yes    yes       -
+chatsky-vpcw-2     q8   yes    yes       -
+
+the passes (mean over the nodes): tokens a second, the pass, the exchange and the compute of a pass, ms; the datagrams sent again over those sent (all links of a node)
+  chatsky-vpcw-1     q8    46.8 tok/s  pass   21.4  exchange   12.1  compute    7.8   sent again  984.1 of 29632.0
+  code-vpcw-1        q8    64.8 tok/s  pass   15.4  exchange    6.6  compute    7.4   sent again 2408.1 of 48144.0
+  chatsky-vpcp-1     q8    68.1 tok/s  pass   14.7  exchange    6.3  compute    6.9   sent again 1290.3 of 56048.0
+  code-vpcp-1        q8    67.1 tok/s  pass   14.9  exchange    6.4  compute    7.1   sent again 2880.7 of 74560.0
+  chatsky-g1w-1      q8    51.0 tok/s  pass   19.6  exchange   11.1  compute    7.0   sent again 3033.6 of 67904.0
+  code-g1w-1         q8    50.8 tok/s  pass   19.7  exchange   11.1  compute    7.0   sent again 3249.1 of 173984.0
+  chatsky-g1p-1      q8    49.9 tok/s  pass   20.1  exchange   11.6  compute    6.9   sent again 2593.1 of 67904.0
+  code-g1p-1         q8    48.4 tok/s  pass   20.7  exchange   11.9  compute    7.2   sent again 3022.8 of 173984.0
+  chatsky-sww-1      q8    45.5 tok/s  pass   22.0  exchange   13.7  compute    6.7   sent again 3535.9 of 67904.0
+  code-sww-1         q8    44.8 tok/s  pass   22.3  exchange   13.7  compute    6.9   sent again 7284.1 of 173984.0
+  chatsky-swp-1      q8    44.0 tok/s  pass   22.7  exchange   13.3  compute    7.8   sent again 2541.4 of 67904.0
+  code-swp-1         q8    46.3 tok/s  pass   21.6  exchange   13.2  compute    6.8   sent again 4859.1 of 173984.0
+  chatsky-swwt-1     q8    45.9 tok/s  pass   21.8  exchange   13.5  compute    6.8   sent again 1097.2 of 67904.0
+  code-swwt-1        q8    45.3 tok/s  pass   22.1  exchange   13.5  compute    7.0   sent again  982.9 of 173984.0
+  chatsky-swpt-1     q8    46.6 tok/s  pass   21.5  exchange   13.2  compute    6.7   sent again 1098.7 of 67904.0
+  code-swpt-1        q8    48.8 tok/s  pass   20.5  exchange   12.5  compute    6.5   sent again 1547.9 of 173984.0
+  chatsky-swpt-2     q8    49.2 tok/s  pass   20.3  exchange   12.4  compute    6.4   sent again 1069.7 of 67904.0
+  chatsky-swwt-2     q8    45.9 tok/s  pass   21.8  exchange   13.6  compute    6.7   sent again 1045.4 of 67904.0
+  chatsky-swp-2      q8    47.6 tok/s  pass   21.0  exchange   12.7  compute    6.8   sent again 2766.1 of 67904.0
+  chatsky-sww-2      q8    44.5 tok/s  pass   22.5  exchange   13.8  compute    7.1   sent again 5332.2 of 67904.0
+  chatsky-g1p-2      q8    52.9 tok/s  pass   18.9  exchange   11.0  compute    6.4   sent again 2472.1 of 67904.0
+  chatsky-g1w-2      q8    51.5 tok/s  pass   19.4  exchange   11.1  compute    6.8   sent again 2679.9 of 67904.0
+  chatsky-vpcp-2     q8    66.1 tok/s  pass   15.1  exchange    6.5  compute    7.0   sent again 1255.0 of 56048.0
+  chatsky-vpcw-2     q8    67.6 tok/s  pass   14.8  exchange    6.4  compute    7.0   sent again 1013.7 of 29632.0
+
+the configurations (mean of their chat passes): tokens a second and the exchange of a pass, ms
+  vpcw    57.2 tok/s  exchange    9.3 ms  (46.8, 67.6)
+  vpcp    67.1 tok/s  exchange    6.4 ms  (68.1, 66.1)
+  g1w     51.2 tok/s  exchange   11.1 ms  (51.0, 51.5)
+  g1p     51.4 tok/s  exchange   11.3 ms  (49.9, 52.9)
+  sww     45.0 tok/s  exchange   13.7 ms  (45.5, 44.5)
+  swp     45.8 tok/s  exchange   13.0 ms  (44.0, 47.6)
+  swwt    45.9 tok/s  exchange   13.5 ms  (45.9, 45.9)
+  swpt    47.9 tok/s  exchange   12.8 ms  (46.6, 49.2)
+
+the swaps of the passes by their place in the butterfly (one row, 2,688 values): the median of the nodes' p50, microseconds, step 0 to 3
+  chatsky-vpcw-1         51     47     47     46
+  code-vpcw-1            27     23     26     26
+  chatsky-vpcp-1          -      -      -      -
+  code-vpcp-1             -      -      -      -
+  chatsky-g1w-1          49     49     47     48
+  code-g1w-1             48     49     48     48
+  chatsky-g1p-1           -      -      -      -
+  code-g1p-1              -      -      -      -
+  chatsky-sww-1          60     62     60     59
+  code-sww-1             60     60     60     59
+  chatsky-swp-1           -      -      -      -
+  code-swp-1              -      -      -      -
+  chatsky-swwt-1         61     60     59     61
+  code-swwt-1            61     59     57     59
+  chatsky-swpt-1          -      -      -      -
+  code-swpt-1             -      -      -      -
+  chatsky-swpt-2          -      -      -      -
+  chatsky-swwt-2         62     59     56     60
+  chatsky-swp-2           -      -      -      -
+  chatsky-sww-2          61     60     58     60
+  chatsky-g1p-2           -      -      -      -
+  chatsky-g1w-2          49     49     45     49
+  chatsky-vpcp-2          -      -      -      -
+  chatsky-vpcw-2         28     25     25     25

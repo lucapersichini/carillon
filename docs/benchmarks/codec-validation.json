@@ -1,0 +1,8 @@
+{
+  "scope": "Development costs from recorded exec_command results, not benchmark inference timings",
+  "events": [
+    {"event":"Protocol test compile failed: fixture imported its own crate name in lib tests", "tool_wall_seconds":1.8142871,"exit_code":101,"resolution":"Adapt parent imports; tests and Clippy then passed"},
+    {"event":"Initial local harness denied CIM inventory by sandbox", "tool_wall_seconds":2.209747,"exit_code":1,"resolution":"Authorized read-only inventory and local benchmark rerun with escalation; no samples before denial"}
+  ],
+  "limitations":"No standalone logs for these two tool outputs. Tool wall includes nested phases, is not additive to benchmark walls and is not production runtime overhead."
+}

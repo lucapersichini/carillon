@@ -1,0 +1,163 @@
+(The screen's own lines below were Italian when this check ran; they are translated here. The numbers are unchanged.)
+apps/ring-chat/check_supervisor.py, 2026-12-06: 4 qwen-ring-supervisor processes on one Windows laptop over loopback as 4 PCs, a small random
+checkpoint (small_standin.py --sixteen), the supervisor's waits shortened. Pass or fail only: nothing here is a measurement. The lines of pi's
+terminal screen are left out.
+
+=== run 1: the one failure is the check's own: it counted the failures after looking at the ring, which already finds the change
+      a ring of 4 stands
+ok    the interface finds the supervisor by itself and shows its ring and PCs ({'state': 'ready', 'checked_s_ago': 0.1, 'answer_ms': 56.4, 'words': None, 'reconnections': 0})
+ok    two turns of pi, the second reading only what is new (reused 1522 of 1538)
+ok    /ring shows the ring and the PCs
+      | Ring        ready: ring no. 1 of 4 nodes
+      | PCs         4 heard of 4 listed; pc-2 decides
+      |             pc-0 (this PC): place 0, ready, 16 files
+      |             pc-2 127.0.0.1: place 1, ready, 8 files
+      |             pc-1 127.0.0.1: place 2, ready, 8 files
+      |             pc-3 127.0.0.1: place 3, ready, 8 files
+      > conversation of 1562 tokens saved to the nodes' disks (asked on the administration screen), 0.1 s
+ok    saved now, a file on every PC of the ring ({'ok': True, 'seconds': 0.2, 'tokens': 1562}; files on [0, 1, 2, 3])
+      a ring of 2 stands without pc-3
+      > saved conversation of 1562 tokens not taken back: no saved conversation of that name here: The system cannot find the file specified. (os error 2)
+ok    after a PC was lost with nothing asked, the next request is answered at the first try (failed 0; ['the ring closed the connection while nothing was asked of it'])
+ok    it read from the beginning: a ring of 2 has nothing of a ring of 4 (reused 0; taken back 0)
+ok    a PC lost while the ring writes: the caller is told (HTTP 502; {'error': {'message': 'the ring failed: the ring ended before the answer was complete; ask again on a new connection: a ring is formed on the PCs that are there', 'type': 'api_error', 'code': None}})
+ok    and nothing is believed held
+ok    the request after it waits for the next ring and is answered (states seen meanwhile: ['busy', 'forming', 'none', 'ready']; lines that kept the stream: 59)
+      a ring of 4 stands
+      > saved conversation of 1562 tokens not taken back: the nodes' files are not of one saving, or another node could not read its own: nothing was loaded
+FAIL  after the ring grew again with nothing asked, the next request is answered at the first try (reused 0 of 1619, taken back 0)
+      no ring stands: the first PC is alone
+ok    /ring says there is no ring, and why
+      | Ring        there is none: a request waits 2 minutes, then fails
+      |             PC pc-2 of the ring is not heard
+      | PCs         1 heard of 4 listed; pc-0 decides
+      |             pc-2 127.0.0.1: outside the ring, not heard for 14 s, 16 files
+      |             pc-0 (this PC): outside the ring, 16 files
+      |             pc-1 127.0.0.1: outside the ring, not heard for 14 s, 8 files
+      |             pc-3 127.0.0.1: outside the ring, not heard for 14 s, 9 files, 7 missing
+ok    a request is told there is none, its stream kept while it waits (data: {"error": {"message": "the ring failed: there is no ring to ask: PC pc-2 of the ring is not heard", "type": "api_error"}})
+      a ring of 4 stands
+      > saved conversation of 1562 tokens not taken back: the nodes' files are not of one saving, or another node could not read its own: nothing was loaded
+ok    and with the PCs back a request is answered
+ok    no node is left behind
+13 of 14 checks passed
+
+=== run 2: the check corrected
+      a ring of 4 stands
+ok    the interface finds the supervisor by itself and shows its ring and PCs ({'state': 'ready', 'checked_s_ago': 0.1, 'answer_ms': 70.7, 'words': None, 'reconnections': 0})
+ok    two turns of pi, the second reading only what is new (reused 1520 of 1536)
+ok    /ring shows the ring and the PCs
+      | Ring        ready: ring no. 1 of 4 nodes
+      | PCs         4 heard of 4 listed; pc-2 decides
+      |             pc-0 (this PC): place 0, ready, 16 files
+      |             pc-2 127.0.0.1: place 1, ready, 8 files
+      |             pc-1 127.0.0.1: place 2, ready, 8 files
+      |             pc-3 127.0.0.1: place 3, ready, 8 files
+      > conversation of 1560 tokens saved to the nodes' disks (asked on the administration screen), 0.0 s
+ok    saved now, a file on every PC of the ring ({'ok': True, 'seconds': 0.1, 'tokens': 1560}; files on [0, 1, 2, 3])
+      a ring of 2 stands without pc-3
+      > saved conversation of 1560 tokens not taken back: no saved conversation of that name here: The system cannot find the file specified. (os error 2)
+ok    after a PC was lost with nothing asked, the next request is answered at the first try (failed 0; ['the ring closed the connection while nothing was asked of it'])
+ok    it read from the beginning: a ring of 2 has nothing of a ring of 4 (reused 0; taken back 0)
+ok    a PC lost while the ring writes: the caller is told (HTTP 502; {'error': {'message': 'the ring failed: the ring ended before the answer was complete; ask again on a new connection: a ring is formed on the PCs that are there', 'type': 'api_error', 'code': None}})
+ok    and nothing is believed held
+ok    the request after it waits for the next ring and is answered (states seen meanwhile: ['busy', 'forming', 'none', 'ready']; lines that kept the stream: 57)
+      node files copied between the loss and that answer (both PCs of a pair were gone): 8
+      a ring of 4 stands
+      > conversation of 1560 tokens taken back from the nodes' disks, 0.0 s
+ok    after the ring grew again with nothing asked, the next request is answered at the first try (failed 1 (were 1), failures counted 3 (were 2); reused 1560 of 1617, taken back 1)
+      no ring stands: the first PC is alone
+ok    /ring says there is no ring, and why
+      | Ring        there is none: a request waits 2 minutes, then fails
+      |             PC pc-3 of the ring is not heard
+      | PCs         1 heard of 4 listed; pc-0 decides
+      |             pc-2 127.0.0.1: outside the ring, not heard for 15 s, 16 files
+      |             pc-3 127.0.0.1: outside the ring, not heard for 15 s, 8 files
+      |             pc-1 127.0.0.1: outside the ring, not heard for 15 s, 9 files, 7 missing
+      |             pc-0 (this PC): outside the ring, 16 files
+ok    a request is told there is none, its stream kept while it waits (data: {"error": {"message": "the ring failed: there is no ring to ask: PC pc-3 of the ring is not heard", "type": "api_error"}})
+      a ring of 4 stands
+      > conversation of 1560 tokens taken back from the nodes' disks, 0.0 s
+ok    and with the PCs back a request is answered
+ok    no node is left behind
+14 of 14 checks passed
+
+=== run 3, 2026-12-06: after the merge into the work branch, with the supervisor of PERF-353 and the interface's longest silence at 62 minutes; run before the later one-line change by which /ring words a ring whose files are copied as being formed
+      a ring of 4 stands
+ok    the interface finds the supervisor by itself and shows its ring and PCs ({'state': 'ready', 'checked_s_ago': 0.0, 'answer_ms': 33.4, 'words': None, 'reconnections': 0})
+ok    two turns of pi, the second reading only what is new (reused 1521 of 1537)
+ok    /ring shows the ring and the PCs
+      | Ring        ready: ring no. 2 of 4 nodes
+      | PCs         4 heard of 4 listed; pc-0 decides
+      |             pc-0 (this PC): place 0, ready, 16 files
+      |             pc-2 127.0.0.1: place 1, ready, 8 files
+      |             pc-1 127.0.0.1: place 2, ready, 8 files
+      |             pc-3 127.0.0.1: place 3, ready, 8 files
+      > conversation of 1561 tokens saved to the nodes' disks (asked on the administration screen), 0.0 s
+ok    saved now, a file on every PC of the ring ({'ok': True, 'seconds': 0.1, 'tokens': 1561}; files on [0, 1, 2, 3])
+      a ring of 2 stands without pc-3
+      > saved conversation of 1561 tokens not taken back: no saved conversation of that name here: The system cannot find the file specified. (os error 2)
+ok    after a PC was lost with nothing asked, the next request is answered at the first try (failed 0; ['the ring closed the connection while nothing was asked of it'])
+ok    it read from the beginning: a ring of 2 has nothing of a ring of 4 (reused 0; taken back 0)
+ok    a PC lost while the ring writes: the caller is told (HTTP 502; {'error': {'message': 'the ring failed: the ring ended before the answer was complete; ask again on a new connection: a ring is formed on the PCs that are there', 'type': 'api_error', 'code': None}})
+ok    and nothing is believed held
+ok    the request after it waits for the next ring and is answered (states seen meanwhile: ['busy', 'forming', 'none', 'ready']; lines that kept the stream: 51)
+      node files copied between the loss and that answer (both PCs of a pair were gone): 8
+      a ring of 4 stands
+      > saved conversation of 1561 tokens not taken back: the nodes' files are not of one saving, or another node could not read its own: nothing was loaded
+ok    after the ring grew again with nothing asked, the next request is answered at the first try (failed 1 (were 1), failures counted 3 (were 2); reused 0 of 1618, taken back 0)
+      no ring stands: the first PC is alone
+ok    /ring says there is no ring, and why
+      | Ring        there is none: a request waits 2 minutes, then fails
+      |             PC pc-1 of the ring is not heard
+      | PCs         1 heard of 4 listed; pc-0 decides
+      |             pc-0 (this PC): outside the ring, 16 files
+      |             pc-2 127.0.0.1: outside the ring, not heard for 13 s, 16 files
+      |             pc-1 127.0.0.1: outside the ring, not heard for 14 s, 8 files
+      |             pc-3 127.0.0.1: outside the ring, not heard for 13 s, 9 files, 7 missing
+ok    a request is told there is none, its stream kept while it waits (data: {"error": {"message": "the ring failed: there is no ring to ask: PC pc-1 of the ring is not heard", "type": "api_error"}})
+      a ring of 4 stands
+      > saved conversation of 1561 tokens not taken back: the nodes' files are not of one saving, or another node could not read its own: nothing was loaded
+ok    and with the PCs back a request is answered
+ok    no node is left behind
+14 of 14 checks passed
+
+=== run 4, 2026-12-06: with the PC key of roadmap R1 on the supervisors' address people ask at (the check made the key in its own folder and every supervisor was started with --local-key-file), the interface asking its callers for the account's own key (pi's launcher read it and sent it), and offering the supervisors' key to the ring. Lines of pi's terminal screen left out
+      a ring of 4 stands
+ok    the interface finds the supervisor by itself and shows its ring and PCs ({'state': 'ready', 'checked_s_ago': 0.0, 'answer_ms': 37.5, 'words': None, 'reconnections': 0})
+ok    two turns of pi, the second reading only what is new (reused 1519 of 1535)
+ok    /ring shows the ring and the PCs
+      | Ring        ready: ring no. 1 of 4 nodes
+      | PCs         4 heard of 4 listed; pc-1 decides
+      |             pc-0 (this PC): place 0, ready, 16 files
+      |             pc-1 127.0.0.1: place 1, ready, 8 files
+      |             pc-3 127.0.0.1: place 2, ready, 8 files
+      |             pc-2 127.0.0.1: place 3, ready, 8 files
+      > conversation of 1559 tokens saved to the nodes' disks (asked on the administration screen), 0.0 s
+ok    saved now, a file on every PC of the ring ({'ok': True, 'seconds': 0.1, 'tokens': 1559}; files on [0, 1, 2, 3])
+      a ring of 2 stands without pc-2
+      > saved conversation of 1559 tokens not taken back: no saved conversation of that name here: The system cannot find the file specified. (os error 2)
+ok    after a PC was lost with nothing asked, the next request is answered at the first try (failed 0; ['the ring closed the connection while nothing was asked of it'])
+ok    it read from the beginning: a ring of 2 has nothing of a ring of 4 (reused 0; taken back 0)
+ok    a PC lost while the ring writes: the caller is told (HTTP 502; {'error': {'message': 'the ring failed: the ring ended before the answer was complete; ask again on a new connection: a ring is formed on the PCs that are there', 'type': 'api_error', 'code': None}})
+ok    and nothing is believed held
+ok    the request after it waits for the next ring and is answered (states seen meanwhile: ['busy', 'forming', 'none', 'ready']; lines that kept the stream: 52)
+      node files copied between the loss and that answer (both PCs of a pair were gone): 8
+      a ring of 4 stands
+      > saved conversation of 1559 tokens not taken back: the nodes' files are not of one saving, or another node could not read its own: nothing was loaded
+ok    after the ring grew again with nothing asked, the next request is answered at the first try (failed 1 (were 1), failures counted 3 (were 2); reused 0 of 1616, taken back 0)
+      no ring stands: the first PC is alone
+ok    /ring says there is no ring, and why
+      | Ring        there is none: a request waits 2 minutes, then fails
+      |             PC pc-3 of the ring is not heard
+      | PCs         1 heard of 4 listed; pc-0 decides
+      |             pc-1 127.0.0.1: outside the ring, not heard for 15 s, 16 files
+      |             pc-3 127.0.0.1: outside the ring, not heard for 15 s, 8 files
+      |             pc-2 127.0.0.1: outside the ring, not heard for 15 s, 9 files, 7 missing
+      |             pc-0 (this PC): outside the ring, 16 files
+ok    a request is told there is none, its stream kept while it waits (data: {"error": {"message": "the ring failed: there is no ring to ask: PC pc-3 of the ring is not heard", "type": "api_error"}})
+      a ring of 4 stands
+      > saved conversation of 1559 tokens not taken back: the nodes' files are not of one saving, or another node could not read its own: nothing was loaded
+ok    and with the PCs back a request is answered
+ok    no node is left behind
+14 of 14 checks passed

@@ -1,0 +1,101 @@
+16 nodes; all agree on every token of every scenario: True
+scenario            write tok/s read tok/s (s)   resent % long waits  guesses
+warm-up                    54.1      104   0.3        1.6          0  
+gig-before-0               29.3       55  72.8       17.2       2053  
+gig-halved-0               28.9       85  47.2        1.4          0  
+gig-parts-0                29.0      117  34.2        0.9          0  
+gig-both-0                 28.4      123  32.4        0.9          0  
+gig-both-t3-0              29.3      124  32.3        0.9          0  
+gig-both-t3-1              30.6      133  30.0        0.9          0  
+gig-both-1                 28.9      129  31.0        0.9          0  
+gig-parts-1                28.7      116  34.5        0.9          0  
+gig-halved-1               28.7       82  48.8        1.4          0  
+gig-before-1               28.8       69  57.6        1.7         30  
+fast-before-0              39.6      131  30.6        3.7          0  
+fast-both-1                40.5      176  22.8       15.4         18  
+fast-both-2                39.7      176  22.7       15.4          0  
+fast-before-3              38.5      125  32.0        4.3          0  
+write-plain-0              36.2       79   0.4        2.0          0  
+write-right-0              45.8       79   0.4        1.8          0  {'made': 31, 'right': 31}
+write-wrong-0              23.5       79   0.4        1.8          0  {'made': 62, 'right': 0}
+write-lookup-0             35.9       81   0.4        1.8          0  {'made': 20, 'right': 10}
+write-right-turn-0         52.3       78   0.4        2.1          0  {'made': 31, 'right': 31}
+write-wrong-turn-0         26.6       77   0.4        1.9          0  {'made': 62, 'right': 0}
+write-wrong-turn-1         27.9       80   0.4        1.7          0  {'made': 62, 'right': 0}
+write-right-turn-1         54.5       81   0.4        1.9          0  {'made': 31, 'right': 31}
+write-lookup-1             35.5       78   0.4        2.5          0  {'made': 20, 'right': 10}
+write-wrong-1              22.4       78   0.4        1.4          0  {'made': 62, 'right': 0}
+write-right-1              45.7       77   0.4        1.5          0  {'made': 31, 'right': 31}
+write-plain-1              37.0       80   0.4        2.2          0  
+stall-long-0               42.1      180  22.2       15.4          0  
+stall-short-0-0            56.2      102   0.3        1.8          0  
+stall-short-0-1            50.6      112   0.3        1.7          0  
+stall-short-0-2            55.1      111   0.3        1.7          0  
+stall-short-0-3            51.0      112   0.3        1.7          0  
+stall-short-0-4            56.1      111   0.3        1.6          0  
+stall-long-1               42.1      184  21.8       15.7          0  
+stall-short-1-0            56.1      111   0.3        1.7          0  
+stall-short-1-1            54.6      113   0.3        1.9          0  
+stall-short-1-2            50.2      112   0.3        1.9          0  
+stall-short-1-3            54.4      111   0.3        1.9          0  
+stall-short-1-4            52.4      113   0.3        1.7          0  
+
+means (the two readings of each, mirrored order):
+gig-before     read   65.2 s, write  29.0 tok/s (gig-before-0, gig-before-1)
+gig-halved     read   48.0 s, write  28.8 tok/s (gig-halved-0, gig-halved-1)
+gig-parts      read   34.3 s, write  28.9 tok/s (gig-parts-0, gig-parts-1)
+gig-both       read   31.7 s, write  28.6 tok/s (gig-both-0, gig-both-1)
+gig-both-t3    read   31.2 s, write  30.0 tok/s (gig-both-t3-0, gig-both-t3-1)
+fast-before    read   31.3 s, write  39.0 tok/s (fast-before-0, fast-before-3)
+fast-both      read   22.7 s, write  40.1 tok/s (fast-both-1, fast-both-2)
+write-plain        write  36.6 tok/s
+write-right        write  45.7 tok/s
+write-wrong        write  22.9 tok/s
+write-lookup       write  35.7 tok/s
+write-right-turn   write  53.4 tok/s
+write-wrong-turn   write  27.3 tok/s
+every way of writing wrote the same tokens: True
+
+== the systems' loss counters (stall_look.py)
+16 nodes; counted by the systems: enp39s0.bw_in_allowance_exceeded, enp39s0.bw_out_allowance_exceeded, enp39s0.conntrack_allowance_exceeded, enp39s0.linklocal_allowance_exceeded, enp39s0.pps_allowance_exceeded, enp39s0.rx_dropped, enp39s0.rx_errors, enp39s0.rx_missed_errors, enp39s0.tx_dropped, enp39s0.tx_errors, socket.drops, softnet.dropped, softnet.time_squeeze, udp.InCsumErrors, udp.InDatagrams, udp.InErrors, udp.MemErrors, udp.NoPorts, udp.OutDatagrams, udp.RcvbufErrors, udp.SndbufErrors
+warm-up          prompt      317 ms (computing    226, exchange     86),  18.46 ms a token, long waits    0, sent again   8243, twice   8189, ahead      0 | every loss counter 0
+gig-before-0     prompt    72818 ms (computing  24560, exchange  47707),  34.14 ms a token, long waits 2053, sent again 5344637, twice 5344563, ahead      0 | every loss counter 0
+gig-halved-0     prompt    47185 ms (computing  24806, exchange  21824),  34.60 ms a token, long waits    0, sent again 307171, twice 307089, ahead      0 | every loss counter 0
+gig-parts-0      prompt    34154 ms (computing  28214, exchange   5363),  34.49 ms a token, long waits    0, sent again 280084, twice 280023, ahead      0 | every loss counter 0
+gig-both-0       prompt    32447 ms (computing  28876, exchange   2989),  35.22 ms a token, long waits    0, sent again 187585, twice 187513, ahead      0 | every loss counter 0
+gig-both-t3-0    prompt    32297 ms (computing  27751, exchange   3961),  34.11 ms a token, long waits    0, sent again 197316, twice 197224, ahead      0 | every loss counter 0
+gig-both-t3-1    prompt    30025 ms (computing  25878, exchange   3566),  32.63 ms a token, long waits    0, sent again 184883, twice 184788, ahead      0 | every loss counter 0
+gig-both-1       prompt    30987 ms (computing  27485, exchange   2921),  34.62 ms a token, long waits    0, sent again 190971, twice 190911, ahead      0 | udp.SndbufErrors 1566
+gig-parts-1      prompt    34470 ms (computing  28040, exchange   5854),  34.81 ms a token, long waits    0, sent again 273544, twice 273457, ahead      0 | every loss counter 0
+gig-halved-1     prompt    48837 ms (computing  26433, exchange  21847),  34.84 ms a token, long waits    0, sent again 301083, twice 301000, ahead      0 | every loss counter 0
+gig-before-1     prompt    57644 ms (computing  26614, exchange  30474),  34.71 ms a token, long waits   30, sent again 518492, twice 518412, ahead      0 | every loss counter 0
+fast-before-0    prompt    30601 ms (computing  19779, exchange  10319),  25.25 ms a token, long waits    0, sent again 213829, twice 213791, ahead      0 | udp.SndbufErrors 2413
+fast-both-1      prompt    22789 ms (computing  21046, exchange   1170),  24.67 ms a token, long waits   18, sent again 635251, twice 635248, ahead      0 | udp.SndbufErrors 44
+fast-both-2      prompt    22683 ms (computing  21088, exchange   1012),  25.15 ms a token, long waits    0, sent again 636037, twice 635999, ahead      0 | udp.SndbufErrors 505
+fast-before-3    prompt    31966 ms (computing  20181, exchange  11282),  25.98 ms a token, long waits    0, sent again 245889, twice 245817, ahead      0 | udp.SndbufErrors 743
+write-plain-0    prompt      417 ms (computing    210, exchange    199),  27.63 ms a token, long waits    0, sent again  23293, twice  23196, ahead      0 | every loss counter 0
+write-right-0    prompt      417 ms (computing    211, exchange    200),  42.47 ms a token, long waits    0, sent again  20119, twice  20055, ahead      0 | every loss counter 0
+write-wrong-0    prompt      416 ms (computing    208, exchange    202),  42.09 ms a token, long waits    0, sent again  38051, twice  37955, ahead      0 | every loss counter 0
+write-lookup-0   prompt      409 ms (computing    210, exchange    192),  32.92 ms a token, long waits    0, sent again  23113, twice  23030, ahead      0 | every loss counter 0
+write-right-turn-0 prompt      425 ms (computing    225, exchange    195),  37.10 ms a token, long waits    0, sent again  24288, twice  24190, ahead      0 | every loss counter 0
+write-wrong-turn-0 prompt      427 ms (computing    226, exchange    195),  37.00 ms a token, long waits    0, sent again  39359, twice  39266, ahead      0 | every loss counter 0
+write-wrong-turn-1 prompt      413 ms (computing    210, exchange    197),  35.33 ms a token, long waits    0, sent again  35535, twice  35439, ahead      0 | every loss counter 0
+write-right-turn-1 prompt      410 ms (computing    210, exchange    194),  35.62 ms a token, long waits    0, sent again  21691, twice  21599, ahead      0 | every loss counter 0
+write-lookup-1   prompt      421 ms (computing    206, exchange    209),  33.25 ms a token, long waits    0, sent again  32747, twice  32674, ahead      0 | every loss counter 0
+write-wrong-1    prompt      424 ms (computing    226, exchange    192),  44.12 ms a token, long waits    0, sent again  30141, twice  30031, ahead      0 | every loss counter 0
+write-right-1    prompt      428 ms (computing    227, exchange    195),  42.60 ms a token, long waits    0, sent again  17723, twice  17644, ahead      0 | every loss counter 0
+write-plain-1    prompt      412 ms (computing    207, exchange    200),  27.01 ms a token, long waits    0, sent again  25520, twice  25444, ahead      0 | every loss counter 0
+stall-long-0     prompt    22167 ms (computing  20828, exchange    765),  23.75 ms a token, long waits    0, sent again 598781, twice 598732, ahead      0 | udp.SndbufErrors 256
+stall-short-0-0  prompt      323 ms (computing    205, exchange    110),  17.79 ms a token, long waits    0, sent again   9339, twice   9318, ahead      0 | every loss counter 0
+stall-short-0-1  prompt      294 ms (computing    206, exchange     82),  19.76 ms a token, long waits    0, sent again   9094, twice   9055, ahead      0 | every loss counter 0
+stall-short-0-2  prompt      298 ms (computing    207, exchange     86),  18.14 ms a token, long waits    0, sent again   8999, twice   8942, ahead      0 | every loss counter 0
+stall-short-0-3  prompt      294 ms (computing    205, exchange     83),  19.59 ms a token, long waits    0, sent again   9068, twice   9024, ahead      0 | every loss counter 0
+stall-short-0-4  prompt      297 ms (computing    207, exchange     85),  17.82 ms a token, long waits    0, sent again   8280, twice   8277, ahead      0 | every loss counter 0
+stall-long-1     prompt    21787 ms (computing  20658, exchange    546),  23.77 ms a token, long waits    0, sent again 607699, twice 607634, ahead      0 | udp.SndbufErrors 76
+stall-short-1-0  prompt      299 ms (computing    203, exchange     89),  17.83 ms a token, long waits    0, sent again   8888, twice   8874, ahead      0 | every loss counter 0
+stall-short-1-1  prompt      293 ms (computing    205, exchange     83),  18.30 ms a token, long waits    0, sent again  10161, twice  10097, ahead      0 | every loss counter 0
+stall-short-1-2  prompt      295 ms (computing    204, exchange     85),  19.93 ms a token, long waits    0, sent again  10128, twice  10120, ahead      0 | every loss counter 0
+stall-short-1-3  prompt      299 ms (computing    204, exchange     89),  18.37 ms a token, long waits    0, sent again   9912, twice   9855, ahead      0 | every loss counter 0
+stall-short-1-4  prompt      293 ms (computing    206, exchange     81),  19.09 ms a token, long waits    0, sent again   8964, twice   8947, ahead      0 | every loss counter 0
+
+== gig-before-0, node by node

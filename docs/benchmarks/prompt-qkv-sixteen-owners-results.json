@@ -1,0 +1,147 @@
+{
+ "schema": "mesh-prompt-qkv16-results-v1",
+ "date": "2026-11-03",
+ "kit_revision": "27ea153",
+ "binaries_built_from": "27ea153",
+ "topology": "sixteen non-interruptible 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD EPYC 9R14, four cores, DDR5), an owner and a possible session peer on each; every expert on two owners (128 a node), the decode steps' query, key and value rows from the first 8 owners, the prompt's rows also in sixteenths on all 16 owners, the output projection on the session peer, the side-by-side paths, the profile of the phases on, the owners timed",
+ "method": {
+  "settings": "the prompt rows from the session peer's own matrices, from the first 8 owners, from all 16 owners, from the own matrices again; the owners restart between settings",
+  "speed": "one user, 8 generations of 32 tokens, three repetitions on nodes 0, 1 and 2 with prompts 0, 1 and 2; each owners setting against the mean of the two own-matrices runs in the same campaign",
+  "rule": {
+   "min_gain": 1.02,
+   "no_repetition_below": 1.0,
+   "control_8_owners": "1.016 within 0.01"
+  }
+ },
+ "minutes_launch_to_cleanup": 31.4,
+ "launches": 1,
+ "compute_disks_endpoints_upper_bound_usd": 2.74,
+ "milliseconds_per_layer_ask": {
+  "decode_one_token_8_owners": {
+   "provider": 0.311,
+   "lane_round_trip": 0.199,
+   "owner_computation": 0.074
+  },
+  "prompt_five_tokens_8_owners": {
+   "provider": 1.238,
+   "lane_round_trip_about": 0.8,
+   "owner_computation": 0.22
+  },
+  "prompt_five_tokens_16_owners": {
+   "provider": 1.703,
+   "owner_computation": 0.276
+  }
+ },
+ "prediction_before_the_run": {
+  "owner_computation_five_tokens_8_owners_ms": 1.0,
+  "owner_computation_five_tokens_16_owners_ms": 0.5,
+  "prompt_rows_16_owners_ms_per_layer": 0.75,
+  "speed_gain_16_owners": 1.027
+ },
+ "eight_owner_rows_over_own_all_six_repetitions_of_perf_128_and_perf_129": [
+  1.0131,
+  1.0171,
+  1.0171,
+  1.0192,
+  1.0279,
+  1.0159
+ ],
+ "tokens_per_second": {
+  "own": [
+   42.37,
+   41.01,
+   42.8
+  ],
+  "owners8": [
+   43.26,
+   42.43,
+   43.63
+  ],
+  "owners16": [
+   42.67,
+   41.98,
+   42.79
+  ],
+  "own-again": [
+   42.52,
+   41.54,
+   43.09
+  ]
+ },
+ "owners16_over_own": {
+  "by_repetition": [
+   1.0052,
+   1.017,
+   0.9964
+  ],
+  "mean": 1.0062
+ },
+ "owners8_over_own": {
+  "by_repetition": [
+   1.0192,
+   1.0279,
+   1.0159
+  ],
+  "mean": 1.021
+ },
+ "owners16_over_owners8": {
+  "by_repetition": [
+   0.9862,
+   0.9894,
+   0.9808
+  ],
+  "mean": 0.9855
+ },
+ "drift_between_the_two_own_runs": [
+  1.0034,
+  1.013,
+  1.0068
+ ],
+ "logits_equal_to_earlier_runs_everywhere": true,
+ "prompt_step_ms_per_generation": {
+  "own": 105.69,
+  "owners8": 90.98,
+  "owners16": 98.32
+ },
+ "prompt_rows_ms_per_generation": {
+  "own": 34.86,
+  "owners8": 19.81,
+  "owners16": 27.26
+ },
+ "prompt_rows_ms_per_layer": {
+  "own": 2.179,
+  "owners8": 1.238,
+  "owners16": 1.704
+ },
+ "decode_step_ms": {
+  "own": 21.103,
+  "owners8": 20.977,
+  "owners16": 21.089,
+  "own-again": 20.914
+ },
+ "owner_service_ms_per_request": {
+  "decode_one_token_8_owners": {
+   "owners": 8,
+   "mean_ms": 0.0737,
+   "slowest_ms": 0.0806
+  },
+  "prompt_request_8_owners": {
+   "owners": 8,
+   "mean_ms": 0.2195,
+   "slowest_ms": 0.2373,
+   "tokens_per_request": 5.0
+  },
+  "prompt_request_16_owners": {
+   "owners": 16,
+   "mean_ms": 0.2756,
+   "slowest_ms": 0.3033,
+   "tokens_per_request": 5.0
+  }
+ },
+ "control_8_owners_reproduces_perf_128": true,
+ "verdict": {
+  "adopted": false,
+  "exact": true,
+  "text": "exact, and slower than the own matrices in a repetition"
+ }
+}

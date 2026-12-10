@@ -1,0 +1,91 @@
+   Compiling mesh-peer v0.1.0 (C:\Users\developer\mesh-moe\apps\mesh-peer)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.09s
+   Compiling mesh-peer v0.1.0 (C:\Users\developer\mesh-moe\apps\mesh-peer)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.93s
+     Running unittests src\main.rs (target\debug\deps\mesh_cli-a7bf0d72a526c2a6.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\cli.rs (target\debug\deps\cli-5f5489300c84351e.exe)
+
+running 3 tests
+test deterministic_local_output ... ok
+test backend_benchmarks_emit_metrics ... ok
+test invalid_arguments_fail ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+
+     Running unittests src\lib.rs (target\debug\deps\mesh_engine-8c3bb35c534227bf.exe)
+
+running 13 tests
+test matrix::tests::invalid_input_and_arithmetic ... ok
+test matrix::tests::analytic_ffn ... ok
+test tests::analytic_ffn ... ok
+test tests::backend_output_validated ... ok
+test tests::splitmix_reference_vectors ... ok
+test tests::weighted_aggregation ... ok
+test tests::invalid_config_inputs_tensors ... ok
+test tests::budget_checked_before_allocation ... ok
+test tests::router_top_k_ties_and_softmax ... ok
+test tests::seed_reproduces_weights_routes_outputs ... ok
+test tests::zero_input_and_k_boundaries ... ok
+test tests::backends_match_multiple_shapes ... ok
+test matrix::tests::matches_every_expert_and_model ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s
+
+     Running unittests src\lib.rs (target\debug\deps\mesh_peer-8818567554d16ce2.exe)
+
+running 4 tests
+test tests::non_loopback_rejected ... ok
+test tests::mismatched_response_id_rejected ... ok
+test tests::invalid_expert_is_explicit_failure ... ok
+test tests::stalled_peer_times_out ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+     Running unittests src\main.rs (target\debug\deps\mesh_peer-134fa45639413a2f.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\processes.rs (target\debug\deps\processes-12cfe0314b203bf7.exe)
+
+running 1 test
+test independent_processes_match_and_disconnection_fails ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.31s
+
+     Running unittests src\lib.rs (target\debug\deps\mesh_protocol-851037857135491b.exe)
+
+running 4 tests
+test tests::rejects_invalid_vectors ... ok
+test tests::rejects_malformed_frames ... ok
+test tests::rejects_oversized_prefix_before_reading_body ... ok
+test tests::round_trips ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mesh_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mesh_peer
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests mesh_protocol
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Checking mesh-peer v0.1.0 (C:\Users\developer\mesh-moe\apps\mesh-peer)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.82s

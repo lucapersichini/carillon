@@ -1,0 +1,73 @@
+"""PERF-299: a pass of rows over an 8-bit cache reads the keys and values of each block of positions once for all its rows (attend_rows, PERF-272), as the split attention's own positions already are."""
+import pathlib
+
+ROOT = pathlib.Path('.')  # run from the repository root
+
+
+def edit(path, pairs):
+    p = ROOT / path
+    data = p.read_bytes().decode('utf-8')
+    nl = '\r\n' if '\r\n' in data else '\n'
+    t = data.replace('\r\n', '\n')
+    for old, new in pairs:
+        assert t.count(old) == 1, (path, old[:90], t.count(old))
+        t = t.replace(old, new)
+    p.write_bytes(t.replace('\n', nl).encode('utf-8'))
+
+
+edit('crates/mesh-engine/src/qwen36.rs', [
+    ("""                    for r in 0..rows {
+                        let position = first + r;
+                        for kv in 0..nkv {""",
+     """                    // A pass of rows over an 8-bit cache (PERF-299, as the split attention's own positions are read since PERF-272): every row's keys and values first, then each row over the positions it sees, the rows going
+                    // through every block of positions together so that a block comes from memory once for all of them. The bits of one row at a time (a row's blocks are its own); the other caches go row by row.
+                    let batched = rows > 1 && matches!((&*keys, &*values), (Kept::Int8(_), Kept::Int8(_)));
+                    if batched {
+                        for r in 0..rows {
+                            for kv in 0..nkv {
+                                centred_norm(&new_keys[r * kv_width + kv * hd..r * kv_width + (kv + 1) * hd], k_norm, cfg.eps, &mut turned);
+                                rotate(&mut turned, cfg.rotary_dim, first + r, cfg.rope_theta);
+                                keys.extend(&turned);
+                            }
+                            values.extend(&new_values[r * kv_width..(r + 1) * kv_width]);
+                        }
+                        let (Kept::Int8(key_bytes), Kept::Int8(value_bytes)) = (&*keys, &*values) else {
+                            unreachable!("checked above")
+                        };
+                        let inner = if kv_of.len() == 1 { attention_threads } else { 1 };
+                        let heads_read: Vec<Mutex<Vec<f32>>> = (0..kv_of.len()).map(|_| Mutex::new(Vec::new())).collect();
+                        each(kv_of.len(), threads, &|head| {
+                            let kv = kv_of[head];
+                            let mut queries_turned = vec![0_f32; rows * hd];
+                            for r in 0..rows {
+                                let at = r * 2 * q_width + head * 2 * hd;
+                                let turned_query = &mut queries_turned[r * hd..(r + 1) * hd];
+                                centred_norm(&queries[at..at + hd], q_norm, cfg.eps, turned_query);
+                                rotate(turned_query, cfg.rotary_dim, first + r, cfg.rope_theta);
+                            }
+                            let seen: Vec<attention::Upto<attention::BytePositions>> = (0..rows)
+                                .map(|r| attention::Upto(attention::BytePositions::new(&queries_turned[r * hd..(r + 1) * hd], key_bytes, value_bytes, scale, (nkv, kv)), first + r + 1))
+                                .collect();
+                            let (mut read, mut slot) = (vec![0_f32; rows * hd], vec![0_f32; rows * 2]);
+                            attention::attend_rows(&seen, hd, 1, 0., &mut attention::Scratch::default(), &mut read, &mut slot, inner, &mut AttentionTally::default());
+                            for (r, row) in read.chunks_exact_mut(hd).enumerate() {
+                                row.iter_mut().for_each(|v| *v /= slot[r * 2 + 1]);
+                                let at = r * 2 * q_width + head * 2 * hd + hd;
+                                for (value, &g) in row.iter_mut().zip(&queries[at..at + hd]) {
+                                    *value *= sigmoid(g);
+                                }
+                            }
+                            *heads_read[head].lock().expect("a head's rows") = read;
+                        });
+                        for (head, read) in heads_read.into_iter().enumerate() {
+                            let read = read.into_inner().expect("a head's rows");
+                            for r in 0..rows {
+                                context[r * q_width + head * hd..r * q_width + (head + 1) * hd].copy_from_slice(&read[r * hd..(r + 1) * hd]);
+                            }
+                        }
+                    }
+                    for r in 0..if batched { 0 } else { rows } {
+                        let position = first + r;
+                        for kv in 0..nkv {""", ),
+])
+print('ok')

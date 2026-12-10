@@ -1,0 +1,57 @@
+{
+  "schema": "mesh-cache-entry-fix-local-v1",
+  "cloud_source": "c898ee589e0b9ea9b23a0be0074be72beb4c3ea3",
+  "cloud_fix_validated": false,
+  "checks": {
+    "build": {
+      "exit_code": 0,
+      "seconds": 8.5571992
+    },
+    "fmt": {
+      "exit_code": 0,
+      "seconds": 0.8716789
+    },
+    "no-default": {
+      "exit_code": 0,
+      "seconds": 5.0859683
+    },
+    "clippy": {
+      "exit_code": 0,
+      "seconds": 9.5530482
+    },
+    "tests": {
+      "exit_code": 0,
+      "seconds": 273.4033369
+    }
+  },
+  "workspace_tests": 359,
+  "no_default_tests": 57,
+  "regression_before": {
+    "exit_code": 101,
+    "loads": 140,
+    "expected_loads": 70
+  },
+  "regression_after": {
+    "exit_code": 0,
+    "loads": 70,
+    "hits": 70,
+    "evictions": 0
+  },
+  "metadata_max_entries": 1024,
+  "byte_budget_unchanged": true,
+  "linux_checks": [
+    {
+      "exit_code": 0,
+      "seconds": 9.340595482000001
+    },
+    {
+      "exit_code": 0,
+      "seconds": 4.239583345
+    }
+  ],
+  "linux_test_counts": [
+    83,
+    57
+  ],
+  "offline_script_tests": 88
+}

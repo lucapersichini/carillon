@@ -1,0 +1,58 @@
+16 nodes, kernel vnni512, wall 1019 s
+nodes disagree: none
+length 4000    : every way the same tokens: True (6 ways)
+length 16000   : every way the same tokens: True (4 ways)
+length 8000s4k : every way the same tokens: True (2 ways)
+
+read               read tok/s seconds | pass node 0: mix exp wait sums | 1st round   head ms | write t/s    r1 ms    r2 ms    r3 ms
+l4000-before-a         161.8    24.7 |   2857   2666    511   5876     |      1566      1586 |     11.2     41.2     50.8        -
+l4000-after-a          174.1    23.0 |   2757   2652    178   5511     |       255       274 |     30.7     41.1     51.3        -
+l4000-lanes-a          199.1    20.1 |   1701   2092   1083   4251     |       256       277 |     30.5     40.2     49.3        -
+l4000-lanes-b          199.7    20.0 |   1721   2155    982   4122     |       258       281 |     28.5     40.3     50.9        -
+l4000-after-b          174.6    22.9 |   2762   2671    139   5512     |       255       277 |     30.4     40.8     50.4        -
+l4000-before-b         161.5    24.8 |   2735   2641    668   5878     |      1354      1377 |     12.3     41.0     50.2        -
+l16000-before-a        137.3   116.6 |   4012   2651    470   6016     |      2970      3283 |     21.5        -     68.7     90.4
+l16000-after-a         144.2   110.9 |   3892   2673    214   5835     |       535       869 |     42.9     49.4     61.3     74.8
+l16000-after-b         142.5   112.3 |   4080   2642    141   6129     |       533       863 |     41.7        -     63.3     78.2
+l16000-before-b        138.1   115.9 |   3869   2600    624   5965     |      2772      3081 |     22.4        -     67.1     89.6
+l8000-s4kbefore-a      154.0    52.0 |   3565   2707     67   5373     |      5909      5914 |      3.6     46.0        -     72.5
+l8000-s4kafter-a       149.6    53.5 |   3720   2622    191   6025     |       420       425 |     27.9     45.6        -     72.1
+
+w-chat         61.1 tokens a second; rounds ms 1:37.1 2:48.1 3:57.4
+w-chat-again   73.5 tokens a second; rounds ms 1:35.0 2:41.6 3:45.9
+sums-before  sum of     1 rows alone:      163 us on the 4-bit wire
+sums-before  sum of     2 rows alone:      270 us on the 4-bit wire
+sums-before  sum of     4 rows alone:      447 us on the 4-bit wire
+sums-before  sum of    32 rows alone:     2086 us on the 4-bit wire
+sums-before  sum of   256 rows alone:    13797 us on the 4-bit wire
+sums-before  sum of  1024 rows alone:    56904 us on the 4-bit wire
+sums-after   sum of     1 rows alone:      165 us on the 4-bit wire
+sums-after   sum of     2 rows alone:      270 us on the 4-bit wire
+sums-after   sum of     4 rows alone:      447 us on the 4-bit wire
+sums-after   sum of    32 rows alone:     1822 us on the 4-bit wire
+sums-after   sum of   256 rows alone:    12062 us on the 4-bit wire
+sums-after   sum of  1024 rows alone:    47669 us on the 4-bit wire
+
+l16000-before-a    writing: computing a pass over the nodes least 57, middle 59, most 60 ms; first round 2968 to 2970 ms
+l16000-after-a     writing: computing a pass over the nodes least 47, middle 49, most 50 ms; first round 534 to 536 ms
+l16000-after-b     writing: computing a pass over the nodes least 49, middle 50, most 55 ms; first round 531 to 533 ms
+l16000-before-b    writing: computing a pass over the nodes least 56, middle 58, most 59 ms; first round 2770 to 2773 ms
+
+computing (mixers + experts), ms a pass, least / middle / most node: reading | writing
+warm-up              175   178   182 |  36.7  38.5  40.4
+w-chat               159   160   166 |  36.0  37.8  40.4
+l4000-before-a      5462  5548  5687 |  17.1  17.7  18.1
+l4000-after-a       5317  5433  5565 |  17.2  17.6  18.2
+l4000-lanes-a       3723  3792  3865 |  17.9  18.3  18.9
+l4000-lanes-b       3697  3788  3891 |  17.9  18.6  19.3
+l4000-after-b       5271  5414  5541 |  17.7  18.2  18.7
+l4000-before-b      5264  5332  5554 |  17.6  18.4  19.6
+l16000-before-a     6539  6598  6756 |  57.4  59.0  60.2
+l16000-after-a      6454  6558  6744 |  46.9  48.5  50.2
+l16000-after-b      6616  6722  6801 |  49.0  50.0  54.7
+l16000-before-b     6344  6445  6621 |  56.1  57.5  59.5
+l8000-s4kbefore-a   6067  6175  6286 |  41.9  44.3  47.3
+l8000-s4kafter-a    6172  6341  6469 |  38.4  44.4  49.0
+sums-before          151   155   160 |  20.0  23.2  24.7
+sums-after           153   155   162 |  22.2  24.7  26.9
+w-chat-again         152   156   164 |  26.0  28.9  29.9

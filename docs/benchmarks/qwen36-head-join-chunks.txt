@@ -1,0 +1,18 @@
+PERF-333, an experiment NOT kept: the draft head's input matrix (BF16, 4,096 columns) with the input rows taken in chunks, each chunk against every block of four weight rows, instead of every input row against each block.
+One thread of a Windows 11 laptop (i7-1355U), best of three, the same bits every way. A temporary ignored test in crates/mesh-engine/src/rowkernels.rs called project_range on slices of the input rows; it is not in the tree. 2026-12-03.
+"chunks of N" with N equal to the rows is the code as it is.
+
+2048 x 4096, 512 rows, chunks of 512: 306 ms (14.0 G MAC/s)
+2048 x 4096, 512 rows, chunks of 4: 309 ms (13.9 G MAC/s)
+2048 x 4096, 512 rows, chunks of 16: 284 ms (15.1 G MAC/s)
+2048 x 4096, 512 rows, chunks of 32: 315 ms (13.6 G MAC/s)
+2048 x 4096, 512 rows, chunks of 64: 296 ms (14.5 G MAC/s)
+2048 x 4096, 512 rows, chunks of 256: 296 ms (14.5 G MAC/s)
+2048 x 4096, 512 rows, chunks of 512: 303 ms (14.2 G MAC/s)
+128 x 4096, 8192 rows, chunks of 8192: 347 ms (12.4 G MAC/s)
+128 x 4096, 8192 rows, chunks of 4: 274 ms (15.7 G MAC/s)
+128 x 4096, 8192 rows, chunks of 16: 290 ms (14.8 G MAC/s)
+128 x 4096, 8192 rows, chunks of 32: 292 ms (14.7 G MAC/s)
+128 x 4096, 8192 rows, chunks of 64: 295 ms (14.6 G MAC/s)
+128 x 4096, 8192 rows, chunks of 256: 293 ms (14.7 G MAC/s)
+128 x 4096, 8192 rows, chunks of 8192: 354 ms (12.1 G MAC/s)

@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-24",
+  "scope": "repository maintenance; not inference",
+  "observed_new_workflow_runs": 52,
+  "observed_successful_runs": 52,
+  "temporary_disable_did_not_suppress_queued_ref_events": true,
+  "final_verification": {
+    "run_id": 40124241650,
+    "head": "8033b16938f0724085e6327fec98d435947e6d2a",
+    "status": "success",
+    "jobs": [
+      {
+        "name": "check",
+        "seconds": 92.0,
+        "conclusion": "success"
+      },
+      {
+        "name": "windows-etw",
+        "seconds": 104.0,
+        "conclusion": "success"
+      },
+      {
+        "name": "windows-lab-evidence",
+        "seconds": 13.0,
+        "conclusion": "success"
+      }
+    ]
+  },
+  "limits": "Job walls overlap. Aggregate compute and billable time not measured. No runtime speedup claimed.",
+  "historical_log_cleanup": {
+    "original_runs_audited": 117,
+    "identifier_matches_confirmed": 3,
+    "hosted_runs_removed": 11,
+    "benign_runs_removed_by_initial_overbroad_filter": 8,
+    "original_metadata_and_log_archives_preserved_privately": true,
+    "new_log_archives_audited": 52,
+    "new_confirmed_identifier_matches": 0,
+    "new_peer_id_false_positives_excluded": 4
+  }
+}

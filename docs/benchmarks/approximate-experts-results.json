@@ -1,0 +1,276 @@
+{
+  "schema": "mesh-approximate-experts-results-v1",
+  "date": "2026-11-01",
+  "kit_revision": "919e92b",
+  "topology": "four peers, 4 vCPU / 32 GiB (AMD EPYC 9R14) (AMD EPYC 9R14, four cores, DDR5), each the owner of one quarter of the experts; one session peer on node 0 scoring the text; persistent TLS; the owners restarted for each setting",
+  "method": {
+    "text": "sentences of the project documents (benchmarks/teacher-text.py, one in twelve), 39892 bytes, sha256 a919884a736f0c0b5920c5751333ee516be12e274d3ce2ac2ec82492789d73d8",
+    "scored": "40 chunks of 64 tokens (the first 8 the prompt, the next 56 fed back as they are in the text): 2240 positions per setting, the same for every setting",
+    "approximation": "before the projections of every expert call, the smallest entries of its input (gate, up) and/or of its activation (down) that together hold the given share of the energy are set to zero; nothing is read faster",
+    "pairing": "the cost of each position is compared with the exact run on the same position; standard error over positions",
+    "shares_of_energy": [
+      0.001,
+      0.01,
+      0.05,
+      0.1,
+      0.2
+    ]
+  },
+  "positions": 2240,
+  "exact_runs_identical": true,
+  "settings": {
+    "exact": {
+      "activation_energy_left_out": null,
+      "input_energy_left_out": null,
+      "mean_cost_per_token_nats": 5.68186,
+      "perplexity": 293.494,
+      "paired_cost_difference_to_exact": {
+        "mean": 0.0,
+        "standard_error": 0.0,
+        "interval95": [
+          0.0,
+          0.0
+        ]
+      },
+      "perplexity_over_exact": 1.0,
+      "top_choice_is_the_next_token": 0.1866,
+      "top_choice_equals_exact_top_choice": 1.0,
+      "seconds_per_scored_position": 0.04,
+      "expert_bytes_not_read_percent_upper_bound": 0.0,
+      "ms_per_token_at_most": {
+        "one_owner_each": 0.0,
+        "second_copies": 0.0
+      }
+    },
+    "act-0.1": {
+      "activation_energy_left_out": 0.001,
+      "input_energy_left_out": null,
+      "mean_cost_per_token_nats": 5.68041,
+      "perplexity": 293.0709,
+      "paired_cost_difference_to_exact": {
+        "mean": -0.00144,
+        "standard_error": 0.00222,
+        "interval95": [
+          -0.0058,
+          0.00291
+        ]
+      },
+      "perplexity_over_exact": 0.99856,
+      "top_choice_is_the_next_token": 0.1888,
+      "top_choice_equals_exact_top_choice": 0.9616,
+      "seconds_per_scored_position": 0.0416,
+      "expert_bytes_not_read_percent_upper_bound": 8.5,
+      "ms_per_token_at_most": {
+        "one_owner_each": 1.6,
+        "second_copies": 1.0
+      }
+    },
+    "act-1": {
+      "activation_energy_left_out": 0.01,
+      "input_energy_left_out": null,
+      "mean_cost_per_token_nats": 5.68347,
+      "perplexity": 293.9685,
+      "paired_cost_difference_to_exact": {
+        "mean": 0.00162,
+        "standard_error": 0.00429,
+        "interval95": [
+          -0.0068,
+          0.01003
+        ]
+      },
+      "perplexity_over_exact": 1.00162,
+      "top_choice_is_the_next_token": 0.1857,
+      "top_choice_equals_exact_top_choice": 0.9152,
+      "seconds_per_scored_position": 0.0419,
+      "expert_bytes_not_read_percent_upper_bound": 15.4,
+      "ms_per_token_at_most": {
+        "one_owner_each": 2.9,
+        "second_copies": 1.8
+      }
+    },
+    "act-5": {
+      "activation_energy_left_out": 0.05,
+      "input_energy_left_out": null,
+      "mean_cost_per_token_nats": 5.7365,
+      "perplexity": 309.9774,
+      "paired_cost_difference_to_exact": {
+        "mean": 0.05464,
+        "standard_error": 0.00899,
+        "interval95": [
+          0.03702,
+          0.07226
+        ]
+      },
+      "perplexity_over_exact": 1.05616,
+      "top_choice_is_the_next_token": 0.1835,
+      "top_choice_equals_exact_top_choice": 0.8107,
+      "seconds_per_scored_position": 0.0414,
+      "expert_bytes_not_read_percent_upper_bound": 22.4,
+      "ms_per_token_at_most": {
+        "one_owner_each": 4.3,
+        "second_copies": 2.7
+      }
+    },
+    "act-10": {
+      "activation_energy_left_out": 0.1,
+      "input_energy_left_out": null,
+      "mean_cost_per_token_nats": 5.80164,
+      "perplexity": 330.8406,
+      "paired_cost_difference_to_exact": {
+        "mean": 0.11978,
+        "standard_error": 0.01266,
+        "interval95": [
+          0.09497,
+          0.14459
+        ]
+      },
+      "perplexity_over_exact": 1.12725,
+      "top_choice_is_the_next_token": 0.1808,
+      "top_choice_equals_exact_top_choice": 0.7384,
+      "seconds_per_scored_position": 0.0414,
+      "expert_bytes_not_read_percent_upper_bound": 25.7,
+      "ms_per_token_at_most": {
+        "one_owner_each": 4.9,
+        "second_copies": 3.1
+      }
+    },
+    "act-20": {
+      "activation_energy_left_out": 0.2,
+      "input_energy_left_out": null,
+      "mean_cost_per_token_nats": 5.98889,
+      "perplexity": 398.9699,
+      "paired_cost_difference_to_exact": {
+        "mean": 0.30703,
+        "standard_error": 0.0203,
+        "interval95": [
+          0.26724,
+          0.34682
+        ]
+      },
+      "perplexity_over_exact": 1.35938,
+      "top_choice_is_the_next_token": 0.1643,
+      "top_choice_equals_exact_top_choice": 0.6062,
+      "seconds_per_scored_position": 0.0416,
+      "expert_bytes_not_read_percent_upper_bound": 29.0,
+      "ms_per_token_at_most": {
+        "one_owner_each": 5.5,
+        "second_copies": 3.5
+      }
+    },
+    "in-1": {
+      "activation_energy_left_out": null,
+      "input_energy_left_out": 0.01,
+      "mean_cost_per_token_nats": 5.73635,
+      "perplexity": 309.9326,
+      "paired_cost_difference_to_exact": {
+        "mean": 0.0545,
+        "standard_error": 0.01284,
+        "interval95": [
+          0.02932,
+          0.07967
+        ]
+      },
+      "perplexity_over_exact": 1.05601,
+      "top_choice_is_the_next_token": 0.1848,
+      "top_choice_equals_exact_top_choice": 0.8652,
+      "seconds_per_scored_position": 0.0426,
+      "expert_bytes_not_read_percent_upper_bound": 20.2,
+      "ms_per_token_at_most": {
+        "one_owner_each": 3.8,
+        "second_copies": 2.4
+      }
+    },
+    "in-5": {
+      "activation_energy_left_out": null,
+      "input_energy_left_out": 0.05,
+      "mean_cost_per_token_nats": 5.74077,
+      "perplexity": 311.3052,
+      "paired_cost_difference_to_exact": {
+        "mean": 0.05892,
+        "standard_error": 0.01296,
+        "interval95": [
+          0.03351,
+          0.08432
+        ]
+      },
+      "perplexity_over_exact": 1.06069,
+      "top_choice_is_the_next_token": 0.1853,
+      "top_choice_equals_exact_top_choice": 0.7902,
+      "seconds_per_scored_position": 0.0421,
+      "expert_bytes_not_read_percent_upper_bound": 32.7,
+      "ms_per_token_at_most": {
+        "one_owner_each": 6.2,
+        "second_copies": 3.9
+      }
+    },
+    "in-10": {
+      "activation_energy_left_out": null,
+      "input_energy_left_out": 0.1,
+      "mean_cost_per_token_nats": 5.82175,
+      "perplexity": 337.5615,
+      "paired_cost_difference_to_exact": {
+        "mean": 0.13989,
+        "standard_error": 0.01866,
+        "interval95": [
+          0.10332,
+          0.17646
+        ]
+      },
+      "perplexity_over_exact": 1.15015,
+      "top_choice_is_the_next_token": 0.1781,
+      "top_choice_equals_exact_top_choice": 0.6768,
+      "seconds_per_scored_position": 0.0421,
+      "expert_bytes_not_read_percent_upper_bound": 40.1,
+      "ms_per_token_at_most": {
+        "one_owner_each": 7.6,
+        "second_copies": 4.8
+      }
+    },
+    "both-5": {
+      "activation_energy_left_out": 0.05,
+      "input_energy_left_out": 0.05,
+      "mean_cost_per_token_nats": 5.76686,
+      "perplexity": 319.5316,
+      "paired_cost_difference_to_exact": {
+        "mean": 0.085,
+        "standard_error": 0.01345,
+        "interval95": [
+          0.05863,
+          0.11137
+        ]
+      },
+      "perplexity_over_exact": 1.08872,
+      "top_choice_is_the_next_token": 0.1804,
+      "top_choice_equals_exact_top_choice": 0.7518,
+      "seconds_per_scored_position": 0.0437,
+      "expert_bytes_not_read_percent_upper_bound": 55.1,
+      "ms_per_token_at_most": {
+        "one_owner_each": 10.5,
+        "second_copies": 6.6
+      }
+    },
+    "exact-again": {
+      "activation_energy_left_out": null,
+      "input_energy_left_out": null,
+      "mean_cost_per_token_nats": 5.68186,
+      "perplexity": 293.494,
+      "paired_cost_difference_to_exact": {
+        "mean": 0.0,
+        "standard_error": 0.0,
+        "interval95": [
+          0.0,
+          0.0
+        ]
+      },
+      "perplexity_over_exact": 1.0,
+      "top_choice_is_the_next_token": 0.1866,
+      "top_choice_equals_exact_top_choice": 1.0,
+      "seconds_per_scored_position": 0.04,
+      "expert_bytes_not_read_percent_upper_bound": 0.0,
+      "ms_per_token_at_most": {
+        "one_owner_each": 0.0,
+        "second_copies": 0.0
+      }
+    }
+  }
+}

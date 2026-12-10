@@ -1,0 +1,714 @@
+{
+ "schema": "qwen36-loop-brake-check-v2",
+ "rule": {
+  "copies": 3,
+  "least_tokens": 64,
+  "answer_least_tokens": 1024,
+  "longest_block": 2048
+ },
+ "runs": [
+  {
+   "perf": "PERF-362",
+   "folder": "run-2026-12-07-thinking",
+   "thinking": true,
+   "answers": 25,
+   "thoughts_watched": 25,
+   "answers_watched": 4,
+   "fired": [
+    "default.t35-lru-cache (thinking)",
+    "default.t06-ttl-store (thinking)",
+    "default.t26-ledger (thinking)"
+   ],
+   "answers_where_the_thought_rule_would_fire": [],
+   "each": [
+    {
+     "name": "default.t01-run-length",
+     "watched": "thinking",
+     "tokens": 4092,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null
+    },
+    {
+     "name": "default.t01-run-length",
+     "watched": "answer",
+     "tokens": 224,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t11-weighted-lru",
+     "watched": "thinking",
+     "tokens": 8192,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null
+    },
+    {
+     "name": "default.t21-expr-eval",
+     "watched": "thinking",
+     "tokens": 8192,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null
+    },
+    {
+     "name": "default.t31-inventory-reserve",
+     "watched": "thinking",
+     "tokens": 8192,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null
+    },
+    {
+     "name": "default.t02-add-months",
+     "watched": "thinking",
+     "tokens": 8192,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null
+    },
+    {
+     "name": "default.t12-interval-set",
+     "watched": "thinking",
+     "tokens": 8192,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null
+    },
+    {
+     "name": "default.t22-semver-range",
+     "watched": "thinking",
+     "tokens": 8192,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null
+    },
+    {
+     "name": "default.t32-word-wrap",
+     "watched": "thinking",
+     "tokens": 4712,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null
+    },
+    {
+     "name": "default.t32-word-wrap",
+     "watched": "answer",
+     "tokens": 570,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t03-int-ranges",
+     "watched": "thinking",
+     "tokens": 8192,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null
+    },
+    {
+     "name": "default.t13-stable-pq",
+     "watched": "thinking",
+     "tokens": 8192,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null
+    },
+    {
+     "name": "default.t23-token-bucket",
+     "watched": "thinking",
+     "tokens": 8192,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null
+    },
+    {
+     "name": "default.t33-free-slots",
+     "watched": "thinking",
+     "tokens": 8192,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null
+    },
+    {
+     "name": "default.t04-flip-one-bit",
+     "watched": "thinking",
+     "tokens": 6527,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null
+    },
+    {
+     "name": "default.t04-flip-one-bit",
+     "watched": "answer",
+     "tokens": 212,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t14-build-order",
+     "watched": "thinking",
+     "tokens": 8192,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null
+    },
+    {
+     "name": "default.t24-undo-buffer",
+     "watched": "thinking",
+     "tokens": 8192,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null
+    },
+    {
+     "name": "default.t34-config-parse",
+     "watched": "thinking",
+     "tokens": 8192,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null
+    },
+    {
+     "name": "default.t05-flatten-dict",
+     "watched": "thinking",
+     "tokens": 8192,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null
+    },
+    {
+     "name": "default.t15-turn-cost-grid",
+     "watched": "thinking",
+     "tokens": 8192,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null
+    },
+    {
+     "name": "default.t25-cron-match",
+     "watched": "thinking",
+     "tokens": 8192,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null
+    },
+    {
+     "name": "default.t35-lru-cache",
+     "watched": "thinking",
+     "tokens": 8192,
+     "fires_after_token": 4595,
+     "block": 73,
+     "periodic_tail": {
+      "from": 4376,
+      "period": 73
+     },
+     "loop_tokens_before_the_brake": 219
+    },
+    {
+     "name": "default.t06-ttl-store",
+     "watched": "thinking",
+     "tokens": 8192,
+     "fires_after_token": 7982,
+     "block": 116,
+     "periodic_tail": {
+      "from": 7634,
+      "period": 116
+     },
+     "loop_tokens_before_the_brake": 348
+    },
+    {
+     "name": "default.t16-mini-template",
+     "watched": "thinking",
+     "tokens": 8192,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null
+    },
+    {
+     "name": "default.t26-ledger",
+     "watched": "thinking",
+     "tokens": 8192,
+     "fires_after_token": 6177,
+     "block": 374,
+     "periodic_tail": {
+      "from": 5055,
+      "period": 374
+     },
+     "loop_tokens_before_the_brake": 1122
+    },
+    {
+     "name": "default.t36-split-cents",
+     "watched": "thinking",
+     "tokens": 5531,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null
+    },
+    {
+     "name": "default.t36-split-cents",
+     "watched": "answer",
+     "tokens": 642,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t07-windows",
+     "watched": "thinking",
+     "tokens": 8192,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null
+    }
+   ]
+  },
+  {
+   "perf": "PERF-361",
+   "folder": "run-2026-12-07",
+   "thinking": false,
+   "answers": 40,
+   "thoughts_watched": 0,
+   "answers_watched": 40,
+   "fired": [],
+   "answers_where_the_thought_rule_would_fire": [],
+   "each": [
+    {
+     "name": "default.t01-run-length",
+     "watched": "answer",
+     "tokens": 306,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t02-add-months",
+     "watched": "answer",
+     "tokens": 855,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t03-int-ranges",
+     "watched": "answer",
+     "tokens": 726,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t04-flip-one-bit",
+     "watched": "answer",
+     "tokens": 1937,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t05-flatten-dict",
+     "watched": "answer",
+     "tokens": 624,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t06-ttl-store",
+     "watched": "answer",
+     "tokens": 410,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t07-windows",
+     "watched": "answer",
+     "tokens": 327,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t08-balanced-ternary",
+     "watched": "answer",
+     "tokens": 296,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t09-durations",
+     "watched": "answer",
+     "tokens": 504,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t10-bracket-error",
+     "watched": "answer",
+     "tokens": 581,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t11-weighted-lru",
+     "watched": "answer",
+     "tokens": 604,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t12-interval-set",
+     "watched": "answer",
+     "tokens": 1009,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t13-stable-pq",
+     "watched": "answer",
+     "tokens": 1108,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t14-build-order",
+     "watched": "answer",
+     "tokens": 784,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t15-turn-cost-grid",
+     "watched": "answer",
+     "tokens": 1025,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t16-mini-template",
+     "watched": "answer",
+     "tokens": 749,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t17-csv-escapes",
+     "watched": "answer",
+     "tokens": 1120,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t18-rational-repeating",
+     "watched": "answer",
+     "tokens": 1518,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t19-negative-base",
+     "watched": "answer",
+     "tokens": 829,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t20-word-wrap",
+     "watched": "answer",
+     "tokens": 654,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t21-expr-eval",
+     "watched": "answer",
+     "tokens": 2048,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t22-semver-range",
+     "watched": "answer",
+     "tokens": 2048,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t23-token-bucket",
+     "watched": "answer",
+     "tokens": 1186,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t24-undo-buffer",
+     "watched": "answer",
+     "tokens": 1848,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t25-cron-match",
+     "watched": "answer",
+     "tokens": 2048,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t26-ledger",
+     "watched": "answer",
+     "tokens": 1076,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t27-task-schedule",
+     "watched": "answer",
+     "tokens": 1220,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t28-json-pointer",
+     "watched": "answer",
+     "tokens": 1366,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t29-line-diff",
+     "watched": "answer",
+     "tokens": 1619,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t30-path-glob",
+     "watched": "answer",
+     "tokens": 1777,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t31-inventory-reserve",
+     "watched": "answer",
+     "tokens": 591,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t32-word-wrap",
+     "watched": "answer",
+     "tokens": 470,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t33-free-slots",
+     "watched": "answer",
+     "tokens": 2048,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t34-config-parse",
+     "watched": "answer",
+     "tokens": 523,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t35-lru-cache",
+     "watched": "answer",
+     "tokens": 551,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t36-split-cents",
+     "watched": "answer",
+     "tokens": 662,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t37-timetable-search",
+     "watched": "answer",
+     "tokens": 453,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t38-discount-rules",
+     "watched": "answer",
+     "tokens": 2048,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t39-session-expiry",
+     "watched": "answer",
+     "tokens": 539,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    },
+    {
+     "name": "default.t40-polygon-area",
+     "watched": "answer",
+     "tokens": 675,
+     "fires_after_token": null,
+     "block": null,
+     "periodic_tail": null,
+     "loop_tokens_before_the_brake": null,
+     "thought_rule_would_fire_after": null
+    }
+   ]
+  }
+ ],
+ "microseconds_a_token": 3.7
+}

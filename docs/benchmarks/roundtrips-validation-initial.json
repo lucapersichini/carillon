@@ -1,0 +1,12 @@
+{
+  "format_version": 1,
+  "phase": "initial strict summary validation",
+  "outcome": "incomplete provider cache telemetry",
+  "missing_runs": [
+    "d32-trial-0-quic",
+    "d32-trial-2-quic"
+  ],
+  "verified_outputs": 1080,
+  "inference_failures": 0,
+  "limitation": "Initial harness stopped live provider immediately after requester exit; stdout has READY but no serve-summary. Raw metrics/logs retained. Collection wait changed to <=6000ms after measured command. Validation timing unmeasured."
+}
