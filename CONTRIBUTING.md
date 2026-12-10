@@ -1,6 +1,6 @@
 # Contributing
 
-Mesh-MoE is an experimental Rust runtime. See [current status](docs/roadmap.md),
+Carillon is an experimental Rust runtime. See [current status](docs/roadmap.md),
 [architecture](docs/architecture/overview.md) and [optional features](docs/optional-features.md)
 before proposing a change. Contributions are welcome under the conventions below.
 
