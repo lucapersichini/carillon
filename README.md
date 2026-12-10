@@ -33,7 +33,7 @@ The last command runs a synthetic mixture-of-experts layer on the CPU; it does n
   the product runs): follow [`apps/ring-chat/README.md`](apps/ring-chat/README.md), *Run*, then *pi: a coding agent on it*.
 - **The coding agent on a PC in one step:**
   [Installing the coding agent on a PC in one step](apps/ring-chat/README.md#installing-the-coding-agent-on-a-pc-in-one-step-agent).
-- **The real model** needs the checkpoint (Qwen3.6-35B-A3B, about 70 GB), node files made from it (`qwen36-ring-bundle`) and a ring of 2 to
+- **The real model** needs the checkpoint (Qwen3.6-35B-A3B, about 70 GB), node files made from it (`qwen36-ring-bundle`) and a ring of 2, 4, 8 or
   16 PCs; see [ADR 0103](docs/adr/0103-qwen3-6-35b-a3b-on-the-ring.md) and the [roadmap](docs/roadmap-qwen-product.md).
 
 ## Models
@@ -48,7 +48,7 @@ The last command runs a synthetic mixture-of-experts layer on the CPU; it does n
 
 | System | State |
 |---|---|
-| **Linux, x86-64** | Where the real model ran: every cloud ring (2 to 16 machines) used static Linux builds of the node. The chat interface and the coding agent ran there too, headless (no terminal screen), in the end-to-end test ([PERF-403](docs/benchmarks/performance-index.md)). Not done: a one-step installer, the supervisor on real PCs. One Rust test fails on Linux and has not been investigated ([Development and CI](docs/development.md#known-test-caveats)). |
+| **Linux, x86-64** | Where the real model ran: every cloud ring (2, 4, 8 and 16 machines) used static Linux builds of the node. The chat interface and the coding agent ran there too, headless (no terminal screen), in the end-to-end test ([PERF-403](docs/benchmarks/performance-index.md)). Not done: a one-step installer, the supervisor on real PCs. One Rust test fails on Linux and has not been investigated ([Development and CI](docs/development.md#known-test-caveats)). |
 | **Windows 11, x86-64** | Where it is developed: the Rust tests, the supervisor, the one-step installer, the coding agent with its ring screen, and rings of stand-in nodes on one PC. The real model has **not** been run on Windows. |
 | macOS, ARM CPUs | Not tried. The speed work was measured on x86-64 (AVX2/FMA, with a portable fallback). |
 
@@ -77,7 +77,8 @@ How good the answers are belongs to Qwen3.6, not to the ring: the ring's job is 
 
 ## What each PC needs
 
-A PC holds a share of every layer, so the fewer PCs in the ring, the bigger each share: more disk, more memory. Measured on the real
+A ring has 2, 4, 8 or 16 PCs (powers of two today); with any other number of PCs the supervisor takes the largest ring that fits and the rest wait as
+spares. A PC holds a share of every layer, so the fewer PCs in the ring, the bigger each share: more disk, more memory. Measured on the real
 model (rented machines, emulated 1 Gbit/s; the bigger rings ran on 4 vCPU machines, the rings of 4 and 2 on 8 vCPU / 64 GiB):
 
 | Ring of | Node files a PC reads (disk) | Memory, peak of the node program | One user writing | Evidence |
