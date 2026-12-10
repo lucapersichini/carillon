@@ -1192,6 +1192,8 @@ mod tests {
         assert!(peer_address("not a host name at all").is_err());
     }
 
+    // Windows program names (`.exe`) and `C:\` paths: the steps are checked where they are built for.
+    #[cfg(windows)]
     #[test]
     fn the_windows_steps_are_these_and_reach_the_local_network_only() {
         let steps = install_steps(true, &paths());
@@ -1242,6 +1244,8 @@ mod tests {
         assert!(rules.starts_with("Remove-NetFirewallRule -Group 'mesh-moe'"));
     }
 
+    // Windows program names (`.exe`) and `C:\` paths: the steps are checked where they are built for.
+    #[cfg(windows)]
     #[test]
     fn what_install_does_uninstall_takes_back() {
         let steps = uninstall_steps(true, &paths());
@@ -1269,6 +1273,8 @@ mod tests {
         );
     }
 
+    // Windows program names (`.exe`) and `C:\` paths: the steps are checked where they are built for.
+    #[cfg(windows)]
     #[test]
     fn a_path_with_a_quote_is_quoted_for_powershell() {
         assert_eq!(quote("C:\\Users\\O'Neil\\x"), "'C:\\Users\\O''Neil\\x'");
