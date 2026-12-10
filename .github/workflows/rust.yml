@@ -71,7 +71,7 @@ jobs:
         run: python -m py_compile benchmarks/olmoe-generation-oracle.py benchmarks/prepare-generation-catalog.py benchmarks/summarize-session-load.py benchmarks/summarize-guest-sessions.py benchmarks/multi-provider.py benchmarks/summarize-multi-sessions.py benchmarks/summarize-cpu-gated.py
   windows-etw:
     runs-on: windows-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
@@ -112,7 +112,7 @@ jobs:
       - run: cargo test -p mesh-model --lib --features faer-cpu --locked
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
