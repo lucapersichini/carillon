@@ -1,6 +1,6 @@
 # Security policy
 
-Mesh-MoE is experimental and has not undergone an independent security audit.
+Carillon is experimental and has not undergone an independent security audit.
 Only the latest `main` is maintained; there are no supported stable releases yet.
 Use explicit authenticated peers in controlled environments. Sending intermediate
 activations to another peer does not guarantee prompt privacy.
