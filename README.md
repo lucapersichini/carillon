@@ -4,7 +4,7 @@
 
 **Run a large language model on the PCs you already have.** Carillon splits a mixture-of-experts model across a *ring* of ordinary
 CPU-only computers (workstations, PCs, small servers) on a normal network, and puts a chat interface and a coding agent on top.
-The model it runs is **Qwen3.6-35B-A3B**.
+Today it runs **Qwen3.6-35B-A3B**; more models are planned ([Models](#models)).
 
 - **No GPU, no special network.** Every node is a plain x86-64 machine; the measurements use an emulated 1 Gbit/s link.
 - **The ring shapes itself.** A small supervisor on every PC finds the others, copies and checks the files it needs, forms the ring and
@@ -36,6 +36,14 @@ The last command runs a synthetic mixture-of-experts layer on the CPU; it does n
 - **The real model** needs the checkpoint (Qwen3.6-35B-A3B, about 70 GB), node files made from it (`qwen36-ring-bundle`) and a ring of 2 to
   16 PCs; see [ADR 0103](docs/adr/0103-qwen3-6-35b-a3b-on-the-ring.md) and the [roadmap](docs/roadmap-qwen-product.md).
 
+## Models
+
+| Model | Status |
+|---|---|
+| **Qwen3.6-35B-A3B** | Runs on the ring today; every result below is about it. [ADR 0103](docs/adr/0103-qwen3-6-35b-a3b-on-the-ring.md) |
+| **Qwen4-35B-A3B** | Planned next. Not started. |
+| Nemotron 3 Nano | Run earlier on a ring of 16 machines ([PERF-215](docs/benchmarks/performance-index.md)); not the current target. |
+
 ## Results at a glance
 
 Measured on a ring of **16 rented machines (4 vCPU / 16 GiB each, AMD EPYC Zen 4) with an emulated 1 Gbit/s network**, the model's own
@@ -55,6 +63,31 @@ More (the shortcuts' cost, a PC dropping out, disk, installing) and the measurem
 [all results](docs/results.md), [what did not work](docs/results.md#what-did-not-work).
 
 How good the answers are belongs to Qwen3.6, not to the ring: the ring's job is to give the answers the original model gives.
+
+## What each PC needs
+
+A PC holds a share of every layer, so the fewer PCs in the ring, the bigger each share: more disk, more memory. Measured on the real
+model (rented machines, emulated 1 Gbit/s; the bigger rings ran on 4 vCPU machines, the rings of 4 and 2 on 8 vCPU / 64 GiB):
+
+| Ring of | Node files a PC reads (disk) | Memory, peak of the node program | One user writing | Evidence |
+|---|---|---|---|---|
+| **16 PCs** | one file, 5.3 GiB (91 GB for all 16) | about 6 GB by the file's size; the peak itself was not recorded. The machines had 16 GiB | 64 to 74 tokens a second | [PERF-359](docs/benchmarks/performance-index.md), [PERF-401](docs/benchmarks/performance-index.md) |
+| **8 PCs** | 11.1 GB (two files) | **10.3 GB** | 48.0 | [PERF-400](docs/benchmarks/performance-index.md) |
+| **4 PCs** | 22.0 GB | **19.2 GB** | 37.3 | [PERF-400](docs/benchmarks/performance-index.md) |
+| **2 PCs** | 37.4 GB | **25.3 GB** | 22.9 | [PERF-400](docs/benchmarks/performance-index.md) |
+
+- **Memory.** The peaks are node 0's, read a minute into the run. Reading them, a 16 GiB PC should do for a ring of 8 or more and a 32 GiB PC for a
+  ring of 4 or 2. Only the ring of 16 ran on 16 GiB machines; the rings of 8, 4 and 2 ran on machines with 32 or 64 GiB, so those two
+  sizes are an estimate.
+- **Disk.** A PC that only keeps files for a later place needs about 11 GB (two files); the supervisor copies and checks them
+  ([PERF-351](docs/benchmarks/performance-index.md)).
+- **Processor.** The figures above use **2 compute threads in every node**, plus the thread that exchanges the sums. More threads help a
+  small ring and a long read (a ring of 2 reads 4,000 tokens at 60 tokens a second with 2 threads and 100 with 8) and cost speed in a bigger
+  ring (a ring of 8 writes at 48.0 with 2 threads and 41.9 with 4). On Linux a node polls the network instead of sleeping while it waits for
+  the others (on by default, `--busy-poll 0` turns it off), so expect its cores to look busy while a request runs; an idle ring sends about one
+  small message a second between nodes.
+- **Not measured.** The percentage of its processor a node uses on the real model, how much a PC's own work slows down while it is in a
+  ring, and the memory of the supervisor, the chat interface and the agent on the real ring.
 
 ## The coding agent
 
@@ -92,7 +125,7 @@ ring of four stand-in nodes with random weights on one PC, so its speeds are not
   with a *butterfly* sum, so the result is the model's own, up to the order of float additions. A draft head guesses several tokens
   ahead and the ring checks them in one pass.
 - **The supervisor** ([`apps/mesh-peer/src/supervisor`](apps/mesh-peer/src/supervisor)) owns the disk and the ring: which PC holds which
-  files (each PC needs only about 11 GB), their SHA-256 seals, the signed list of files, the join file, and the forwarding of
+  files (a PC needs only about 11 GB, [more here](#what-each-pc-needs)), their SHA-256 seals, the signed list of files, the join file, and the forwarding of
   conversations from a PC that only asks.
 - **The security model**: a key per account on every port the programs use, per-link keys inside the ring, sealed conversation
   forwarding between PCs, saved conversations sealed on disk. It has not had an independent audit.
